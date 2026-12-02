@@ -38,7 +38,13 @@ Then ask:
 
 Also ask, briefly: have you used a coding agent before, and have you used Viam before? Adjust your pace to the answers.
 
-**Check:** You can write their goal in one line in `.learner/progress.md`.
+If their first message was a join line, it carries a group label, a Viam organization, a location and what the host said about simulations. Read them from it instead of asking, and say them back in one line.
+
+Ask for a nickname once. It goes on their credential cards and at the start of their machine's name. A nickname, not a real name.
+
+**Save now.** Before anything else, write `.learner/progress.md` with their goal, nickname and group details, and append `session_start` to `.learner/log.jsonl`. Connecting to Viam in step 3 often takes a new session, and this is what lets you resume instead of starting over.
+
+**Check:** `.learner/progress.md` exists and holds their goal in one line.
 
 ### 2. Offer workflows
 
@@ -68,15 +74,20 @@ If their goal is bigger than one workflow (a robot barista, say), draw the path 
 
 **Goal:** Know what this agent can do, and confirm it reaches Viam.
 
+Write the workflow they chose and `Resume at: start-here step 3` in the progress file before you go on.
+
 **Agent does:** Say in two or three lines which of the capabilities in `AGENTS.md` you have in this session: reading files, writing files, running shell commands, seeing images. Where you lack one, say what the learner will do instead.
 
 Then call `list_organizations` (read-only). If it works, say how many organizations they can access and their names. That's the first proof the connection works.
 
-If the tool isn't available, the Viam MCP server isn't connected. **You do:**
+If the tool isn't available, the Viam MCP server isn't connected. This is the one place most learners have to leave the chat, so say what's coming and how they'll get back. **You do:**
 
-1. Add `https://app.viam.com/mcp` as a remote MCP server in your agent client. Where that setting lives depends on the client; `docs/CLIENTS.md` has the general steps and a JSON entry.
-2. Sign in when the browser opens.
-3. Start a new session in this folder, so the agent picks up the new tools.
+1. If they have no Viam account, sign up at app.viam.com first. In a group, they also need to have accepted the invitation to the host's organization.
+2. Add `https://app.viam.com/mcp` as a remote MCP server in your agent client. Where that setting lives depends on the client; `docs/CLIENTS.md` has the general steps and a JSON entry. If the client keeps MCP servers in a config file or has a command for adding one, and you can write files or run shell commands, offer to do this part for them.
+3. Sign in when the browser opens.
+4. Start a new session in this folder, so the agent picks up the new tools, and paste: `Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.`
+
+Give them that line before they leave. When the new session starts, read the progress file and come straight back to this check. Don't ask for their goal again.
 
 If every tool returns a terms-of-service error, they need to log in at app.viam.com and accept the terms.
 
@@ -96,7 +107,7 @@ If the chosen workflow needs the CLI (`train-a-policy`), also check `viam --vers
 
 ### 4. Hand off
 
-Write the progress file, then load the chosen workflow's skill and begin its step 1.
+Update the progress file: setup results, and `Resume at:` the chosen workflow's step 1. Then load that workflow's skill and begin.
 
 ## Tutor notes
 

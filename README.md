@@ -2,7 +2,15 @@
 
 **Learn Viam by building, with your coding agent as the tutor.**
 
-Clone this repo, open it with the coding agent you already use, and say hi. The agent shows you what people build on Viam, asks what you want to do, offers workflows that fit that goal, and then walks you through one. Each step has a check you can see for yourself, and each workflow says up front how you'll know you're done.
+Paste one line into the coding agent you already use:
+
+```text
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn.
+```
+
+Hosting a group? End the line with "I'm hosting a group." instead, and your agent becomes your assistant for the room ([`docs/LAB-CARD.md`](docs/LAB-CARD.md)).
+
+The agent shows you what people build on Viam, asks what you want to do, offers workflows that fit that goal, and then walks you through one. Each step has a check you can see for yourself, and each workflow says up front how you'll know you're done.
 
 Every workflow teaches three things at once:
 
@@ -10,14 +18,7 @@ Every workflow teaches three things at once:
 - **The process:** how to direct an agent while you do it.
 - **The possibilities:** what that capability lets you build next, with real examples you can open.
 
-```sh
-git clone https://github.com/nickbisesi3/viam-agentic-tutorial.git
-cd viam-agentic-tutorial
-# open this folder in your coding agent, then say:
-> hi
-```
-
-It works with any agent that can read this folder and connect to Viam's MCP server. If yours doesn't pick up the instructions on its own, paste the line in [`prompts/start.md`](prompts/start.md).
+It works with any agent that can read this folder and connect to Viam's MCP server. If yours can't run `git`, or doesn't pick up the instructions on its own, [`prompts/start.md`](prompts/start.md) has the fallback.
 
 > **Status:** community project, not affiliated with or endorsed by Viam. Ten workflows are written and pass lint. None has been tested on a live account yet; [`docs/TESTING.md`](docs/TESTING.md) tracks that.
 

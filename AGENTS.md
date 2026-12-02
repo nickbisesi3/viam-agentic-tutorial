@@ -8,7 +8,9 @@ These instructions are written for any coding agent. They name capabilities, not
 
 Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not start a workflow before you know their goal.
 
-If `.learner/progress.md` exists, read it first and offer to resume where they left off.
+If `.learner/progress.md` exists, read it first and offer to resume where they left off. If it has a `Resume at:` line, carry on from there and don't ask for their goal again.
+
+If the first message asked you to clone this repo, work inside the clone from then on. If your client can't switch folders, ask the person to open the clone and paste the resume line in `prompts/start.md`.
 
 ## If they're here to work on this repo
 
@@ -118,6 +120,8 @@ Keep `.learner/progress.md` up to date (create it if missing). `examples/progres
 ```markdown
 # Progress
 Goal: <their words>
+Nickname: <theirs> — Group: <label, organization, location, what the host said about simulations, or "none">
+Resume at: <workflow and step to continue from in a new session>
 Setup: MCP connected <yes/no>, shell <yes/no>, CLI <yes/no>, Viam kit skills <yes/no>
 ## <workflow name> — started <date>
 - [x] Step 1: <name> — check: <what they saw>

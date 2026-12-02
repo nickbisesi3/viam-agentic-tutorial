@@ -1,14 +1,43 @@
-# Start prompt
+# Start prompts
 
-Most coding agents read `AGENTS.md` on their own when you open this folder.
-If yours doesn't, paste this as your first message:
+One pasted line starts everything, in any coding agent that can run shell commands.
 
-```text
-Read AGENTS.md in this folder and follow it. I'm here to learn Viam by building, with you as my tutor. Start with skills/start-here/SKILL.md.
-```
-
-To pick up where you left off in a new session:
+## To learn
 
 ```text
-Read AGENTS.md and .learner/progress.md, then tell me where we stopped and what the next step is.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn.
 ```
+
+## To host a group
+
+```text
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm hosting a group.
+```
+
+Your agent then writes a join line for the group. It's the learner's line with the group's details on the end, so nobody types them in:
+
+```text
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>.
+```
+
+## If your agent can't run git
+
+1. Get the folder yourself: `git clone https://github.com/nickbisesi3/viam-agentic-tutorial`, or download the repository as a ZIP from its GitHub page and unzip it.
+2. Open that folder in your agent.
+3. Paste:
+
+```text
+Read AGENTS.md in this folder and follow it. I'm here to learn.
+```
+
+If your agent can't read files either, paste the contents of `AGENTS.md` and `skills/start-here/SKILL.md` into the chat.
+
+## To pick up where you left off
+
+In a new session, opened in the same folder:
+
+```text
+Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.
+```
+
+You'll need this once on your first day: connecting your agent to Viam usually takes a new session. The tutor saves your goal before that, so nothing is lost.
