@@ -3,7 +3,7 @@
   "nickname": "learner-a",
   "group": "open-lab-example",
   "date": "2026-12-11",
-  "version": "0.3.0-dev",
+  "version": "0.5.0-dev",
   "agent": "example-agent 2.1",
   "model": "example-model",
   "milestone": "finished first-build-in-simulation",
@@ -11,9 +11,9 @@
     "first-build-in-simulation"
   ],
   "credentials": [
-    "machine-in-simulation",
     "frame-system-and-obstacles",
-    "look-before-you-move"
+    "look-before-you-move",
+    "machine-in-simulation"
   ],
   "outcomes": {
     "shown": 3,
@@ -22,7 +22,7 @@
   },
   "predictions": {
     "hit": 1,
-    "partial": 2,
+    "partial": 1,
     "miss": 1
   },
   "hints": {
@@ -32,11 +32,11 @@
   },
   "challenges": {
     "done": 0,
-    "done_with_help": 1,
+    "done_with_help": 0,
     "not_done": 0
   },
   "recall": {
-    "yes": 1,
+    "yes": 2,
     "partly": 0,
     "no": 0
   },

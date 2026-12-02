@@ -109,6 +109,20 @@ def rich(text, sentence=False):
     return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
 
 
+LATER = {"recall": "Later, they recalled it without help.",
+         "transfer": "Later, they used it on a changed problem.",
+         "told": "Later, they explained it to another person."}
+
+
+def shown(event):
+    """The learner's evidence, and the later evidence the credential rests on."""
+    text = str(event.get("evidence", "")).strip()
+    later = LATER.get(event.get("basis"))
+    if not later:
+        return text
+    return f"{text}{'' if text.endswith('.') else '.'} {later}"
+
+
 def card(nickname, event, concept, setup):
     can = concept["you_can"]
     can = can[len("You can "):] if can.startswith("You can ") else can
@@ -149,7 +163,7 @@ def card(nickname, event, concept, setup):
 </section>
 <section>
 <p class="tag">What they showed</p>
-<p>{rich(event.get("evidence", ""), True)}</p>
+<p>{rich(shown(event), True)}</p>
 </section>
 <section>
 <p class="tag">Read from Viam when it was claimed</p>
@@ -293,7 +307,7 @@ def pdf_card(path, nickname, event, concept, setup):
     y = pdf.paragraph(inner, y + 4, f"{nickname} can {plain(can)}", "sans", 13, white, width) + 8
     rule(y)
     label("What they showed", y + 26)
-    y = pdf.paragraph(inner, y + 46, sentence(event.get("evidence", "")), "sans", 11, white, width) + 8
+    y = pdf.paragraph(inner, y + 46, sentence(shown(event)), "sans", 11, white, width) + 8
     rule(y)
     label("Read from Viam when it was claimed", y + 26)
     y += 46

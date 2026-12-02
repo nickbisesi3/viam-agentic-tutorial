@@ -3,7 +3,7 @@
   "nickname": "learner-b",
   "group": "open-lab-example",
   "date": "2026-12-04",
-  "version": "0.3.0-dev",
+  "version": "0.5.0-dev",
   "agent": "another-agent 0.9",
   "model": "example-model",
   "milestone": "end of the session",
@@ -39,7 +39,7 @@
     {
       "workflow": "first-build-in-simulation",
       "step": "3",
-      "what": "couldn't find where to add a fragment; the app calls them Blocks",
+      "what": "the tutor asked the learner to add the fragment by hand, and they couldn't find where; the app calls them Blocks",
       "fixed_by": "the tutor said where to look"
     },
     {

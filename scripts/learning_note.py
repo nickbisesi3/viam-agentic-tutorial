@@ -125,7 +125,7 @@ def collect(events, nickname, milestone, surprised, next_step):
         "checkpoints": len(s["checkpoints"]),
         "challenges": {name: sum(1 for event in s["challenges"] if event.get("result") == name) for name in COUNTS["challenges"]},
         "recall": {name: sum(1 for event in s["recalls"] if event.get("result") == name) for name in COUNTS["recall"]},
-        "stuck": [{"workflow": event.get("workflow"), "step": event.get("step", ""), "what": event.get("what"),
+        "stuck": [{"workflow": event.get("workflow") or f"stop {event.get('stop', '?')}", "step": event.get("step", ""), "what": event.get("what"),
                    "fixed_by": event.get("fixed_by", "")} for event in s["friction"]],
         "surprised": surprised,
         "next": next_step or (s["ideas"][0] if s["ideas"] else ""),

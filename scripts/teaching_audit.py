@@ -2,9 +2,10 @@
 """Audit a learner record against the tutor's own rules.
 
 The learner report says what the learner did. This says whether the tutor
-taught the way AGENTS.md tells it to, as far as a record can show: every step
-checked, a prediction asked, each outcome checked at the recap, no credential
-without evidence, help given one rung at a time, and a yes asked for before
+taught the way AGENTS.md tells it to, as far as a record can show: a path
+with evidence named for every stop, a brief with a check and a prediction with
+a confidence at each stop, evidence the learner saw, no credential without
+later evidence, help given one rung at a time, and a yes on record before
 anything that changes a machine or costs money.
 
 A flag is a question for the tutor, the workflow, or the person maintaining
@@ -40,7 +41,86 @@ def workflow_facts(name):
     learn = re.search(r"^## You will learn\n(.*?)(?=^\*\*|^## )", text, re.M | re.S)
     outcomes = re.findall(r"^- (.+)$", learn.group(1), re.M) if learn else []
     changes = bool(re.search(r"\b(write|destructive|billable|billed by|bills)\b", text))
-    return {"steps": steps, "outcomes": outcomes, "changes": changes}
+    cost = re.search(r"\*\*Cost:\*\* *([^\n]*)", text)
+    bills = bool(cost and re.search(r"\b(billed|bills)\b", cost.group(1)) and not re.match(r"(none|no )", cost.group(1)))
+    return {"steps": steps, "outcomes": outcomes, "changes": changes, "bills": bills}
+
+
+def said_yes(event):
+    return str(event.get("answer", "")).strip().lower().startswith("yes")
+
+
+def standing_yes(by):
+    return any(event.get("tool") == "standing yes" and said_yes(event) for event in by["consent"])
+
+
+def thin(text):
+    """True if a check or a piece of evidence says too little for someone else to look for it."""
+    text = str(text or "").strip()
+    return text.lower().rstrip(".") in EMPTY_CHECKS or len(text) < 12
+
+
+def audit_path(by, passed, flags):
+    """The path to the learner's goal, and the loop at each stop on it."""
+    done = {}
+    for event in by["stop_done"]:
+        done[event.get("stop")] = event
+    if not by["path"]:
+        if done or by["brief"]:
+            flags.append("The record has stops or briefs and no `path`. The tutor shows the whole path as soon as the goal is set.")
+        return
+    stops = [stop for stop in (by["path"][-1].get("stops") or []) if isinstance(stop, dict)]
+    count = len(stops)
+    if 4 <= count <= 7:
+        passed.append(f"The path has {count} stops, each with the evidence that will show it works.")
+    else:
+        flags.append(f"The path has {count} stops. The tutor plans four to seven, each a working thing the learner can show.")
+    unverified = [stop.get("name") for stop in stops if stop.get("label") in ("new", "idea")]
+    if unverified:
+        passed.append(f"The path labels {len(unverified)} of its {count} stops as new or idea, so the learner was told "
+                      "which parts nobody here has verified.")
+    if len(by["path"]) > 1:
+        silent = [event for event in by["path"][1:] if not event.get("reroute")]
+        if silent:
+            flags.append("The path changed with no `reroute` reason recorded.")
+        else:
+            passed.append(f"The path was re-routed {len(by['path']) - 1} time(s), each with a reason.")
+    for number, event in sorted(done.items(), key=lambda item: str(item[0])):
+        if thin(event.get("evidence")):
+            flags.append(f"Stop {number}: the evidence says \"{event.get('evidence')}\". "
+                         "Evidence is what the learner saw and judged, written so someone else could look for it.")
+        briefs = [brief for brief in by["brief"] if brief.get("stop") == number]
+        if not briefs:
+            flags.append(f"Stop {number} was done with no `brief` recorded. The learner says what to build and how we'll know.")
+        elif not any(brief.get("had_check") is True for brief in briefs):
+            flags.append(f"Stop {number}: no brief for it says how we'd know it worked. The tutor asks for that once.")
+        predictions = [prediction for prediction in by["prediction"] if prediction.get("stop") == number]
+        if not predictions:
+            flags.append(f"Stop {number} was done with no prediction recorded, unless the learner said to skip them.")
+        elif not all(prediction.get("confidence") and prediction.get("why") for prediction in predictions):
+            flags.append(f"Stop {number}: a prediction is missing its mechanism (`why`) or its `confidence`.")
+    if done and not any(flag.startswith("Stop ") for flag in flags):
+        passed.append(f"All {len(done)} finished stops have a brief with a check, a prediction with a mechanism "
+                      "and a confidence, and evidence the learner saw.")
+    forks = by["option_picked"]
+    if forks:
+        short = [event for event in forks if len(event.get("options") or []) < 2]
+        if short:
+            flags.append("A design choice was recorded with fewer than two options offered.")
+        else:
+            passed.append(f"The learner was offered a real choice {len(forks)} time(s) and picked.")
+    elif len(done) >= 2:
+        flags.append("Two or more stops are done and no design choice was offered (`option_picked`). "
+                     "Where a stop has a real choice, the tutor offers two or three ways, at least one ambitious.")
+    asked = [event for event in by["consent"] if event.get("tool") == "standing yes"]
+    if standing_yes(by):
+        passed.append("The standing yes for machines the tutor creates is on record.")
+    elif asked:
+        passed.append("The learner said no to the standing yes, so the tutor asks before every write. "
+                      "The record can't show that it did.")
+    elif done:
+        flags.append("Stops were done and no standing yes is recorded (`consent` with tool \"standing yes\"). "
+                     "Without one, the tutor asks before every write.")
 
 
 def audit(events):
@@ -62,12 +142,11 @@ def audit(events):
             flags.append(f"`{name}`: the record names a workflow that isn't in skills/.")
             continue
         steps = in_workflow("step_done", name)
-        thin = [event for event in steps if str(event.get("check", "")).strip().lower().rstrip(".") in EMPTY_CHECKS
-                or len(str(event.get("check", ""))) < 12]
-        for event in thin:
+        weak = [event for event in steps if thin(event.get("check"))]
+        for event in weak:
             flags.append(f"`{name}` step {event.get('step')}: the check says \"{event.get('check')}\". "
                          "A check is something the learner saw, written so someone else could look for it.")
-        if steps and not thin:
+        if steps and not weak:
             passed.append(f"`{name}`: all {len(steps)} checked steps say what the learner saw.")
         if name not in done:
             continue
@@ -88,21 +167,27 @@ def audit(events):
         elif facts["outcomes"]:
             flags.append(f"`{name}` promises {len(facts['outcomes'])} outcomes and the record checks {len(checked)}. "
                          "Each one is shown, explained, or marked not yet.")
-        if facts["changes"]:
-            if in_workflow("consent", name):
-                passed.append(f"`{name}`: the tutor recorded asking before a call that changes something or costs money.")
+        fresh = [event for event in in_workflow("consent", name) if event.get("tool") != "standing yes" and said_yes(event)]
+        if facts["bills"] and steps and not fresh:
+            flags.append(f"`{name}` bills, and the record has no yes for a billed call in it. "
+                         "The standing yes never covers money.")
+        elif facts["changes"]:
+            if fresh or standing_yes(by):
+                passed.append(f"`{name}`: a yes is on record before a call that changes something or costs money.")
             else:
                 flags.append(f"`{name}` has steps that write, move, or bill, and the record has no `consent` event. "
                              "Either the tutor didn't ask first, or it asked and didn't record it.")
+
+    audit_path(by, passed, flags)
 
     # Help, one rung at a time.
     seen = collections.defaultdict(set)
     jumped = 0
     for event in by["hint"]:
-        key = (event.get("workflow"), event.get("step"))
+        key = learner_report.where(event)
         if event.get("level") == 3 and not seen[key] & {1, 2}:
             jumped += 1
-            flags.append(f"`{key[0]}` step {key[1]}: the tutor gave the answer with no question or pointer recorded first.")
+            flags.append(f"{key}: the tutor gave the answer with no question or pointer recorded first.")
         seen[key].add(event.get("level"))
     if by["hint"] and not jumped:
         passed.append("Help went up one rung at a time: no answer was given before a question or a pointer.")
@@ -117,21 +202,16 @@ def audit(events):
         if bad:
             flags += [f"Credential: {problem}" for problem in bad]
         else:
-            passed.append(f"All {len(by['credential'])} credentials follow an outcome the learner showed or explained, "
-                          "with the facts re-read from Viam where the concept lists any.")
+            passed.append(f"All {len(by['credential'])} credentials follow an outcome the learner showed or explained "
+                          "and later evidence (a recall, a transfer, or telling someone), with the facts re-read "
+                          "from Viam where the concept lists any.")
 
     # The first ten minutes.
     if by["first_call"]:
-        first = by["first_call"][0]
-        before = [event for event in by["prediction"] if str(event.get("t")) <= str(first.get("t"))]
-        if before:
-            passed.append("The first Viam call was predicted before it was made.")
-        else:
-            flags.append("The first Viam call has no prediction recorded at or before it.")
         if not by["left_chat"]:
             flags.append("The record doesn't say whether the learner had to leave the chat to connect Viam (`left_chat`).")
-    elif by["session_start"] and touched:
-        flags.append("No `first_call` is recorded. `start-here` teaches the first Viam call before any workflow.")
+    elif by["session_start"] and (touched or by["stop_done"]):
+        flags.append("No `first_call` is recorded. `start-here` checks the connection to Viam before any stop.")
     return passed, flags
 
 
@@ -146,6 +226,8 @@ def render(name, passed, flags):
             "- Whether a recorded check really happened. An observer's notes are the test of that "
             "(`templates/newcomer-test-notes.md`).",
             "- Whether the tutor's explanations were right, or its tone was.",
+            "- Whether the options it offered were good ones, or whether a brief was the learner's own words.",
+            "- Whether it stated a cost before a billed step. A `consent` event shows a yes, not what was said first.",
             "- Anything the tutor did and didn't record."]
     return "\n".join(out) + "\n"
 
