@@ -34,6 +34,16 @@
     "partly": 0,
     "no": 0
   },
+  "path": {
+    "stops": 3,
+    "done": 2,
+    "unaided": 0
+  },
+  "briefs": {
+    "given": 2,
+    "with_check": 1
+  },
+  "goal": "Make an arm go around things",
   "checkpoints": 1,
   "stuck": [
     {

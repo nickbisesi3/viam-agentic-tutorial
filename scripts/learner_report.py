@@ -39,6 +39,8 @@ EVENTS = {
     "stop_done": ["stop", "evidence"],
     "transfer": ["concept", "what", "result", "hints"],
     "caught": ["what"],
+    # A question the learner left to follow something else. A second event with "returned": true brings it back.
+    "parked": ["question"],
     "told": ["concept", "to"],
     "workflow_done": ["workflow"],
     "idea": ["text"],

@@ -168,14 +168,18 @@ def page(notes, concepts, skipped, title):
         out.append("</table></div></section>")
 
         out.append("<section><h2>Learners</h2><div class=\"scroll\"><table><tr><th>Learner</th><th>Group</th>"
-                   "<th>Milestone</th><th>Concepts completed</th><th>Outcomes</th><th>Predictions matched</th>"
+                   "<th>Milestone</th><th>Building</th><th>Stops done (no hints)</th><th>Briefs with a check</th>"
+                   "<th>Concepts completed</th><th>Outcomes</th><th>Predictions matched</th>"
                    "<th>Help: nudges, pointers, answers</th></tr>")
         for note in notes:
             chips = "".join(f"<span class=\"chip\">{e(concepts[c]['title'])}</span>" for c in note["credentials"]) \
                 or "<span class=\"empty\">none yet</span>"
             o, p, h = note["outcomes"], note["predictions"], note["hints"]
             out.append(f"<tr><td>{e(note['nickname'])}<br><span class=\"who\">{e(note['date'])}</span></td>"
-                       f"<td>{e(note['group'])}</td><td>{e(note['milestone'] or 'a session')}</td><td>{chips}</td>"
+                       f"<td>{e(note['group'])}</td><td>{e(note['milestone'] or 'a session')}</td>"
+                       f"<td>{e(note.get('goal') or 'no goal recorded')}</td>"
+                       f"<td class=\"n\">{note['path']['done']} of {note['path']['stops']} ({note['path']['unaided']})</td>"
+                       f"<td class=\"n\">{note['briefs']['with_check']} of {note['briefs']['given']}</td><td>{chips}</td>"
                        f"<td class=\"n\">{o['shown'] + o['explained']} of {sum(o.values())}</td>"
                        f"<td class=\"n\">{p['hit']} of {sum(p.values())}</td>"
                        f"<td class=\"n\">{h['question']}, {h['pointer']}, {h['answer']}</td></tr>")

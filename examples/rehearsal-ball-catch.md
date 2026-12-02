@@ -21,11 +21,11 @@ Seven stops:\
 1. A camera that finds the ball. *New on your computer. There's a written recipe for Viam's cloud simulation, which bills.*\
 2. The ball's position in the world, in millimeters. *New, same reason.*\
 3. Intercept a ball that rolls. *New.*\
-4. The timing budget: how long seeing, planning, and moving each take. *New.*\
-5. Catch a dropped ball in simulation, then with the drop point randomized. *Idea.*\
+4. The timing budget: how long seeing, planning, and moving each take. *Built, not yet run.*\
+5. Catch a dropped ball in simulation, then with the drop point randomized. *Built as an experiment. Nobody's run it.*\
 6. The real arm. *Idea.*\
 7. Learn from the attempts. *Idea.*\
-We're on your computer, so nothing bills, and every stop is new: I build each one from Viam's docs and code, and I look things up before I act. Whether 5 works is the experiment. A clear "no, and here's the number that says why" counts as a result.\
+We're on your computer, so nothing bills, and stops 1 to 3 are new: I build those from Viam's docs and code, and I look things up before I act. Stops 4 and 5 have scripts here that nobody has run on a real machine yet. Whether 5 works is the experiment. A clear "no, and here's the number that says why" counts as a result.\
 Does that route look right?
 
 **Learner:** yes. honestly didnt expect you to say yes

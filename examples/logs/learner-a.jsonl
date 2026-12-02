@@ -20,14 +20,16 @@
 {"t": "2026-12-04T15:33", "event": "friction", "stop": 2, "workflow": "first-build-in-simulation", "step": 5, "what": "the first obstacle had no frame and the planner went through it", "fixed_by": "adding the frame and reading the config back"}
 {"t": "2026-12-04T15:34", "event": "hint", "stop": 2, "workflow": "first-build-in-simulation", "step": 5, "level": 2}
 {"t": "2026-12-04T15:37", "event": "step_done", "workflow": "first-build-in-simulation", "step": 5, "check": "config shows the box with a frame, parent world"}
-{"t": "2026-12-04T15:40", "event": "prediction", "stop": 2, "workflow": "first-build-in-simulation", "step": 6, "predicted": "it will stop at the edge of the box", "why": "the planner will get as close as it can", "confidence": "high", "saw": "it refused to move at all", "result": "miss"}
+{"t": "2026-12-04T15:40", "event": "prediction", "stop": 2, "workflow": "first-build-in-simulation", "step": 6, "predicted": "it will stop at the edge of the box", "why": "the planner will get as close as it can", "confidence": "high", "saw": "it refused to move at all", "result": "miss", "restated": true}
 {"t": "2026-12-04T15:42", "event": "step_done", "workflow": "first-build-in-simulation", "step": 6, "check": "planning error, arm didn't move on camera"}
 {"t": "2026-12-04T15:45", "event": "caught", "stop": 2, "what": "the tutor reported 6 of 20 refused, and the table it showed had 7 targets inside the box"}
+{"t": "2026-12-04T15:46", "event": "parked", "stop": 2, "question": "Why did the planner take four seconds on the target nearest the box?"}
 {"t": "2026-12-04T15:47", "event": "stop_done", "stop": 2, "evidence": "7 of 20 targets were inside the box and all 7 were refused; the other 13 were reached", "hints": 1}
 {"t": "2026-12-04T15:48", "event": "brief", "stop": 3, "text": "Start a long move and stop it halfway. It works if the arm ends short of the target and stays there.", "had_check": true}
 {"t": "2026-12-04T15:50", "event": "prediction", "stop": 3, "workflow": "first-build-in-simulation", "step": 7, "predicted": "partway there", "why": "stop cancels the plan, it doesn't rewind it", "confidence": "medium", "saw": "stopped partway and stayed", "result": "hit"}
 {"t": "2026-12-04T15:54", "event": "step_done", "workflow": "first-build-in-simulation", "step": 7, "check": "arm stopped short of the target on camera"}
 {"t": "2026-12-04T15:55", "event": "stop_done", "stop": 3, "evidence": "pose read back 212 mm short of the target, and unchanged ten seconds later", "hints": 0}
+{"t": "2026-12-04T15:56", "event": "parked", "stop": 3, "question": "Why did the planner take four seconds on the target nearest the box?", "returned": true}
 {"t": "2026-12-04T15:57", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Create a machine and run it in simulation", "result": "shown", "evidence": "briefed it, then found the machine and its simulation in the app", "concept": "machine-in-simulation"}
 {"t": "2026-12-04T15:58", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Build a scene from a fragment without editing the fragment", "result": "explained", "evidence": "said a fragment is a shared template you add, not change", "concept": "fragments"}
 {"t": "2026-12-04T15:59", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Add an obstacle the motion planner respects, and prove that it does", "result": "shown", "evidence": "explained why the frame matters, then read the twenty-target table", "concept": "frame-system-and-obstacles"}

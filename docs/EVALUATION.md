@@ -41,10 +41,11 @@ Most events happen at a stop on the learner's path, inside a workflow step, or a
 | `path` | `goal`, `stops`: a list, each with `name`, `evidence`, `label` (`built`, `new`, or `idea`), and optionally `concept` and `block` (the workflow and steps it draws on). A re-route is a new `path` event with `reroute`: why |
 | `brief` | `text`: their words, `had_check`: `true` if it said how they'd know it worked; `stop` (optional) |
 | `option_picked` | `options`: a list of what was offered, `picked`; `stop` (optional) |
-| `prediction` | `predicted`, `saw`, `result`: `hit`, `partial`, or `miss`; `why` (the mechanism) and `confidence`: `low`, `medium`, or `high` (both optional, and the audit flags a stop's prediction without them) |
+| `prediction` | `predicted`, `saw`, `result`: `hit`, `partial`, or `miss`; `why` (the mechanism) and `confidence`: `low`, `medium`, or `high` (both optional, and the audit flags a stop's prediction without them); `restated`: true once the learner has said the corrected idea after a high-confidence miss |
 | `stop_done` | `stop`, `evidence`: what they saw and judged; `hints` (optional): how many it took |
 | `step_done` | `workflow`, `step`, `check` |
 | `caught` | `what`: a problem the learner spotted in the tutor's evidence; `stop` (optional) |
+| `parked` | `question`: one the learner left to follow something else; `stop` (optional). A second `parked` event with the same question and `returned` true says it was brought back |
 | `hint` | `level`: 1 a question, 2 where to look, 3 the answer |
 | `checkpoint` | `workflow`, `step`, `fragment` |
 | `friction` | `what`, `fixed_by` (optional) |
@@ -128,6 +129,10 @@ For the path and its stops, it checks:
 - a `path` is recorded if there are stops or briefs, with four to seven stops, and it says how many are labeled new or idea;
 - a changed path carries its `reroute` reason;
 - each finished stop has evidence that says what the learner saw, not "done";
+- each high-confidence miss carries `restated` true, meaning the learner said the corrected idea back;
+- each parked question was brought back once a stop had finished after it;
+- each later session that did work on a stop confirmed the standing yes again;
+- a workflow that bills has a yes of its own on record, because the standing yes never covers money;
 - each finished stop has a brief, and at least one brief for it carried a check;
 - each finished stop has a prediction, with its mechanism (`why`) and its `confidence`;
 - once two stops are done, a design choice was offered (`option_picked`), with at least two options;

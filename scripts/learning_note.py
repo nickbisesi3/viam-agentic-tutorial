@@ -74,6 +74,11 @@ def clean(data, concepts=None):
         given = data.get(key) if isinstance(data.get(key), dict) else {}
         note[key] = {name: min(999, given[name]) if isinstance(given.get(name), int) and given[name] > 0 else 0
                      for name in names}
+    for key, names in (("path", ("stops", "done", "unaided")), ("briefs", ("given", "with_check"))):
+        given = data.get(key) if isinstance(data.get(key), dict) else {}
+        note[key] = {name: min(99, given[name]) if isinstance(given.get(name), int) and given[name] > 0 else 0
+                     for name in names}
+    note["goal"] = short(data.get("goal"), 160)
     note["checkpoints"] = min(99, data["checkpoints"]) if isinstance(data.get("checkpoints"), int) and data["checkpoints"] > 0 else 0
     note["stuck"] = []
     for item in (data.get("stuck") if isinstance(data.get("stuck"), list) else [])[:5]:
@@ -122,6 +127,9 @@ def collect(events, nickname, milestone, surprised, next_step):
         "outcomes": {name: sum(1 for event in s["outcomes"] if event.get("result") == name) for name in COUNTS["outcomes"]},
         "predictions": {name: sum(1 for event in s["predictions"] if event.get("result") == name) for name in COUNTS["predictions"]},
         "hints": {"question": s["hints"].get(1, 0), "pointer": s["hints"].get(2, 0), "answer": s["hints"].get(3, 0)},
+        "goal": s["goal"] or "",
+        "path": {"stops": len(s["stops"]), "done": len(s["stops_done"]), "unaided": s["stops_unaided"]},
+        "briefs": {"given": len(s["briefs"]), "with_check": s["briefs_with_check"]},
         "checkpoints": len(s["checkpoints"]),
         "challenges": {name: sum(1 for event in s["challenges"] if event.get("result") == name) for name in COUNTS["challenges"]},
         "recall": {name: sum(1 for event in s["recalls"] if event.get("result") == name) for name in COUNTS["recall"]},
@@ -136,6 +144,10 @@ def markdown(note, summary, concepts):
     out = [f"## Learning note: {note['nickname']}", "",
            f"**Milestone:** {note['milestone'] or 'a session'} · **Group:** {note['group']} · **Date:** {note['date']}", "",
            "### What I can do now", ""]
+    if note["path"]["stops"]:
+        out[2:2] = [f"**Building:** {note['goal']}. {note['path']['done']} of {note['path']['stops']} stops done, "
+                    f"{note['path']['unaided']} with no hints. {note['briefs']['with_check']} of {note['briefs']['given']} "
+                    "briefs said how I'd know it worked.", ""]
     for concept in note["credentials"]:
         can = concepts[concept]["you_can"].replace("You can ", "I can ", 1)
         out.append(f"- **{concepts[concept]['title']}**: {can} *(credential claimed)*")

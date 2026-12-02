@@ -12,6 +12,7 @@
 {"t": "2026-12-04T15:36", "event": "prediction", "stop": 1, "workflow": "first-build-in-simulation", "step": 3, "predicted": "a robot arm", "saw": "an arm, a gripper, three cameras and a simulation world", "result": "partial"}
 {"t": "2026-12-04T15:37", "event": "step_done", "workflow": "first-build-in-simulation", "step": 3, "check": "config shows the fragment"}
 {"t": "2026-12-04T15:38", "event": "first_look", "what": "own machine"}
+{"t": "2026-12-04T15:39", "event": "parked", "stop": 1, "question": "Can two arms share one machine?"}
 {"t": "2026-12-04T15:44", "event": "step_done", "workflow": "first-build-in-simulation", "step": 4, "check": "pointed to arm and table"}
 {"t": "2026-12-04T15:45", "event": "stop_done", "stop": 1, "evidence": "done", "hints": 1}
 {"t": "2026-12-04T15:46", "event": "brief", "stop": 2, "text": "Put a box in the way. It works if the arm won't go through it.", "had_check": true}

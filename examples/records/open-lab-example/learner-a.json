@@ -40,6 +40,16 @@
     "partly": 0,
     "no": 0
   },
+  "path": {
+    "stops": 5,
+    "done": 3,
+    "unaided": 2
+  },
+  "briefs": {
+    "given": 4,
+    "with_check": 3
+  },
+  "goal": "An arm that sorts blocks by color into two bins",
   "checkpoints": 0,
   "stuck": [
     {

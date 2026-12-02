@@ -60,6 +60,41 @@ def thin(text):
     return text.lower().rstrip(".") in EMPTY_CHECKS or len(text) < 12
 
 
+def audit_session(by, passed, flags):
+    """Checks that hold whether or not the record has a path."""
+    sure = [event for event in by["prediction"] if event.get("confidence") == "high" and event.get("result") == "miss"]
+    if sure:
+        left = [event for event in sure if event.get("restated") is not True]
+        if left:
+            flags.append(f"{len(left)} of {len(sure)} high-confidence misses have no restatement recorded (`restated`). "
+                         "The tutor names the misconception and the learner says the corrected idea in a line.")
+        else:
+            passed.append(f"After each of {len(sure)} high-confidence misses, the learner restated the corrected idea.")
+    parked = [event for event in by["parked"] if not event.get("returned")]
+    if parked:
+        def same(a, b):
+            clean = lambda text: " ".join(str(text or "").lower().split()).rstrip("?.!")
+            return clean(a) == clean(b)
+        returns = [event for event in by["parked"] if event.get("returned")]
+        late = [event for event in parked
+                if not any(same(event.get("question"), other.get("question")) and str(other.get("t")) > str(event.get("t"))
+                           for other in returns)
+                and any(str(stop.get("t")) > str(event.get("t")) for stop in by["stop_done"] + by["step_done"])]
+        if late:
+            flags.append(f"{len(late)} parked question(s) weren't brought back, though a stop finished after each was parked.")
+        else:
+            passed.append(f"Every parked question ({len(parked)}) was brought back, or no stop has finished since.")
+    starts = sorted(str(event.get("t")) for event in by["session_start"])
+    for index, began in enumerate(starts[1:], 2):
+        until = starts[index] if index < len(starts) else "9999"
+        work = sorted(str(event.get("t")) for event in by["stop_done"] + by["step_done"] if began <= str(event.get("t")) < until)
+        again = any(event.get("tool") == "standing yes" and began <= str(event.get("t")) <= work[0]
+                    for event in by["consent"]) if work else True
+        if work and not again:
+            flags.append(f"Session {index} did work on a stop with no standing yes asked again before it (the answer can be yes or no). "
+                         "The tutor confirms it at the start of each new session.")
+
+
 def audit_path(by, passed, flags):
     """The path to the learner's goal, and the loop at each stop on it."""
     done = {}
@@ -169,8 +204,9 @@ def audit(events):
                          "Each one is shown, explained, or marked not yet.")
         fresh = [event for event in in_workflow("consent", name) if event.get("tool") != "standing yes" and said_yes(event)]
         if facts["bills"] and steps and not fresh:
-            flags.append(f"`{name}` bills, and the record has no yes for a billed call in it. "
-                         "The standing yes never covers money.")
+            flags.append(f"`{name}` bills on its main route, and the record has no yes for a billed call in it. "
+                         "The standing yes never covers money. If the learner took a route that doesn't bill, "
+                         "such as their own computer, this flag doesn't apply.")
         elif facts["changes"]:
             if fresh or standing_yes(by):
                 passed.append(f"`{name}`: a yes is on record before a call that changes something or costs money.")
@@ -178,6 +214,7 @@ def audit(events):
                 flags.append(f"`{name}` has steps that write, move, or bill, and the record has no `consent` event. "
                              "Either the tutor didn't ask first, or it asked and didn't record it.")
 
+    audit_session(by, passed, flags)
     audit_path(by, passed, flags)
 
     # Help, one rung at a time.

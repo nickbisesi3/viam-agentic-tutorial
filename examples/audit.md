@@ -2,7 +2,7 @@
 
 What the record shows about how the tutor taught. A flag is a question for the tutor or the workflow, not a mark against the learner.
 
-12 rules shown to be followed, 0 flagged.
+14 rules shown to be followed, 0 flagged.
 
 ## Flagged
 
@@ -15,6 +15,8 @@ What the record shows about how the tutor taught. A flag is a question for the t
 - `first-build-in-simulation`: the learner was asked to predict.
 - `first-build-in-simulation`: each of its 4 outcomes was checked at the recap.
 - `first-build-in-simulation`: a yes is on record before a call that changes something or costs money.
+- After each of 1 high-confidence misses, the learner restated the corrected idea.
+- Every parked question (1) was brought back, or no stop has finished since.
 - The path has 5 stops, each with the evidence that will show it works.
 - The path labels 1 of its 5 stops as new or idea, so the learner was told which parts nobody here has verified.
 - All 3 finished stops have a brief with a check, a prediction with a mechanism and a confidence, and evidence the learner saw.
@@ -35,10 +37,12 @@ What the record shows about how the tutor taught. A flag is a question for the t
 
 What the record shows about how the tutor taught. A flag is a question for the tutor or the workflow, not a mark against the learner.
 
-2 rules shown to be followed, 8 flagged.
+2 rules shown to be followed, 10 flagged.
 
 ## Flagged
 
+- 1 of 1 high-confidence misses have no restatement recorded (`restated`). The tutor names the misconception and the learner says the corrected idea in a line.
+- 1 parked question(s) weren't brought back, though a stop finished after each was parked.
 - The path has 3 stops. The tutor plans four to seven, each a working thing the learner can show.
 - Stop 1: the evidence says "done". Evidence is what the learner saw and judged, written so someone else could look for it.
 - Stop 1: no brief for it says how we'd know it worked. The tutor asks for that once.
