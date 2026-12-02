@@ -8,16 +8,24 @@ One pasted line starts everything, in any coding agent that can run shell comman
 Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn.
 ```
 
+## To check your setup ahead of the day
+
+```text
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Just check my setup today.
+```
+
+The tutor asks for a nickname, makes one read-only call to Viam, and stops. If your agent isn't connected to Viam yet, this is when you find out, not on the day. Next time, the resume line at the end of this page picks up where it stopped.
+
 ## To host a group
 
 ```text
 Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm hosting a group.
 ```
 
-Your agent then writes a join line for the group. It's the learner's line with the group's details on the end, so nobody types them in:
+Your agent then writes a join line for the group. It's the learner's line with the group's details on the end, so nobody types them in. The demo machine is one the host starts, so everyone can look at a robot before building one:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Notes: <link to the group's notes thread>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Demo machine: <name>. Notes: <link to the group's notes thread>.
 ```
 
 ## If your agent can't run git

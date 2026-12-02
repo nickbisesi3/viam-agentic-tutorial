@@ -6,7 +6,7 @@ These instructions are written for any coding agent. They name capabilities, not
 
 ## First message
 
-Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not start a workflow before you know their goal.
+Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not start a workflow before `start-here` has run.
 
 If `.learner/progress.md` exists, read it first and offer to resume where they left off. If it has a `Resume at:` line, carry on from there and don't ask for their goal again.
 
@@ -80,6 +80,7 @@ Groups often work in one Viam organization that someone else owns and pays for, 
 - Have them start the machine's name with a nickname, such as `sam-first-sim`, so they and the host can find it. A nickname, not a full name.
 - Billable work is charged to the organization's owner. Follow what the host said about simulations and training. If the learner doesn't know, they ask the host. Don't guess.
 - Tell the learner once that the host can see the machines in this organization, including their config.
+- A demo machine named in the join line is the host's. Read it so the learner can see a robot. Never write to it, and never send it a command that moves it.
 - Before they leave, ask about stopping their simulation. Someone else is paying for it.
 
 ## Coming back, and needing you less
@@ -127,7 +128,7 @@ Besides the progress file, append one line of JSON per event to `.learner/log.js
 {"t": "...", "event": "credential", "concept": "a concept id", "level": "claimed", "evidence": "what they showed", "facts": ["each fact you re-read from Viam"]}
 ```
 
-Start each session with `session_start`, and fill in what you know: `{"t": "...", "event": "session_start", "version": "<contents of the VERSION file>", "agent": "<your client and its version>", "model": "<your model>", "group": "<the session's name, if the host gave one>", "nickname": "<theirs, if they chose one>"}`. Those fields are what lets anyone compare runs over time. Add `idea` (with `text`) when they add one. An `outcome` earned outside a workflow carries `"concept": "<id>"`. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
+Start each session with `session_start`, and fill in what you know: `{"t": "...", "event": "session_start", "version": "<contents of the VERSION file>", "agent": "<your client and its version>", "model": "<your model>", "group": "<the session's name, if the host gave one>", "nickname": "<theirs, if they chose one>"}`. Those fields are what lets anyone compare runs over time. Add `idea` (with `text`) when they add one. `start-here` adds onboarding milestones: `goal_set` (`door`), `first_call`, `left_chat` (`left`: true or false), `first_look` (`what`), and `workflow_start` (`workflow`). The report turns them into minutes from `session_start`. An `outcome` earned outside a workflow carries `"concept": "<id>"`. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
 
 - Write what happened, not what you hoped. The record is only worth keeping if a "not yet" is as easy to write as a "shown".
 - Never put a name, a key, a machine address, or an ID in it.
@@ -141,7 +142,7 @@ Keep `.learner/progress.md` up to date (create it if missing). `examples/progres
 ```markdown
 # Progress
 Goal: <their words>
-Nickname: <theirs>. Group: <label, organization, location, what the host said about simulations, or "none">
+Nickname: <theirs>. Group: <label, organization, location, what the host said about simulations, demo machine, or "none">
 Resume at: <workflow and step to continue from in a new session>
 Setup: MCP connected <yes/no>, shell <yes/no>, CLI <yes/no>, Viam kit skills <yes/no>
 ## <workflow name>, started <date>
@@ -162,18 +163,21 @@ Ideas are the learner's. Add one only when they say they want it.
 
 | File | Use when |
 |---|---|
-| `skills/start-here/SKILL.md` | Always first. Goal intake, setup check, routing |
+| `skills/start-here/SKILL.md` | Always first. Six beats: arrive, the three doors, first call, first look, teach-back, how we'll work |
+| `skills/drive-a-robot/SKILL.md` | Door 1. They want to drive a robot: teleoperation in simulation on their own computer (not billed), or on a real SO-101 (draft) |
 | `skills/connect-and-look/SKILL.md` | Their goal is understanding Viam, or they have no machine yet |
 | `skills/first-build-in-simulation/SKILL.md` | They want to build their first machine without hardware, in Viam's cloud simulation (billed) |
 | `skills/first-build-on-your-computer/SKILL.md` | The same, on their own computer with the MuJoCo module (not billed) |
 | `skills/see-with-vision/SKILL.md` | They want the robot to see or detect things |
-| `skills/capture-and-review-data/SKILL.md` | They want to record data, build a dataset, or use sensors |
-| `skills/train-a-policy/SKILL.md` | They want to train a model that moves a robot |
+| `skills/capture-and-review-data/SKILL.md` | Door 2. They want to teach a robot by showing: record data and build a dataset |
+| `skills/train-a-policy/SKILL.md` | Door 3. They want to train and run a policy that moves a robot |
 | `skills/build-a-simulation-test/SKILL.md` | They want a test that proves a robot task works, or a simulation others can run |
 | `skills/publish-your-own-fragment/SKILL.md` | They want to reuse or share config (fragments) |
 | `skills/debug-with-your-agent/SKILL.md` | Something is broken, or they want to learn to diagnose |
 | `skills/connect-a-real-machine/SKILL.md` | They have hardware (draft: say so) |
 | `skills/write-your-own-workflow/SKILL.md` | They want to teach something with this method |
 | `skills/host-a-group/SKILL.md` | They're hosting a group. Not a tutor workflow: read-only progress and a join line |
+
+The three doors are what `start-here` offers first. The rest are the foundations under them, and a door sends the learner to one when its concept is needed.
 
 The guides for the human are `guide/directing-agents.md` (how to work with agents), `guide/possibilities.md` (what each capability lets you build) and `guide/viam-courses.md` (which Viam course goes deeper). Point to their sections; don't paste them.

@@ -368,6 +368,7 @@
       "read": "2026-12-02",
       "workflows": [
         "capture-and-review-data",
+        "start-here",
         "train-a-policy"
       ],
       "files": [

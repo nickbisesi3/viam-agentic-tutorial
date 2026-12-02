@@ -10,6 +10,7 @@ Everyone works with their own agent. You keep the room moving.
 Send this a day ahead, so nobody spends the session installing things:
 
 - Create a free Viam account at app.viam.com.
+- Paste the pre-flight line in `prompts/start.md` ("Just check my setup today"). It makes one read-only call to Viam and stops.
 - Install a coding agent. Any one that can open a folder and connect to a remote MCP server will do (`docs/CLIENTS.md`). In a group, a mix of agents is fine and worth comparing afterwards.
 - Clone this repo.
 - Read the cost note: simulations are billed by the minute while they run. A 60-minute session uses about that much simulation time per person.
@@ -21,10 +22,10 @@ Do a full run yourself the day before, on the same network if you can.
 | Time | What happens |
 |---|---|
 | 0:00 | Why we're here. Show one finished result on a screen. |
-| 0:05 | Everyone opens the repo in their agent and says "hi". The tutor runs `start-here`. |
-| 0:15 | Everyone starts `first-build-in-simulation`. Simulations take a few minutes to come up; use the wait to explain machines, fragments and frames. |
-| 0:40 | The room reaches "watch the planner say no". Ask two people to share their prediction and what happened. |
-| 0:50 | Practice stopping. Everyone stops a move on purpose. |
+| 0:05 | Everyone pastes the join line. The tutor runs `start-here`: six beats in about ten minutes, ending with a look at your demo machine and a first credential. |
+| 0:15 | Everyone starts the workflow behind their door. Most will pick door 1, `drive-a-robot`, which runs on their own computer and isn't billed. Its first start downloads a module; use the wait to explain machines, modules, and frames. |
+| 0:40 | The room is driving. Ask two people to share a prediction and what happened. |
+| 0:50 | Practice stopping. Everyone stops a teleop session on purpose. |
 | 0:55 | Recap: one thing you'd build with this. Remind everyone to stop their simulation. |
 
 ## A five-day cohort (25 minutes a day)
@@ -72,7 +73,7 @@ Tell the group at the start:
 - That you can see the machines in the organization, including their config.
 - To stop their simulation before they leave.
 
-Your agent's host mode writes a join line that carries the organization, the location, a group label, and what the owner said about simulations. Each learner pastes it to start, so nobody has to type those in. It also carries the link to the group's notes thread, where learners post a learning note at a milestone; your agent turns those into a dashboard and can keep them in `records/`.
+Your agent's host mode writes a join line that carries the organization, the location, a group label, what the owner said about simulations, and the name of one demo machine you start so the whole room can look at a robot first. That is one simulation for the room, not one per learner. Each learner pastes it to start, so nobody has to type those in. It also carries the link to the group's notes thread, where learners post a learning note at a milestone; your agent turns those into a dashboard and can keep them in `records/`.
 
 The tutor follows the matching rules in `AGENTS.md` ("In a shared organization"): it works only on the learner's own machine and says the machine's name before any change.
 

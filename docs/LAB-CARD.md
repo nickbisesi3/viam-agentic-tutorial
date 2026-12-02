@@ -9,12 +9,20 @@ This card hasn't been used with a real group yet. Nothing on it has been run aga
 Paste this into your coding agent as your first message:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Notes: <link to the group's notes thread>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Demo machine: <name>. Notes: <link to the group's notes thread>.
 ```
 
 The line clones from GitHub, so the repository has to be public, or you need access to it. If your agent can't run `git`, see `prompts/start.md`.
 
 ## Before you arrive
+
+The quickest way to check everything below is to paste this the day before:
+
+```text
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Just check my setup today.
+```
+
+The tutor asks for a nickname, makes one read-only call to Viam, and stops.
 
 Each of these makes you leave the chat on the day if it isn't done. Do them ahead and the first five minutes stay in the chat.
 
@@ -24,20 +32,25 @@ Each of these makes you leave the chat on the day if it isn't done. Do them ahea
 - Viam's MCP server, `https://app.viam.com/mcp`, added to that agent and signed in. Check: ask it to call `list_organizations`.
 - `git` and `python3` on your computer.
 
-## The first five minutes
+## The first ten minutes
 
-| Minute | What happens | Do you leave the chat? |
+These times are targets. Nobody has run them with a real group yet.
+
+| By minute | What happens | Do you leave the chat? |
 |---|---|---|
-| 0 | You paste the join line. The agent clones the repo and reads `AGENTS.md` | No, unless your agent can't switch folders. Then you open the new folder and paste one line |
-| 1 | The tutor asks what you want to build and for a nickname, then saves both | No |
-| 2 | It suggests a workflow and you choose | No |
-| 3 | It checks it can reach Viam with one read-only call | Only if the MCP server isn't connected: add it, sign in, start a new session, paste one line. The tutor resumes from the saved file |
-| 4 | It confirms the organization and location from the join line, and tells you the host can see your machine | No |
-| 5 | The workflow starts. In `first-build-in-simulation` you create a machine in the Viam app and click **Start simulation** | Yes, on purpose: doing it once by hand shows you where machines live |
+| 1 | You paste the join line. The tutor reads it back, asks for a nickname, and saves your place | No, unless your agent can't switch folders. Then you open the new folder and paste one line |
+| 2 | It shows three doors: drive a robot, teach it by showing, train and run a policy. You pick one, or say your own idea | No |
+| 3 | It makes its first call to Viam, read-only, and asks you to predict what comes back | Only if the MCP server isn't connected: add it, sign in, start a new session, paste one line. The tutor resumes from the saved file |
+| 6 | It reads the host's demo machine: the config, then one camera image. You see a robot before you build one | No. If the image can't be read through the agent, you open the demo machine's **CONTROL** tab |
+| 8 | It asks which of those calls could have changed something. A good answer earns your first credential | No |
+| 10 | It says how you'll work together, and the workflow behind your door starts | Depends on the door |
+
+Three things you can say at any time: "stuck", "skip predictions", and "stop my simulation".
 
 ## What the host can see
 
 - Every machine in the shared organization, including its config, whether it's online, and whether a simulation is running. Start your machine's name with your nickname.
+- The demo machine is the host's. Your tutor reads it and never changes it.
 - Not your chat, your files, your progress file, or your learner record. Those stay on your computer unless you choose to share them.
 
 ## Simulations and cost
