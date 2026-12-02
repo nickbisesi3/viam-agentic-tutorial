@@ -1,0 +1,66 @@
+# Connecting your agent
+
+This tutorial works with any coding agent that can read the files in this folder and call tools on Viam's MCP server.
+It isn't written for one product, and the workflows name none.
+
+## What your agent needs
+
+| Capability | Needed for | Without it |
+|---|---|---|
+| Reads files in the folder you open | Everything | Paste the workflow file into the chat |
+| Connects to a remote MCP server with sign-in | Everything on Viam | The tutorial can't run |
+| Writes files | Saving your progress between sessions | The agent keeps progress in the chat |
+| Runs shell commands | The Viam CLI, the sim test script, training | You run the commands and paste the output |
+| Shows or reads images | Camera checks | You look at the camera in the Viam app |
+
+## Connect to Viam
+
+The steps are the same idea in every client ([Viam's MCP reference](https://docs.viam.com/reference/mcp/)):
+
+1. Add `https://app.viam.com/mcp` as a remote MCP server in your client.
+2. Sign in when the client opens a browser. The agent then acts with your Viam permissions and nothing more.
+3. If every tool returns a terms-of-service error, log in at [app.viam.com](https://app.viam.com), accept the terms, and try again.
+
+If your client takes a JSON entry for MCP servers, this is the one Viam ships in its agentic kit (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "viam": { "type": "streamable-http", "url": "https://app.viam.com/mcp" }
+  }
+}
+```
+
+The key names differ between clients, so check your client's own MCP documentation.
+
+**Check:** ask your agent to call `list_organizations`. It should name your organization.
+
+## Viam's agentic kit (optional)
+
+The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) bundles the same MCP connection with Viam's own skills for workcell design, obstacles, Isaac Sim and episode capture.
+The workflows here use those skills when they're installed and work without them when they aren't.
+
+The kit's README has install steps for the clients Viam supports.
+On December 2, 2026 (kit v0.1.4) it listed Claude Code, Codex CLI, Cursor, and the ChatGPT and Claude web apps.
+Follow the README there instead of a copy here, because those steps change.
+
+If your client isn't on that list, you can still read the kit's skills as plain Markdown in its `skills/` folder.
+
+## Make your agent read the tutor instructions
+
+`AGENTS.md` at the top of this repo holds the tutor's instructions.
+It follows the [AGENTS.md](https://agents.md) convention, which many coding agents read on their own.
+`CLAUDE.md` is a pointer to it, for an agent that looks for that file name first. It holds no instructions of its own: it tells any reader to follow `AGENTS.md`, and imports it where imports are supported. Agents that read `AGENTS.md` directly ignore it.
+
+If your agent doesn't pick it up, paste the prompt in `prompts/start.md`.
+
+## Workflows as named skills (optional)
+
+Each workflow is an [Agent Skill](https://agentskills.io/specification) in `skills/<name>/SKILL.md`.
+The tutor finds them by path, so nothing needs installing.
+If your client has a skills folder and you'd like to call workflows by name, link or copy `skills/` into it.
+
+## Tell us what worked
+
+If you ran a workflow in a client, add a line to the log in `docs/TESTING.md`: the client, its version, the model, and the result.
+That log is how the next person knows what to expect.
