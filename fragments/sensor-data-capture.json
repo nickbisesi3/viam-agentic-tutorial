@@ -1,0 +1,37 @@
+{
+  "components": [
+    {
+      "name": "practice-sensor",
+      "api": "rdk:component:sensor",
+      "model": "fake",
+      "attributes": {},
+      "service_configs": [
+        {
+          "type": "data_manager",
+          "attributes": {
+            "capture_methods": [
+              {
+                "method": "Readings",
+                "capture_frequency_hz": 0.2,
+                "additional_params": {}
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "services": [
+    {
+      "name": "data-manager",
+      "api": "rdk:service:data_manager",
+      "model": "rdk:builtin:builtin",
+      "attributes": {
+        "capture_disabled": true,
+        "sync_disabled": false,
+        "sync_interval_mins": 1,
+        "tags": ["viam-agentic-tutorial"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "services": [
+    {
+      "name": "block-detector",
+      "api": "rdk:service:vision",
+      "model": "color_detector",
+      "attributes": {
+        "detect_color": {
+          "$variable": {
+            "name": "block_color",
+            "default_value": "#FF0000"
+          }
+        },
+        "hue_tolerance_pct": 0.05,
+        "segment_size_px": 100,
+        "camera_name": {
+          "$variable": {
+            "name": "camera_name",
+            "default_value": "scene-cam"
+          }
+        }
+      }
+    }
+  ]
+}

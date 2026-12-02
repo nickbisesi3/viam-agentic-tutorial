@@ -1,0 +1,36 @@
+{
+  "modules": [
+    {
+      "type": "registry",
+      "name": "viam_obstacle-pack",
+      "module_id": "viam:obstacle-pack",
+      "version": "latest"
+    }
+  ],
+  "components": [
+    {
+      "name": "practice-box",
+      "api": "rdk:component:generic",
+      "model": "viam:obstacle-pack:obstacle",
+      "attributes": {
+        "geometries": [
+          {
+            "label": "practice-box",
+            "type": "box",
+            "x": 100,
+            "y": 100,
+            "z": 200
+          }
+        ]
+      },
+      "frame": {
+        "parent": "world",
+        "translation": { "x": 300, "y": 200, "z": 100 },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": { "x": 0, "y": 0, "z": 1, "th": 0 }
+        }
+      }
+    }
+  ]
+}
