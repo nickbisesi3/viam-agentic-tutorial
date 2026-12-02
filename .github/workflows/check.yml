@@ -10,8 +10,6 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/check_workflows.py
       - run: python3 scripts/check_links.py
-      - run: python3 -m py_compile scripts/stop_all.py scripts/learner_report.py scripts/credential.py scripts/learning_note.py scripts/learning_dashboard.py templates/sim-test/demo.py
-      - run: python3 scripts/learner_report.py --check examples/logs/learner-a.jsonl examples/logs/learner-b.jsonl
-      - run: python3 scripts/credential.py examples/logs/learner-a.jsonl --out-dir "$RUNNER_TEMP/cards"
-      - run: python3 scripts/learning_note.py examples/logs/learner-a.jsonl --milestone "ci" --out-dir "$RUNNER_TEMP/notes"
-      - run: python3 scripts/learning_dashboard.py examples/notes/thread.json examples/records "$RUNNER_TEMP/notes" --out "$RUNNER_TEMP/dashboard.html"
+      - run: python3 -m py_compile scripts/*.py templates/simulation-test/demo.py
+      - name: Examples are up to date
+        run: python3 scripts/build_examples.py && git diff --exit-code -- examples
