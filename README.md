@@ -12,13 +12,15 @@ The tutor shows you what people build on Viam, asks what you want to build, and 
 
 Hosting a group? End the line with "I'm hosting a group." and your agent becomes your assistant for the room. If your agent can't run `git`, [`prompts/start.md`](prompts/start.md) has the fallback.
 
-> **Status:** a community project, not affiliated with or endorsed by Viam. Ten workflows and a host mode are written and pass lint. None has been run on a live Viam account or with a real learner yet. [`docs/TESTING.md`](docs/TESTING.md) tracks that.
+> **Status:** a community project, not affiliated with or endorsed by Viam. Eleven workflows and a host mode are written and pass lint. None has been run on a live Viam account or with a real learner yet. [`docs/TESTING.md`](docs/TESTING.md) tracks that.
 
 ## Why this exists
 
 Viam is built to be driven by agents. The [Viam MCP server](https://docs.viam.com/reference/mcp/) exposes the platform as tools, the [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) adds skills, and the docs are written for agents ([Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/)).
 
 All of that tells an agent how to do a task. None of it teaches you what the agent is doing, why it looks before it moves, how to tell whether it worked, or how to direct it better next time. This repo is that teaching layer, and it runs on top of the rest.
+
+It is also meant to be where the work of Viam's teams comes together for a learner. [`sources/`](sources/README.md) lists every piece it builds on, from the MCP server and the courses to Viam Labs' MuJoCo simulator, and the pieces nothing here uses yet. Adding your team's work is one entry.
 
 | | Viam's skills for agents | This repo |
 |---|---|---|
@@ -32,7 +34,7 @@ All of that tells an agent how to do a task. None of it teaches you what the age
 - A coding agent that can open a folder and connect to a remote MCP server. Any one will do. [`docs/CLIENTS.md`](docs/CLIENTS.md) lists what it has to be able to do.
 - The Viam MCP server, `https://app.viam.com/mcp`, added to that agent. The tutor walks you through it.
 
-**Cost:** reading is free. Simulations are billed by the minute while they run, and training jobs are billed for compute. Viam shows the current rate before you start one. The tutor warns you before every billable step and never runs one without your yes.
+**Cost:** reading is free, and so is a simulation on your own computer. Viam's cloud simulations are billed by the minute while they run, and training jobs are billed for compute. Viam shows the current rate before you start one. The tutor warns you before every billable step and never runs one without your yes.
 
 ## Workflows
 
@@ -40,7 +42,8 @@ All of that tells an agent how to do a task. None of it teaches you what the age
 |---|---|---|
 | `start-here` | Anything. It asks for your goal, checks your setup, and picks a workflow | Nothing |
 | `connect-and-look` | "I want to understand what Viam is" | Nothing |
-| `first-build-in-simulation` | "I want to build my first machine" | Simulation |
+| `first-build-on-your-computer` | "I want to build my first machine", on your own computer, not billed | Your computer |
+| `first-build-in-simulation` | "I want to build my first machine", in Viam's cloud, nothing to install | Cloud simulation |
 | `see-with-vision` | "I want it to see" | Simulation |
 | `capture-and-review-data` | "I want to collect data" | Simulation |
 | `train-a-policy` | "I want to train a model that moves a robot" | Simulation and training |
@@ -52,6 +55,27 @@ All of that tells an agent how to do a task. None of it teaches you what the age
 | `host-a-group` | "I'm hosting a group" (not a tutor workflow) | Nothing. It only reads |
 
 Every workflow follows one contract ([`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)): a stated problem, an end state you can observe, what you will learn, steps that each end in a check, and a recap. Along the way the tutor asks you to predict what happens next, and says what each new capability lets you build.
+
+## What you can learn
+
+The tutor tracks twelve concepts. Each one has a workflow that teaches it, evidence that earns it, and a lesson in Viam's own material that goes deeper. You can earn one in any workflow, or in a project of your own.
+
+| Concept | You can | Learn it in | Go deeper with |
+|---|---|---|---|
+| Use Viam from an AI agent | Connect a coding agent to Viam, and tell a call that reads from one that changes something | `start-here`, `connect-and-look` | Viam's agent docs |
+| Machines, parts, and resources | Name each level of a Viam account, and read a machine's config | `connect-and-look` | Viam 101 |
+| A machine in simulation | Create a machine and run it in simulation | `first-build-on-your-computer`, `first-build-in-simulation` | Viam 101 |
+| Build with a fragment | Build a scene from a fragment without editing it | `first-build-in-simulation` | Viam's fragments docs |
+| The frame system and obstacles | Add an obstacle the motion planner respects, and prove it | `first-build-on-your-computer`, `first-build-in-simulation` | Viam 101 |
+| Look before you move, and stop | Say what to read before a robot moves, and stop a move on purpose | Either first build, `debug-with-your-agent` | Viam's agent docs, Viam 101 |
+| A vision service | Add a vision service to a camera, and tune it | `see-with-vision` | Viam 103 |
+| Data capture and datasets | Capture data, build a dataset, and switch capture off | `capture-and-review-data` | SO-101: Training a VLA Policy |
+| Publish your own fragment | Turn working config into a fragment with a variable | `publish-your-own-fragment` | Viam's fragments docs |
+| A test that proves the task | Decide pass or fail from what the simulation measures | `build-a-simulation-test` | Viam 101 |
+| Train and run a policy | Judge demonstration episodes, and say what a short training run proves | `train-a-policy` | SO-101: Training a VLA Policy |
+| Read errors and gather evidence | Read a Viam error, gather evidence, and change one thing at a time | `debug-with-your-agent` | Viam's agent docs |
+
+[`credentials/README.md`](credentials/README.md) has the evidence for each one, and [`guide/viam-courses.md`](guide/viam-courses.md) names the lessons.
 
 ## What you take away
 
@@ -88,6 +112,7 @@ CLAUDE.md        a pointer to AGENTS.md, for an agent that looks for that file n
 VERSION          the repo version the tutor stamps on each session
 prompts/         the one line that starts a learner or a host, and the fallbacks
 skills/          one workflow per folder, each a SKILL.md
+sources/         Viam's own work this repo builds on, and what it doesn't use yet
 guide/           for you: directing agents, what's possible, and Viam's courses
 credentials/     the concept map: what earns each credential, and where Viam teaches it
 fragments/       Viam fragments, used as checkpoints when you're stuck

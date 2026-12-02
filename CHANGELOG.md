@@ -20,6 +20,9 @@ Evaluation, credentials, and group sessions. None of it has been run with a lear
 - `scripts/learner_report.py` reads a whole folder of shared records and prints an "Over time, by group" table, so one place can hold the records and show whether changes helped.
 - Learning notes: at a milestone the tutor drafts a note with `scripts/learning_note.py`, and the learner chooses whether to post it on their group's GitHub thread.
 - A host's learning dashboard: `scripts/learning_dashboard.py` reads the thread into one page in Viam's style, and `--save-records` keeps each note under `records/` so groups can be compared over time.
+- `first-build-on-your-computer`: a first machine on the learner's own computer with Viam Labs' MuJoCo module. Nothing is billed. It earns the same three credentials as the cloud first build, through alternative facts in the concept map.
+- `sources/`: a map of every piece of Viam's own work the repo builds on, including the repositories in the viamrobotics organization that help a learner, and the ones nothing uses yet. The lint keeps the map and the workflows in agreement.
+- `guide/possibilities.md`: nine MuJoCo cells to try as challenges, and three projects from Viam's teams.
 - An optional **Credentials:** line in the workflow contract, on nine workflows.
 - One-line onboarding: a single pasted line for a learner or a host, in `README.md` and `prompts/start.md`, with a fallback for agents that can't run `git`.
 - `docs/LAB-CARD.md`: one page for a group session.
@@ -27,6 +30,7 @@ Evaluation, credentials, and group sessions. None of it has been run with a lear
 
 ### Changed
 
+- `start-here` asks where a simulation should run: on the learner's own computer, or in Viam's cloud.
 - Wording now follows Viam's own docs. Three workflows are renamed: `first-build-in-simulation`, `build-a-simulation-test`, and `publish-your-own-fragment`. Fragments are called fragments, not blocks. Workflows say "You will learn" and end with a "Recap". Lists use the serial comma. The simulation steps and cost wording match Viam's "Simulate a machine" page.
 - The tutor has a stated voice, modeled on Viam's docs: plain, calm, why before what, no cheering.
 - `scripts/build_examples.py` rebuilds everything in `examples/`, and CI fails if it is out of date.

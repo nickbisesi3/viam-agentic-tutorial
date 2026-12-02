@@ -21,7 +21,7 @@ One line per run, newest first. Any agent counts: say which one, so the next per
 - **Result:** `pass`, or `fail (step N)`.
 - **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the workflow.
 
-Workflows waiting for a first run: `start-here`, `connect-and-look`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
+Workflows waiting for a first run: `start-here`, `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
 
 Fragments waiting for a first run: the three in `fragments/`.
 
@@ -55,6 +55,7 @@ Things to check on the first run of each workflow:
 - The dashboard: does `gh issue view --json title,comments` return every comment on a long thread? Did the host's agent ignore a comment that told it to do something?
 - A join line: does the tutor read the group, organization, location, and simulation rule from it without asking?
 - `host-a-group`: does `read_simulation` say whether a simulation is running for a machine the host doesn't own?
+- `first-build-on-your-computer`: does the registry module `viam-labs:mujoco-sim` load on a Mac and on Linux with nothing but `viam-server` installed? How long does the first start take? Which write tool takes a whole config, and what is its category? Do the app's setup instructions give `viam-server` its credentials without an API key?
 - Do the app's labels still match: **Start simulation** in the setup wizard, **Stop sim** on the machine's page, **Blocks** under **+** on the **CONFIGURE** tab, Is there a free allowance for simulation? Viam's page didn't state one on 2026-12-02.
 - `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.
 

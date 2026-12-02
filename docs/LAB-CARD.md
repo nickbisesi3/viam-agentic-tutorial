@@ -42,7 +42,7 @@ Each of these makes you leave the chat on the day if it isn't done. Do them ahea
 
 ## Simulations and cost
 
-A simulation bills per minute while it runs. In a shared organization the owner is billed: `<what the owner said>`.
+There are two ways to simulate. On your own computer nothing is billed; it needs a Mac or a Linux computer with `viam-server` installed. In Viam's cloud there is nothing to install, and the simulation is billed by the minute while it runs. In a shared organization the owner is billed: `<what the owner said>`.
 
 To stop yours, tell your tutor "stop my simulation". It names the machine, asks for your yes, and calls `stop_simulation`. You can also click **Stop sim** on the machine's page in the Viam app. Do this before you leave.
 
