@@ -48,7 +48,7 @@ To stop yours, tell your tutor "stop my simulation". It names the machine, asks 
 
 ## Your credentials
 
-When you've shown you can use a concept, the tutor records it and prints a link to a card on your computer.
+When you've shown you can use a concept, the tutor records it and prints a link to a card on your computer. The card has a button to download it as a PDF.
 A card says: claimed, checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam.
 `python3 scripts/learner_report.py` shows everything you've done.
 

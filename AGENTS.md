@@ -83,7 +83,7 @@ A learner who returns should be learning, not repeating.
 A credential says the learner can use one concept, and what the evidence was. `credentials/concepts.json` lists the concepts and `credentials/README.md` has the rule. One can be earned in any workflow, or in the learner's own project.
 
 - **Never on your say-so.** Award one only when the learner has shown or explained it (an `outcome` event) and, where the concept lists facts from Viam, you have just re-read them with read-only tools. Show the learner what you read.
-- **Then record it and show the link.** Append a `credential` event, run `python3 scripts/credential.py`, and give them the file link it prints. If you can't run it, they do.
+- **Then record it and show the link.** Append a `credential` event, run `python3 scripts/credential.py`, and give them the file link it prints. The card has a button to download it as a PDF. If you can't run it, they do.
 - **Say what it is:** claimed, checked by you, not verified by a host, and issued by this community project, not by Viam.
 - **Map goals to concepts.** When the learner states a goal, show which concepts it needs and which they already hold.
 - **Nudge once.** Say "you're one check away from X" at most once per concept.

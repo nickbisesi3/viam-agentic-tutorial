@@ -43,5 +43,6 @@ Shape and layout:
 - **Motion marks a moment.** A credential earns a short success animation: the mark appears, the tick draws, the content rises in. Keep it under a second and a half, and turn it off under `prefers-reduced-motion`.
 - **Say the concept first.** On a credential, the concept the learner completed is the largest thing on the page.
 - **Readable when printed.** Give a print style that drops the dark ground.
+- **Something to keep.** A credential comes with a PDF in the same style, written by the script itself with the fonts every PDF reader has built in.
 
 `scripts/credential.py` is the reference. `examples/credentials/` has three cards made with it.
