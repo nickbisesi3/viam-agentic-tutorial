@@ -108,4 +108,4 @@ Whether the box sat on the right block can't be read back. The learner record is
 
 - Sample the color from the simulation image, not from the block's name; rendered colors shift with lighting.
 - If the learner picks a registry model, read its labels with them before deploying, so the prediction in step 5 is informed.
-- For questions about where the block is in 3D, work from one image and the frame system, state the numbers, and have the learner confirm in the 3D scene. Use the kit's `visual-spatial` reviewer if your client can hand off to a second agent and it's installed.
+- For questions about where the block is in 3D, work from one image and the frame system, state the numbers, and have the learner confirm in the **3D Scene** tab. Use the kit's `visual-spatial` reviewer if your client can hand off to a second agent and it's installed.

@@ -69,7 +69,7 @@ Sources: [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-
 **Goal:** Proof that the fragment travels.
 **You do:** Create a second machine, or pick one you don't mind changing. On its **CONFIGURE** tab click **+**, choose **Blocks**, find yours, click **Add to machine** twice (the second confirms), set the variable in the fragment card's **Variables** section, and **Save**. With the Viam CLI: `viam machines part fragments add --part=<part-id> --fragment=<fragment-name-or-id>`.
 **Agent does:** `read_machine_config` on the second machine.
-**Check:** The second machine's config shows the fragment and your variable's value. If that machine is running, the item appears there too: the box in the 3D scene, or the detector on the **CONTROL** tab.
+**Check:** The second machine's config shows the fragment and your variable's value. If that machine is running, the item appears there too: the box in the **3D Scene** tab, or the detector on the **CONTROL** tab.
 **If it fails:** A missing dependency is the usual cause. Go back to your list from step 1.
 
 ### 5. Change it once

@@ -80,6 +80,6 @@ Simulations bill per minute while running; training jobs bill per minute of comp
 
 ## 9. When the agent is wrong
 
-It will be, especially about space and geometry. Signs: it reports success without evidence, it repeats a failing call, or its numbers don't match what you see on camera. Stop it, show it the evidence, and narrow the brief. For spatial problems, ask it to show one image, write out its numbers and the frame they're in, and check them with you against the 3D scene.
+It will be, especially about space and geometry. Signs: it reports success without evidence, it repeats a failing call, or its numbers don't match what you see on camera. Stop it, show it the evidence, and narrow the brief. For spatial problems, ask it to show one image, write out its numbers and the frame they're in, and check them with you against the **3D Scene** tab.
 
 The workflow `debug-with-your-agent` practices this on a real failure.

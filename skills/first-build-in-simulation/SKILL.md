@@ -68,8 +68,8 @@ Sources: [Simulate a machine](https://docs.viam.com/set-up-a-machine/simulate-a-
 
 **Goal:** Know what's there before commanding anything.
 **Agent does:** `get_world_state` and `read_machine_api` (live machine, read-only) to list resources and the frame system; get an image from `scene-cam`.
-**You do:** On the **CONTROL** tab, open `scene-cam` and switch it to Live. Open the 3D scene tab.
-**Check:** You can point to the arm (`pick-arm`), the gripper, and the table, and say which way +x and +z go (the 3D scene shows axes).
+**You do:** On the **CONTROL** tab, open `scene-cam` and switch it to Live. Open the **3D Scene** tab.
+**Check:** You can point to the arm (`pick-arm`), the gripper, and the table, and say which way +x and +z go (the **3D Scene** tab shows axes).
 **Teach:** The **frame system** is the tree of where everything is, relative to `world`. The motion planner plans against it. Units are millimeters.
 
 ### 5. Add an obstacle
@@ -77,7 +77,7 @@ Sources: [Simulate a machine](https://docs.viam.com/set-up-a-machine/simulate-a-
 **Goal:** Put a box in the workspace that the planner must avoid.
 **Agent does:** Get Viam's own instructions first: the server's `set-up-obstacles` skill through `retrieve_skill`, or the agentic kit's `obstacle-setup` skill. It's two calls: `add_machine_config_item` (write) for the geometry, then `update_machine_config_item` (write, destructive) for the frame. Propose the box size and position first, and wait for the learner's yes on both numbers and placement.
 **You do:** Approve each write prompt after reading its arguments.
-**Check:** `read_machine_config` shows the box **with a `frame` whose `parent` is set**. It appears in the 3D scene.
+**Check:** `read_machine_config` shows the box **with a `frame` whose `parent` is set**. It appears in the **3D Scene** tab.
 **Teach:** Without a frame, the planner never sees the geometry and plans straight through it with no error. That's why the check is the frame, not "the call succeeded".
 **Checkpoint:** `fragments/obstacle-box.json` is a box with its frame already set.
 
@@ -120,6 +120,6 @@ The refused move and the stopped move can't be read back afterwards. For those, 
 
 ## Tutor notes
 
-- If spatial reasoning gets hard (where to put the box, why a plan fails), slow down: get one image, write out the numbers and the frame they're in, and ask the learner to confirm against the 3D scene. If your client can hand the question to a second agent, and the kit's `visual-spatial` reviewer is installed, use it and tell the learner why.
+- If spatial reasoning gets hard (where to put the box, why a plan fails), slow down: get one image, write out the numbers and the frame they're in, and ask the learner to confirm against the **3D Scene** tab. If your client can hand the question to a second agent, and the kit's `visual-spatial` reviewer is installed, use it and tell the learner why.
 - Don't edit the shared fragment. Add machine-level config.
 - Don't stop the simulation mid-workflow to save money; restarting takes minutes. Ask at the end.

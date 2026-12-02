@@ -55,7 +55,7 @@ Things to check on the first run of each workflow:
 - The dashboard: does `gh issue view --json title,comments` return every comment on a long thread? Did the host's agent ignore a comment that told it to do something?
 - A join line: does the tutor read the group, organization, location, and simulation rule from it without asking?
 - `host-a-group`: does `read_simulation` say whether a simulation is running for a machine the host doesn't own?
-- Do the app's labels still match: **Start simulation** in the setup wizard, **Stop sim** on the machine's page, **Blocks** under **+** on the **CONFIGURE** tab, and the 3D scene tab's name? Is there a free allowance for simulation? Viam's page didn't state one on 2026-12-02.
+- Do the app's labels still match: **Start simulation** in the setup wizard, **Stop sim** on the machine's page, **Blocks** under **+** on the **CONFIGURE** tab, Is there a free allowance for simulation? Viam's page didn't state one on 2026-12-02.
 - `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.
 
 ## Newcomer test: can someone else do it?
