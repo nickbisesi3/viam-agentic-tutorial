@@ -42,6 +42,13 @@ One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and 
 | `idea` | `text` |
 | `credential` | `concept`, `level`: `claimed`, `evidence`, `facts`: a list of what was re-read from Viam |
 | `note` | `milestone`, `shared`: `true` or `false` |
+| `goal_set` | `door`: 1, 2, 3, or `own idea` (optional) |
+| `first_call` | `tool` (optional). The first Viam call the learner watched |
+| `left_chat` | `left`: `true` if they had to leave the chat to connect Viam's MCP server, `false` if not |
+| `first_look` | `what`: `demo machine` or `own organization` (optional) |
+| `workflow_start` | `workflow` |
+
+The last five are onboarding milestones, written by `start-here`. The report shows minutes from the first `session_start` to each one and to the first `credential`, next to the targets: first call in 3 minutes or less, first look in 6, first credential in 10. The group view shows the median and how many met each target. The targets are for the tutor and the workflow to meet. A learner who takes longer hasn't failed anything.
 
 `examples/logs/` has two records, and `examples/report.md` is the report made from the first.
 

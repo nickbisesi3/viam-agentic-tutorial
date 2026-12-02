@@ -1,4 +1,10 @@
 {"t": "2026-12-04T15:02", "event": "session_start", "version": "0.3.0-dev", "agent": "example-agent 2.1", "model": "example-model", "group": "open-lab-example"}
+{"t": "2026-12-04T15:03", "event": "goal_set", "door": 1}
+{"t": "2026-12-04T15:04", "event": "prediction", "workflow": "start-here", "step": 3, "predicted": "my own organization", "saw": "my organization and the lab's shared one", "result": "partial"}
+{"t": "2026-12-04T15:05", "event": "first_call", "tool": "list_organizations"}
+{"t": "2026-12-04T15:05", "event": "left_chat", "left": false}
+{"t": "2026-12-04T15:08", "event": "first_look", "what": "demo machine"}
+{"t": "2026-12-04T15:11", "event": "workflow_start", "workflow": "first-build-in-simulation"}
 {"t": "2026-12-04T15:10", "event": "idea", "text": "An arm that sorts blocks by color into two bins"}
 {"t": "2026-12-04T15:14", "event": "step_done", "workflow": "first-build-in-simulation", "step": 1, "check": "list_machines showed the new machine"}
 {"t": "2026-12-04T15:19", "event": "step_done", "workflow": "first-build-in-simulation", "step": 2, "check": "simulation status running"}

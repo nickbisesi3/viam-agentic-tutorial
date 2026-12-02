@@ -13,8 +13,10 @@ sends nothing anywhere. Standard library only.
 """
 import argparse
 import collections
+import datetime
 import json
 import pathlib
+import statistics
 import sys
 
 EVENTS = {
@@ -31,7 +33,22 @@ EVENTS = {
     "idea": ["text"],
     "credential": ["concept", "level", "evidence", "facts"],
     "note": ["milestone", "shared"],
+    # Onboarding milestones, written by skills/start-here.
+    "goal_set": [],
+    "first_call": [],
+    "left_chat": ["left"],
+    "first_look": [],
+    "workflow_start": ["workflow"],
 }
+# Onboarding targets: minutes from the first session_start. The first
+# credential is the first `credential` event, whatever the concept.
+MILESTONES = [
+    ("goal_set", "Chose a door or a goal", None),
+    ("first_call", "First call to Viam", 3),
+    ("first_look", "First look at a robot", 6),
+    ("credential", "First credential", 10),
+    ("workflow_start", "First workflow started", None),
+]
 RESULTS = {
     "prediction": {"hit", "partial", "miss"},
     "outcome": {"shown", "explained", "not_yet"},
@@ -118,6 +135,29 @@ def setup_label(event):
     return ", ".join(parts)
 
 
+def minutes_between(start, end):
+    """Whole minutes from one event's time to another's, or None if either can't be read."""
+    try:
+        gap = datetime.datetime.fromisoformat(str(end)) - datetime.datetime.fromisoformat(str(start))
+    except ValueError:
+        return None
+    return round(gap.total_seconds() / 60)
+
+
+def onboarding(by):
+    """Minutes from the first session_start to the first of each milestone."""
+    if not by["session_start"]:
+        return {}
+    start = by["session_start"][0].get("t")
+    times = {}
+    for kind, _, _ in MILESTONES:
+        if by[kind]:
+            gap = minutes_between(start, by[kind][0].get("t"))
+            if gap is not None and gap >= 0:
+                times[kind] = gap
+    return times
+
+
 def summarize(events):
     """Reduce a list of events to the numbers the reports use."""
     by = collections.defaultdict(list)
@@ -151,6 +191,8 @@ def summarize(events):
         "recalls": by["recall"],
         "friction": by["friction"],
         "ideas": [event.get("text") for event in by["idea"]],
+        "onboarding": onboarding(by),
+        "left_chat": by["left_chat"][0].get("left") if by["left_chat"] else None,
     }
 
 
@@ -192,6 +234,17 @@ def learner_report(name, events):
     out += [f"{span}. Sessions: {s['sessions']}. Steps checked: {s['steps_done']}. Workflows finished: {done}.", ""]
     if s["setups"]:
         out += ["Tutor setup: " + "; ".join(s["setups"]) + ".", ""]
+
+    if s["onboarding"]:
+        out += ["## Getting started", "", "Minutes from the start of your first session.", "",
+                "| Milestone | Minutes | Target |", "|---|---|---|"]
+        for kind, label, target in MILESTONES:
+            if kind in s["onboarding"]:
+                out.append(f"| {label} | {s['onboarding'][kind]} | {f'{target} or less' if target else 'none set'} |")
+        if s["left_chat"] is not None:
+            left = "You had to leave the chat to connect Viam" if s["left_chat"] else "You didn't have to leave the chat"
+            out += ["", f"{left}. The targets are for the tutor and the workflow to meet, not for you."]
+        out.append("")
 
     out += ["## What you can do", ""]
     if s["outcomes"]:
@@ -290,6 +343,21 @@ def group_report(records):
             out.append(f"- `{workflow}`: {outcome} ({count} of {len(records)})")
     else:
         out.append("- None.")
+    timed = [s for group in groups.values() for s in group if s["onboarding"]]
+    if timed:
+        out += ["", "## Getting started", "",
+                f"Minutes from each learner's first session start, for the {len(timed)} of {len(records)} records "
+                "that have onboarding milestones.", "",
+                "| Milestone | Median minutes | Target | Within target |", "|---|---|---|---|"]
+        for kind, label, target in MILESTONES:
+            values = [s["onboarding"][kind] for s in timed if kind in s["onboarding"]]
+            if not values:
+                continue
+            within = f"{sum(1 for v in values if v <= target)} of {len(values)}" if target else "no target"
+            out.append(f"| {label} | {statistics.median(values):g} | {f'{target} or less' if target else 'none set'} | {within} |")
+        asked = [s["left_chat"] for s in timed if s["left_chat"] is not None]
+        if asked:
+            out += ["", f"Had to leave the chat to connect Viam: {sum(1 for left in asked if left)} of {len(asked)}."]
     out += ["", "## Over time, by group", "",
             "One row per group label, oldest first. Compare rows to see whether a change to a workflow, "
             "the tutor's rules or the agent helped.", "",

@@ -4,6 +4,20 @@
 
 Tutor setup: example-agent 2.1, example-model, repo 0.3.0-dev.
 
+## Getting started
+
+Minutes from the start of your first session.
+
+| Milestone | Minutes | Target |
+|---|---|---|
+| Chose a door or a goal | 1 | none set |
+| First call to Viam | 3 | 3 or less |
+| First look at a robot | 6 | 6 or less |
+| First credential | 60 | 10 or less |
+| First workflow started | 9 | none set |
+
+You didn't have to leave the chat. The targets are for the tutor and the workflow to meet, not for you.
+
 ## What you can do
 
 | Outcome | Result | Evidence |
@@ -28,7 +42,8 @@ Claimed means your tutor agent checked the evidence. No host has verified it. `p
 
 ## Predictions
 
-1 of 3 matched what happened.
+1 of 4 matched what happened.
+- `start-here` step 3: predicted "my own organization", saw "my organization and the lab's shared one"
 - `first-build-in-simulation` step 3: predicted "an arm and a camera", saw "an arm, a gripper, three cameras and a simulation world"
 - `first-build-in-simulation` step 6: predicted "it will stop at the edge of the box", saw "it refused to move at all"
 

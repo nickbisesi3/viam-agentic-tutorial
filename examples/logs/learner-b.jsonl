@@ -1,4 +1,9 @@
 {"t": "2026-12-04T15:03", "event": "session_start", "version": "0.3.0-dev", "agent": "another-agent 0.9", "model": "example-model", "group": "open-lab-example"}
+{"t": "2026-12-04T15:04", "event": "goal_set", "door": "own idea"}
+{"t": "2026-12-04T15:11", "event": "first_call", "tool": "list_organizations"}
+{"t": "2026-12-04T15:11", "event": "left_chat", "left": true}
+{"t": "2026-12-04T15:14", "event": "first_look", "what": "demo machine"}
+{"t": "2026-12-04T15:15", "event": "workflow_start", "workflow": "first-build-in-simulation"}
 {"t": "2026-12-04T15:16", "event": "step_done", "workflow": "first-build-in-simulation", "step": 1, "check": "list_machines showed the new machine"}
 {"t": "2026-12-04T15:24", "event": "step_done", "workflow": "first-build-in-simulation", "step": 2, "check": "simulation status running"}
 {"t": "2026-12-04T15:31", "event": "friction", "workflow": "first-build-in-simulation", "step": 3, "what": "couldn't find where to add a fragment; the app calls them Blocks", "fixed_by": "the tutor said where to look"}

@@ -22,7 +22,7 @@
   },
   "predictions": {
     "hit": 1,
-    "partial": 1,
+    "partial": 2,
     "miss": 1
   },
   "hints": {
