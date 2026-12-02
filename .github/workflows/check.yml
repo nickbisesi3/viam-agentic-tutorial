@@ -13,3 +13,5 @@ jobs:
       - run: python3 -m py_compile scripts/*.py templates/simulation-test/demo.py
       - name: Examples are up to date
         run: python3 scripts/build_examples.py && git diff --exit-code -- examples
+      - name: The lab checks page matches its list
+        run: python3 scripts/lab_check.py --write-doc && git diff --exit-code -- docs/LAB-CHECKS.md

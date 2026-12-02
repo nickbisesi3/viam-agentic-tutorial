@@ -1,0 +1,78 @@
+# Lab checks
+
+Some things can't be settled from a desk: what a tool returns on a live machine, what a bench has on it, what the lab's staff allow, and how real learners get on. This page is the list. Each check says what to ask, how to check it, and which files its answer changes.
+
+This file is written by `python3 scripts/lab_check.py --write-doc` from `docs/lab-checks.json`. Edit the JSON, not this page.
+
+## How to use it
+
+1. In the lab, start your agent in this repo and say: "I'm verifying in the lab." It follows `skills/verify-in-the-lab/SKILL.md`.
+2. Or run the automatic checks yourself: `python3 scripts/lab_check.py --organization <organization> --location <location>`.
+3. Record anything a person or an agent checked: `python3 scripts/lab_check.py --record M1 --result pass --note "an image came back"`.
+4. See what's still open, and which files to change: `python3 scripts/lab_check.py --report`.
+
+Results stay in `.lab/` on your computer. Keep machine names, people's names, IDs, and addresses out of a note: the script refuses what looks like an ID, an address, a link, or an email, and it can't recognize a name. The bench survey in `.lab/benches.md` does name machines, so keep it out of the repo.
+
+Until a check passes, the workflows mark what depends on it with VERIFY and its number, and the tutor says so before relying on it.
+
+## Automatic
+
+`scripts/lab_check.py` runs these through the Viam CLI. A1 to A6 read configs and connect to no machine.
+
+| Check | Question | How | Needs | Decides |
+|---|---|---|---|---|
+| A1 | Is the Viam CLI installed and signed in on this computer? | `viam version` and `viam whoami`. The script reads only whether they succeed. | Nothing | Whether the script can run the other A checks. Without the CLI, do them through the agent's read-only tools. |
+| A2 | Can this account see the lab's organization? | `viam organizations list` | Nothing | `start-here`, Setup: the 'organization is visible' check, and the invitation step on the lab card. |
+| A3 | Does the location list the lab's machines? | `viam machines list --organization --location` | Nothing | Whether a learner's role can find their bench (`connect-a-real-machine`, step 2 of the workstation route). |
+| A4 | What is on each bench: arm, gripper, cameras, obstacles, a teleop service with a leader arm, a capture sensor and web app, a policy controller? | `viam machines part config` for each machine and `viam fragment get` for each fragment it uses. Config only; nothing connects to a machine. | Nothing | Which stops each bench supports, and the 'Hardware:' part of the join line. Also which benches have no obstacle-like item at all. It can't say an obstacle is the right size or in the right place: that's R9. |
+| A5 | Which arm modules are in use, and is a speed set in config? | The same configs: each arm's model and its speed attribute, if any. | Nothing | `connect-a-real-machine`, 'Before any real motion', step 5, and check R3. |
+| A6 | Is each bench's part reachable right now? | `viam machines part status` for each machine. | Nothing | Whether benches need staff attention before the session starts. |
+| A7 | Can a camera image and an arm's end position be read from one bench through the CLI? | With `--bench NAME --live`: `viam machines part run --method=GetImages` on one camera and `--method=GetEndPosition` on one arm. Get methods only. Category: live machine (read-only). | The host's OK to connect to that bench, and its name. | The CLI fallback for a first look in `start-here`, and whether a learner's role can reach a live machine at all. |
+
+## Through the agent
+
+An agent connected to Viam's MCP server does these, one at a time, following `skills/verify-in-the-lab`.
+
+| Check | Question | How | Needs | Decides |
+|---|---|---|---|---|
+| M1 | Can `read_machine_api` call a camera's `GetImages` and return an image the agent can show? | Call it on one bench's camera, with a timeout. Note what comes back: an image, bytes, or an error. Category: live machine (read-only). | The host's OK and the bench's name. | `start-here`, the first stop's first look; `host-a-group`, the demo machine step. If no: the CLI or the **CONTROL** tab becomes the main route. It also decides whether learners' tutors may do live reads on benches at all: until this passes and the host allows it, a first look at a bench is its config only. |
+| M2 | Which other methods can `read_machine_api` call? `GetEndPosition`, `GetJointPositions`, a gripper's `IsHoldingSomething`? | Call each on one bench, with a timeout. Category: live machine (read-only). | The host's OK and the bench's name. | The loop's 'read the pose back', and every workflow's look-before-you-move step. |
+| M3 | Does `get_world_state` return the frame system and the bench's obstacles? | Call it on one bench. Compare with the obstacles in the config. Category: live machine (read-only). | The host's OK and the bench's name. | `connect-a-real-machine`, 'Before any real motion', steps 2 and 3. |
+| M4 | What is the address of a machine's page in the Viam app, and of each tab? | Open one machine in the app and read the address bar. Record the pattern with `<id>` in place of every ID. | A browser signed in to the Viam app. | Rule 5: whether the tutor can give a link, and to which tab. Until then it says where to find the machine. |
+| M5 | Do the tabs on a machine's page match: **CONFIGURE**, **CONTROL**, **3D SCENE**, **LOGS**? Is there a **MOTION** tab? | Look at one machine's page. | Nothing | Every workflow that names a tab. |
+| M6 | With a learner's role in the shared organization, can `create_machine` make a machine in the lab's location? | Create one machine named `<nickname>-labcheck`. Read it back with `list_machines`. Leave deleting it to the host. Category: write. | The host's yes: this writes to their organization. | Whether learners can have their own machines there, and so whether the standing yes has anything to cover. If no: learners use their own organization for simulation. |
+| M7 | Which tool adds a fragment to a machine, and what is its category? | On the machine from M6: add a small fragment (`fragments/obstacle-box.json` after it's been made into a fragment, or one of the lab's), then read the config back. Category: write. | M6 done, and the host's yes. | `first-build-in-simulation` step 3 and `publish-your-own-fragment`. |
+| M8 | Can `run_docommand` send a DoCommand to a service, such as the motion service's `teleop_status`? | On a simulated machine on your own computer, never on a lab arm: send `{"command": "teleop_status"}` to the motion service. Category: live machine (destructive). | A machine running the MuJoCo simulation module on your own computer. | `drive-a-robot` steps 3 to 6. If no: `scripts/teleop.py` is the route, and it needs its own first run. |
+| M9 | Does a teleop goal inside a frame-system obstacle fail and leave the gripper outside? | Same simulated machine as M8: `drive-a-robot` step 5. Category: live machine (destructive). | M8 done. | `drive-a-robot` step 5 and the Caution about what teleoperation checks. |
+| M10 | In the simulation module, does a prop placed in the air with `set_prop_pose` fall, and does `reset` put it back? | Same simulated machine: send both to the world component, and read `get_prop_pose` before and after. Category: live machine (destructive). | M8 done. | `guide/paths.md`: the ball-catch path's stop 5, and the table of what the simulation can do. |
+| M11 | Does the first `list_organizations` in a fresh session answer in under ten seconds, and is the lab's organization in it? | Time it at the start of a new session. | Nothing | `start-here`'s target of a first call by minute 3. |
+| M12 | Can `call_machine_api` call the motion service's `Move`, and does a move into an obstacle come back as a planning error? | Same simulated machine as M8: `first-build-on-your-computer`, step 5. Category: live machine (destructive). | M8 done. | Every refused-move step: `first-build-in-simulation` step 6 and `first-build-on-your-computer` step 5. If no: the learner makes the move on the **3D SCENE** tab, or with a script. |
+| M13 | Can `call_machine_api` call `StopAll`, and does it stop a move in progress? | Same simulated machine: start a long move, then stop it. Read the pose back. Category: live machine (destructive). | M12 done. | Every stop step. If no: `scripts/stop_all.py` on the learner's own machines. On a lab bench the stop is the physical one and the lab's own, never a script that needs a key the learner doesn't have. |
+
+## In the room
+
+A person looks, measures, or asks the lab's staff.
+
+| Check | Question | How | Needs | Decides |
+|---|---|---|---|---|
+| R1 | At each bench, where is the physical stop, and can the person at the bench reach it? | Look, and ask the staff. | Nothing | 'Before any real motion', step 1. |
+| R2 | May a learner's agent move a lab arm? If so, under what rule? | Ask the staff. Record their words. | Nothing | Whether any path's real-arm stop can include a planned move, or ends at looking and teleoperation by hand. |
+| R3 | What speed are the lab's arms set to for visitors, and where is it set? | Ask the staff, and compare with A5. | Nothing | 'Before any real motion', step 5. |
+| R4 | How do the staff start a leader-follower teleop session on a bench, and how do they stop it? | Watch one, or ask. Compare with `drive-a-robot`, 'On a lab workstation with a leader arm'. | Nothing | That route's steps 5 to 7. |
+| R5 | How does a learner open the capture web app on a bench? | Ask the staff. Record the steps, not the address. | Nothing | `capture-and-review-data`, 'On a lab workstation'. |
+| R6 | What role do attendees get in the organization, and can that role write to a bench's config? | Ask the organization's owner. Don't test it by writing. | Nothing | The shared-organization rules in `AGENTS.md`, and what the host is told about the demo machine. |
+| R7 | Are cloud simulations and training allowed in the shared organization, and who is billed? | Ask the organization's owner. | Nothing | The 'Simulations:' part of the join line. |
+| R8 | Which machine is the demo machine for the room? | Ask the host. | Nothing | The 'Demo machine:' part of the join line. |
+| R9 | On one bench, does the configured table height match a tape measure from the arm's base? | Measure, and compare with the obstacle in the config (A4 shows it). | Nothing | Whether 'your first real-world bug' is likely to turn up, and how to frame it. |
+
+## From the session
+
+An observer's notes on real learners, set beside the learner records.
+
+| Check | Question | How | Needs | Decides |
+|---|---|---|---|---|
+| S1 | How many minutes to the first call, the path, the first look, and the first stop, for each learner? | `templates/newcomer-test-notes.md`, with timestamps. Compare with `python3 scripts/learner_report.py`. | Nothing | The targets in `start-here`. |
+| S2 | Where did two or more people stall? | The observer's notes, and the group report's 'Where people got stuck'. | Nothing | Fix that step first. |
+| S3 | What could each person still do or explain twenty minutes later? | Ask one recall question per person, unprompted by the tutor. Compare with the record's `recall` events. | Nothing | Whether the credential rule's fifteen minutes is the right gap. |
+| S4 | Did briefs carry their own check, and did they get better? | Read three briefs per person: the first, a middle one, the last. | Nothing | Whether the loop teaches briefing, or the tutor is doing it for them. |
+| S5 | Did the tutor sound right, and did anyone say so? | Note phrases that landed and phrases that grated. Collect the author's own lines for the voice. | Nothing | 'How to sound' in `AGENTS.md`. |

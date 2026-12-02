@@ -21,8 +21,9 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# Not teaching workflows: one asks for a goal and routes, one serves a host.
-NOT_TEACHING = {"start-here", "host-a-group"}
+# Not teaching workflows: one sets up and plans a path, one serves a host,
+# and one runs the lab checks for a maintainer.
+NOT_TEACHING = {"start-here", "host-a-group", "verify-in-the-lab"}
 
 SECTIONS = [
     "## The problem",

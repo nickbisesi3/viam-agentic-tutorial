@@ -5,3 +5,4 @@ viam.json
 home.json
 __pycache__/
 .env
+.lab/
