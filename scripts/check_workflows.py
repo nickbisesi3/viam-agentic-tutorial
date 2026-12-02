@@ -42,7 +42,7 @@ PRODUCT_NAMES = re.compile(
 ALLOWED_PHRASES = ["CLAUDE.md"]
 NEUTRAL_PATHS = ["AGENTS.md", "README.md", "CONTRIBUTING.md", "skills", "guide",
                  "templates", "fragments", "examples", "prompts", "credentials", "sources",
-                 "docs/METHODOLOGY.md", "docs/FACILITATING.md", "docs/ADOPTING.md",
+                 "docs/METHODOLOGY.md", "docs/FACILITATING.md", "docs/ADOPTING.md", "docs/OVERVIEW.md",
                  ".github/ISSUE_TEMPLATE"]
 
 
