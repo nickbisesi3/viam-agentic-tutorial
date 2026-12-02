@@ -21,7 +21,7 @@ One line per run, newest first. Any agent counts: say which one, so the next per
 - **Result:** `pass`, or `fail (step N)`.
 - **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the workflow.
 
-Workflows waiting for a first run: `start-here`, `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
+Workflows waiting for a first run: `start-here`, `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
 
 Fragments waiting for a first run: the three in `fragments/`.
 
@@ -56,6 +56,14 @@ Things to check on the first run of each workflow:
 - A join line: does the tutor read the group, organization, location, and simulation rule from it without asking?
 - `host-a-group`: does `read_simulation` say whether a simulation is running for a machine the host doesn't own?
 - `first-build-on-your-computer`: does the registry module `viam-labs:mujoco-sim` load on a Mac and on Linux with nothing but `viam-server` installed? How long does the first start take? Which write tool takes a whole config, and what is its category? Do the app's setup instructions give `viam-server` its credentials without an API key?
+- `start-here`: did it meet its targets (first call by minute 3, first look by minute 6, first credential by minute 10)? Do the tutor's recorded times match an observer's? Did it ask anything about experience? Does the pre-flight line stop after beat 3 and resume at beat 4?
+- Unverified, camera image: Viam's MCP reference names no tool for one. Can `read_machine_api` (live machine, read-only) call a camera's `GetImages` and return an image the agent can show? This decides `start-here` beat 4 and `host-a-group` step 3.
+- The demo machine: with a learner's role, can a tutor read the host's machine config and camera? Can that role also write to it? If so, the host needs to know.
+- Unverified, `drive-a-robot`: can `run_docommand` (live machine, destructive) send a DoCommand to the motion service, or only to components? If not, does `scripts/teleop.py` work? It hasn't been run.
+- Unverified, `drive-a-robot`: what is the earliest `viam-server` with the teleop commands? They were read in v1.15 (Viam Labs' example) and in the RDK source at `082bace`. Viam's docs don't document them.
+- Unverified, `drive-a-robot` step 5: does a teleop goal inside the `bin` geometry show as an error in `teleop_status` and leave the gripper outside? The source says frame-system geometry is checked and `world_state` isn't.
+- Unverified, `drive-a-robot` real-arm route: the whole route. It follows the course and the SO-101 module's docs and hasn't been run.
+- Unverified: whether the module `viam-labs:vla` is published in the Viam Registry. Its repository's `meta.json` says public; the registry page needs a sign-in to read. Nothing here builds on it.
 - Do the app's labels still match: **Start simulation** in the setup wizard, **Stop sim** on the machine's page, **Blocks** under **+** on the **CONFIGURE** tab, Is there a free allowance for simulation? Viam's page didn't state one on 2026-12-02.
 - `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.
 

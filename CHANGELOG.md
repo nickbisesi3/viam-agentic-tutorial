@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Evaluation, credentials, and group sessions. None of it has been run with a learner or against a live Viam account yet.
+Three doors and a ten-minute start, evaluation, credentials, and group sessions. None of it has been run with a learner or against a live Viam account yet.
 
 ### Added
 
@@ -14,7 +14,7 @@ Evaluation, credentials, and group sessions. None of it has been run with a lear
 - Host mode (`skills/host-a-group`): a join line for the group, and one read-only table of the room's progress.
 - Rules for working in a shared organization, for the tutor (`AGENTS.md`) and the host (`docs/FACILITATING.md`).
 - Each session is stamped with the repo version, the agent and the model, so runs can be compared over time.
-- Credentials: `credentials/concepts.json` maps twelve concepts to the evidence that earns each one and to the Viam lesson that teaches it. A concept can be earned in any workflow or in the learner's own project.
+- Credentials: `credentials/concepts.json` maps thirteen concepts to the evidence that earns each one and to the Viam lesson that teaches it. A concept can be earned in any workflow or in the learner's own project.
 - A `credential` event in the learner record, and `scripts/credential.py`, which writes a self-contained card for each one and prints its link. Every card says it is claimed, not verified by a host, and not issued by Viam.
 - Cards follow Viam's visual style and open with a success animation that names the concept completed. Each card has a **Download PDF** button, and the script writes that PDF itself with no library. `docs/DESIGN.md` records the style for anything else the project shows a person.
 - `scripts/learner_report.py` reads a whole folder of shared records and prints an "Over time, by group" table, so one place can hold the records and show whether changes helped.
@@ -23,7 +23,15 @@ Evaluation, credentials, and group sessions. None of it has been run with a lear
 - `first-build-on-your-computer`: a first machine on the learner's own computer with Viam Labs' MuJoCo module. Nothing is billed. It earns the same three credentials as the cloud first build, through alternative facts in the concept map.
 - `sources/`: a map of every piece of Viam's own work the repo builds on, including the repositories in the viamrobotics organization that help a learner, and the ones nothing uses yet. The lint keeps the map and the workflows in agreement.
 - `guide/possibilities.md`: nine MuJoCo cells to try as challenges, and three projects from Viam's teams.
-- An optional **Credentials:** line in the workflow contract, on nine workflows.
+- Three doors at the front, following Viam's course path: drive a robot, teach it by showing, train and run a policy. The other workflows are now foundations a door sends the learner to.
+- `drive-a-robot` (door 1): drive a simulated arm on the learner's own computer with the motion service's teleop commands, and learn what teleoperation leaves out of collision checking. A draft second route follows Viam's Teleop course on a real SO-101. `scripts/teleop.py` is the fallback when an agent's tools can't send the commands.
+- A thirteenth concept, `teleoperation`.
+- `start-here` rewritten as six beats in about ten minutes: arrive, the three doors, a first call the learner predicts, a first look at a robot, a teach-back that can earn `agent-connected`, and how the session will run. The two questions about experience are gone. A fast lane for a learner who arrives with a goal, and a pre-flight line that only checks setup.
+- A demo machine: the host starts one, the join line names it, and every tutor reads it so learners see a robot before building one. Tutors never write to it.
+- Onboarding milestones in the learner record (`goal_set`, `first_call`, `left_chat`, `first_look`, `workflow_start`), and minutes to each in `scripts/learner_report.py`, against targets of 3, 6, and 10 minutes.
+- The tutor's voice is now three registers: a lab buddy in conversation, a Socratic coach when the learner is stuck, and plain and direct for cost and safety. Marked provisional.
+- Research recorded in `sources/`: the SO-101 module, Viam Labs' VLA inference service, its SmolVLA training script, the arm policy module, and the CLI page for driving a machine.
+- An optional **Credentials:** line in the workflow contract, on ten workflows.
 - One-line onboarding: a single pasted line for a learner or a host, in `README.md` and `prompts/start.md`, with a fallback for agents that can't run `git`.
 - `docs/LAB-CARD.md`: one page for a group session.
 - `docs/CREDENTIALS.md`: a design for credentials a host can verify. Not built.

@@ -10,6 +10,16 @@ Each row has three parts:
 
 The tutor draws from this page. If you think of something that isn't here, tell the agent and it'll add it to your ideas list in `.learner/progress.md`.
 
+## Three doors
+
+`start-here` offers three ways in. They follow Viam's own course path, and each capability below sits under one of them.
+
+| Door | In simulation | On a real SO-101 arm |
+|---|---|---|
+| 1. Drive a robot | `drive-a-robot`, on your own computer, not billed | A draft route in `drive-a-robot`, following Viam's [Teleop course](https://www.viam.com/education/so101) |
+| 2. Teach it by showing | `capture-and-review-data`, in Viam's cloud simulation, billed | Not built here. Viam's [VLA course](https://www.viam.com/education/vla-training), lessons 4 to 7 |
+| 3. Train and run a policy | `train-a-policy`, in Viam's cloud simulation, billed | Not built here. The same course, lessons 8 to 13 |
+
 ## Capabilities
 
 ### Seeing your fleet through an agent (`connect-and-look`)
@@ -48,10 +58,12 @@ The tutor draws from this page. If you think of something that isn't here, tell 
 - **Real examples:** the [air-quality fleet tutorial](https://docs.viam.com/tutorials/control/air-quality-fleet/) captures sensor data across machines. [Manage data](https://docs.viam.com/data/) covers tagging, annotating, and building datasets for training.
 - **Try it in your simulation:** "Capture only when the arm is moving, then compare how many images I get." *(simulation time bills)*
 
-### Teleoperation and demonstration (later workflow)
+### Teleoperation and demonstration (`drive-a-robot`)
 
-- **What it lets you build:** a person drives the robot remotely, or by hand, and every motion becomes reusable data.
-- **Real examples:** [SO-101 Teleop and Motion Capture](https://www.viam.com/education/so101) drives a follower arm from a leader arm and triggers recorded motions with hand gestures. Teleoperation is one of Viam's listed [use cases](https://www.viam.com/use-cases).
+- **What it lets you build:** a person drives the robot with a stream of goals, or by hand, and every motion can become data to learn from.
+- **Real examples:** [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) drives a follower arm from a leader arm and triggers recorded motions with hand gestures. Label: shipped. Viam Labs' [conveyor-pick example](https://github.com/viam-labs/viam-mujoco-sim) uses the motion service's teleop commands to chase a parcel on a moving belt, which a planned move can't keep up with. Label: shipped. Teleoperation is one of Viam's listed [use cases](https://www.viam.com/use-cases).
+- **Try it in your simulation:** "Drive the gripper to hover 100 mm over the block, then stop." *(on your own computer, not billed)*
+- **Caution:** teleop through the motion service plans without `world_state` obstacles. Only what's in the frame system with a geometry is checked.
 
 ### Modules and the Viam Registry (later workflow)
 
@@ -110,7 +122,6 @@ The concepts are a guide to where the evidence could come from. None of these ce
 ## More from Viam's teams
 
 - **A robot barista.** [beanjamin](https://github.com/viamrobotics/beanjamin) is the module behind one: a service that runs a brew cycle by moving an arm through named poses. Label: shipped.
-- **A simulation hackathon.** The [Viam Sim Jam](https://github.com/viamrobotics/sim-jam) asks each team for a test with `reset` and `run`, which is what `build-a-simulation-test` teaches. Label: shipped.
 - **A machine that reports its own health.** [system-vitals](https://github.com/viamrobotics/system-vitals) is a sensor module for CPU, memory, disk, and temperature, ready to capture with data management. Label: shipped.
 
 `sources/sources.json` lists every piece of Viam's work this repo builds on, and the ones it doesn't use yet.

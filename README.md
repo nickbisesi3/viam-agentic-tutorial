@@ -8,11 +8,11 @@ Paste one line into the coding agent you already use:
 Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn.
 ```
 
-The tutor shows you what people build on Viam, asks what you want to build, and walks you through a workflow that gets you there. Each step ends in a check you can see for yourself.
+In about ten minutes the tutor shows you three doors, makes its first call to Viam with you, shows you a robot, and hands you to the workflow behind the door you picked. Each step ends in a check you can see for yourself.
 
-Hosting a group? End the line with "I'm hosting a group." and your agent becomes your assistant for the room. If your agent can't run `git`, [`prompts/start.md`](prompts/start.md) has the fallback.
+Checking your setup before a session? Add "Just check my setup today." Hosting a group? End the line with "I'm hosting a group." and your agent becomes your assistant for the room. If your agent can't run `git`, [`prompts/start.md`](prompts/start.md) has the fallback.
 
-> **Status:** a community project, not affiliated with or endorsed by Viam. Eleven workflows and a host mode are written and pass lint. None has been run on a live Viam account or with a real learner yet. [`docs/TESTING.md`](docs/TESTING.md) tracks that.
+> **Status:** a community project, not affiliated with or endorsed by Viam. Twelve workflows and a host mode are written and pass lint. None has been run on a live Viam account or with a real learner yet, and the real-arm route in `drive-a-robot` is a draft. [`docs/TESTING.md`](docs/TESTING.md) tracks that.
 
 ## Why this exists
 
@@ -36,18 +36,33 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 
 **Cost:** reading is free, and so is a simulation on your own computer. Viam's cloud simulations are billed by the minute while they run, and training jobs are billed for compute. Viam shows the current rate before you start one. The tutor warns you before every billable step and never runs one without your yes.
 
+## Three doors
+
+`start-here` offers three ways in. They follow Viam's own course path: drive a robot, teach it by showing, then train a policy and run it.
+
+| Door | In simulation | On a real SO-101 arm |
+|---|---|---|
+| 1. Drive a robot | `drive-a-robot`: drive a simulated arm on your own computer with the motion service's teleop commands. Not billed | A draft route in `drive-a-robot`, following Viam's [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) course. Needs a kit. Not tested |
+| 2. Teach it by showing | `capture-and-review-data`: record what a robot does into a dataset, in Viam's cloud simulation. Billed by the minute | Not built here. Viam's [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) course, lessons 4 to 7, teaches it |
+| 3. Train and run a policy | `train-a-policy`: run Viam's trained policy, then a short training run, in Viam's cloud simulation. Billed | Not built here. The same course, lessons 8 to 13 |
+
+Or tell the tutor your own idea, and it maps the idea back to the doors and the foundations it needs.
+
 ## Workflows
+
+The doors come first. The rest are foundations: concepts you earn along the way, and places a door sends you when you need one.
 
 | Workflow | Use it when you say | Runs on |
 |---|---|---|
-| `start-here` | Anything. It asks for your goal, checks your setup, and picks a workflow | Nothing |
+| `start-here` | Anything. Six beats, about ten minutes: the doors, a first call, a first look, and how you'll work | Nothing |
+| `drive-a-robot` | Door 1. "I want to drive a robot" | Your computer; a real SO-101 on the draft route |
+| `capture-and-review-data` | Door 2. "I want to teach it by showing" or "I want to collect data" | Cloud simulation |
+| `train-a-policy` | Door 3. "I want to train a model that moves a robot" | Cloud simulation and training |
 | `connect-and-look` | "I want to understand what Viam is" | Nothing |
-| `first-build-on-your-computer` | "I want to build my first machine", on your own computer, not billed | Your computer |
-| `first-build-in-simulation` | "I want to build my first machine", in Viam's cloud, nothing to install | Cloud simulation |
-| `see-with-vision` | "I want it to see" | Simulation |
-| `capture-and-review-data` | "I want to collect data" | Simulation |
-| `train-a-policy` | "I want to train a model that moves a robot" | Simulation and training |
-| `build-a-simulation-test` | "I want to prove it works" | Simulation |
+| `first-build-on-your-computer` | "I want to build my first machine", with frames and obstacles, not billed | Your computer |
+| `first-build-in-simulation` | The same, in Viam's cloud, nothing to install | Cloud simulation |
+| `see-with-vision` | "I want it to see" | Cloud simulation |
+| `build-a-simulation-test` | "I want to prove it works" | Cloud simulation |
 | `publish-your-own-fragment` | "I want to reuse and share what I built" | Config only |
 | `debug-with-your-agent` | "It's broken, and I want to know why" | Simulation |
 | `write-your-own-workflow` | "I want to teach this to others" | Nothing |
@@ -58,7 +73,7 @@ Every workflow follows one contract ([`docs/METHODOLOGY.md`](docs/METHODOLOGY.md
 
 ## What you can learn
 
-The tutor tracks twelve concepts. Each one has a workflow that teaches it, evidence that earns it, and a lesson in Viam's own material that goes deeper. You can earn one in any workflow, or in a project of your own.
+The tutor tracks thirteen concepts. Each one has a workflow that teaches it, evidence that earns it, and a lesson in Viam's own material that goes deeper. You can earn one in any workflow, or in a project of your own.
 
 | Concept | You can | Learn it in | Go deeper with |
 |---|---|---|---|
@@ -67,7 +82,8 @@ The tutor tracks twelve concepts. Each one has a workflow that teaches it, evide
 | A machine in simulation | Create a machine and run it in simulation | `first-build-on-your-computer`, `first-build-in-simulation` | Viam 101 |
 | Build with a fragment | Build a scene from a fragment without editing it | `first-build-in-simulation` | Viam's fragments docs |
 | The frame system and obstacles | Add an obstacle the motion planner respects, and prove it | `first-build-on-your-computer`, `first-build-in-simulation` | Viam 101 |
-| Look before you move, and stop | Say what to read before a robot moves, and stop a move on purpose | Either first build, `debug-with-your-agent` | Viam's agent docs, Viam 101 |
+| Look before you move, and stop | Say what to read before a robot moves, and stop a move on purpose | `drive-a-robot`, either first build, `debug-with-your-agent` | Viam's agent docs, Viam 101 |
+| Drive a robot with teleoperation | Drive an arm with a stream of goals, stop it, and say what teleoperation leaves out | `drive-a-robot` | SO-101: Teleop and Motion Capture |
 | A vision service | Add a vision service to a camera, and tune it | `see-with-vision` | Viam 103 |
 | Data capture and datasets | Capture data, build a dataset, and switch capture off | `capture-and-review-data` | SO-101: Training a VLA Policy |
 | Publish your own fragment | Turn working config into a fragment with a variable | `publish-your-own-fragment` | Viam's fragments docs |
@@ -81,7 +97,7 @@ The tutor tracks twelve concepts. Each one has a workflow that teaches it, evide
 
 - **Progress that survives a restart.** The tutor keeps `.learner/progress.md`, so a new session picks up where you stopped.
 - **A record of what you can do.** `.learner/log.jsonl` holds what you predicted, what you showed or explained, and how much help you needed. `python3 scripts/learner_report.py` turns it into a report ([`examples/report.md`](examples/report.md)).
-- **Credentials.** The tutor tracks twelve concepts, such as "the frame system and obstacles". You earn one by evidence, in any workflow or in your own project: you show or explain it, and the tutor re-reads the facts from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](credentials/README.md)).
+- **Credentials.** The tutor tracks thirteen concepts, such as "the frame system and obstacles". You earn one by evidence, in any workflow or in your own project: you show or explain it, and the tutor re-reads the facts from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](credentials/README.md)).
 - **A learning note.** At a milestone the tutor drafts a short note on what you learned. You choose whether to post it for your host.
 - **A next step.** Each concept points at the lesson in [Viam's own courses](guide/viam-courses.md) that teaches it properly.
 
@@ -91,7 +107,7 @@ Everything stays on your computer unless you choose to post a learning note. A c
 
 Tell your agent you're hosting. It then:
 
-1. Opens a notes thread and writes one join line for the group.
+1. Opens a notes thread, checks one demo machine you start so the whole room can look at a robot first, and writes one join line for the group.
 2. Reads the room from a shared Viam organization with read-only tools: one row per machine, one column per concept, and the simulations still running.
 3. Builds a dashboard from the learning notes people post ([`examples/dashboard.html`](examples/dashboard.html)).
 4. Keeps the notes in [`records/`](records/README.md), so one group can be compared with the next.
@@ -117,7 +133,7 @@ guide/           for you: directing agents, what's possible, and Viam's courses
 credentials/     the concept map: what earns each credential, and where Viam teaches it
 fragments/       Viam fragments, used as checkpoints when you're stuck
 templates/       a new workflow, a simulation test, a notes thread, an observer's sheet
-scripts/         the lint, the report, the cards, the notes, the dashboard, and stop_all
+scripts/         the lint, the report, the cards, the notes, the dashboard, stop_all, and teleop
 examples/        two learner records and everything the scripts make from them
 records/         learning notes hosts have kept, one folder per group
 docs/            for maintainers and hosts
