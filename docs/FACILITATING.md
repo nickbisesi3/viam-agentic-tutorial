@@ -72,7 +72,7 @@ Tell the group at the start:
 - That you can see the machines in the organization, including their config.
 - To stop their simulation before they leave.
 
-Your agent's host mode writes a join line that carries the organization, the location, a group label and what the owner said about simulations. Each learner pastes it to start, so nobody has to type those in.
+Your agent's host mode writes a join line that carries the organization, the location, a group label and what the owner said about simulations. Each learner pastes it to start, so nobody has to type those in. It also carries the link to the group's notes thread, where learners post a learning note at a milestone; your agent turns those into a dashboard and can keep them in `records/`.
 
 The tutor follows the matching rules in `AGENTS.md` ("In a shared organization"): it works only on the learner's own machine and says the machine's name before any change.
 

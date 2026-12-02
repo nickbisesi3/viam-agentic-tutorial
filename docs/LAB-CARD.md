@@ -9,7 +9,7 @@ This card hasn't been used with a real group yet. Nothing on it has been run aga
 Paste this into your coding agent as your first message:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Notes: <link to the group's notes thread>.
 ```
 
 The line clones from GitHub, so the repository has to be public, or you need access to it. If your agent can't run `git`, see `prompts/start.md`.
@@ -52,8 +52,14 @@ When you've shown you can use a concept, the tutor records it and prints a link 
 A card says: claimed, checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam.
 `python3 scripts/learner_report.py` shows everything you've done.
 
+## Your learning note
+
+At a milestone, such as finishing a workflow or the end of the session, the tutor offers to write a short note: what you can do now, what surprised you, where you got stuck and what you want to build next. It asks you two questions and drafts the rest.
+
+If you say yes, it posts the note on the group's thread, or gives you the text to paste. A posted note is public and appears under your GitHub username. It holds your nickname and a few counts, and no names, keys or IDs. Sharing is your choice.
+
 ## For the host
 
-- Start your own agent with the host line in `prompts/start.md`. It writes the join line above and reads the room: one row per machine, one column per concept, and simulations still running.
+- Start your own agent with the host line in `prompts/start.md`. It opens the group's notes thread, writes the join line above, and reads the room: one row per machine, one column per concept, and simulations still running. As notes come in it builds a learning dashboard you can keep.
 - Before the day, agree with the organization's owner on the location, the role learners get, and simulations (`docs/FACILITATING.md`).
 - Read the room once more at the end to catch simulations left running.

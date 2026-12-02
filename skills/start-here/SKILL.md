@@ -38,7 +38,7 @@ Then ask:
 
 Also ask, briefly: have you used a coding agent before, and have you used Viam before? Adjust your pace to the answers.
 
-If their first message was a join line, it carries a group label, a Viam organization, a location and what the host said about simulations. Read them from it instead of asking, and say them back in one line.
+If their first message was a join line, it carries a group label, a Viam organization, a location, what the host said about simulations, and often a notes link (the group's thread for learning notes). Read them from it instead of asking, and say them back in one line.
 
 Ask for a nickname once. It goes on their credential cards and at the start of their machine's name. A nickname, not a real name.
 

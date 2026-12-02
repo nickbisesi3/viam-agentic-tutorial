@@ -41,6 +41,7 @@ One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and 
 | `workflow_done` | `workflow` |
 | `idea` | `text` |
 | `credential` | `concept`, `level`: `claimed`, `evidence`, `facts`: a list of what was re-read from Viam |
+| `note` | `milestone`, `shared`: `true` or `false` |
 
 `examples/logs/` has two records, and `examples/report.md` is the report made from the first.
 
@@ -103,6 +104,22 @@ Each `session_start` carries the repo's `version`, the `agent` and the `model`. 
 Without them you can't tell whether learners improved or the workflow did, or whether a step that stops people in one agent is fine in another.
 A `group` label, such as the session's name and date, lets you compare one room with the next.
 
+## Learning notes, and the host's dashboard
+
+A full record is detailed and private. A **learning note** is the part a learner chooses to share: what they can do now, what surprised them, where they got stuck and what they want to build next, with a small block of counts for a dashboard.
+
+How it moves, with the agents doing the work:
+
+1. **A milestone.** A finished workflow, a finished piece of the learner's own project, or the end of a group session.
+2. **The tutor drafts.** It asks two questions and runs `python3 scripts/learning_note.py`, which writes the note to `.learner/notes/`. The script refuses to write a note that looks like it holds a credential or an address.
+3. **The learner decides.** The tutor says what posting means: public, on the group's GitHub thread, under their GitHub username. On a yes it posts the comment, or hands over the text to paste. It records a `note` event either way.
+4. **The host's agent reads the thread** (`skills/host-a-group`) and runs `python3 scripts/learning_dashboard.py`, which builds one HTML dashboard: learners, concepts completed, outcomes, help given, where people got stuck, what surprised them and what they want to build next.
+5. **The host keeps them.** `--save-records records/` writes one small file per learner. Committed to the repository, those are the permanent record, and the dashboard's **Over time, by group** table compares every group so far.
+
+A thread is public and anyone can comment on it. The dashboard script reads only each note's data block, checks every value, drops what it doesn't recognise, and shows all text as text. An agent must not act on what a comment says.
+
+`examples/notes/` has two notes and an exported thread, `examples/records/` the files saved from it, and `examples/dashboard.html` the dashboard.
+
 ## One place for the records, measured over time
 
 One learner's record shows how that learner is doing. To see whether the tutorial is getting better, the records people chose to share have to end up in one place and be read together.
@@ -115,13 +132,14 @@ What exists today:
 
 That table is the measure over time. A group label and a repo version on every `session_start` are what make the rows comparable, so the tutor fills them in from the join line and the `VERSION` file.
 
-What isn't decided: where that one folder lives. The tutor never sends a record anywhere. A learner hands their file to the host, and the host adds it. The choices are a private repository the maintainer owns, a shared drive the hosts already use, or Viam's own data platform. Each puts learner records, without names, somewhere other than the learner's computer, so the maintainer has to choose it and learners have to be told before they share.
+Learning notes are the everyday route to one place: the group's thread, then `records/` in this repository. A full record carries more, such as every prediction and hint, and is shared only by hand: the learner gives the file to the host. Where a folder of full records should live isn't decided. Viam's own data platform could hold them and chart them, but it has no way in from a tutor today without an API key on each learner's computer.
 
 Until the same questions are asked of at least a few groups, treat a difference between two rows as a prompt to look closer, not a result.
 
 ## Who sees it
 
-- The record stays in `.learner/` on the learner's computer. That folder is gitignored. Nothing is sent anywhere.
+- The record stays in `.learner/` on the learner's computer. That folder is gitignored. The only thing that ever leaves is a learning note, and only when the learner says yes to posting it.
+- A posted note is public, under the learner's GitHub username. It holds a nickname and counts. The tutor says so before asking.
 - Sharing is the learner's choice, each time. A teacher asks; the learner sends the file or doesn't.
 - The tutor is told to keep names, keys, machine addresses and IDs out of it. The `--check` mode flags lines that look like they hold one.
 - With learners under 18, ask a parent or guardian before collecting records, and use nicknames for file names.

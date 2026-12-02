@@ -97,7 +97,7 @@ The agent keeps your progress in `.learner/progress.md` (gitignored), so you can
 
 The tutor keeps a small record of each session in `.learner/log.jsonl`: which checks passed, what you predicted and what happened, how much help you needed, and which of the workflow's outcomes you could show or explain at the end. `python3 scripts/learner_report.py` turns it into a one-page report, and [`examples/report.md`](examples/report.md) shows one.
 
-It stays on your computer. If you're learning with a teacher or a group, you can choose to share it, and the same script turns several records into a group view of where people got stuck. [`docs/EVALUATION.md`](docs/EVALUATION.md) says what's measured and what isn't.
+It stays on your computer. At a milestone the tutor offers to write a short learning note from it, which you can choose to post for your host. If you're learning with a teacher or a group, you can also choose to share the whole record, and the same script turns several records into a group view of where people got stuck. [`docs/EVALUATION.md`](docs/EVALUATION.md) says what's measured and what isn't.
 
 When you come back, the tutor starts with a question about last time, gives you fewer steps as you need fewer, and ends up coaching you on a project of your own.
 
@@ -111,7 +111,7 @@ A card is a claim: checked by your tutor agent, not verified by a host, and issu
 
 ## Hosting a group
 
-Tell your agent you're hosting and it becomes your assistant, not a tutor. It writes one join line for the group, then reads the room from a shared Viam organization with read-only tools: one row per machine, one column per concept, and the simulations still running. [`docs/LAB-CARD.md`](docs/LAB-CARD.md) is a one-page handout, and [`docs/FACILITATING.md`](docs/FACILITATING.md) covers running the session.
+Tell your agent you're hosting and it becomes your assistant, not a tutor. It opens a notes thread and writes one join line for the group, then reads the room from a shared Viam organization with read-only tools: one row per machine, one column per concept, and the simulations still running. As learners post learning notes, it builds a dashboard of what the group learned and where it got stuck ([`examples/dashboard.html`](examples/dashboard.html)), and keeps the notes in [`records/`](records/README.md) so groups can be compared over time. [`docs/LAB-CARD.md`](docs/LAB-CARD.md) is a one-page handout, and [`docs/FACILITATING.md`](docs/FACILITATING.md) covers running the session.
 
 ## Blocks
 
@@ -144,11 +144,15 @@ templates/newcomer-test-notes.md  notes sheet for watching a newcomer run a work
 examples/progress.md       what a learner's progress file looks like
 examples/logs/, report.md  two example learner records, and the report made from one
 examples/credentials/      three credential cards made from the first record
+examples/notes/, records/, dashboard.html  example learning notes, the records saved from them, and the dashboard
 scripts/check_workflows.py lint: the contract, agent-neutral wording, the blocks and the concept map
 scripts/check_links.py     lint: every local link and path exists
 scripts/stop_all.py        stop every actuator on a machine
 scripts/learner_report.py  turn learner records into a report, for one person or a group
 scripts/credential.py      make a card for each credential in a learner record
+scripts/learning_note.py   draft a learning note a learner can share with their host
+scripts/learning_dashboard.py  turn shared notes into a host's dashboard, and keep them
+records/                   learning notes hosts have kept, one folder per group
 docs/METHODOLOGY.md        the contract every workflow follows
 docs/CLIENTS.md            what your agent needs, and how to connect it to Viam
 docs/TESTING.md            how to test a workflow, and the log of what has been tested

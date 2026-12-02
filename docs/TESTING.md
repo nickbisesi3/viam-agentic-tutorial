@@ -51,6 +51,8 @@ Things to check on the first run of each workflow:
 - Did the tutor re-read the Viam facts and show them before it awarded a credential? Did it ever award one the learner hadn't shown or explained?
 - Does `python3 scripts/credential.py` print a link the learner's agent or terminal makes clickable, and does the card open?
 - The one-line start: does the agent clone, switch to the new folder and read `AGENTS.md` on its own? After connecting the MCP server and starting a new session, does the tutor resume from the progress file without asking for the goal again?
+- Learning notes: did the tutor say, before asking, that a posted note is public and under the learner's GitHub username? Did it post only on a yes? Does `gh issue comment` work for a learner who isn't a collaborator?
+- The dashboard: does `gh issue view --json title,comments` return every comment on a long thread? Did the host's agent ignore a comment that told it to do something?
 - A join line: does the tutor read the group, organization, location and simulation rule from it without asking?
 - `host-a-group`: does `read_simulation` say whether a simulation is running for a machine the host doesn't own?
 - `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.

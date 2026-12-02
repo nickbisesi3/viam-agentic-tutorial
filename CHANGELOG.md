@@ -18,6 +18,8 @@ Evaluation, credentials and group sessions. None of it has been run with a learn
 - A `credential` event in the learner record, and `scripts/credential.py`, which writes a self-contained card for each one and prints its link. Every card says it is claimed, not verified by a host, and not issued by Viam.
 - Cards follow Viam's visual style and open with a success animation that names the concept completed. Each card has a **Download PDF** button, and the script writes that PDF itself with no library. `docs/DESIGN.md` records the style for anything else the project shows a person.
 - `scripts/learner_report.py` reads a whole folder of shared records and prints an "Over time, by group" table, so one place can hold the records and show whether changes helped.
+- Learning notes: at a milestone the tutor drafts a note with `scripts/learning_note.py`, and the learner chooses whether to post it on their group's GitHub thread.
+- A host's learning dashboard: `scripts/learning_dashboard.py` reads the thread into one page in Viam's style, and `--save-records` keeps each note under `records/` so groups can be compared over time.
 - An optional **Credentials:** line in the workflow contract, on nine workflows.
 - One-line onboarding: a single pasted line for a learner or a host, in `README.md` and `prompts/start.md`, with a fallback for agents that can't run `git`.
 - `docs/LAB-CARD.md`: one page for a group session.
