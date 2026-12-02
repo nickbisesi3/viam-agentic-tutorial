@@ -1,0 +1,57 @@
+---
+name: your-workflow-name
+description: Tutor workflow. One sentence on what the learner builds and which goal it serves. Note any billable steps or hardware needed.
+compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Add anything else the agent must be able to do.
+metadata:
+  track: <track from docs/ROADMAP.md>
+  status: draft
+  runs-on: <no machine needed / cloud simulation (billable) / real hardware>
+---
+
+# Title
+
+## The problem
+
+One or two sentences, in the learner's terms.
+
+## End state
+
+What will exist and how the learner will see it. Specific enough that a stranger could check it.
+
+## You'll be able to
+
+- Three or four outcomes, each starting with a verb
+
+## Before you start
+
+- Prerequisites, each with a one-line check
+- Time: ~N minutes
+- **Cost:** which steps bill, or "none"
+- **Can't be undone:** which writes or motions
+
+Sources: links to the docs and repos every command and number came from.
+
+## Steps
+
+### 1. Step name
+
+**Goal:**
+**Agent does:** tools/skills, each with its risk category
+**You do:** (optional)
+**Predict:** (at least once per workflow)
+**Check:** what the learner sees
+**If it fails:**
+**Opens up:** (at least two steps) what this lets people build, with a real example and link
+
+## Debrief
+
+- Recap (three lines)
+- **Agentic lesson:** one, linked to `guide/directing-agents.md`
+- **What you can build now:** 2–3 real examples, plus one optional "Try it in your sim" stretch (say if it bills)
+- Clean-up: anything still billing
+- **Go deeper:** the Viam course or docs page that goes further
+- Next:
+
+## Tutor notes
+
+Common confusions, which of Viam's skills to use for the doing, where to slow down. Name capabilities, not agent products.
