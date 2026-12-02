@@ -1,0 +1,136 @@
+# viam-agentic-tutorial
+
+**Learn Viam by building, with your coding agent as the tutor.**
+
+Clone this repo, open it with the coding agent you already use, and say hi. The agent shows you what people build on Viam, asks what you want to do, offers workflows that fit that goal, and then walks you through one. Each step has a check you can see for yourself, and each workflow says up front how you'll know you're done.
+
+Every workflow teaches three things at once:
+
+- **The task:** how to do it on Viam.
+- **The process:** how to direct an agent while you do it.
+- **The possibilities:** what that capability lets you build next, with real examples you can open.
+
+```sh
+git clone https://github.com/nickbisesi3/viam-agentic-tutorial.git
+cd viam-agentic-tutorial
+# open this folder in your coding agent, then say:
+> hi
+```
+
+It works with any agent that can read this folder and connect to Viam's MCP server. If yours doesn't pick up the instructions on its own, paste the line in [`prompts/start.md`](prompts/start.md).
+
+> **Status:** community project, not affiliated with or endorsed by Viam. Ten workflows are written and pass lint. None has been tested on a live account yet; [`docs/TESTING.md`](docs/TESTING.md) tracks that.
+
+## Why this exists
+
+Viam is built to be driven by agents. The [Viam MCP server](https://docs.viam.com/reference/mcp/) exposes the platform as tools and serves its own skills, the [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) adds more, and the docs are written for agents ([llms.txt](https://docs.viam.com/llms.txt), [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/)).
+
+All of that tells an **agent** how to do a task. None of it teaches **you**: what the agent is doing, why it should look before it moves, how to tell whether it worked, or how to direct it better next time.
+
+This repo is that teaching layer. It doesn't replace any of the above. It runs on top of it.
+
+| | Viam's skills for agents | This repo |
+|---|---|---|
+| Audience | The agent | The person |
+| A skill says | How to do the task | How to walk a learner through the task |
+| Success is | The task got done | The task got done *and* you can explain how and check it yourself |
+
+## What you need
+
+- A Viam account ([app.viam.com](https://app.viam.com))
+- A coding agent that can open a folder and connect to a remote MCP server. Which one is up to you; [`docs/CLIENTS.md`](docs/CLIENTS.md) lists what it has to be able to do.
+- The Viam MCP server (`https://app.viam.com/mcp`) added to that agent. The `start-here` workflow walks you through it.
+- Optional: Viam's agentic kit, the [Viam CLI](https://docs.viam.com/cli/), Python, and [`uv`](https://docs.astral.sh/uv/) for the training workflow
+
+**Cost:** reading things is free. Simulations bill per minute while they run, and training jobs bill per minute of compute, after Viam's free tier. Every workflow warns you before a billable step and never runs one without your yes.
+
+## Workflows
+
+| Workflow | Goal it serves | Runs on | Status |
+|---|---|---|---|
+| `start-here` | Ask for your goal, check your setup, and pick a workflow | Nothing | written |
+| `connect-and-look` | "I want to understand what Viam is" | Nothing | written |
+| `first-build-in-sim` | "I want to build my first machine" | Cloud sim | written |
+| `see-with-vision` | "I want it to see" | Cloud sim | written |
+| `capture-and-review-data` | "I want to collect data" | Cloud sim | written |
+| `train-a-policy` | "I want to train a model that moves a robot" | Cloud sim and training | written |
+| `build-a-sim-test` | "I want to prove it works, and let others run it" | Cloud sim | written |
+| `publish-your-own-block` | "I want to reuse and share what I built" | Config only | written |
+| `debug-with-your-agent` | "It's broken, and I want to know why" | Cloud sim | written |
+| `write-your-own-workflow` | "I want to teach this to others" | Nothing | written |
+| `connect-a-real-machine` | "I have hardware" | An arm or rover | draft |
+
+"Written" means it follows the contract and passes lint. It becomes "tested" after a live run ([`docs/TESTING.md`](docs/TESTING.md)). More are planned in seven tracks ([`docs/ROADMAP.md`](docs/ROADMAP.md)). To write one, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## A companion to Viam's courses
+
+Viam's free courses at [viam.com/education](https://www.viam.com/education) teach robotics on Viam, and you do the work yourself. These workflows get you to a first result with an agent, teach you to direct and check it, then hand you to the course that goes deeper.
+
+| After | Go deeper with |
+|---|---|
+| `first-build-in-sim`, `build-a-sim-test` | Viam 101: Robotics Fundamentals |
+| `see-with-vision` | Viam 103: Intro to Computer Vision |
+| `capture-and-review-data`, `train-a-policy` | SO-101: Training a VLA Policy, and the Cosmos 3 tutorial |
+| `publish-your-own-block` | Viam 102: Module Development, and the fragments docs |
+| `connect-a-real-machine` | SO-101: Teleop and Motion Capture |
+
+The full map is in [`guide/viam-courses.md`](guide/viam-courses.md).
+
+## How a workflow works
+
+Every workflow follows the same contract ([`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)):
+
+1. **A stated problem**, in one or two sentences, so you know why you're doing this.
+2. **An end state** you can observe, written down before you start.
+3. **Steps that each end in a check**: something you can see or read for yourself, not just the agent saying "done".
+4. **Outcomes**: each workflow lists what you'll be able to do afterwards.
+5. **Possibilities along the way**: when a check passes, the tutor says what that capability opens up, with a real example and link, tied to your goal where it can. Shipped work, documented features and ideas are labeled differently.
+6. **A debrief**: what you built, one thing the workflow taught you about directing agents, what you can build now, an optional "try it in your sim" stretch, and the Viam course that goes deeper.
+
+As you go, the tutor keeps a list of the things *you* say you want to build, and shows how each workflow moves you toward them. It also notes where you got stuck. If you choose to share those notes as a friction report, they help improve the workflows.
+
+The agent keeps your progress in `.learner/progress.md` (gitignored), so you can stop and pick up later in a new session. [`examples/progress.md`](examples/progress.md) shows what one looks like.
+
+## Blocks
+
+[`fragments/`](fragments/README.md) holds small pieces of Viam config: an obstacle with its frame, a color detector, a sensor with data capture. If you get stuck on a step, the matching block gets your machine to where that step should have left it. `publish-your-own-block` teaches you to make your own.
+
+## A test for your sim
+
+[`templates/sim-test/`](templates/sim-test/README.md) is a starting point for a robot task in simulation that others can run and check: a script that resets the scene, runs the task once and prints `PASS` or `FAIL`, and a tutor workflow to ship with it. `build-a-sim-test` walks you through building one.
+
+## Learning the process, not just the task
+
+[`guide/directing-agents.md`](guide/directing-agents.md) covers the skills that carry over to any agent and any platform: how to brief an agent, how it uses tools and skills, how to read a permission prompt, how to review what it did, and why on a robot you look first and move second.
+
+Each workflow ends by pointing at one section of that guide, so you pick it up while you build.
+
+## Repo layout
+
+```
+AGENTS.md                  the tutor's instructions, for any coding agent
+CLAUDE.md                  a pointer to AGENTS.md, for an agent that looks for that file name first
+prompts/start.md           a first message to paste if your agent doesn't read AGENTS.md
+skills/<workflow>/SKILL.md one Agent Skill per workflow
+guide/                     for you: directing agents, what's possible, which Viam course goes deeper
+fragments/                 blocks of Viam config, used as checkpoints and examples
+templates/workflow/        copy this to write a new workflow
+templates/sim-test/        a PASS/FAIL sim test skeleton and a tutor workflow to ship with it
+templates/newcomer-test-notes.md  notes sheet for watching a newcomer run a workflow
+examples/progress.md       what a learner's progress file looks like
+scripts/check_workflows.py lint: the contract, agent-neutral wording, and the blocks
+scripts/check_links.py     lint: every local link and path exists
+scripts/stop_all.py        stop every actuator on a machine
+docs/METHODOLOGY.md        the contract every workflow follows
+docs/CLIENTS.md            what your agent needs, and how to connect it to Viam
+docs/TESTING.md            how to test a workflow, and the log of what has been tested
+docs/ROADMAP.md            tracks, phases and planned workflows
+docs/ADOPTING.md           using the contract, lint and templates in your own repo
+docs/FACILITATING.md       running a session for a group (draft)
+CONTRIBUTING.md            how to send a friction report, a fix, a block, or a workflow
+CHANGELOG.md               what changed
+```
+
+## License
+
+Apache-2.0
