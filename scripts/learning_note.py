@@ -184,7 +184,7 @@ def main():
             print(f"       - {problem}", file=sys.stderr)
         return 1
     starts = [event for event in events if event["event"] == "session_start"]
-    recorded = next((event["nickname"] for event in reversed(starts) if event.get("nickname")), None)
+    recorded = next((event["nickname"] for event in reversed(events) if event.get("nickname")), None)
     nickname = args.nickname or recorded or ("a learner" if record.stem == "log" else record.stem)
     concepts = learner_report.load_concepts()
     note, summary = collect(events, nickname, args.milestone, args.surprised, args.next_step)

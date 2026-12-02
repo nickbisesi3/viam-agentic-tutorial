@@ -34,6 +34,9 @@ EVENTS = {
     "credential": ["concept", "level", "evidence", "facts"],
     "note": ["milestone", "shared"],
     "video": ["title"],
+    "nickname": ["nickname"],
+    # The tutor asked before a call that changes something or costs money.
+    "consent": ["tool", "category", "answer"],
     # Onboarding milestones, written by skills/start-here.
     "goal_set": [],
     "first_call": [],

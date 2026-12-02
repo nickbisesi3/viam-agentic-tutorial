@@ -43,6 +43,8 @@ One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and 
 | `credential` | `concept`, `level`: `claimed`, `evidence`, `facts`: a list of what was re-read from Viam |
 | `note` | `milestone`, `shared`: `true` or `false` |
 | `video` | `title`. A video from Viam the tutor suggested. It doesn't say whether the learner watched it |
+| `nickname` | `nickname`. Written when the learner picks one after the session has started |
+| `consent` | `workflow`, `step` (both optional), `tool`, `category`, `answer`. The tutor asked before a call that writes, moves a machine, or bills |
 | `goal_set` | `door`: 1, 2, 3, or `own idea` (optional) |
 | `first_call` | `tool` (optional). The first Viam call the learner watched |
 | `left_chat` | `left`: `true` if they had to leave the chat to connect Viam's MCP server, `false` if not |
@@ -72,6 +74,20 @@ python3 scripts/credential.py
 It writes one HTML file per concept to `.learner/credentials/`, with a PDF of the same card beside it, and prints a link to each. The card has a **Download PDF** button, so a learner can keep the credential or send it to someone. The files hold everything they need and load nothing from the network. Each opens with a short success animation and names the concept completed, in Viam's visual style (`docs/DESIGN.md`). `examples/credentials/` has three made from the first example record.
 
 A card is a claim. The learner's own tutor agent checked it, no host verified it, and the file can be edited by hand. Every card says so, and says it was issued by this community project, not by Viam.
+
+## Auditing the tutor
+
+The report says what the learner did. `python3 scripts/teaching_audit.py` says whether the tutor taught the way `AGENTS.md` tells it to, as far as a record can show ([`examples/audit.md`](../examples/audit.md)). For each workflow in the record it reads the workflow file and checks:
+
+- every step in a finished workflow has a check, and each check says what the learner saw, not "done";
+- at least one prediction was asked;
+- every outcome under "You will learn" was shown, explained, or marked not yet;
+- a `consent` event exists where the workflow writes, moves a machine, or bills;
+- no answer was given before a question or a pointer on the same step;
+- every credential follows an outcome, with facts re-read from Viam;
+- the first Viam call was predicted.
+
+A flag is a question for the tutor or the workflow, never a mark against the learner. The audit can't tell whether a recorded check really happened. An observer's notes are the test of that.
 
 ## Reading it
 

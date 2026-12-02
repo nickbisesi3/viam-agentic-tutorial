@@ -3,7 +3,7 @@
 
     python3 scripts/build_examples.py
 
-The records in examples/logs/ are written by hand. The report, the credential
+The records in examples/logs/ are written by hand. The report, the teaching audit, the credential
 cards, the learning notes, the exported thread, the saved records, and the
 dashboard are all made from them by the other scripts. Run this after changing
 a record, a concept, or a script, and commit the result. CI runs it and fails
@@ -28,6 +28,7 @@ def main():
     logs, notes = EXAMPLES / "logs", EXAMPLES / "notes"
     run("learner_report.py", "--check", logs)
     run("learner_report.py", logs / "learner-a.jsonl", "--out", EXAMPLES / "report.md")
+    run("teaching_audit.py", logs / "learner-a.jsonl", logs / "learner-b.jsonl", "--out", EXAMPLES / "audit.md")
     run("credential.py", logs / "learner-a.jsonl", "--out-dir", EXAMPLES / "credentials")
     run("learning_note.py", logs / "learner-a.jsonl", "--out-dir", notes,
         "--milestone", "finished first-build-in-simulation",

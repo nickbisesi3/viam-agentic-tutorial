@@ -27,7 +27,7 @@ Use one copy per person. The protocol is in `docs/TESTING.md`: you watch, and yo
 
 ## Afterwards: check the record against your notes
 
-Run `python3 scripts/learner_report.py` in their clone. Compare its "Where you got stuck" and "What you can do" with what you wrote below. Where the tutor's record and your notes disagree, note it: that's a problem with the record, and it needs fixing before anyone relies on it.
+Run `python3 scripts/learner_report.py` and `python3 scripts/teaching_audit.py` in their clone. The audit lists where the record shows the tutor broke its own rules; mark each flag as true or false from what you watched. Compare its "Where you got stuck" and "What you can do" with what you wrote below. Where the tutor's record and your notes disagree, note it: that's a problem with the record, and it needs fixing before anyone relies on it.
 
 ## The first ten minutes
 

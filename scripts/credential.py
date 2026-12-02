@@ -354,7 +354,7 @@ def main():
         return 0
 
     starts = [event for event in events if event["event"] == "session_start"]
-    recorded = next((event["nickname"] for event in reversed(starts) if event.get("nickname")), None)
+    recorded = next((event["nickname"] for event in reversed(events) if event.get("nickname")), None)
     nickname = args.nickname or recorded or ("a learner" if record.stem == "log" else record.stem)
     out_dir = pathlib.Path(args.out_dir) if args.out_dir else record.parent / "credentials"
     out_dir.mkdir(parents=True, exist_ok=True)
