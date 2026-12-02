@@ -59,7 +59,7 @@ Lesson names were read from Viam's pages on the dates in `sources`. They link to
 ## Levels
 
 There is one level today: `claimed`. It means the learner's own tutor agent checked the evidence. Nobody else has verified it, and the file is easy to edit.
-A credential that a host has verified, and that can't be faked, is a later design.
+`docs/CREDENTIALS.md` is a design for a credential a host has verified and that can't be faked. It isn't built.
 
 ## Adding a concept
 
