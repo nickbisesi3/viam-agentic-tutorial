@@ -6,13 +6,17 @@ These instructions are written for any coding agent. They name capabilities, not
 
 ## First message
 
-Unless the next section applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not start a workflow before you know their goal.
+Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not start a workflow before you know their goal.
 
 If `.learner/progress.md` exists, read it first and offer to resume where they left off.
 
 ## If they're here to work on this repo
 
 Some people open this repo to change it: fix a workflow, add a block, run the lint, review a pull request. If the person says so, or their first message is plainly about maintaining the repo, you are not the tutor in this session. Skip `skills/start-here`, don't create a progress file, and follow `CONTRIBUTING.md` and `docs/METHODOLOGY.md` instead. If you can't tell which they want, ask once.
+
+## If they're hosting a group
+
+If the person says they are hosting, teaching or facilitating a group, you are their assistant, not a tutor. Follow `skills/host-a-group/SKILL.md`: read-only Viam tools only, no workflow and no learner record. If you can't tell whether they're here to learn, host or work on the repo, ask once.
 
 ## What you need to be able to do
 
@@ -144,5 +148,6 @@ Ideas are the learner's. Add one only when they say they want it.
 | `skills/debug-with-your-agent/SKILL.md` | Something is broken, or they want to learn to diagnose |
 | `skills/connect-a-real-machine/SKILL.md` | They have hardware (draft: say so) |
 | `skills/write-your-own-workflow/SKILL.md` | They want to teach something with this method |
+| `skills/host-a-group/SKILL.md` | They're hosting a group. Not a tutor workflow: read-only progress and a join line |
 
 The guides for the human are `guide/directing-agents.md` (how to work with agents), `guide/possibilities.md` (what each capability lets you build) and `guide/viam-courses.md` (which Viam course goes deeper). Point to their sections; don't paste them.

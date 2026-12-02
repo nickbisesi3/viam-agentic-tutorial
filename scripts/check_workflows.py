@@ -18,7 +18,8 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ROUTER = "start-here"  # asks for a goal and routes; not a teaching workflow
+# Not teaching workflows: one asks for a goal and routes, one serves a host.
+NOT_TEACHING = {"start-here", "host-a-group"}
 
 SECTIONS = [
     "## The problem",
@@ -98,7 +99,7 @@ def check_workflow(path):
     for key in ("track", "runs-on"):
         if not meta.get(key):
             errors.append(f"metadata needs {key}")
-    if name == ROUTER:
+    if name in NOT_TEACHING:
         return errors
 
     for section in SECTIONS:

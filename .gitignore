@@ -1,4 +1,5 @@
 .learner/
+.host/
 .DS_Store
 viam.json
 home.json

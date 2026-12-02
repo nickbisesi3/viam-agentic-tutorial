@@ -119,7 +119,6 @@ Each workflow ends by pointing at one section of that guide, so you pick it up w
 AGENTS.md                  the tutor's instructions, for any coding agent
 CLAUDE.md                  a pointer to AGENTS.md, for an agent that looks for that file name first
 prompts/start.md           a first message to paste if your agent doesn't read AGENTS.md
-prompts/check-the-room.md  for a facilitator: read a group's machines and see where the room is
 VERSION                    the repo version the tutor stamps on each session
 skills/<workflow>/SKILL.md one Agent Skill per workflow
 guide/                     for you: directing agents, what's possible, which Viam course goes deeper

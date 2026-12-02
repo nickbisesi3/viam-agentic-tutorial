@@ -11,7 +11,7 @@ Evaluation: a way to tell whether the tutor is helping. Not yet run with a learn
 - Tutor rules: give the least help that works, check each outcome at the debrief, offer a challenge with no steps.
 - For returning learners: a recall question at the start, fewer steps as they need fewer, and coaching on their own project.
 - "Verify from outside" in `first-build-in-sim`, `see-with-vision` and `capture-and-review-data`: facts a teacher can read from Viam.
-- `prompts/check-the-room.md`: a read-only prompt that gives a facilitator one table for a group.
+- Host mode (`skills/host-a-group`): a join line for the group, and one read-only table of the room's progress.
 - Rules for working in a shared organization, for the tutor (`AGENTS.md`) and the host (`docs/FACILITATING.md`).
 - Each session is stamped with the repo version, the agent and the model, so runs can be compared over time.
 

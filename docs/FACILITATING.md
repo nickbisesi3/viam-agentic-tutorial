@@ -49,7 +49,7 @@ Do a full run yourself the day before, on the same network if you can.
 You can't watch every screen, and you don't need to.
 
 - **During the session:** each tutor keeps a learner record in `.learner/log.jsonl`. Ask people to run `python3 scripts/learner_report.py` at the break and look at their own report. The "Where you got stuck" section is what to ask them about.
-- **Checking end states yourself:** if the group works in a Viam organization you can read, your own agent can confirm each machine with read-only tools. `prompts/check-the-room.md` has a prompt for it. It gives you one table for the room and a list of simulations still running.
+- **Checking end states yourself:** if the group works in a Viam organization you can read, your own agent can confirm each machine with read-only tools. Tell your agent you're hosting a group and it follows `skills/host-a-group`: one table for the room, one column per concept, and a list of simulations still running.
 - **After the session:** ask who is willing to share their record. Save each one as `<a nickname>.jsonl` in one folder and run `python3 scripts/learner_report.py folder/*.jsonl` for a group view: who finished, which outcomes weren't reached, and which steps stopped several people.
 - **A week later:** ask each person to try one thing from their Ideas list on their own. Whether they can is the real result.
 
@@ -71,6 +71,8 @@ Tell the group at the start:
 - To start machine names with a nickname.
 - That you can see the machines in the organization, including their config.
 - To stop their simulation before they leave.
+
+Your agent's host mode writes a join line that carries the organization, the location, a group label and what the owner said about simulations. Each learner pastes it to start, so nobody has to type those in.
 
 The tutor follows the matching rules in `AGENTS.md` ("In a shared organization"): it works only on the learner's own machine and says the machine's name before any change.
 

@@ -24,6 +24,8 @@ The learner has said their goal in their own words, the Viam MCP server answers 
 
 **Goal:** Learn what the learner wants.
 
+If their first message doesn't make it clear, ask once: are you here to learn, to host a group, or to work on this repo? A host gets no tutoring: go to `skills/host-a-group/SKILL.md`. Someone working on the repo gets the maintainer section of `AGENTS.md`. Everything below is for a learner.
+
 Greet them in one sentence: you're their tutor, and you'll build something on Viam together, one checkable step at a time.
 
 Before asking for a goal, show what's possible in three or four short lines, so the goal they set is informed. Take the lines from `guide/possibilities.md` and keep the links. For example:

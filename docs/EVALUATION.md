@@ -93,7 +93,7 @@ python3 scripts/learner_report.py --check shared/*.jsonl
 | View | Written by | Says | Weakness |
 |---|---|---|---|
 | The learner record | The tutor | What the learner predicted, explained, and needed help with | A model wrote it, and it can be generous |
-| The check from outside | Read from Viam by a teacher's agent (`prompts/check-the-room.md`) | Whether each machine reached the workflow's end state | Says nothing about understanding |
+| The check from outside | Read from Viam by a host's agent (`skills/host-a-group`) | Whether each machine reached the workflow's end state | Says nothing about understanding |
 
 Where they agree, trust them. Where the record says "shown" and the machine doesn't have it, look closer.
 
