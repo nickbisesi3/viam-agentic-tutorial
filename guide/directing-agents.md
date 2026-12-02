@@ -1,6 +1,8 @@
 # Directing agents: how agentic development works
 
-This guide is for you, the person. The workflows teach you Viam; this teaches you how to work with the agent that's teaching you. It carries over to any agent and any platform.
+This guide is for you, the person. You're the engineering lead and the agent is your crew: you say what to build and how you'll both know it works, it builds and brings back evidence, and you judge. The tutor teaches you Viam along the way. This page is about the directing, and it carries over to any agent and any platform.
+
+The loop at every stop is **brief, delegate, verify, iterate**. Sections 4 and 7 are the two halves you do yourself.
 
 ## 1. What the agent actually is
 
@@ -20,9 +22,18 @@ On Viam there are three ways in, and they all reach the same APIs ([source](http
 
 When the agent says "loading the X skill", it's reading instructions. When it calls a tool, something happens.
 
-## 3. Reading a permission prompt
+## 3. What the agent may do alone, and what it stops for
 
-Most agent clients ask before tool calls that change things. If yours doesn't, tell the agent to ask you in the chat before any write. Viam's MCP server sorts its tools into categories, and the category tells you what you're approving:
+Asking before every small step makes you a button, and you stop reading. So you give a **standing yes** once: on machines the tutor creates for you in the session, it creates and configures things and shows you each change in the app. Four things are never covered, and it asks each time:
+
+- anything that costs money
+- anything that moves real hardware
+- any change to a machine it didn't create, such as a lab bench or someone else's machine
+- anything that deletes
+
+You can say no to the standing yes. The tutor then asks before every write.
+
+Your agent client may show its own approval prompt as well. Viam's MCP server sorts its tools into categories, and the category tells you what you're approving:
 
 | Category | Means | Your posture |
 |---|---|---|
@@ -38,7 +49,9 @@ Approving without reading defeats the point. If you can't tell what a call will 
 
 ## 4. Briefing an agent
 
-A good brief has four parts:
+A brief needs two things at the least: **what to build**, and **how you'll both know it works**. "Add a box and throw twenty random targets at it. It works if every target inside the box is refused and none of the others are." If you leave out the second half, the tutor asks for it once.
+
+A fuller brief has four parts:
 
 1. **Goal**: what done looks like. "A table obstacle 1000×700×25 mm under the arm" beats "add a table".
 2. **Context**: which machine, which part, what's already there.
@@ -46,6 +59,10 @@ A good brief has four parts:
 4. **Check**: how you'll both know it worked. "Read the config back and show me the frame."
 
 Vague briefs get confident guesses. On a robot, a confident guess about a dimension is a collision.
+
+**Delegate in batches.** One brief can cover several safe steps: "create the machine, add the arm, and show me a camera image". You don't need to hand out one call at a time. What you can't batch across is anything on the list in section 3.
+
+**At a fork, pick.** Where there's more than one sound way to build something, the tutor offers two or three with their trade-offs. Your pick, plus your check, is the brief. If every option looks safe, ask for a bolder one.
 
 ## 5. Look before you move
 
@@ -72,14 +89,22 @@ After any change, ask for evidence, not a summary:
 - Training → the job's status and logs
 - Data → download and look at a few episodes
 
+Prefer a number to an adjective: a pose read back in millimeters, a count over ten trials, a time in milliseconds. "It works" isn't evidence.
+
+Then judge it, because that part is yours:
+
+- Does the evidence meet the check in your brief, or something close to it?
+- Do the numbers and the summary agree? If the agent says "6 of 20 refused" and the table shows 7, say so. Catching that is the job, and the tutor records it as yours.
+- What would have changed your mind? If nothing could have, the check was too weak.
+
 Then ask: is this what I meant? Agents do what you said, which isn't always what you meant.
 
 ## 8. Money
 
-Simulations bill per minute while running; training jobs bill per minute of compute; log reads bill egress. A good agent tells you before a billable call. You decide. You also decide when to stop a simulation. Agents are told not to stop one mid-setup, because restarting takes minutes.
+Simulations bill per minute while running; training jobs bill per minute of compute; log reads bill egress. A good agent tells you the cost before a billable call and hands you the trigger: "Your call. Tell me when to start it." You also decide when to stop a simulation. Agents are told not to stop one mid-setup, because restarting takes minutes.
 
 ## 9. When the agent is wrong
 
-It will be, especially about space and geometry. Signs: it reports success without evidence, it repeats a failing call, or its numbers don't match what you see on camera. Stop it, show it the evidence, and narrow the brief. For spatial problems, ask it to show one image, write out its numbers and the frame they're in, and check them with you against the **3D Scene** tab.
+It will be, especially about space and geometry. Signs: it reports success without evidence, it repeats a failing call, or its numbers don't match what you see on camera. Stop it, show it the evidence, and narrow the brief. For spatial problems, ask it to show one image, write out its numbers and the frame they're in, and check them with you against the **3D SCENE** tab.
 
 The workflow `debug-with-your-agent` practices this on a real failure.
