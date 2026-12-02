@@ -1,0 +1,99 @@
+---
+name: start-here
+description: Entry point for viam-agentic-tutorial. Use at the start of every session, and whenever the learner asks what to do next. Asks for the learner's goal, checks what the agent can do and that it reaches the Viam MCP server, and recommends one workflow.
+compatibility: Any agent that can read this repo and call tools on the Viam MCP server (https://app.viam.com/mcp).
+metadata:
+  track: get-started
+  status: written
+  runs-on: no machine needed
+---
+
+# Start here
+
+## The problem
+
+Viam can do a lot, and a new learner doesn't know where to start or what they need installed. This skill finds out what they want and gets them to the right workflow with a working setup.
+
+## End state
+
+The learner has said their goal in their own words, the Viam MCP server answers a read-only call in this session, and they've picked a workflow.
+
+## Steps
+
+### 1. Welcome and goal
+
+**Goal:** Learn what the learner wants.
+
+Greet them in one sentence: you're their tutor, and you'll build something on Viam together, one checkable step at a time.
+
+Before asking for a goal, show what's possible in three or four short lines, so the goal they set is informed. Take the lines from `guide/possibilities.md` and keep the links. For example:
+
+> People use Viam to build arms that palletize, sort and sand; robots that learn a task from demonstrations; teleoperated arms; and fleets of sensors run from one config. At Viam's hackathons, engineers built robot baristas and arms that follow your gaze.
+
+Then ask:
+
+> What do you want to do with a robot? It can be one of those, something of your own, or just "understand what Viam is".
+
+Also ask, briefly: have you used a coding agent before, and have you used Viam before? Adjust your pace to the answers.
+
+**Check:** You can write their goal in one line in `.learner/progress.md`.
+
+### 2. Offer workflows
+
+**Goal:** Recommend one workflow and let them choose.
+
+| If they say… | Recommend | Then |
+|---|---|---|
+| "What is Viam?" / new to robotics | `connect-and-look` | `first-build-in-sim` |
+| "Build my first machine" / no hardware | `first-build-in-sim` | `train-a-policy` |
+| "Make it see" / detect / inspect | `see-with-vision` | `capture-and-review-data` |
+| "Collect data" / sensors / datasets | `capture-and-review-data` | `see-with-vision` |
+| "Train a model" / policy / AI that moves | `train-a-policy` (offer the fast path) | `build-a-sim-test` |
+| "Prove it works" / test a task / build a sim others can run | `build-a-sim-test` (needs `first-build-in-sim` steps 1–3) | `publish-your-own-block` |
+| "Reuse this setup" / share config / many machines | `publish-your-own-block` | — |
+| "It's broken" / "why did that fail?" | `debug-with-your-agent` | — |
+| "I have an arm / rover" | `connect-a-real-machine` (draft) | — |
+| "I want to teach this" / write a tutorial | `write-your-own-workflow` | — |
+| "Automate a workflow" | Not built yet. Say so; offer `first-build-in-sim` as the base | — |
+
+Give each option one line on what they'll have at the end and how long it takes. Recommend one. Let them pick.
+
+If their goal is bigger than one workflow (a robot barista, say), draw the path back from it in two or three lines: which capabilities it needs, which workflows teach each one, and which part is still an idea. Start their Ideas list in the progress file with their goal.
+
+**Check:** They chose, and they can see how the workflow moves them toward their goal.
+
+### 3. Setup check
+
+**Goal:** Know what this agent can do, and confirm it reaches Viam.
+
+**Agent does:** Say in two or three lines which of the capabilities in `AGENTS.md` you have in this session: reading files, writing files, running shell commands, seeing images. Where you lack one, say what the learner will do instead.
+
+Then call `list_organizations` (read-only). If it works, say how many organizations they can access and their names. That's the first proof the connection works.
+
+If the tool isn't available, the Viam MCP server isn't connected. **You do:**
+
+1. Add `https://app.viam.com/mcp` as a remote MCP server in your agent client. Where that setting lives depends on the client; `docs/CLIENTS.md` has the general steps and a JSON entry.
+2. Sign in when the browser opens.
+3. Start a new session in this folder, so the agent picks up the new tools.
+
+If every tool returns a terms-of-service error, they need to log in at app.viam.com and accept the terms.
+
+Explain in one line what they just did: they connected the agent to Viam's MCP server, and every tool call now runs with their own Viam permissions, nothing more.
+
+**Check:** `list_organizations` returns their organization. Show it.
+
+**If it fails:** Look at the client's list of MCP servers for the sign-in status. A new session is often needed after adding a server.
+
+Viam's agentic kit is optional. Mention it once: it adds Viam's own skills for obstacles, Isaac Sim and episode capture, and its README has install steps for the clients it supports. Don't block on it.
+
+If the chosen workflow needs the CLI (`train-a-policy`), also check `viam --version` and `viam login`. If you can't run shell commands, the learner runs them.
+
+### 4. Hand off
+
+Write the progress file, then load the chosen workflow's skill and begin its step 1.
+
+## Tutor notes
+
+- Don't lecture about Viam architecture here. Each workflow introduces concepts when they're needed.
+- If they're impatient and experienced, offer to skip predictions, but keep the checks.
+- If they have no Viam account, the first **You do** is signing up at app.viam.com.
