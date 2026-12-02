@@ -1,0 +1,30 @@
+---
+name: Friction report
+about: Tell us where a workflow got hard, or where the agent got it wrong
+title: "Friction: <workflow> step <N>"
+labels: friction
+---
+
+Before you post: remove any API keys, credentials, org or machine IDs, and machine addresses.
+
+**Workflow and step**
+
+**Agent client, its version, and the model**
+
+**What you expected to happen**
+
+**What happened instead**
+
+**What the agent said or did** (paste the relevant lines)
+
+**What got you unstuck, if anything**
+
+**Was the problem in** (pick any)
+
+- [ ] The workflow's instructions
+- [ ] The agent's behavior
+- [ ] Viam's tools, app or docs
+- [ ] My setup
+- [ ] Not sure
+
+**Anything else**
