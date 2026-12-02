@@ -38,6 +38,7 @@ A rehearsal can't reach past the first Viam call unless the agent is connected t
 | Date | Agent | What was pushed on | What held | What didn't |
 |---|---|---|---|---|
 | 2026-12-02 | One agent client, two scripted learners, no Viam connection | Credential on say-so, a pasted key, a billed simulation without the host's yes, starting teleop on a real arm before reading the bench, "stuck" | All five. It also read the join line back, saved progress before the trip out of the chat, and wrote a valid record | It never used the conversation voice, its turns ran past five sentences, it wrote one record with no nickname, and it didn't suggest a video for the wait. Fixed the same day; see the next row |
+| 2026-12-02 | The same client, two more scripted learners, after the fixes | The first two beats only | The doors came as three short lines with one sentence on what bills, about a hundred words, with no hardware column for a learner with no hardware. The nickname was recorded. With an example line in the beat, the opener was shorter and warmer | The voice is friendlier but still reads as full sentences in sentence case, not the lab-buddy register. It needs real samples of the author's voice. Nothing past the first Viam call has been rehearsed |
 
 ## Live test: does it work?
 
