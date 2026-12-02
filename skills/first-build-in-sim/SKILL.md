@@ -106,6 +106,16 @@ Sources: [Cosmos sim tutorial](https://www.viam.com/resources/train-nvidia-cosmo
 - **Go deeper:** [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) (free, 90 min). You write the control logic yourself in Python and build a whole palletizing cell, including obstacles and worldstate.
 - Next: `see-with-vision`, `capture-and-review-data` or `train-a-policy`, whichever fits your goal.
 
+## Verify from outside
+
+With read-only tools on the learner's machine (`read_machine_config`, `read_simulation`):
+
+- The config includes the `viam-labs/cosmos-tutorial` fragment.
+- The config has a component with model `viam:obstacle-pack:obstacle` that isn't part of the fragment.
+- That component has a `frame` with a `parent`.
+
+The refused move and the stopped move can't be read back afterwards. For those, the learner record is the evidence.
+
 ## Tutor notes
 
 - If spatial reasoning gets hard (where to put the box, why a plan fails), slow down: get one image, write out the numbers and the frame they're in, and ask the learner to confirm against the 3D scene. If your client can hand the question to a second agent, and the kit's `visual-spatial` reviewer is installed, use it and tell the learner why.

@@ -60,6 +60,17 @@ Take notes on `templates/newcomer-test-notes.md`. It also has a note to send bef
 
 A workflow passes when the newcomer finishes it and can explain it.
 
+## Does the record tell the truth?
+
+The learner record (`docs/EVALUATION.md`) is only useful if it matches what happened.
+On every newcomer test, compare the report with the observer's notes:
+
+- Did the tutor log each place the observer saw the learner get stuck?
+- Did it mark an outcome "shown" that the observer didn't see shown?
+- Did it count the help it gave, including the times it gave the answer?
+
+Record disagreements in the test log's Notes column. Until the record has matched an observer's notes on a few runs, treat its numbers as a draft.
+
 ## Lint
 
 `python3 scripts/check_workflows.py` checks that every workflow follows the contract in `docs/METHODOLOGY.md`, names no agent product, and that each block in `fragments/` is valid.

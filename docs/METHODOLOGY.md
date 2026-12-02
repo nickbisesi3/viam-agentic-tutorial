@@ -55,12 +55,17 @@ At least one step should ask the learner to **predict** before the check, and at
 
 ## 6. Debrief
 
-- Recap: what they built, in three lines, checked against the outcomes
+- Recap: what they built, in three lines
+- The outcome check: the tutor goes through the "You'll be able to" list and the learner shows or explains each one. Write outcomes that can be shown or explained in a minute
 - One **agentic-development lesson** this workflow taught, linked to a section of `guide/directing-agents.md`
-- **What you can build now:** two or three real examples that use this capability, plus one optional "Try it in your sim" stretch. Add the capability to `guide/possibilities.md` if it isn't there.
+- **What you can build now:** two or three real examples that use this capability, plus one "Try it in your sim" stretch. The stretch is also the workflow's challenge: the tutor gives the goal and the check with no steps, and counts the help it took. Write it so it uses this workflow's capability in a way the steps didn't. Add the capability to `guide/possibilities.md` if it isn't there.
 - Clean-up: anything still billing, and how to stop it
 - **Go deeper:** the Viam course or docs page that teaches this subject properly (`guide/viam-courses.md`). A workflow is an on-ramp, not the whole road.
 - Next: one or two workflows that build on this one
+
+## Verify from outside (optional)
+
+A short list of facts about the end state that someone else can confirm with read-only tools, without talking to the learner: "the config has a component of model X with a frame". A teacher uses it to check a room of machines, and it's what an automated run would score. Only list what can really be read back.
 
 ## 7. Tutor notes
 

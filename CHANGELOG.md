@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Evaluation: a way to tell whether the tutor is helping. Not yet run with a learner.
+
+### Added
+
+- The learner record, `.learner/log.jsonl`: steps, predictions, help given, outcomes shown, challenges and recall. Format in `docs/EVALUATION.md`.
+- `scripts/learner_report.py`: a report for one learner, a group view for several, and `--check` to validate records.
+- Tutor rules: give the least help that works, check each outcome at the debrief, offer a challenge with no steps.
+- For returning learners: a recall question at the start, fewer steps as they need fewer, and coaching on their own project.
+- "Verify from outside" in `first-build-in-sim`, and a section on seeing how a room is doing in `docs/FACILITATING.md`.
+
 ## 0.2.0 — 2026-12-02
 
 Agent agnostic, with blocks and four new workflows. Nothing in this release has been run on a live Viam account yet; `docs/TESTING.md` tracks that.

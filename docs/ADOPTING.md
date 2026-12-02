@@ -12,6 +12,7 @@ This is a community project and isn't affiliated with or endorsed by Viam.
 | The lint | `scripts/check_workflows.py` | Checking in CI that every lesson states its cost, sources and checks |
 | The test protocols | `docs/TESTING.md`, `templates/newcomer-test-notes.md` | Watching a newcomer in silence, and recording where they got stuck |
 | The friction report | `.github/ISSUE_TEMPLATE/friction-report.md` | Turning a learner's stuck points into feedback on the product and its docs |
+| The learner record | `docs/EVALUATION.md`, `scripts/learner_report.py` | Seeing whether learners can do the thing afterwards, and which steps stop a group |
 | The blocks | `fragments/` | Checkpoints for learners, and examples of small fragments |
 | The sim test skeleton | `templates/sim-test/` | A reset, run, check script and a tutor workflow to ship with a simulation |
 | The guides | `guide/` | Teaching people to direct and review an agent, apart from any one task |

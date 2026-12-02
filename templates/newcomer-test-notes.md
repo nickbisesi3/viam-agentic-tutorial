@@ -25,6 +25,10 @@ Use one copy per person. The protocol is in `docs/TESTING.md`: you watch, and yo
 | Workflows attempted | |
 | OK to record? OK to quote? | |
 
+## Afterwards: check the record against your notes
+
+Run `python3 scripts/learner_report.py` in their clone. Compare its "Where you got stuck" and "What you can do" with what you wrote below. Where the tutor's record and your notes disagree, note it: that's a problem with the record, and it needs fixing before anyone relies on it.
+
 ## What happened
 
 Note the time and the step whenever they stop, ask, look confused, or the agent is wrong.

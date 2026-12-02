@@ -1,0 +1,95 @@
+# Does it help? The learner record
+
+A learner finishing a workflow doesn't show that they learned anything. An agent can carry a person to the end of every step.
+This page says what the tutor records to tell the difference, how to read it, and what it can't tell you.
+
+Nothing here has been run with a real learner yet. Treat the measures as a first design.
+
+## What we want to know
+
+The bar is the one Viam Education uses for its own courses: can the person build something on their own afterwards?
+That breaks into six questions, each with something the tutor can observe.
+
+| Question | What the tutor records | Event |
+|---|---|---|
+| Did they do the work, and see the evidence? | Each step's check, in terms of what the learner saw | `step_done` |
+| Is their picture of the robot getting better? | What they predicted, what happened, and whether it matched | `prediction` |
+| Can they do what the workflow promised? | Each "You'll be able to" outcome: shown, explained, or not yet | `outcome` |
+| How much did the tutor carry them? | Every hint, by how much it gave away, and any checkpoint block used | `hint`, `checkpoint` |
+| Can they use it without steps? | The challenge after the workflow: done, done with help, or not done | `challenge` |
+| Did it last? | One question about an earlier workflow at the start of a later session | `recall` |
+
+`friction` records where they got stuck and why, `idea` what they say they want to build, and `session_start` and `workflow_done` mark time.
+
+The strongest evidence isn't in the record at all: a week later, the learner builds something from their Ideas list without the tutor.
+
+## The record
+
+One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and time) and `event`.
+
+| Event | Fields |
+|---|---|
+| `session_start` | |
+| `step_done` | `workflow`, `step`, `check` |
+| `prediction` | `workflow`, `step`, `predicted`, `saw`, `result`: `hit`, `partial` or `miss` |
+| `hint` | `workflow`, `step` (optional), `level`: 1 a question, 2 where to look, 3 the answer |
+| `checkpoint` | `workflow`, `step`, `block` |
+| `friction` | `workflow`, `step` (optional), `what`, `fixed_by` (optional) |
+| `outcome` | `workflow`, `outcome`, `result`: `shown`, `explained` or `not_yet`, `evidence` (optional) |
+| `challenge` | `workflow`, `name`, `result`: `done`, `done_with_help` or `not_done`, `hints`, `evidence` (optional) |
+| `recall` | `workflow`, `question`, `result`: `yes`, `partly` or `no` |
+| `workflow_done` | `workflow` |
+| `idea` | `text` |
+
+`examples/logs/` has two records, and `examples/report.md` is the report made from the first.
+
+## Reading it
+
+For yourself:
+
+```sh
+python3 scripts/learner_report.py
+```
+
+It prints what you can do, how you did on your own, your predictions, where you got stuck, and what to do next. Each suggestion comes from a plain rule in the script, so you can see why it was made.
+
+For a group, with records people chose to share, each saved as `<a nickname>.jsonl`:
+
+```sh
+python3 scripts/learner_report.py shared/*.jsonl
+```
+
+It prints one row per learner, the steps where people got stuck, and the outcomes not reached.
+
+To check that records are well formed and hold nothing that looks like a credential:
+
+```sh
+python3 scripts/learner_report.py --check shared/*.jsonl
+```
+
+## Who sees it
+
+- The record stays in `.learner/` on the learner's computer. That folder is gitignored. Nothing is sent anywhere.
+- Sharing is the learner's choice, each time. A teacher asks; the learner sends the file or doesn't.
+- The tutor is told to keep names, keys, machine addresses and IDs out of it. The `--check` mode flags lines that look like they hold one.
+- With learners under 18, ask a parent or guardian before collecting records, and use nicknames for file names.
+
+## Reading it fairly
+
+- **A miss is not a failure.** A wrong prediction followed by seeing the real result is how a mental model changes. Watch whether predictions improve across workflows, not whether the first ones were right.
+- **Hints are not a grade.** Someone new should need answers at first. What matters is that the number goes down.
+- **"Not yet" is information.** It tells the learner what to revisit. A record with no "not yet" anywhere is more likely a flattering tutor than a perfect learner.
+- **Several people stuck at one step is not about them.** It's the workflow, the agent or the platform. Fix it, or send a friction report.
+
+## What it can't tell you
+
+- It's written by the tutor, and a language model can be generous or forgetful. `docs/TESTING.md` has a check for this: on a newcomer test, compare the record with the observer's notes. Until they've matched on a few runs, the numbers are a draft.
+- It doesn't measure understanding the outcomes don't name.
+- A good record from a short session doesn't show the learner can build alone. Only the later, unaided build shows that.
+- It says nothing about learners who gave up before the first event was written.
+
+## For the people who build the platform
+
+A group view across many learners is also a map of where the platform, its docs and its agent tooling stop newcomers.
+"Six of ten got stuck at the same step" is a finding about the step.
+The friction report template turns one learner's stuck points into an issue; the group view shows which ones are worth fixing first.

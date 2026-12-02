@@ -91,6 +91,14 @@ As you go, the tutor keeps a list of the things *you* say you want to build, and
 
 The agent keeps your progress in `.learner/progress.md` (gitignored), so you can stop and pick up later in a new session. [`examples/progress.md`](examples/progress.md) shows what one looks like.
 
+## Does it help?
+
+The tutor keeps a small record of each session in `.learner/log.jsonl`: which checks passed, what you predicted and what happened, how much help you needed, and which of the workflow's outcomes you could show or explain at the end. `python3 scripts/learner_report.py` turns it into a one-page report, and [`examples/report.md`](examples/report.md) shows one.
+
+It stays on your computer. If you're learning with a teacher or a group, you can choose to share it, and the same script turns several records into a group view of where people got stuck. [`docs/EVALUATION.md`](docs/EVALUATION.md) says what's measured and what isn't.
+
+When you come back, the tutor starts with a question about last time, gives you fewer steps as you need fewer, and ends up coaching you on a project of your own.
+
 ## Blocks
 
 [`fragments/`](fragments/README.md) holds small pieces of Viam config: an obstacle with its frame, a color detector, a sensor with data capture. If you get stuck on a step, the matching block gets your machine to where that step should have left it. `publish-your-own-block` teaches you to make your own.
@@ -118,12 +126,15 @@ templates/workflow/        copy this to write a new workflow
 templates/sim-test/        a PASS/FAIL sim test skeleton and a tutor workflow to ship with it
 templates/newcomer-test-notes.md  notes sheet for watching a newcomer run a workflow
 examples/progress.md       what a learner's progress file looks like
+examples/logs/, report.md  two example learner records, and the report made from one
 scripts/check_workflows.py lint: the contract, agent-neutral wording, and the blocks
 scripts/check_links.py     lint: every local link and path exists
 scripts/stop_all.py        stop every actuator on a machine
+scripts/learner_report.py  turn learner records into a report, for one person or a group
 docs/METHODOLOGY.md        the contract every workflow follows
 docs/CLIENTS.md            what your agent needs, and how to connect it to Viam
 docs/TESTING.md            how to test a workflow, and the log of what has been tested
+docs/EVALUATION.md         how we tell whether a learner is learning, and the record format
 docs/ROADMAP.md            tracks, phases and planned workflows
 docs/ADOPTING.md           using the contract, lint and templates in your own repo
 docs/FACILITATING.md       running a session for a group (draft)

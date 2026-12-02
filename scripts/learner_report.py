@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+"""Turn a learner record into a report a person can read.
+
+The tutor appends one JSON object per line to .learner/log.jsonl as a learner
+works (the events are listed in docs/EVALUATION.md). This script reads that
+file and prints a Markdown report. It runs on the learner's own computer and
+sends nothing anywhere. Standard library only.
+
+    python3 scripts/learner_report.py                   # report on .learner/log.jsonl
+    python3 scripts/learner_report.py a.jsonl b.jsonl   # several learners: a group view
+    python3 scripts/learner_report.py --check FILE...   # validate records, exit 1 on errors
+"""
+import argparse
+import collections
+import json
+import pathlib
+import sys
+
+EVENTS = {
+    "session_start": [],
+    "step_done": ["workflow", "step", "check"],
+    "prediction": ["workflow", "step", "predicted", "saw", "result"],
+    "hint": ["workflow", "level"],
+    "checkpoint": ["workflow", "step", "block"],
+    "friction": ["workflow", "what"],
+    "outcome": ["workflow", "outcome", "result"],
+    "challenge": ["workflow", "name", "result", "hints"],
+    "recall": ["workflow", "question", "result"],
+    "workflow_done": ["workflow"],
+    "idea": ["text"],
+}
+RESULTS = {
+    "prediction": {"hit", "partial", "miss"},
+    "outcome": {"shown", "explained", "not_yet"},
+    "challenge": {"done", "done_with_help", "not_done"},
+    "recall": {"yes", "partly", "no"},
+}
+# Things that must never be in a record. The tutor is told to leave them out;
+# this is a second check before a record is shared.
+SECRET_MARKS = ["api_key", "api-key", "secret", "password", ".viam.cloud", "bearer "]
+
+
+def load(path):
+    """Return (events, problems) for one record file."""
+    events, problems = [], []
+    for number, line in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            problems.append(f"line {number}: not valid JSON")
+            continue
+        kind = event.get("event") if isinstance(event, dict) else None
+        if kind not in EVENTS:
+            problems.append(f"line {number}: unknown event '{kind}'")
+            continue
+        if not event.get("t"):
+            problems.append(f"line {number}: missing 't' (date and time)")
+        for field in EVENTS[kind]:
+            if field not in event:
+                problems.append(f"line {number}: {kind} is missing '{field}'")
+        if kind in RESULTS and event.get("result") not in RESULTS[kind]:
+            allowed = ", ".join(sorted(RESULTS[kind]))
+            problems.append(f"line {number}: {kind} result must be one of: {allowed}")
+        if kind == "hint" and event.get("level") not in (1, 2, 3):
+            problems.append(f"line {number}: hint level must be 1, 2 or 3")
+        lowered = line.lower()
+        for mark in SECRET_MARKS:
+            if mark in lowered:
+                problems.append(f"line {number}: looks like it holds a credential or address ('{mark}')")
+        events.append(event)
+    return events, problems
+
+
+def summarize(events):
+    """Reduce a list of events to the numbers the reports use."""
+    by = collections.defaultdict(list)
+    for event in events:
+        by[event["event"]].append(event)
+    outcomes = {}
+    for event in by["outcome"]:  # the latest result for an outcome wins
+        outcomes[(event.get("workflow"), event.get("outcome"))] = event
+    predictions = by["prediction"]
+    hints = collections.Counter(event.get("level") for event in by["hint"])
+    challenges = by["challenge"]
+    return {
+        "days": sorted({str(event.get("t", ""))[:10] for event in events if event.get("t")}),
+        "sessions": len(by["session_start"]),
+        "workflows_done": [event.get("workflow") for event in by["workflow_done"]],
+        "steps_done": len(by["step_done"]),
+        "outcomes": list(outcomes.values()),
+        "predictions": predictions,
+        "prediction_hits": sum(1 for event in predictions if event.get("result") == "hit"),
+        "hints": hints,
+        "checkpoints": by["checkpoint"],
+        "challenges": challenges,
+        "challenges_unaided": sum(1 for event in challenges if event.get("result") == "done"),
+        "recalls": by["recall"],
+        "friction": by["friction"],
+        "ideas": [event.get("text") for event in by["idea"]],
+    }
+
+
+def suggestions(summary):
+    """Plain rules, so a reader can see why each suggestion was made."""
+    lines = []
+    for event in summary["outcomes"]:
+        if event.get("result") == "not_yet":
+            lines.append(f"Go back to `{event.get('workflow')}` for: {event.get('outcome')}.")
+    for event in summary["recalls"]:
+        if event.get("result") == "no":
+            lines.append(f"Revisit `{event.get('workflow')}`: the recall question didn't come back ({event.get('question')}).")
+    told = summary["hints"].get(3, 0)
+    if told >= 3:
+        lines.append(f"The tutor gave the answer {told} times. Next workflow, try each step yourself before asking.")
+    if summary["checkpoints"]:
+        blocks = ", ".join(f"`{event.get('block')}`" for event in summary["checkpoints"])
+        lines.append(f"A checkpoint block was used ({blocks}). Redo that step without it when you have time.")
+    if summary["workflows_done"] and not summary["challenges"]:
+        lines.append("No challenge tried yet. Ask the tutor for the challenge of a workflow you finished.")
+    for event in summary["challenges"]:
+        if event.get("result") == "not_done":
+            lines.append(f"Try the challenge again: {event.get('name')}.")
+    if not lines and summary["workflows_done"]:
+        if summary["ideas"]:
+            lines.append(f"You're ready to build something of your own. Start with: {summary['ideas'][0]}.")
+        else:
+            lines.append("You're ready for the next workflow, or to pick something of your own to build.")
+    return lines
+
+
+def learner_report(name, events):
+    s = summarize(events)
+    out = [f"# Learning report: {name}", ""]
+    if not events:
+        return "\n".join(out + ["No events recorded yet."])
+    span = s["days"][0] if len(s["days"]) == 1 else f"{s['days'][0]} to {s['days'][-1]}" if s["days"] else "no dates"
+    done = ", ".join(f"`{w}`" for w in s["workflows_done"]) or "none yet"
+    out += [f"{span}. Sessions: {s['sessions']}. Steps checked: {s['steps_done']}. Workflows finished: {done}.", ""]
+
+    out += ["## What you can do", ""]
+    if s["outcomes"]:
+        label = {"shown": "Shown", "explained": "Explained", "not_yet": "Not yet"}
+        out += ["| Outcome | Result | Evidence |", "|---|---|---|"]
+        for event in s["outcomes"]:
+            out.append(f"| {event.get('outcome')} | {label.get(event.get('result'), '?')} | {event.get('evidence', '')} |")
+    else:
+        out.append("No outcomes checked yet. They're checked at the end of each workflow.")
+    out.append("")
+
+    out += ["## On your own", ""]
+    if s["challenges"]:
+        label = {"done": "done unaided", "done_with_help": "done with help", "not_done": "not done"}
+        for event in s["challenges"]:
+            count = event.get("hints", 0)
+            out.append(f"- {event.get('name')}: {label.get(event.get('result'), '?')}, {count} hint{'' if count == 1 else 's'}")
+    else:
+        out.append("- No challenge tried yet.")
+    h = s["hints"]
+    out.append(f"- Help during workflows: {h.get(1, 0)} nudges, {h.get(2, 0)} pointers, {h.get(3, 0)} answers given.")
+    if s["checkpoints"]:
+        out.append(f"- Checkpoint blocks used: {len(s['checkpoints'])}.")
+    out.append("")
+
+    out += ["## Predictions", ""]
+    if s["predictions"]:
+        out.append(f"{s['prediction_hits']} of {len(s['predictions'])} matched what happened.")
+        for event in s["predictions"]:
+            if event.get("result") != "hit":
+                out.append(f"- `{event.get('workflow')}` step {event.get('step')}: predicted \"{event.get('predicted')}\", saw \"{event.get('saw')}\"")
+        out.append("")
+        out.append("A miss isn't a mark against you. It shows where your picture of the robot changed.")
+    else:
+        out.append("None recorded yet.")
+    out.append("")
+
+    if s["recalls"]:
+        right = sum(1 for event in s["recalls"] if event.get("result") == "yes")
+        out += ["## What stuck from earlier sessions", "", f"{right} of {len(s['recalls'])} recall questions answered without help.", ""]
+
+    if s["friction"]:
+        out += ["## Where you got stuck", ""]
+        for event in s["friction"]:
+            step = f" step {event['step']}" if event.get("step") else ""
+            fixed = f" Fixed by: {event['fixed_by']}." if event.get("fixed_by") else ""
+            out.append(f"- `{event.get('workflow')}`{step}: {event.get('what')}.{fixed}")
+        out.append("")
+
+    if s["ideas"]:
+        out += ["## Things you want to build", ""] + [f"- {idea}" for idea in s["ideas"]] + [""]
+
+    out += ["## What to do next", ""] + [f"- {line}" for line in suggestions(s)]
+    return "\n".join(out).rstrip() + "\n"
+
+
+def group_report(records):
+    out = ["# Group report", "", f"{len(records)} learners. Names come from the file names.", "",
+           "| Learner | Workflows finished | Outcomes shown or explained | Predictions matched | Answers given | Challenges unaided | Stuck points |",
+           "|---|---|---|---|---|---|---|"]
+    stuck = collections.Counter()
+    not_yet = collections.Counter()
+    for name, events in records:
+        s = summarize(events)
+        good = sum(1 for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
+        out.append(f"| {name} | {len(s['workflows_done'])} | {good} of {len(s['outcomes'])} | "
+                   f"{s['prediction_hits']} of {len(s['predictions'])} | {s['hints'].get(3, 0)} | "
+                   f"{s['challenges_unaided']} of {len(s['challenges'])} | {len(s['friction'])} |")
+        for event in s["friction"]:
+            stuck[(event.get("workflow"), str(event.get("step", "?")))] += 1
+        for event in s["outcomes"]:
+            if event.get("result") == "not_yet":
+                not_yet[(event.get("workflow"), event.get("outcome"))] += 1
+    out += ["", "## Where people got stuck", ""]
+    if stuck:
+        for (workflow, step), count in stuck.most_common():
+            out.append(f"- `{workflow}` step {step}: {count} of {len(records)} learners")
+    else:
+        out.append("- Nothing recorded.")
+    out += ["", "## Outcomes not reached yet", ""]
+    if not_yet:
+        for (workflow, outcome), count in not_yet.most_common():
+            out.append(f"- `{workflow}`: {outcome} ({count} of {len(records)})")
+    else:
+        out.append("- None.")
+    out += ["", "A step where several people got stuck is a problem with the workflow, the agent or the platform, not with the learners. Fix it, or report it."]
+    return "\n".join(out) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Report on one or more learner records.")
+    parser.add_argument("files", nargs="*", default=[".learner/log.jsonl"])
+    parser.add_argument("--check", action="store_true", help="validate the records and exit")
+    parser.add_argument("--out", help="write the report to this file instead of printing it")
+    args = parser.parse_args()
+
+    records, failed = [], False
+    for path in args.files:
+        if not pathlib.Path(path).exists():
+            sys.exit(f"{path} doesn't exist. The tutor creates .learner/log.jsonl during your first workflow.")
+        events, problems = load(path)
+        records.append((pathlib.Path(path).stem, events))
+        if problems:
+            failed = True
+            print(f"FAIL {path}", file=sys.stderr)
+            for problem in problems:
+                print(f"       - {problem}", file=sys.stderr)
+        elif args.check:
+            print(f"ok   {path} ({len(events)} events)")
+    if args.check:
+        return 1 if failed else 0
+
+    if len(records) == 1:
+        name = "you" if records[0][0] == "log" else records[0][0]
+        text = learner_report(name, records[0][1])
+    else:
+        text = group_report(records)
+    if args.out:
+        pathlib.Path(args.out).write_text(text)
+        print(f"wrote {args.out}")
+    else:
+        print(text)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

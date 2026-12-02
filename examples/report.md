@@ -1,0 +1,41 @@
+# Learning report: learner-a
+
+2026-12-04 to 2026-12-11. Sessions: 2. Steps checked: 7. Workflows finished: `first-build-in-sim`.
+
+## What you can do
+
+| Outcome | Result | Evidence |
+|---|---|---|
+| Create a machine and run it in simulation | Shown | did both by hand |
+| Build a scene from a fragment without editing the fragment | Explained | said a fragment is a shared template you add, not change |
+| Add an obstacle the motion planner respects, and prove that it does | Shown | explained why the frame matters, then showed the refused move |
+| Stop a move on purpose | Shown | stopped a move on camera |
+
+## On your own
+
+- Add a bin as an obstacle and plan a move over its wall: done with help, 1 hint
+- Help during workflows: 0 nudges, 1 pointers, 0 answers given.
+
+## Predictions
+
+1 of 3 matched what happened.
+- `first-build-in-sim` step 3: predicted "an arm and a camera", saw "an arm, a gripper, three cameras and a sim world"
+- `first-build-in-sim` step 6: predicted "it will stop at the edge of the box", saw "it refused to move at all"
+
+A miss isn't a mark against you. It shows where your picture of the robot changed.
+
+## What stuck from earlier sessions
+
+1 of 1 recall questions answered without help.
+
+## Where you got stuck
+
+- `first-build-in-sim` step 5: the first obstacle had no frame and the planner went through it. Fixed by: adding the frame and reading the config back.
+
+## Things you want to build
+
+- An arm that sorts blocks by color into two bins
+
+## What to do next
+
+- You're ready to build something of your own. Start with: An arm that sorts blocks by color into two bins.

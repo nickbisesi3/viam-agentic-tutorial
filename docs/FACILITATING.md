@@ -44,6 +44,17 @@ Do a full run yourself the day before, on the same network if you can.
 - Watch the clock on billable things: sims left running, training jobs submitted twice.
 - Write down where people get stuck. That's a friction report.
 
+## Seeing how the room is doing
+
+You can't watch every screen, and you don't need to.
+
+- **During the session:** each tutor keeps a learner record in `.learner/log.jsonl`. Ask people to run `python3 scripts/learner_report.py` at the break and look at their own report. The "Where you got stuck" section is what to ask them about.
+- **Checking end states yourself:** if the group works in a Viam organization you can read, your own agent can confirm each machine with read-only tools. Each workflow that has a "Verify from outside" section lists what to look for.
+- **After the session:** ask who is willing to share their record. Save each one as `<a nickname>.jsonl` in one folder and run `python3 scripts/learner_report.py folder/*.jsonl` for a group view: who finished, which outcomes weren't reached, and which steps stopped several people.
+- **A week later:** ask each person to try one thing from their Ideas list on their own. Whether they can is the real result.
+
+The record is the learner's. Sharing is opt-in, it holds no names or IDs, and the script flags anything that looks like a credential. A step where several people got stuck is a problem with the workflow, the agent or the platform. Fix it or report it; don't grade people on it.
+
 ## With real hardware
 
 - One person per arm has the stop. Agree on it before anything moves.
