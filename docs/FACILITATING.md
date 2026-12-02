@@ -49,11 +49,30 @@ Do a full run yourself the day before, on the same network if you can.
 You can't watch every screen, and you don't need to.
 
 - **During the session:** each tutor keeps a learner record in `.learner/log.jsonl`. Ask people to run `python3 scripts/learner_report.py` at the break and look at their own report. The "Where you got stuck" section is what to ask them about.
-- **Checking end states yourself:** if the group works in a Viam organization you can read, your own agent can confirm each machine with read-only tools. Each workflow that has a "Verify from outside" section lists what to look for.
+- **Checking end states yourself:** if the group works in a Viam organization you can read, your own agent can confirm each machine with read-only tools. `prompts/check-the-room.md` has a prompt for it. It gives you one table for the room and a list of simulations still running.
 - **After the session:** ask who is willing to share their record. Save each one as `<a nickname>.jsonl` in one folder and run `python3 scripts/learner_report.py folder/*.jsonl` for a group view: who finished, which outcomes weren't reached, and which steps stopped several people.
 - **A week later:** ask each person to try one thing from their Ideas list on their own. Whether they can is the real result.
 
 The record is the learner's. Sharing is opt-in, it holds no names or IDs, and the script flags anything that looks like a credential. A step where several people got stuck is a problem with the workflow, the agent or the platform. Fix it or report it; don't grade people on it.
+
+## In a shared Viam organization
+
+Many groups work in one organization that the host owns, such as a class or hackathon organization. It makes the room easy to see, and it needs a few agreements first.
+
+Before the session, with the organization's owner:
+
+- Ask whether you may use it for this, and whether simulations are allowed and who is billed.
+- Pick or create one location for the session, so the group's machines are together.
+- Check what role learners get. Their agents act with that role, so they may be able to change each other's machines.
+
+Tell the group at the start:
+
+- Which organization and location to use.
+- To start machine names with a nickname.
+- That you can see the machines in the organization, including their config.
+- To stop their simulation before they leave.
+
+The tutor follows the matching rules in `AGENTS.md` ("In a shared organization"): it works only on the learner's own machine and says the machine's name before any change.
 
 ## With real hardware
 

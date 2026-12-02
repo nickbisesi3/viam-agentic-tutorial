@@ -29,7 +29,7 @@ A machine you created is running in simulation. Its scene camera shows the arm a
 
 - `start-here` passed
 - Time: ~50 minutes
-- **Cost:** the simulation bills per minute while it runs, after Viam's free tier. You'll stop it at the end (or keep it for `train-a-policy`).
+- **Cost:** the simulation bills per minute while it runs, after Viam's free tier. In a shared organization the owner is billed, so check with your host first. You'll stop it at the end (or keep it for `train-a-policy`).
 - **Can't be undone:** config writes save immediately. Nothing here deletes anything.
 
 Sources: [Cosmos sim tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) (machine and fragment steps), [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) (inserting a fragment), [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (look before you move, stopping), [MCP reference](https://docs.viam.com/reference/mcp/) (tools, the `set-up-obstacles` skill), and the agentic kit's `isaac-sim-module` and `obstacle-setup` skills.
@@ -39,7 +39,7 @@ Sources: [Cosmos sim tutorial](https://www.viam.com/resources/train-nvidia-cosmo
 ### 1. Create a machine
 
 **Goal:** A new, empty machine.
-**You do:** At app.viam.com, create a machine named something like `my-first-sim`. (The agent can do this with `create_machine`, a write tool, but doing it once by hand shows you where machines live.)
+**You do:** At app.viam.com, create a machine named something like `my-first-sim`. In a shared organization, use the location your host named and start the name with a nickname, such as `sam-first-sim`. (The agent can do this with `create_machine`, a write tool, but doing it once by hand shows you where machines live.)
 **Agent does:** `list_machines` to find it; confirm the name and id with you.
 **Check:** The agent's result shows the machine you just made.
 

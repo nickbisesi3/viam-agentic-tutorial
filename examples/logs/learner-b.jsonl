@@ -1,4 +1,4 @@
-{"t": "2026-12-04T15:03", "event": "session_start"}
+{"t": "2026-12-04T15:03", "event": "session_start", "version": "0.3.0-dev", "agent": "another-agent 0.9", "model": "example-model", "group": "open-lab-example"}
 {"t": "2026-12-04T15:16", "event": "step_done", "workflow": "first-build-in-sim", "step": 1, "check": "list_machines showed the new machine"}
 {"t": "2026-12-04T15:24", "event": "step_done", "workflow": "first-build-in-sim", "step": 2, "check": "simulation status running"}
 {"t": "2026-12-04T15:31", "event": "friction", "workflow": "first-build-in-sim", "step": 3, "what": "couldn't find where to add a fragment; the app calls them Blocks", "fixed_by": "the tutor said where to look"}

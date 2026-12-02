@@ -10,7 +10,10 @@ Evaluation: a way to tell whether the tutor is helping. Not yet run with a learn
 - `scripts/learner_report.py`: a report for one learner, a group view for several, and `--check` to validate records.
 - Tutor rules: give the least help that works, check each outcome at the debrief, offer a challenge with no steps.
 - For returning learners: a recall question at the start, fewer steps as they need fewer, and coaching on their own project.
-- "Verify from outside" in `first-build-in-sim`, and a section on seeing how a room is doing in `docs/FACILITATING.md`.
+- "Verify from outside" in `first-build-in-sim`, `see-with-vision` and `capture-and-review-data`: facts a teacher can read from Viam.
+- `prompts/check-the-room.md`: a read-only prompt that gives a facilitator one table for a group.
+- Rules for working in a shared organization, for the tutor (`AGENTS.md`) and the host (`docs/FACILITATING.md`).
+- Each session is stamped with the repo version, the agent and the model, so runs can be compared over time.
 
 ## 0.2.0 — 2026-12-02
 

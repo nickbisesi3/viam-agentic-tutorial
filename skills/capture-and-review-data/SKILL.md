@@ -96,6 +96,16 @@ Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (
 - **Go deeper:** [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (free) covers recording demonstrations as data and checking them before you train. [Manage data](https://docs.viam.com/data/) covers tagging and labeling.
 - Next: `see-with-vision`, or `train-a-policy`.
 
+## Verify from outside
+
+With read-only tools (`read_machine_config`, `list_datasets`):
+
+- The config has a sensor component with `model` `fake`.
+- The config has a service with `api` `rdk:service:data_manager`.
+- The camera and the sensor each have a capture method under `service_configs`.
+- `capture_disabled` is `true` on the data management service, so nothing is still being stored.
+- The organization has a dataset the learner named.
+
 ## Tutor notes
 
 - Keep capture rates low and say why; a fast camera capture fills storage quickly.

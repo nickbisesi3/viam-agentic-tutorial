@@ -2,6 +2,8 @@
 
 2026-12-04 to 2026-12-11. Sessions: 2. Steps checked: 7. Workflows finished: `first-build-in-sim`.
 
+Tutor setup: example-agent 2.1, example-model, repo 0.3.0-dev.
+
 ## What you can do
 
 | Outcome | Result | Evidence |

@@ -92,6 +92,16 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 - **Go deeper:** [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) (free, 140 min). Classification, pixel-to-world conversion, point-cloud grasping and error-cost thresholds, on a three-arm line.
 - Next: `capture-and-review-data`, or the planned "Pick and place with vision".
 
+## Verify from outside
+
+With read-only tools on the learner's machine (`read_machine_config`):
+
+- The config has a service with `api` `rdk:service:vision` and `model` `color_detector` that isn't part of the scene fragment.
+- That service has a `detect_color` and a `camera_name`.
+- `hue_tolerance_pct` is back near where it started (around 0.05), not left at the value used to break it.
+
+Whether the box sat on the right block can't be read back. The learner record is the evidence for that.
+
 ## Tutor notes
 
 - Sample the color from the sim image, not from the block's name; rendered colors shift with lighting.

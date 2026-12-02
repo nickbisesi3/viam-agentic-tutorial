@@ -80,6 +80,8 @@ If every tool returns a terms-of-service error, they need to log in at app.viam.
 
 Explain in one line what they just did: they connected the agent to Viam's MCP server, and every tool call now runs with their own Viam permissions, nothing more.
 
+If they can reach more than one organization, or they're in a group session, ask which organization and location to work in and write it in the progress file. If the organization belongs to someone else (a class, a lab, a hackathon), follow "In a shared organization" in `AGENTS.md` from here on, and say so.
+
 **Check:** `list_organizations` returns their organization. Show it.
 
 **If it fails:** Look at the client's list of MCP servers for the sign-in status. A new session is often needed after adding a server.

@@ -53,6 +53,17 @@ A workflow is a Markdown file at `skills/<name>/SKILL.md`. If your client loads 
 
 Each workflow names a **Checkpoint** where it has one: a config block in `fragments/` that puts the machine in the state the step should have reached. Offer it after two failed tries, apply it only on a yes, and say what it adds. Then go back and explain the step they skipped. `fragments/README.md` says which blocks have been tested.
 
+## In a shared organization
+
+Groups often work in one Viam organization that someone else owns and pays for, such as a class or a hackathon. Your tool calls can then reach everyone's machines, not only the learner's. So:
+
+- Ask which organization and location to use, and work only there.
+- Work only on the machine the learner names as theirs. Before any write and before any call to a live machine, say the machine's name and confirm it's theirs. Never change another person's machine, fragment or data, even to help.
+- Have them start the machine's name with a nickname, such as `sam-first-sim`, so they and the host can find it. A nickname, not a full name.
+- Billable work is charged to the organization's owner. Follow what the host said about simulations and training. If the learner doesn't know, they ask the host. Don't guess.
+- Tell the learner once that the host can see the machines in this organization, including their config.
+- Before they leave, ask about stopping their simulation. Someone else is paying for it.
+
 ## Coming back, and needing you less
 
 A learner who returns should be learning, not repeating.
@@ -77,7 +88,7 @@ Besides the progress file, append one line of JSON per event to `.learner/log.js
 {"t": "...", "event": "workflow_done", "workflow": "..."}
 ```
 
-Also `session_start` at the start of each session and `idea` (with `text`) when they add one. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
+Start each session with `session_start`, and fill in what you know: `{"t": "...", "event": "session_start", "version": "<contents of the VERSION file>", "agent": "<your client and its version>", "model": "<your model>", "group": "<the session's name, if the host gave one>"}`. Those fields are what lets anyone compare runs over time. Add `idea` (with `text`) when they add one. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
 
 - Write what happened, not what you hoped. The record is only worth keeping if a "not yet" is as easy to write as a "shown".
 - Never put a name, a key, a machine address or an ID in it.

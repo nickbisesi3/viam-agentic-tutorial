@@ -29,7 +29,7 @@ One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and 
 
 | Event | Fields |
 |---|---|
-| `session_start` | |
+| `session_start` | `version`, `agent`, `model`, `group` (all optional, and worth filling in) |
 | `step_done` | `workflow`, `step`, `check` |
 | `prediction` | `workflow`, `step`, `predicted`, `saw`, `result`: `hit`, `partial` or `miss` |
 | `hint` | `workflow`, `step` (optional), `level`: 1 a question, 2 where to look, 3 the answer |
@@ -66,6 +66,21 @@ To check that records are well formed and hold nothing that looks like a credent
 ```sh
 python3 scripts/learner_report.py --check shared/*.jsonl
 ```
+
+## Two views, and why you want both
+
+| View | Written by | Says | Weakness |
+|---|---|---|---|
+| The learner record | The tutor | What the learner predicted, explained, and needed help with | A model wrote it, and it can be generous |
+| The check from outside | Read from Viam by a teacher's agent (`prompts/check-the-room.md`) | Whether each machine reached the workflow's end state | Says nothing about understanding |
+
+Where they agree, trust them. Where the record says "shown" and the machine doesn't have it, look closer.
+
+## Comparing over time
+
+Each `session_start` carries the repo's `version`, the `agent` and the `model`. Keep them.
+Without them you can't tell whether learners improved or the workflow did, or whether a step that stops people in one agent is fine in another.
+A `group` label, such as the session's name and date, lets you compare one room with the next.
 
 ## Who sees it
 

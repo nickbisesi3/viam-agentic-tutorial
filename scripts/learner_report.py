@@ -73,6 +73,14 @@ def load(path):
     return events, problems
 
 
+def setup_label(event):
+    """'agent, model, version' for a session_start event, skipping what's missing."""
+    parts = [str(event.get(key)) for key in ("agent", "model") if event.get(key)]
+    if event.get("version"):
+        parts.append(f"repo {event['version']}")
+    return ", ".join(parts)
+
+
 def summarize(events):
     """Reduce a list of events to the numbers the reports use."""
     by = collections.defaultdict(list)
@@ -86,6 +94,7 @@ def summarize(events):
     challenges = by["challenge"]
     return {
         "days": sorted({str(event.get("t", ""))[:10] for event in events if event.get("t")}),
+        "setups": sorted({setup_label(event) for event in by["session_start"]} - {""}),
         "sessions": len(by["session_start"]),
         "workflows_done": [event.get("workflow") for event in by["workflow_done"]],
         "steps_done": len(by["step_done"]),
@@ -138,6 +147,8 @@ def learner_report(name, events):
     span = s["days"][0] if len(s["days"]) == 1 else f"{s['days'][0]} to {s['days'][-1]}" if s["days"] else "no dates"
     done = ", ".join(f"`{w}`" for w in s["workflows_done"]) or "none yet"
     out += [f"{span}. Sessions: {s['sessions']}. Steps checked: {s['steps_done']}. Workflows finished: {done}.", ""]
+    if s["setups"]:
+        out += ["Tutor setup: " + "; ".join(s["setups"]) + ".", ""]
 
     out += ["## What you can do", ""]
     if s["outcomes"]:
@@ -196,14 +207,14 @@ def learner_report(name, events):
 
 def group_report(records):
     out = ["# Group report", "", f"{len(records)} learners. Names come from the file names.", "",
-           "| Learner | Workflows finished | Outcomes shown or explained | Predictions matched | Answers given | Challenges unaided | Stuck points |",
-           "|---|---|---|---|---|---|---|"]
+           "| Learner | Tutor setup | Workflows finished | Outcomes shown or explained | Predictions matched | Answers given | Challenges unaided | Stuck points |",
+           "|---|---|---|---|---|---|---|---|"]
     stuck = collections.Counter()
     not_yet = collections.Counter()
     for name, events in records:
         s = summarize(events)
         good = sum(1 for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
-        out.append(f"| {name} | {len(s['workflows_done'])} | {good} of {len(s['outcomes'])} | "
+        out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['workflows_done'])} | {good} of {len(s['outcomes'])} | "
                    f"{s['prediction_hits']} of {len(s['predictions'])} | {s['hints'].get(3, 0)} | "
                    f"{s['challenges_unaided']} of {len(s['challenges'])} | {len(s['friction'])} |")
         for event in s["friction"]:

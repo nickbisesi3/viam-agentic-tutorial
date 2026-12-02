@@ -1,4 +1,4 @@
-{"t": "2026-12-04T15:02", "event": "session_start"}
+{"t": "2026-12-04T15:02", "event": "session_start", "version": "0.3.0-dev", "agent": "example-agent 2.1", "model": "example-model", "group": "open-lab-example"}
 {"t": "2026-12-04T15:10", "event": "idea", "text": "An arm that sorts blocks by color into two bins"}
 {"t": "2026-12-04T15:14", "event": "step_done", "workflow": "first-build-in-sim", "step": 1, "check": "list_machines showed the new machine"}
 {"t": "2026-12-04T15:19", "event": "step_done", "workflow": "first-build-in-sim", "step": 2, "check": "simulation status running"}
@@ -18,5 +18,5 @@
 {"t": "2026-12-04T16:00", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Stop a move on purpose", "result": "shown", "evidence": "stopped a move on camera"}
 {"t": "2026-12-04T16:01", "event": "workflow_done", "workflow": "first-build-in-sim"}
 {"t": "2026-12-04T16:12", "event": "challenge", "workflow": "first-build-in-sim", "name": "Add a bin as an obstacle and plan a move over its wall", "result": "done_with_help", "hints": 1, "evidence": "bin in the 3D scene; gripper cleared the wall on camera"}
-{"t": "2026-12-11T10:03", "event": "session_start"}
+{"t": "2026-12-11T10:03", "event": "session_start", "version": "0.3.0-dev", "agent": "example-agent 2.1", "model": "example-model", "group": "open-lab-example"}
 {"t": "2026-12-11T10:05", "event": "recall", "workflow": "first-build-in-sim", "question": "What does the planner need before it can see an obstacle?", "result": "yes"}

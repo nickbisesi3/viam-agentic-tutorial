@@ -44,6 +44,9 @@ Things to check on the first run of each workflow:
 - `first-build-in-sim` step 7: can `StopAll` be called through `call_machine_api`? If not, did `scripts/stop_all.py` work?
 - `publish-your-own-block` step 5: how does the second machine's config show the fragment after a change?
 - `build-a-sim-test` step 2: does `demo.py --show-pose` print the block's pose in the tutorial scene?
+- In a shared organization: what role do learners get, and can one learner's agent change another's machine? Did the tutor name the machine before each write?
+- `prompts/check-the-room.md`: does the facilitator's table match what's on the learners' screens?
+- Can a tutor write a short progress note to a machine's metadata, and with which tool? If so, the room check could read progress straight from Viam.
 - `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.
 
 ## Newcomer test: can someone else do it?
