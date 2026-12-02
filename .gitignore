@@ -1,0 +1,6 @@
+.learner/
+.DS_Store
+viam.json
+home.json
+__pycache__/
+.env
