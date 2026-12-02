@@ -9,8 +9,8 @@ It checks four things:
   2. Learner-facing files name capabilities, not agent products or models.
   3. Each block in fragments/ is valid JSON, is listed in fragments/README.md,
      and gives every variable a default.
-  4. credentials/concepts.json is well formed, and every workflow it names
-     exists.
+  4. credentials/concepts.json is well formed, and concepts and workflows
+     name each other on **Credentials:** lines.
 """
 import json
 import pathlib
@@ -52,6 +52,31 @@ def frontmatter(text):
             key, value = line.split(":", 1)
             fields[key.strip()] = value.strip()
     return fields
+
+
+def named_credentials(text):
+    """Concept ids on a workflow's **Credentials:** lines."""
+    ids = []
+    for line in re.findall(r"^\*\*Credentials:\*\*(.*)$", text, re.M):
+        ids += re.findall(r"`([a-z0-9-]+)`", line.split(".")[0])
+    return ids
+
+
+def check_credentials(workflows, concepts):
+    """Workflows and concepts must name each other."""
+    errors = []
+    for path in workflows:
+        name = path.parent.name
+        named = named_credentials(path.read_text())
+        for concept in named:
+            if concept not in concepts:
+                errors.append(f"{name}: names credential '{concept}', which isn't in credentials/concepts.json")
+            elif name not in concepts[concept]["workflows"]:
+                errors.append(f"{name}: names '{concept}', but that concept doesn't list this workflow")
+        for concept in concepts.values():
+            if name in concept["workflows"] and concept["id"] not in named:
+                errors.append(f"{name}: concept '{concept['id']}' lists this workflow; add it to a **Credentials:** line")
+    return errors
 
 
 def check_workflow(path):
@@ -229,6 +254,7 @@ def main():
     concepts, concept_errors = load_concepts()
     if concepts or concept_errors:
         failed |= report(f"credentials/concepts.json ({len(concepts)} concepts)", concept_errors)
+        failed |= report("credentials named by workflows", check_credentials(workflows, concepts))
     return 1 if failed else 0
 
 

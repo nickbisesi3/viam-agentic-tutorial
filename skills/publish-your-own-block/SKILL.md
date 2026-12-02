@@ -25,6 +25,8 @@ A fragment you created holds a working piece of your config, with one value left
 - Say what happens to machines when a fragment changes, and how to hold one back
 - Choose a fragment's visibility knowing who can then see your changes
 
+**Credentials:** `fragment-published`
+
 ## Before you start
 
 - `start-here` passed

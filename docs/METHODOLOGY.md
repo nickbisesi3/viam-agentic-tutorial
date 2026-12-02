@@ -28,6 +28,8 @@ Three or four outcomes, each starting with a verb: what the learner can do after
 Viam's courses list outcomes the same way.
 The debrief checks them.
 
+Optionally, end the section with a **Credentials:** line naming the concepts from `credentials/concepts.json` that this workflow's evidence can earn, each id in backticks. Name one only if the steps really produce its evidence. The concept must list this workflow too; the lint checks both directions.
+
 ## 4. Before you start
 
 - Accounts, tools and connections needed, each with a one-line check

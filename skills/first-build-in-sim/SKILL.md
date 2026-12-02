@@ -25,6 +25,8 @@ A machine you created is running in simulation. Its scene camera shows the arm a
 - Add an obstacle the motion planner respects, and prove that it does
 - Stop a move on purpose
 
+**Credentials:** `machine-in-simulation`, `fragments`, `frame-system-and-obstacles`, `look-before-you-move`
+
 ## Before you start
 
 - `start-here` passed

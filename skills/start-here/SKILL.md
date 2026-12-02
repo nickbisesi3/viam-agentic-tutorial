@@ -84,6 +84,8 @@ If they can reach more than one organization, or they're in a group session, ask
 
 **Check:** `list_organizations` returns their organization. Show it.
 
+**Credentials:** `agent-connected`. This is often a learner's first one: if they can say what the agent can now reach and which calls need their yes, award it (`credentials/README.md`).
+
 **If it fails:** Look at the client's list of MCP servers for the sign-in status. A new session is often needed after adding a server.
 
 Viam's agentic kit is optional. Mention it once: it adds Viam's own skills for obstacles, Isaac Sim and episode capture, and its README has install steps for the clients it supports. Don't block on it.

@@ -22,6 +22,10 @@ What will exist and how the learner will see it. Specific enough that a stranger
 
 - Three or four outcomes, each starting with a verb
 
+<!-- Optional. Name the concepts in credentials/concepts.json this workflow can earn, then add this workflow to each concept. Delete the line if there are none.
+**Credentials:** `concept-id`
+-->
+
 ## Before you start
 
 - Prerequisites, each with a one-line check

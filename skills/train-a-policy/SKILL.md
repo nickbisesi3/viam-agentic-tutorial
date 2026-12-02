@@ -38,6 +38,8 @@ Recommend the fast path first, then the smoke loop. The full run is mostly waiti
 - Submit a training job safely, follow it, and deploy its model
 - Explain what a short training run does and doesn't prove
 
+**Credentials:** `policy-training`
+
 ## Before you start
 
 - A running sim machine with the `viam-labs/cosmos-tutorial` fragment (do `first-build-in-sim` steps 1–3, or the tutorial's own steps)

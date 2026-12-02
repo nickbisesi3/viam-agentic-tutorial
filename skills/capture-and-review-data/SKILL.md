@@ -24,6 +24,8 @@ Images from `scene-cam` and readings from a sensor are visible on the app's DATA
 - Find captured data in the Viam app and build a dataset from it
 - Switch capture off, and say what it costs to leave it on
 
+**Credentials:** `data-capture`
+
 ## Before you start
 
 - A running sim machine with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-sim` steps 1–3)

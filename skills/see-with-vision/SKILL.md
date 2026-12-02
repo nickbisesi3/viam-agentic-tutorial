@@ -25,6 +25,8 @@ On the Control page, the vision service draws a box around the block on `scene-c
 - Say why a detector misses what it wasn't trained on
 - Say what an arm still needs to know to pick up what the camera found
 
+**Credentials:** `vision-service`
+
 ## Before you start
 
 - A running sim machine with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-sim` steps 1–3)

@@ -25,6 +25,8 @@ You caused two errors on your sim machine and can say what each meant. For each,
 - Hold an agent to one hypothesis and one change at a time
 - Stop a machine three ways, and leave a note the next session will find
 
+**Credentials:** `look-before-you-move`, `debugging`
+
 ## Before you start
 
 - A running sim machine with an arm and one obstacle (`first-build-in-sim` through step 5)

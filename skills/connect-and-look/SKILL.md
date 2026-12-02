@@ -24,6 +24,8 @@ You can name each level of your Viam account (org → location → machine → p
 - Read a machine's config and say what each part is for
 - Tell a read-only tool call from one that changes something
 
+**Credentials:** `agent-connected`, `machine-model`
+
 ## Before you start
 
 - `start-here` setup check passed (`list_organizations` works)

@@ -25,6 +25,8 @@ One command resets your scene, runs your task once, and prints `PASS` or `FAIL`.
 - Decide pass or fail from what the simulation measures, not from what the code reports
 - Make a failing case on purpose, and package a test a stranger can run
 
+**Credentials:** `sim-test`
+
 ## Before you start
 
 - A running sim machine with a robot, something to act on, and a way to ask the sim where things are. The scene from `first-build-in-sim` steps 1–3 (the `viam-labs/cosmos-tutorial` fragment) has all three.
