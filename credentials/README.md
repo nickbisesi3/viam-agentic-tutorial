@@ -3,7 +3,7 @@
 A credential says a learner can do one thing on Viam, and what the evidence was.
 `concepts.json` lists the concepts. This page says how one is earned.
 
-This is a community project. A credential here is issued by viam-agentic-tutorial, not by Viam, and every card says so.
+This is a community project. A credential here is issued by viam-agentic-tutorial, not by Viam, and every card says so. Cards follow Viam's visual style (`docs/DESIGN.md`) and carry no Viam logo or wordmark.
 
 Nothing here has been run with a real learner or read from a live Viam account yet. Treat it as a first design.
 

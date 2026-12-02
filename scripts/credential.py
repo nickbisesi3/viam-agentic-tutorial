@@ -25,39 +25,83 @@ import learner_report
 ISSUER_LINE = ("Claimed. Checked by the learner's tutor agent. Not verified by a host. "
                "Issued by viam-agentic-tutorial, a community project, not by Viam.")
 
-# The card's own colors. Deliberately not Viam's: nothing here should look
-# as if Viam issued it.
+# The card follows Viam's visual style (docs/DESIGN.md): near-black ground,
+# white Public Sans, uppercase mono labels, square corners and the lime
+# accent. It carries no Viam logo or wordmark, and it always says who issued
+# it. Fonts are named, not loaded: nothing comes from the network.
 STYLE = """
-:root { color-scheme: light dark; --paper: #f5f0e6; --card: #fffdf8; --ink: #22262e;
-  --soft: #5d6370; --line: #d9d0be; --accent: #a8481f; }
-@media (prefers-color-scheme: dark) { :root { --paper: #17191d; --card: #1f2227;
-  --ink: #ece7dc; --soft: #a4a9b3; --line: #383c44; --accent: #e08a5b; } }
+:root { color-scheme: dark; --black: #151316; --black-2: #211f22; --grey: #3a3a3a;
+  --white: #fff; --muted: rgba(255,255,255,.6); --lime: #c4f400; --green: #00f400;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace; }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 2rem 1rem; background: var(--paper); color: var(--ink);
-  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 40rem; margin: 0 auto; background: var(--card);
-  border: 1px solid var(--line); border-top: 6px solid var(--accent);
-  border-radius: 6px; padding: 2rem 2.25rem; }
-.kind { margin: 0; color: var(--accent); font-size: .8rem; font-weight: 700;
-  letter-spacing: .12em; text-transform: uppercase; }
-h1 { margin: .35rem 0 1.25rem; font: 600 1.9rem/1.2 Georgia, "Times New Roman", serif;
-  text-wrap: balance; }
-.can { margin: 0 0 1.5rem; font-size: 1.1rem; }
-.can b { font-weight: 650; }
-h2 { margin: 1.5rem 0 .4rem; color: var(--soft); font-size: .8rem; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase; }
-p, ul { margin: .3rem 0; }
-ul { padding-left: 1.2rem; }
-code { font: .9em ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
-a { color: var(--accent); }
-.claim { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px solid var(--line);
-  color: var(--soft); font-size: .9rem; }
+body { margin: 0; padding: 2.5rem 1rem; background: var(--black); color: var(--white);
+  font: 400 16px/1.4 var(--sans); letter-spacing: -.15px; }
+main { max-width: 44rem; margin: 0 auto; border: 1px solid var(--grey); background: var(--black); }
+.tag { margin: 0; color: var(--muted); font: 400 .8rem/1.3 var(--mono);
+  letter-spacing: 2px; text-transform: uppercase; }
+.hero { display: flex; gap: 1.5rem; align-items: center; padding: 2rem;
+  border-bottom: 1px solid var(--grey); background: var(--black-2); }
+.mark { position: relative; flex: none; width: 5.5rem; height: 5.5rem; }
+.mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plate { fill: var(--lime); transform-origin: 50% 50%; animation: pop .45s cubic-bezier(.2,1.4,.4,1) both; }
+.tick { fill: none; stroke: var(--black); stroke-width: 7; stroke-linecap: square;
+  stroke-dasharray: 60; stroke-dashoffset: 60; animation: draw .35s .35s ease-out forwards; }
+.ring { fill: none; stroke: var(--lime); stroke-width: 2; transform-origin: 50% 50%;
+  opacity: 0; animation: ring .9s .3s ease-out; }
+.spark { stroke: var(--lime); stroke-width: 3; stroke-linecap: square; transform-origin: 50% 50%;
+  stroke-dasharray: 10 60; stroke-dashoffset: 10; opacity: 0; animation: spark .7s .45s ease-out; }
+.done { margin: .35rem 0 0; font-size: 1.25rem; letter-spacing: -.25px; }
+.done b { color: var(--lime); font-weight: 600; }
+section { padding: 1.5rem 2rem; border-bottom: 1px solid var(--grey);
+  animation: rise .5s ease-out both; }
+section:nth-of-type(1) { animation-delay: .5s; } section:nth-of-type(2) { animation-delay: .6s; }
+section:nth-of-type(3) { animation-delay: .7s; } section:nth-of-type(4) { animation-delay: .8s; }
+h1 { margin: .6rem 0 1rem; padding-left: .9rem; border-left: 4px solid var(--lime);
+  font: 400 2rem/1.2 var(--sans); letter-spacing: -.3px; text-wrap: balance; }
+.can { margin: 0; font-size: 1.25rem; line-height: 1.4; letter-spacing: -.25px; }
+p, ul { margin: .5rem 0 0; }
+ul { padding-left: 1.1rem; }
+li { margin: .3rem 0; }
+li::marker { color: var(--lime); }
+code { font: .875em var(--mono); color: var(--lime); overflow-wrap: anywhere; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
+.pair > div { padding: 1.5rem 2rem; }
+.pair > div + div { border-left: 1px solid var(--grey); }
+.deeper a { display: block; margin-top: .75rem; padding: .8rem 1rem; background: var(--lime);
+  color: var(--black); font-weight: 500; text-decoration: none; }
+.deeper a:hover, .deeper a:focus-visible { background: var(--white); outline: none; }
+.deeper small { display: block; margin-top: .4rem; color: var(--muted); font-size: .875rem; }
+.claim { padding: 1.25rem 2rem; color: var(--muted); font-size: .875rem; }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes ring { 0% { opacity: .9; transform: scale(.7); } 100% { opacity: 0; transform: scale(1.7); } }
+@keyframes spark { 0% { opacity: 1; stroke-dashoffset: 10; } 100% { opacity: 0; stroke-dashoffset: -34; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (max-width: 34rem) { .hero { flex-direction: column; align-items: flex-start; }
+  .pair { grid-template-columns: 1fr; } .pair > div + div { border-left: 0; border-top: 1px solid var(--grey); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; }
+  .tick { stroke-dashoffset: 0; } }
+@media print { body { background: #fff; color: #000; } main, .hero { background: #fff; }
+  .tag, .claim, .deeper small { color: #444; } code, .done b { color: #000; } * { animation: none !important; }
+  .tick { stroke-dashoffset: 0; } }
 """
 
+# The success mark: a lime plate, a tick that draws itself, a ring and eight sparks.
+MARK = ('<div class="mark" role="img" aria-label="Completed"><svg viewBox="0 0 100 100" aria-hidden="true">'
+        '<rect class="ring" x="8" y="8" width="84" height="84"/>'
+        + "".join(f'<line class="spark" x1="50" y1="50" x2="50" y2="-6" transform="rotate({angle} 50 50)"/>'
+                  for angle in range(0, 360, 45))
+        + '<rect class="plate" x="8" y="8" width="84" height="84"/>'
+        '<path class="tick" d="M30 52 L44 66 L71 36"/></svg></div>')
 
-def rich(text):
+
+def rich(text, sentence=False):
     """Escape text for HTML, and show `backticked` words as code."""
-    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(str(text)))
+    text = str(text)
+    if sentence and text[:1].islower():
+        text = text[0].upper() + text[1:]
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(text))
 
 
 def card(nickname, event, concept, setup):
@@ -65,14 +109,14 @@ def card(nickname, event, concept, setup):
     can = can[len("You can "):] if can.startswith("You can ") else can
     facts = event.get("facts") or []
     if facts:
-        read = "<ul>" + "".join(f"<li>{rich(fact)}</li>" for fact in facts) + "</ul>"
+        read = "<ul>" + "".join(f"<li>{rich(fact, True)}</li>" for fact in facts) + "</ul>"
     else:
         read = "<p>Nothing about this concept can be read back from Viam. The learner's evidence stands alone.</p>"
     deeper = []
     for pointer in concept.get("go_deeper", []):
         lessons = "; ".join(html.escape(lesson) for lesson in pointer.get("lessons", []))
-        link = f'<a href="{html.escape(pointer["url"], quote=True)}">{html.escape(pointer["title"])}</a>'
-        deeper.append(f"<li>{link}{': ' + lessons if lessons else ''}</li>")
+        link = f'<a href="{html.escape(pointer["url"], quote=True)}">{html.escape(pointer["title"])} &rarr;</a>'
+        deeper.append(link + (f"<small>Lessons: {lessons}</small>" if lessons else ""))
     date = html.escape(str(event.get("t", ""))[:10]) or "no date"
     title = html.escape(concept["title"])
     return f"""<!doctype html>
@@ -80,22 +124,39 @@ def card(nickname, event, concept, setup):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}: claimed by {html.escape(nickname)}</title>
+<title>{title}: completed by {html.escape(nickname)}</title>
 <style>{STYLE}</style>
 </head>
 <body>
 <main>
-<p class="kind">Credential, claimed</p>
+<div class="hero">
+{MARK}
+<div>
+<p class="tag">Concept completed</p>
+<p class="done"><b>{html.escape(nickname)}</b> earned a credential</p>
+</div>
+</div>
+<section>
+<p class="tag">The concept</p>
 <h1>{title}</h1>
-<p class="can"><b>{html.escape(nickname)}</b> can {rich(can)}</p>
-<h2>What they showed</h2>
-<p>{rich(event.get("evidence", ""))}</p>
-<h2>Read from Viam when it was claimed</h2>
+<p class="can">{html.escape(nickname)} can {rich(can)}</p>
+</section>
+<section>
+<p class="tag">What they showed</p>
+<p>{rich(event.get("evidence", ""), True)}</p>
+</section>
+<section>
+<p class="tag">Read from Viam when it was claimed</p>
 {read}
-<h2>Date</h2>
-<p>{date}{' · tutor setup: ' + html.escape(setup) if setup else ''}</p>
-<h2>Go deeper, with Viam's own material</h2>
-<ul>{"".join(deeper)}</ul>
+</section>
+<section class="pair">
+<div><p class="tag">Date</p><p>{date}</p></div>
+<div><p class="tag">Level</p><p>Claimed{' · ' + html.escape(setup) if setup else ''}</p></div>
+</section>
+<section class="deeper">
+<p class="tag">Go deeper with Viam's own material</p>
+{"".join(deeper)}
+</section>
 <p class="claim">{html.escape(ISSUER_LINE)}</p>
 </main>
 </body>

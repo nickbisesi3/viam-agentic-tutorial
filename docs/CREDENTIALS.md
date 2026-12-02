@@ -17,7 +17,7 @@ The two things this design is for: a credential link that can't be faked, and a 
 
 - Reading Viam stays read-only: the seven tools in `credentials/README.md`, or a key with the same reach.
 - No real names, keys, machine addresses or IDs in a credential. A nickname only.
-- Nothing may look issued or endorsed by Viam unless Viam issues it.
+- A credential follows Viam's visual style (`docs/DESIGN.md`) but never claims Viam issued it: no Viam logo or wordmark, and it always says who issued it, unless Viam issues it.
 - A learner chooses what leaves their computer, each time.
 - If it fails on the day, learners still get their claimed cards.
 

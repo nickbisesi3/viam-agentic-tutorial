@@ -16,6 +16,7 @@ Evaluation, credentials and group sessions. None of it has been run with a learn
 - Each session is stamped with the repo version, the agent and the model, so runs can be compared over time.
 - Credentials: `credentials/concepts.json` maps twelve concepts to the evidence that earns each one and to the Viam lesson that teaches it. A concept can be earned in any workflow or in the learner's own project.
 - A `credential` event in the learner record, and `scripts/credential.py`, which writes a self-contained card for each one and prints its link. Every card says it is claimed, not verified by a host, and not issued by Viam.
+- Cards follow Viam's visual style and open with a success animation that names the concept completed. `docs/DESIGN.md` records the style for anything else the project shows a person.
 - An optional **Credentials:** line in the workflow contract, on nine workflows.
 - One-line onboarding: a single pasted line for a learner or a host, in `README.md` and `prompts/start.md`, with a fallback for agents that can't run `git`.
 - `docs/LAB-CARD.md`: one page for a group session.

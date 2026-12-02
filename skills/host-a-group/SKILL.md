@@ -72,7 +72,7 @@ A fact about a dataset is about the organization, not one machine. Mark it `can'
 
 ### 4. Save it, and run it again
 
-Offer to save the table as `.host/room-<date>-<time>.md`, or as a single HTML file with no external assets. The `.host/` folder is gitignored and stays on the host's computer.
+Offer to save the table as `.host/room-<date>-<time>.md`, or as a single HTML file with no external assets, styled as `docs/DESIGN.md` describes. The `.host/` folder is gitignored and stays on the host's computer.
 
 Run step 3 again whenever the host asks, and once more at the end to catch simulations left running.
 

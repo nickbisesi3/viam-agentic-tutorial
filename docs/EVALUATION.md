@@ -60,7 +60,7 @@ To make a card for each credential:
 python3 scripts/credential.py
 ```
 
-It writes one HTML file per concept to `.learner/credentials/` and prints a link to each. The files hold everything they need and load nothing from the network. `examples/credentials/` has three made from the first example record.
+It writes one HTML file per concept to `.learner/credentials/` and prints a link to each. The files hold everything they need and load nothing from the network. Each opens with a short success animation and names the concept completed, in Viam's visual style (`docs/DESIGN.md`). `examples/credentials/` has three made from the first example record.
 
 A card is a claim. The learner's own tutor agent checked it, no host verified it, and the file can be edited by hand. Every card says so, and says it was issued by this community project, not by Viam.
 
