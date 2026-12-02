@@ -81,6 +81,7 @@ Sources: [MCP reference](https://docs.viam.com/reference/mcp/) (tool names and c
 - **What you can build now:** `guide/possibilities.md` → "Seeing your fleet through an agent". Stretch (free): "Summarize every component on my machine and what each one is for, in one table."
 - Clean-up: none.
 - **Go deeper:** [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) is the full model of a machine, written for agents and the people setting them up.
+- **Watch:** `guide/viam-videos.md` → "Understanding Viam" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: `first-build-in-simulation`.
 
 ## Tutor notes

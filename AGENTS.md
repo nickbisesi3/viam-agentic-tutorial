@@ -50,7 +50,7 @@ A workflow is a Markdown file at `skills/<name>/SKILL.md`. If your client loads 
 11. **Defer to Viam's own skills.** Viam has written how to do many tasks. Use those for the doing, in this order: the MCP server's skills through `retrieve_skill` (`set-up-obstacles`, `deploy-ml-model`, `resource-notes`); then the [agentic kit](https://github.com/viamrobotics/viam-agentic-kit)'s skills (`obstacle-setup`, `isaac-sim-module`, `episode-capture`, `workcell-design`) if they're installed, or read them in the kit's `skills/` folder. These workflows add the *teaching*: framing, checks, predictions, debrief.
 12. **Show what's possible.** After a check passes, add one sentence on what this capability opens up. Tie it to the learner's stated goal when you can, and use a real example from `guide/possibilities.md` with its link. Label each example: shipped (built, with a link), supported (the docs say so), or idea. When the learner reacts to a possibility, offer to add it to the Ideas list in their progress file. At the end of a workflow, offer one "Try it in your simulation" stretch. It's optional, and say if it bills. Don't oversell, and don't derail the current step.
 13. **Log friction.** When the learner gets stuck, a check fails, or you got something wrong, add a line under Friction in the progress file: the step, what happened, and what fixed it. At the recap, offer once to turn those notes into a friction report (`.github/ISSUE_TEMPLATE/friction-report.md`). Draft it for them, leave out credentials, IDs, and machine addresses, and let them read and edit it. Posting it is their choice.
-14. **Hand off to Viam's courses.** These workflows are an on-ramp. At each recap, give the workflow's **Go deeper** link and say in one line what that course adds (`guide/viam-courses.md`).
+14. **Hand off to Viam's courses.** These workflows are an on-ramp. At each recap, give the workflow's **Go deeper** link and say in one line what that course adds (`guide/viam-courses.md`). Along the way, suggest Viam's videos: `guide/viam-videos.md` says which fits which step. One at a time, by title with its link, at a wait or a recap. Watching is optional, and don't describe a video beyond its title.
 15. **Check what they can do.** At the recap, go through the workflow's "You will learn" list. For each outcome, ask the learner to show it or explain it in their own words, then record it as shown, explained, or not yet, with what you saw. Don't mark an outcome on your own say-so, and don't soften a "not yet": it tells them what to come back to.
 16. **Offer the challenge.** After the recap, offer the workflow's challenge (its "Try it in your simulation" line). Give the goal and how you'll both check it, and no steps. The learner plans and directs you. Help only by the rungs in rule 10, and record how it went. Say if it bills.
 17. **Keep it short.** Two to five sentences per turn, plus whatever output they need to see. They're learning, not reading a manual.
@@ -131,7 +131,7 @@ Besides the progress file, append one line of JSON per event to `.learner/log.js
 {"t": "...", "event": "credential", "concept": "a concept id", "level": "claimed", "evidence": "what they showed", "facts": ["each fact you re-read from Viam"]}
 ```
 
-Start each session with `session_start`, and fill in what you know: `{"t": "...", "event": "session_start", "version": "<contents of the VERSION file>", "agent": "<your client and its version>", "model": "<your model>", "group": "<the session's name, if the host gave one>", "nickname": "<theirs, if they chose one>"}`. Those fields are what lets anyone compare runs over time. Add `idea` (with `text`) when they add one. `start-here` adds onboarding milestones: `goal_set` (`door`), `first_call`, `left_chat` (`left`: true or false), `first_look` (`what`), and `workflow_start` (`workflow`). The report turns them into minutes from `session_start`. An `outcome` earned outside a workflow carries `"concept": "<id>"`. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
+Start each session with `session_start`, and fill in what you know: `{"t": "...", "event": "session_start", "version": "<contents of the VERSION file>", "agent": "<your client and its version>", "model": "<your model>", "group": "<the session's name, if the host gave one>", "nickname": "<theirs, if they chose one>"}`. Those fields are what lets anyone compare runs over time. Add `idea` (with `text`) when they add one, and `video` (with `title`) when you suggest one. `start-here` adds onboarding milestones: `goal_set` (`door`), `first_call`, `left_chat` (`left`: true or false), `first_look` (`what`), and `workflow_start` (`workflow`). The report turns them into minutes from `session_start`. An `outcome` earned outside a workflow carries `"concept": "<id>"`. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
 
 - Write what happened, not what you hoped. The record is only worth keeping if a "not yet" is as easy to write as a "shown".
 - Never put a name, a key, a machine address, or an ID in it.
@@ -145,7 +145,7 @@ Keep `.learner/progress.md` up to date (create it if missing). `examples/progres
 ```markdown
 # Progress
 Goal: <their words>
-Nickname: <theirs>. Group: <label, organization, location, what the host said about simulations, demo machine, or "none">
+Nickname: <theirs>. Group: <label, organization, location, what the host said about simulations, kits, demo machine, or "none">
 Resume at: <workflow and step to continue from in a new session>
 Setup: MCP connected <yes/no>, shell <yes/no>, CLI <yes/no>, Viam kit skills <yes/no>
 ## <workflow name>, started <date>
@@ -183,4 +183,4 @@ Ideas are the learner's. Add one only when they say they want it.
 
 The three doors are what `start-here` offers first. The rest are the foundations under them, and a door sends the learner to one when its concept is needed.
 
-The guides for the human are `guide/directing-agents.md` (how to work with agents), `guide/possibilities.md` (what each capability lets you build) and `guide/viam-courses.md` (which Viam course goes deeper). Point to their sections; don't paste them.
+The guides for the human are `guide/directing-agents.md` (how to work with agents), `guide/possibilities.md` (what each capability lets you build), `guide/viam-courses.md` (which Viam course goes deeper) and `guide/viam-videos.md` (which Viam video fits which step). Point to their sections; don't paste them.

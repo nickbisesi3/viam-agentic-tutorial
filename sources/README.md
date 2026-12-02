@@ -10,7 +10,7 @@ This is a community project. Listing a source doesn't mean Viam endorses this re
 |---|---|
 | `id` | A short name |
 | `title`, `owner`, `url` | What it is, which team made it, and where it lives |
-| `kind` | `docs`, `repo`, `course`, or `tutorial` |
+| `kind` | `docs`, `repo`, `course`, `tutorial`, or `video` |
 | `what` | One sentence on what it gives a learner |
 | `read`, `version` | When we last read it, and the version or commit if it has one |
 | `workflows` | The workflows that use it. Each one links to it |

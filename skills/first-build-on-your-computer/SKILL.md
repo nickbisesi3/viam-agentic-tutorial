@@ -103,6 +103,7 @@ Sources: [viam-mujoco-sim](https://github.com/viam-labs/viam-mujoco-sim) by Viam
 - **What you can build now:** `guide/possibilities.md` → "Cells to try on your own computer". Try it in your simulation: "Move `pick_block` into reach and pick it into the bin." The tutor gives the goal and the check, and no steps.
 - Clean-up: nothing is billing. Stop `viam-server` when you're done.
 - **Go deeper:** [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) (free, 90 min). You write the control logic yourself and build a whole palletizing cell, including obstacles and worldstate.
+- **Watch:** `guide/viam-videos.md` → "A first machine, frames, and obstacles" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: `drive-a-robot` drives this same cell with teleoperation. Or `debug-with-your-agent` or `build-a-simulation-test`. `see-with-vision`, `capture-and-review-data`, and `train-a-policy` are written for the cloud scene; on this cell, treat their goals as challenges.
 
 ## Verify from outside

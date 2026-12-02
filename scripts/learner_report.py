@@ -33,6 +33,7 @@ EVENTS = {
     "idea": ["text"],
     "credential": ["concept", "level", "evidence", "facts"],
     "note": ["milestone", "shared"],
+    "video": ["title"],
     # Onboarding milestones, written by skills/start-here.
     "goal_set": [],
     "first_call": [],
@@ -191,6 +192,7 @@ def summarize(events):
         "recalls": by["recall"],
         "friction": by["friction"],
         "ideas": [event.get("text") for event in by["idea"]],
+        "videos": [event.get("title") for event in by["video"]],
         "onboarding": onboarding(by),
         "left_chat": by["left_chat"][0].get("left") if by["left_chat"] else None,
     }
@@ -304,6 +306,9 @@ def learner_report(name, events):
             fixed = f" Fixed by: {event['fixed_by']}." if event.get("fixed_by") else ""
             out.append(f"- `{event.get('workflow')}`{step}: {event.get('what')}.{fixed}")
         out.append("")
+
+    if s["videos"]:
+        out += ["## Videos from Viam the tutor suggested", ""] + [f"- {title}" for title in s["videos"]] + [""]
 
     if s["ideas"]:
         out += ["## Things you want to build", ""] + [f"- {idea}" for idea in s["ideas"]] + [""]

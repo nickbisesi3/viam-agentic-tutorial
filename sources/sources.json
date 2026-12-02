@@ -376,6 +376,19 @@
       ]
     },
     {
+      "id": "viam-youtube",
+      "title": "Viam's YouTube channel",
+      "owner": "Viam",
+      "url": "https://www.youtube.com/@viamrobotics",
+      "kind": "video",
+      "what": "Short videos for each course (Viam 101, 102, 103, and both SO-101 courses), the Cosmos tutorial, platform walkthroughs, and builds from Viam's lab and hackathons. `guide/viam-videos.md` maps them to workflow steps by title; nobody here has checked each video against its step.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [
+        "guide/viam-videos.md"
+      ]
+    },
+    {
       "id": "viam-docs-style",
       "title": "Viam's docs style rules and glossary",
       "owner": "Viam",

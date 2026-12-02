@@ -106,11 +106,14 @@ Important: Viam's docs don't document the teleop commands. Everything here about
 - **What you can build now:** `guide/possibilities.md` → "Teleoperation and demonstration". Try it in your simulation: "Drive the gripper to hover 100 mm over `pick_block`, then stop." The tutor gives the goal and the check, and no steps.
 - Clean-up: nothing is billing. Stop `viam-server` when you're done.
 - **Go deeper:** [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) (free, 14 lessons, 60 min, needs an SO-101 kit). You drive a real follower arm by moving a leader arm with your hand, then record and replay motions.
+- **Watch:** `guide/viam-videos.md` → "Door 1: drive a robot" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: door 2, teach it by showing (`capture-and-review-data`). For the foundations under what you just did, `first-build-on-your-computer` covers frames and obstacles.
 
 ## On a real SO-101 (draft)
 
-This route is a draft. Nobody has run it with this tutor, and it needs an SO-ARM101 kit: a leader arm, a follower arm, power supplies, and USB cables, assembled and calibrated. Offer it only when the learner has the kit in front of them, and say it's a draft.
+This route is a draft. Nobody has run it with this tutor, and it needs an SO-ARM101 kit: a leader arm, a follower arm, power supplies, and USB cables, assembled and calibrated. Offer it when the join line says the room has kits, or the learner has one in front of them, and say it's a draft.
+
+Before step 1, ask whether the kit is assembled and calibrated. The SO-101 module's README lists that as first-time setup, done with LeRobot's tools, and it isn't something to start in a one-hour session. If it isn't done, use the simulation route today and tell the host.
 
 The course is the guide here, not this file. Open [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) and work through its lessons 2 to 7 with the learner. The tutor adds the predictions and the checks:
 

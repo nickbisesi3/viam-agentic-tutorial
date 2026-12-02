@@ -263,7 +263,7 @@ def load_concepts():
 
 
 SOURCE_FIELDS = ["id", "title", "owner", "url", "kind", "what", "read", "workflows", "files"]
-SOURCE_KINDS = {"docs", "repo", "course", "tutorial"}
+SOURCE_KINDS = {"docs", "repo", "course", "tutorial", "video"}
 
 
 def cites(text, source):

@@ -103,6 +103,7 @@ Sources: [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-
 - **What you can build now:** `guide/possibilities.md` → "Fragments you can share". Stretch: "Put two of my fragments inside one parent fragment, so a new machine gets the whole cell in one step."
 - Clean-up: nothing bills. Delete the second machine if you made it only for this.
 - **Go deeper:** [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) covers tags, overrides, and nesting. [Viam 102: Module Development](https://www.viam.com/education/viam-102) (free) covers the other half of sharing, which is packaging your code.
+- **Watch:** `guide/viam-videos.md` → "Tests, fragments, and modules" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: `build-a-simulation-test`, so the fragment ships with a test. If you'd like others to use your fragment, open a pull request against this repo's `fragments/` folder.
 
 ## Tutor notes

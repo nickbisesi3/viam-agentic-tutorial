@@ -107,6 +107,7 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 - **What you can build now:** `guide/possibilities.md` → "Tests you can run again". Stretch: "Run the test ten times with the block in a random spot each time, and report the pass rate." *(simulation time bills)*
 - Clean-up: the simulation is still billing. Ask whether to stop it.
 - **Go deeper:** [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) (free) teaches the pick-and-place logic this test exercises, written by hand. [Viam 103](https://www.viam.com/education/viam-103) adds vision to it.
+- **Watch:** `guide/viam-videos.md` → "Tests, fragments, and modules" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: `publish-your-own-fragment` to share the scene, or `train-a-policy` to train a model and run this same test against it.
 
 ## Tutor notes

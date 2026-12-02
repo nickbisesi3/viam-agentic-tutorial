@@ -42,6 +42,7 @@ One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and 
 | `idea` | `text` |
 | `credential` | `concept`, `level`: `claimed`, `evidence`, `facts`: a list of what was re-read from Viam |
 | `note` | `milestone`, `shared`: `true` or `false` |
+| `video` | `title`. A video from Viam the tutor suggested. It doesn't say whether the learner watched it |
 | `goal_set` | `door`: 1, 2, 3, or `own idea` (optional) |
 | `first_call` | `tool` (optional). The first Viam call the learner watched |
 | `left_chat` | `left`: `true` if they had to leave the chat to connect Viam's MCP server, `false` if not |

@@ -99,6 +99,7 @@ Sources: `docs/METHODOLOGY.md` (the contract), `docs/TESTING.md` (the two tests)
 - **What you can build now:** `guide/possibilities.md` → "Teaching others". Stretch: "Write the same workflow for a learner with real hardware, and list what has to change."
 - Clean-up: stop any simulation your test run started.
 - **Go deeper:** [Viam Education](https://www.viam.com/education) shows how full courses are structured. The [Agent Skills specification](https://agentskills.io/specification) covers the file format.
+- **Watch:** `guide/viam-videos.md` → "Tests, fragments, and modules" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: run a session for a group with `docs/FACILITATING.md`.
 
 ## Tutor notes

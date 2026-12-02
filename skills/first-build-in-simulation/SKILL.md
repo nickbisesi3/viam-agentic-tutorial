@@ -106,6 +106,7 @@ Sources: [Simulate a machine](https://docs.viam.com/set-up-a-machine/simulate-a-
 - **What you can build now:** `guide/possibilities.md` → "Config, fragments, and simulation" and "Obstacles and motion planning". Stretch: "Add a bin next to the table as an obstacle, then plan a move that reaches over its wall without touching it." *(simulation time bills)*
 - Clean-up: the simulation is still billing. Ask: stop it now (`stop_simulation`, or **Stop sim** on the machine's page) or keep it for `train-a-policy`?
 - **Go deeper:** [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) (free, 90 min). You write the control logic yourself in Python and build a whole palletizing cell, including obstacles and worldstate.
+- **Watch:** `guide/viam-videos.md` → "A first machine, frames, and obstacles" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: `see-with-vision`, `capture-and-review-data`, or `train-a-policy`, whichever fits your goal.
 
 ## Verify from outside

@@ -73,6 +73,8 @@ Tell the group at the start:
 - That you can see the machines in the organization, including their config.
 - To stop their simulation before they leave.
 
+Tutors suggest Viam's own videos as learners go, at a wait or a recap (`guide/viam-videos.md`). Ask people to bring headphones.
+
 Your agent's host mode writes a join line that carries the organization, the location, a group label, what the owner said about simulations, and the name of one demo machine you start so the whole room can look at a robot first. That is one simulation for the room, not one per learner. Each learner pastes it to start, so nobody has to type those in. It also carries the link to the group's notes thread, where learners post a learning note at a milestone; your agent turns those into a dashboard and can keep them in `records/`.
 
 The tutor follows the matching rules in `AGENTS.md` ("In a shared organization"): it works only on the learner's own machine and says the machine's name before any change.
@@ -83,6 +85,10 @@ The tutor follows the matching rules in `AGENTS.md` ("In a shared organization")
 - Keep hands and faces out of the arm's reach while an agent is connected.
 - Run the motion in simulation first, then on the arm.
 - Use `connect-a-real-machine`, and have someone who knows the hardware in the room.
+- With SO-101 kits, say so when your agent writes the join line. Tutors then offer the real-arm route of `drive-a-robot`. It's a draft that follows Viam's Teleop course, and nobody has run it with this tutor yet, so expect to help.
+- Assemble and calibrate the kits before the session. That is first-time setup with LeRobot's tools, not something a learner starts in an hour. Label each kit's leader and follower, and its USB ports if you can.
+- When the mirror loop starts, the follower travels to meet the leader. Have learners put both arms in the same pose first.
+- Viam's videos for the course are in `guide/viam-videos.md`. Playing the course overview on a screen is a good opener.
 
 ## After the session
 

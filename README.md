@@ -100,6 +100,7 @@ The tutor tracks thirteen concepts. Each one has a workflow that teaches it, evi
 - **Credentials.** The tutor tracks thirteen concepts, such as "the frame system and obstacles". You earn one by evidence, in any workflow or in your own project: you show or explain it, and the tutor re-reads the facts from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](credentials/README.md)).
 - **A learning note.** At a milestone the tutor drafts a short note on what you learned. You choose whether to post it for your host.
 - **A next step.** Each concept points at the lesson in [Viam's own courses](guide/viam-courses.md) that teaches it properly.
+- **Viam's videos, at the right moment.** While a module downloads or at a recap, the tutor suggests one of [Viam's own videos](guide/viam-videos.md) for the step you're on. Watching is optional.
 
 Everything stays on your computer unless you choose to post a learning note. A credential is a claim: checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam. [`docs/EVALUATION.md`](docs/EVALUATION.md) says what is measured and what isn't.
 
@@ -129,7 +130,7 @@ VERSION          the repo version the tutor stamps on each session
 prompts/         the one line that starts a learner or a host, and the fallbacks
 skills/          one workflow per folder, each a SKILL.md
 sources/         Viam's own work this repo builds on, and what it doesn't use yet
-guide/           for you: directing agents, what's possible, and Viam's courses
+guide/           for you: directing agents, what's possible, Viam's courses, and Viam's videos
 credentials/     the concept map: what earns each credential, and where Viam teaches it
 fragments/       Viam fragments, used as checkpoints when you're stuck
 templates/       a new workflow, a simulation test, a notes thread, an observer's sheet

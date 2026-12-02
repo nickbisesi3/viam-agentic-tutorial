@@ -112,6 +112,7 @@ Then do the recap, or continue to the smoke loop.
 - **What you can build now:** `guide/possibilities.md` → "Learning from demonstrations". Stretch: "Change the oracle task to place the block on the right side of the table, and capture 5 episodes so I can watch them." *(simulation time bills)*
 - Clean-up: is the simulation still running? Is a training job still running? Ask what to stop.
 - **Go deeper:** the full [Cosmos 3 tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) for a usable policy, then [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (free) for the same loop on a real arm.
+- **Watch:** `guide/viam-videos.md` → "Door 3: train and run a policy" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: the full run (double the data, double the iterations; ~100 episodes ≈ 1,500 iterations), or `connect-a-real-machine`.
 
 ## Tutor notes

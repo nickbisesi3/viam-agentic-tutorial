@@ -50,6 +50,7 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 
 - **Agentic lesson:** scope the agent's access to the job, and verify by observation (`guide/directing-agents.md` §3 and §5).
 - **Go deeper:** [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) (free, 60 min). Drive a real arm by hand, record motions, and trigger them with gestures.
+- **Watch:** `guide/viam-videos.md` → "Real hardware" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: rerun `first-build-in-simulation` step 6 on the real machine.
 
 ## Tutor notes

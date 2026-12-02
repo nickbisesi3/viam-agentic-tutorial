@@ -98,6 +98,7 @@ Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (
 - **What you can build now:** `guide/possibilities.md` → "Capturing data". Stretch: "Capture only when the arm is moving, then compare how many images I get." *(simulation time bills)*
 - Clean-up: capture is off. Ask whether to stop the simulation too.
 - **Go deeper:** [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (free) covers recording demonstrations as data and checking them before you train. [Manage data](https://docs.viam.com/data/) covers tagging and labeling.
+- **Watch:** `guide/viam-videos.md` → "Door 2: teach it by showing" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: `see-with-vision`, or `train-a-policy`.
 
 ## Verify from outside

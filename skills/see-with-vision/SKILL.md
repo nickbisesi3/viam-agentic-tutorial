@@ -92,6 +92,7 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 - **What you can build now:** `guide/possibilities.md` → "Seeing with vision". Stretch: "Add a second color detector for a different block, and tell me which block is closer to the gripper." *(simulation time bills)*
 - Clean-up: the simulation is still billing. Ask whether to stop it.
 - **Go deeper:** [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) (free, 140 min). Classification, pixel-to-world conversion, point-cloud grasping, and error-cost thresholds, on a three-arm line.
+- **Watch:** `guide/viam-videos.md` → "Vision" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: `capture-and-review-data`, or the planned "Pick and place with vision".
 
 ## Verify from outside

@@ -9,7 +9,7 @@ This card hasn't been used with a real group yet. Nothing on it has been run aga
 Paste this into your coding agent as your first message:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Demo machine: <name>. Notes: <link to the group's notes thread>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Kits: <SO-101, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
 ```
 
 The line clones from GitHub, so the repository has to be public, or you need access to it. If your agent can't run `git`, see `prompts/start.md`.
@@ -31,6 +31,7 @@ Each of these makes you leave the chat on the day if it isn't done. Do them ahea
 - A coding agent that can run shell commands and connect to a remote MCP server (`docs/CLIENTS.md`). Any one will do.
 - Viam's MCP server, `https://app.viam.com/mcp`, added to that agent and signed in. Check: ask it to call `list_organizations`.
 - `git` and `python3` on your computer.
+- Headphones. The tutor suggests short videos from Viam at natural pauses.
 
 ## The first ten minutes
 
