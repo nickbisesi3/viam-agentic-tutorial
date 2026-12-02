@@ -1,0 +1,79 @@
+# Testing
+
+A workflow isn't done until it has run on a live Viam account.
+This file says how to test one and records what has been tested.
+
+## Status
+
+No workflow has been tested live yet.
+
+Every workflow starts at `written`. It becomes `tested` when the log below has a passing author run and a passing newcomer run, and the `status` in its frontmatter is changed to match.
+
+## Test log
+
+One line per run, newest first. Any agent counts: say which one, so the next person knows what to expect.
+
+| Date | Workflow | Who | Agent client and version | Model | Result | Sim minutes / cost | Notes |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
+
+- **Who:** `author`, or `newcomer, unaided`.
+- **Result:** `pass`, or `fail (step N)`.
+- **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the workflow.
+
+Workflows waiting for a first run: `start-here`, `connect-and-look`, `first-build-in-sim`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-sim-test`, `publish-your-own-block`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
+
+Blocks waiting for a first run: the three in `fragments/`.
+
+## Live test: does it work?
+
+1. Clone the repo fresh, in a new folder.
+2. Start a new agent session. Don't carry over context from writing the workflow.
+3. Use a new Viam machine, so nothing is left over from an earlier run.
+4. Say "hi" and follow the workflow as a learner would. Don't help the agent.
+5. For each step, note: did the check show what the workflow says it shows?
+6. Where reality differs, fix the workflow, not your notes. Then run that step again.
+7. Add a line to the test log: the agent client and its version, the model, the date, the sim minutes and cost, and the kit version if it was installed.
+
+Things to check on the first run of each workflow:
+
+- Every tool name the workflow uses exists and does what the step says.
+- Every UI label matches the app as it is today.
+- Every billable step is announced before it runs.
+- Whether the agent asked before every write. Not every client prompts for approval, so the tutor has to.
+- `first-build-in-sim` step 7: can `StopAll` be called through `call_machine_api`? If not, did `scripts/stop_all.py` work?
+- `publish-your-own-block` step 5: how does the second machine's config show the fragment after a change?
+- `build-a-sim-test` step 2: does `demo.py --show-pose` print the block's pose in the tutorial scene?
+- `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.
+
+## Newcomer test: can someone else do it?
+
+The author watching a stranger is the real test.
+
+Take notes on `templates/newcomer-test-notes.md`. It also has a note to send beforehand.
+
+1. Find someone who hasn't used Viam. Give them the repo link and nothing else.
+2. Sit where you can see, and stay silent. Don't answer questions about the workflow.
+3. Note each place they stop, ask, or look confused, and each place the agent is wrong.
+4. Afterwards, ask them to explain what they built and how they'd check it. That's the outcome test.
+5. Ask whether they'd share their friction notes (see the friction report template).
+
+A workflow passes when the newcomer finishes it and can explain it.
+
+## Lint
+
+`python3 scripts/check_workflows.py` checks that every workflow follows the contract in `docs/METHODOLOGY.md`, names no agent product, and that each block in `fragments/` is valid.
+`python3 scripts/check_links.py` checks that local links and paths exist.
+Both run on every push.
+Lint passing says the workflow has the right shape. It doesn't say the workflow works.
+
+## Re-testing
+
+Viam's agent tooling changes quickly.
+Re-run the live test for every workflow once a month, and whenever the MCP server's tool list or the kit's version changes.
+
+## Testing in more than one agent
+
+The workflows are written to run in any coding agent. That's a claim to test, not to assume.
+When a workflow passes in one agent, run it in a different one and log both.
+Where they differ (one asks before writes and one doesn't, one can't run shell commands), fix the workflow so both work, using the capability table in `AGENTS.md`.

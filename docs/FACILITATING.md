@@ -1,0 +1,58 @@
+# Running a session (draft)
+
+> **Draft.** This guide hasn't been used with a real group yet.
+
+Use this to run the workflows with a group: a hackathon warm-up, an open lab, a class, or a team onboarding.
+Everyone works with their own agent. You keep the room moving.
+
+## Before the session
+
+Send this a day ahead, so nobody spends the session installing things:
+
+- Create a free Viam account at app.viam.com.
+- Install a coding agent. Any one that can open a folder and connect to a remote MCP server will do (`docs/CLIENTS.md`). In a group, a mix of agents is fine and worth comparing afterwards.
+- Clone this repo.
+- Read the cost note: simulations bill per minute after Viam's free tier. A 60-minute session uses about that much sim time per person.
+
+Do a full run yourself the day before, on the same network if you can.
+
+## A 60-minute first session
+
+| Time | What happens |
+|---|---|
+| 0:00 | Why we're here. Show one finished result on a screen. |
+| 0:05 | Everyone opens the repo in their agent and says "hi". The tutor runs `start-here`. |
+| 0:15 | Everyone starts `first-build-in-sim`. Sims take a few minutes to come up; use the wait to explain machines, fragments and frames. |
+| 0:40 | The room reaches "watch the planner say no". Ask two people to share their prediction and what happened. |
+| 0:50 | Practice stopping. Everyone stops a move on purpose. |
+| 0:55 | Debrief: one thing you'd build with this. Remind everyone to stop their sim. |
+
+## A five-day cohort (25 minutes a day)
+
+| Day | Workflow |
+|---|---|
+| 1 | `start-here`, `connect-and-look` |
+| 2 | `first-build-in-sim`, steps 1 to 4 |
+| 3 | `first-build-in-sim`, steps 5 to 7 |
+| 4 | `see-with-vision` or `capture-and-review-data` |
+| 5 | `train-a-policy` fast path, then share what you'd build next |
+
+## Your job in the room
+
+- Don't fix people's problems for them. Ask what their agent said, and what they expected.
+- When several people hit the same wall, stop the room and deal with it once.
+- Watch the clock on billable things: sims left running, training jobs submitted twice.
+- Write down where people get stuck. That's a friction report.
+
+## With real hardware
+
+- One person per arm has the stop. Agree on it before anything moves.
+- Keep hands and faces out of the arm's reach while an agent is connected.
+- Run the motion in sim first, then on the arm.
+- Use `connect-a-real-machine`, and have someone who knows the hardware in the room.
+
+## After the session
+
+- Ask who is willing to share friction notes, and open reports for them.
+- Point people to the Viam course that goes deeper (`guide/viam-courses.md`).
+- Check that every sim is stopped.
