@@ -426,6 +426,7 @@
       "read": "2026-12-02",
       "workflows": [],
       "files": [
+        "guide/learning-paths.md",
         "guide/viam-videos.md"
       ]
     },

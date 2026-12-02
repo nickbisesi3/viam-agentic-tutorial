@@ -34,6 +34,8 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 | 2. Teach it by showing | `capture-and-review-data`: record what a robot does into a dataset, in Viam's cloud simulation. Billed by the minute | A draft route in `capture-and-review-data` for a lab workstation with a capture web app. Otherwise Viam's [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) course, lessons 4 to 7 |
 | 3. Train and run a policy | `train-a-policy`: run Viam's trained policy, then a short training run, in Viam's cloud simulation. Billed | Not built here. The same course, lessons 8 to 13 |
 
+[`guide/learning-paths.md`](../guide/learning-paths.md) lays out the stages behind each door: what you'll be able to do, the evidence you can show, and what to read and watch from Viam at each one.
+
 Or tell the tutor your own idea, and it maps the idea back to the doors and the foundations it needs.
 
 ## Workflows
@@ -118,7 +120,7 @@ VERSION          the repo version the tutor stamps on each session
 prompts/         the one line that starts a learner or a host, and the fallbacks
 skills/          one workflow per folder, each a SKILL.md
 sources/         Viam's own work this repo builds on, and what it doesn't use yet
-guide/           for you: directing agents, what's possible, Viam's courses, and Viam's videos
+guide/           for you: learning paths, directing agents, what's possible, Viam's courses, and Viam's videos
 credentials/     the concept map: what earns each credential, and where Viam teaches it
 fragments/       Viam fragments, used as checkpoints when you're stuck
 templates/       a new workflow, a simulation test, a notes thread, an observer's sheet
