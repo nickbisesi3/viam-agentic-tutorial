@@ -145,7 +145,7 @@ Keep `.learner/progress.md` up to date (create it if missing). `examples/progres
 ```markdown
 # Progress
 Goal: <their words>
-Nickname: <theirs>. Group: <label, organization, location, what the host said about simulations, kits, demo machine, or "none">
+Nickname: <theirs>. Group: <label, organization, location, what the host said about simulations, hardware, demo machine, or "none">
 Resume at: <workflow and step to continue from in a new session>
 Setup: MCP connected <yes/no>, shell <yes/no>, CLI <yes/no>, Viam kit skills <yes/no>
 ## <workflow name>, started <date>

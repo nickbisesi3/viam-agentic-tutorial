@@ -51,7 +51,10 @@ Ask two more things:
 
 - A group label, such as the session's name and date.
 - What the organization's owner said about simulations: allowed or not, and who is billed.
-- Whether learners will have SO-101 kits, how many, and whether they're assembled and calibrated. With kits, tutors offer the real-arm route of `drive-a-robot`, which is a draft. Without them, or if they aren't calibrated, tutors offer the simulation route only.
+- What hardware each learner has in front of them, if any. Write it the way a learner would recognize it, such as "a UFactory xArm with a gripper, a Linux computer, and a depth camera on the arm". Three cases matter to a tutor:
+  - **A lab workstation with an arm that's already set up.** Ask whether each workstation is already a machine in this organization, how a learner finds theirs, whether a learner's agent may command the arm, and where the physical stop is. Tutors then offer `connect-a-real-machine`, a draft: look first, then one small planned move.
+  - **SO-101 kits**, the lab's or ones people bring. Ask whether they're assembled and calibrated. Tutors then offer the real-arm route of `drive-a-robot`, also a draft.
+  - **None.** Tutors offer simulation only.
 
 If the host hasn't asked the owner, say that's the first thing to do. `docs/FACILITATING.md` lists what to agree on.
 
@@ -95,10 +98,10 @@ If the host doesn't want a demo machine, leave it out of the join line. Each tut
 Fill in what the host told you and give them this to share with the group:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Kits: <SO-101, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Hardware: <what's on each table, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
 ```
 
-A learner pastes it into any coding agent that has a shell. Their tutor reads the group, organization, location, simulation rule, kits, demo machine, and notes link from it, so nobody types those in.
+A learner pastes it into any coding agent that has a shell. Their tutor reads the group, organization, location, simulation rule, hardware, demo machine, and notes link from it, so nobody types those in.
 
 Save it as `.host/join-line.md`. Tell the host the two things to say out loud to the group: the host can see the machines in this organization, including their config; and a learning note is public and each person chooses whether to post one.
 

@@ -9,7 +9,7 @@ This card hasn't been used with a real group yet. Nothing on it has been run aga
 Paste this into your coding agent as your first message:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Kits: <SO-101, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Hardware: <what's on each table, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
 ```
 
 The line clones from GitHub, so the repository has to be public, or you need access to it. If your agent can't run `git`, see `prompts/start.md`.

@@ -1,6 +1,6 @@
 ---
 name: connect-a-real-machine
-description: DRAFT tutor workflow. The learner connects real hardware (an arm or rover) to Viam, gives the agent a machine-scoped key, looks before moving, and makes one small, verified, stoppable motion. Tell the learner it is a draft. Use only when they have hardware in front of them.
+description: DRAFT tutor workflow. The learner connects real hardware (an arm or rover) to Viam, gives the agent a machine-scoped key, looks before moving, and makes one small, verified, stoppable motion. Tell the learner it is a draft. Has a shorter route for a lab workstation whose arm is already set up. Use only when they have hardware in front of them.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Seeing images helps; without it the learner checks cameras in the Viam app.
 metadata:
   track: real-hardware
@@ -46,6 +46,21 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 6. **Agree on stop.** **Teach:** `StopAll` stops everything; motion-service moves continue after a client disconnects, so `StopAll` is how you end one for sure. Know where your physical e-stop or power cut is, and have `python scripts/stop_all.py <machine-address>` ready in a terminal. **Check:** say where each one is, out loud.
 7. **One small move.** **Predict:** where will the gripper end up? **Agent does:** plan a move of ~50 mm through the motion service, show the target pose, wait for your yes. **Check:** observe the result (camera or eyes); compare with prediction. **Opens up:** every real application is this loop repeated: look, plan, move, verify. Viam's hackathon builders went from this to robot baristas and Jenga players in two days ([video](https://www.youtube.com/watch?v=CGBPuu7W0nA)).
 
+## At a lab workstation (draft)
+
+Use this when the arm is already set up: a shared lab bench with an arm, a gripper, a computer running `viam-server`, and cameras. Nobody has run this route with this tutor. The equipment belongs to the lab, so the learner asks the lab's staff where this file says to.
+
+1. **Ask before anything else.** **You do:** ask the staff three things: which machine in the Viam app is this workstation, where the physical stop is, and whether an agent may move the arm. If the answer to the last one is no, stop at step 4. **Check:** the learner can point to the stop.
+2. **Find the machine.** **Agent does:** `list_machines` in the lab's location and `read_part_status` (read-only). Confirm the name with the learner. **Check:** the part shows online. If the workstation isn't a machine in Viam yet, use the steps above with the staff's help.
+3. **Read, don't change.** **Agent does:** `read_machine_config` (read-only). Show the arm, the gripper, and the cameras, and whether the table is already configured as an obstacle with a `frame` and a `geometry`. **Teach:** this config is the lab's. Don't write to it without the staff's yes, even to add an obstacle.
+4. **Look.** Resources, the frame system, and one image from each camera (`read_machine_api` and `get_world_state`, live machine read-only), each with a timeout. **Teach:** a camera on the arm sees from wherever the arm is. Viam's agent docs say to look from 300 mm or more above an object, and that the first frame after a start can be stale. **Predict:** before the image, ask what the arm's camera can see from its current pose. **Check:** the learner and the agent agree on where the gripper is and what's within reach.
+5. **Agree on stop.** As step 6 above: the physical stop, `StopAll`, and `python scripts/stop_all.py <machine-address>` ready in a terminal. **Check:** say where each one is, out loud.
+6. **One small move.** As step 7 above: ~50 mm, planned through the motion service, target pose shown, the learner's yes, a hand near the stop. **Check:** eyes on the arm first, then the camera.
+
+From here the learner is in an open lab with their own project. Work it as a series of challenges (`AGENTS.md`, "Coming back, and needing you less"), and keep every move planned, shown, and agreed.
+
+Caution: don't use the motion service's teleop commands from `drive-a-robot` on this arm. They plan without `world_state` obstacles and without constraints, and they haven't been tested on hardware here.
+
 ## Recap
 
 - **Agentic lesson:** scope the agent's access to the job, and verify by observation (`guide/directing-agents.md` §3 and §5).
@@ -57,4 +72,5 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 
 - Never command joints directly in this workflow (`MoveToJointPositions` does no collision checking).
 - Pass a timeout on every call.
+- At a shared lab, the staff's rules come before this file. If they say agents don't move the arms, the workflow ends at looking.
 - If the learner is alone with an industrial arm, recommend they stop and do this with someone present.

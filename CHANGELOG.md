@@ -32,7 +32,7 @@ Three doors and a ten-minute start, evaluation, credentials, and group sessions.
 - The tutor's voice is now three registers: a lab buddy in conversation, a Socratic coach when the learner is stuck, and plain and direct for cost and safety. Marked provisional.
 - Research recorded in `sources/`: the SO-101 module, Viam Labs' VLA inference service, its SmolVLA training script, the arm policy module, and the CLI page for driving a machine.
 - `guide/viam-videos.md`: Viam's own YouTube videos mapped to workflow steps, and a **Watch:** line in eleven workflows. The tutor suggests one at a wait or a recap. Matched by title; not checked against each step.
-- The join line can say the room has SO-101 kits. Tutors then offer the real-arm route of `drive-a-robot`, still a draft, after asking whether the kit is assembled and calibrated.
+- The join line can say what hardware is on each table. For an SO-101, tutors offer the real-arm route of `drive-a-robot` after asking whether the kit is calibrated. For a lab workstation arm that's already set up, they offer a new section of `connect-a-real-machine`: read the machine, look, and make one small planned move if the lab allows it. Both are drafts.
 - An optional **Credentials:** line in the workflow contract, on ten workflows.
 - One-line onboarding: a single pasted line for a learner or a host, in `README.md` and `prompts/start.md`, with a fallback for agents that can't run `git`.
 - `docs/LAB-CARD.md`: one page for a group session.

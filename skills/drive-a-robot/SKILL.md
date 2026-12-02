@@ -136,4 +136,5 @@ Nothing a teleop session does is written to the machine's config, so there is no
 - Keep the gripper's orientation the same as the pose you read in step 2 unless the learner asks to change it. A new orientation makes the arm swing.
 - The teleop commands belong to the motion service, so they should also work on Viam's cloud simulation. That is unverified, and the cloud simulation is billed. Don't offer it as the default.
 - Viam Labs' module has no SO-101 model. The SO-101 module has its own hardware-free arm, `devrel:so101:simulated`, which animates the arm's kinematics without physics. Mention it if the learner wants to see an SO-101 on screen before they have one.
+- This workflow's teleop commands are for the simulated cell. Don't send them to a real workstation arm: they skip `world_state` obstacles, and that hasn't been tested on hardware. A learner at a lab workstation goes to `connect-a-real-machine`.
 - A join line may name a group or an event. Say it back, and teach the same workflow.

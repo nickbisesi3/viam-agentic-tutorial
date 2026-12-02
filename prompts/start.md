@@ -25,7 +25,7 @@ Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, re
 Your agent then writes a join line for the group. It's the learner's line with the group's details on the end, so nobody types them in. The demo machine is one the host starts, so everyone can look at a robot before building one:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Kits: <SO-101, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Hardware: <what's on each table, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
 ```
 
 ## If your agent can't run git
