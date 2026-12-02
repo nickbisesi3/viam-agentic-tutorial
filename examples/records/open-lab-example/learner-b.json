@@ -37,13 +37,13 @@
   "checkpoints": 1,
   "stuck": [
     {
-      "workflow": "first-build-in-sim",
+      "workflow": "first-build-in-simulation",
       "step": "3",
       "what": "couldn't find where to add a fragment; the app calls them Blocks",
       "fixed_by": "the tutor said where to look"
     },
     {
-      "workflow": "first-build-in-sim",
+      "workflow": "first-build-in-simulation",
       "step": "5",
       "what": "the obstacle module didn't load",
       "fixed_by": "not fixed"

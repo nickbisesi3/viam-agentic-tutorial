@@ -18,7 +18,7 @@ One or two sentences, in the learner's terms.
 
 What will exist and how the learner will see it. Specific enough that a stranger could check it.
 
-## You'll be able to
+## You will learn
 
 - Three or four outcomes, each starting with a verb
 
@@ -47,11 +47,11 @@ Sources: links to the docs and repos every command and number came from.
 **If it fails:**
 **Opens up:** (at least two steps) what this lets people build, with a real example and link
 
-## Debrief
+## Recap
 
 - Recap (three lines)
 - **Agentic lesson:** one, linked to `guide/directing-agents.md`
-- **What you can build now:** 2–3 real examples, plus one optional "Try it in your sim" stretch (say if it bills)
+- **What you can build now:** 2–3 real examples, plus one optional "Try it in your simulation" stretch (say if it bills)
 - Clean-up: anything still billing
 - **Go deeper:** the Viam course or docs page that goes further
 - Next:

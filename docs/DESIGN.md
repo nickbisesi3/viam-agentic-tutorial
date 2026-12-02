@@ -1,10 +1,10 @@
 # Design: build it in Viam's style
 
-Anything this project shows a person, such as a credential card, a host's table saved as HTML or a mock-up, follows Viam's visual style, so it feels like part of what learners already use.
+Anything this project shows a person, such as a credential card, a host's table saved as HTML, or a mock-up, follows Viam's visual style, so it feels like part of what learners already use.
 
 Style is not authorship. This is a community project, so:
 
-- Use Viam's look: the colors, type and layout below.
+- Use Viam's look: the colors, type, and layout below.
 - Don't use Viam's logo or wordmark.
 - Say who issued it. A credential always carries the line that it was issued by viam-agentic-tutorial, not by Viam.
 

@@ -22,17 +22,17 @@ What will exist, and how they'll see it, once the workflow is done. Write it so 
 
 > A machine named `my-first-sim` is online in your Viam organization, its scene camera shows the arm above the table, and asking the planner to move into the box you added returns an error instead of a motion.
 
-## 3. You'll be able to
+## 3. You will learn
 
 Three or four outcomes, each starting with a verb: what the learner can do afterwards that they couldn't before.
 Viam's courses list outcomes the same way.
-The debrief checks them.
+The recap checks them.
 
 Optionally, end the section with a **Credentials:** line naming the concepts from `credentials/concepts.json` that this workflow's evidence can earn, each id in backticks. Name one only if the steps really produce its evidence. The concept must list this workflow too; the lint checks both directions.
 
 ## 4. Before you start
 
-- Accounts, tools and connections needed, each with a one-line check
+- Accounts, tools, and connections needed, each with a one-line check
 - Time, honestly estimated
 - **Cost**: which steps bill and roughly how. Be specific, or say "no billable steps".
 - What can't be undone (MCP write tools save immediately with no undo)
@@ -48,19 +48,19 @@ Each step has:
 | **You do** | Anything the learner does by hand (optional, but most workflows need some) |
 | **Check** | What the learner looks at to confirm the step worked. Must be observable by them, not asserted by the agent |
 | **If it fails** | The most likely cause and the first thing to try |
-| **Checkpoint** | A block in `fragments/` that reaches this step's state, for a learner who is stuck (optional) |
+| **Checkpoint** | A fragment in `fragments/` that reaches this step's state, for a learner who is stuck (optional) |
 | **Opens up** | One sentence on what this capability lets people build, with a real example from `guide/possibilities.md` (optional per step) |
 
 Steps should be small enough to check, roughly 2–5 minutes each. A workflow with more than 8 steps should be split.
 
 At least one step should ask the learner to **predict** before the check, and at least two should have an **Opens up** line.
 
-## 6. Debrief
+## 6. Recap
 
-- Recap: what they built, in three lines
-- The outcome check: the tutor goes through the "You'll be able to" list and the learner shows or explains each one. Write outcomes that can be shown or explained in a minute
+- What you did: what they built, in three lines
+- The outcome check: the tutor goes through the "You will learn" list and the learner shows or explains each one. Write outcomes that can be shown or explained in a minute
 - One **agentic-development lesson** this workflow taught, linked to a section of `guide/directing-agents.md`
-- **What you can build now:** two or three real examples that use this capability, plus one "Try it in your sim" stretch. The stretch is also the workflow's challenge: the tutor gives the goal and the check with no steps, and counts the help it took. Write it so it uses this workflow's capability in a way the steps didn't. Add the capability to `guide/possibilities.md` if it isn't there.
+- **What you can build now:** two or three real examples that use this capability, plus one "Try it in your simulation" stretch. The stretch is also the workflow's challenge: the tutor gives the goal and the check with no steps, and counts the help it took. Write it so it uses this workflow's capability in a way the steps didn't. Add the capability to `guide/possibilities.md` if it isn't there.
 - Clean-up: anything still billing, and how to stop it
 - **Go deeper:** the Viam course or docs page that teaches this subject properly (`guide/viam-courses.md`). A workflow is an on-ramp, not the whole road.
 - Next: one or two workflows that build on this one

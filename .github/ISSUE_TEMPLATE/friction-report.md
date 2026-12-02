@@ -23,7 +23,7 @@ Before you post: remove any API keys, credentials, organization or machine IDs, 
 
 - [ ] The workflow's instructions
 - [ ] The agent's behavior
-- [ ] Viam's tools, app or docs
+- [ ] Viam's tools, app, or docs
 - [ ] My setup
 - [ ] Not sure
 

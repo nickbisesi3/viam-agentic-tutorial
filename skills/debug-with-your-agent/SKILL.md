@@ -16,9 +16,9 @@ Robots fail in ways software doesn't: a name is wrong, a module is still startin
 
 ## End state
 
-You caused two errors on your sim machine and can say what each meant. For each, you saw the evidence that explained it, changed one thing, and watched the fix work on camera or in the config. A note on the machine records what you learned.
+You caused two errors on your simulation machine and can say what each meant. For each, you saw the evidence that explained it, changed one thing, and watched the fix work on camera or in the config. A note on the machine records what you learned.
 
-## You'll be able to
+## You will learn
 
 - Read Viam's common errors and say what to check for each
 - Gather evidence in order of cost, and say which reads bill
@@ -29,7 +29,7 @@ You caused two errors on your sim machine and can say what each meant. For each,
 
 ## Before you start
 
-- A running sim machine with an arm and one obstacle (`first-build-in-sim` through step 5)
+- A running simulation machine with an arm and one obstacle (`first-build-in-simulation` through step 5)
 - Time: ~35 minutes
 - **Cost:** the simulation bills per minute. Reading machine logs through the MCP server bills data egress to your organization; the workflow asks before that one call.
 - **Can't be undone:** nothing is deleted. The note in the last step overwrites any note already on that resource.
@@ -74,7 +74,7 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 
 **Goal:** A failure with a physical meaning.
 **Predict:** "If I ask for a move that ends inside the box, what will the error say, and will the arm move?"
-**Agent does:** Ask the motion service to move the gripper to a pose inside the obstacle (`call_machine_api`, live machine destructive; it's the sim, and say so).
+**Agent does:** Ask the motion service to move the gripper to a pose inside the obstacle (`call_machine_api`, live machine destructive; it's the simulation, and say so).
 **Check:** A planning error comes back, and on the scene camera the arm hasn't moved.
 **If the arm moves:** The obstacle has no frame, so the planner can't see it. That's a finding. `fragments/obstacle-box.json` shows a frame that works.
 
@@ -101,19 +101,19 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 **Agent does:** Get Viam's `resource-notes` skill through `retrieve_skill`, then propose a short note for the obstacle: what it's for and that the planner refuses moves into it. Read any existing note first. On a yes, write it.
 **Check:** The note shows on the resource's card in the app.
 
-## Debrief
+## Recap
 
-- Recap: two errors, each read before acting; evidence gathered free-first; one change at a time; fixes confirmed by looking; a note left behind.
+- What you did: two errors, each read before acting; evidence gathered free-first; one change at a time; fixes confirmed by looking; a note left behind.
 - **Agentic lesson:** when the agent is wrong, narrow it. One hypothesis, one change, and evidence you can see (`guide/directing-agents.md` §7 and §9).
-- **What you can build now:** `guide/possibilities.md` → "Diagnosing a machine". Stretch: "Break the detector by changing its camera name, and find it from the error alone." *(sim time bills)*
-- Clean-up: the sim is still billing. Ask whether to stop it.
+- **What you can build now:** `guide/possibilities.md` → "Diagnosing a machine". Stretch: "Break the detector by changing its camera name, and find it from the error alone." *(simulation time bills)*
+- Clean-up: the simulation is still billing. Ask whether to stop it.
 - **Go deeper:** [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) has the full list of what a machine won't tell an agent. [Viam 101](https://www.viam.com/education/viam-101) (free) teaches the motion concepts behind the planner's errors.
-- Next: `build-a-sim-test`, which turns "it works" into something you can run again.
+- Next: `build-a-simulation-test`, which turns "it works" into something you can run again.
 
 ## Tutor notes
 
 - Show errors verbatim. Don't summarize an error before the learner has read it.
 - If the real error text differs from the table, trust the machine, show both, and log it under Friction.
 - Don't read logs twice. Each read bills.
-- If the learner arrives here with a real problem, skip steps 1 and 4 and run steps 2, 3 and 5 on their problem.
+- If the learner arrives here with a real problem, skip steps 1 and 4 and run steps 2, 3, and 5 on their problem.
 - On a permission error, read the config, report what you found, and stop. Don't try to change access.

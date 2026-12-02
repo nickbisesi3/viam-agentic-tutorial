@@ -18,7 +18,7 @@ You know how to do something on Viam, and you'd like others to learn it. A writt
 
 A new folder in `skills/` holds your workflow. It passes the lint. You ran it from a fresh session without helping, and one other person tried it while you watched in silence. Its row is in the test log.
 
-## You'll be able to
+## You will learn
 
 - Write an end state a stranger could check
 - Turn a task you did into steps that each end in something the learner sees
@@ -92,9 +92,9 @@ Sources: `docs/METHODOLOGY.md` (the contract), `docs/TESTING.md` (the two tests)
 **You do:** Open a pull request here (`CONTRIBUTING.md`), or keep it in your own repo. `docs/ADOPTING.md` says how to reuse the contract and the lint elsewhere.
 **Check:** The workflow is somewhere another person can clone.
 
-## Debrief
+## Recap
 
-- Recap: end state first, a real log, steps with checks, teaching added, linted, tested cold and on a person.
+- What you did: end state first, a real log, steps with checks, teaching added, linted, tested cold and on a person.
 - **Agentic lesson:** an agent follows instructions literally and fills gaps with guesses. Writing for one shows you what you left unsaid (`guide/directing-agents.md` §4).
 - **What you can build now:** `guide/possibilities.md` → "Teaching others". Stretch: "Write the same workflow for a learner with real hardware, and list what has to change."
 - Clean-up: stop any simulation your test run started.

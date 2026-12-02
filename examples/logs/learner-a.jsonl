@@ -1,26 +1,26 @@
 {"t": "2026-12-04T15:02", "event": "session_start", "version": "0.3.0-dev", "agent": "example-agent 2.1", "model": "example-model", "group": "open-lab-example"}
 {"t": "2026-12-04T15:10", "event": "idea", "text": "An arm that sorts blocks by color into two bins"}
-{"t": "2026-12-04T15:14", "event": "step_done", "workflow": "first-build-in-sim", "step": 1, "check": "list_machines showed the new machine"}
-{"t": "2026-12-04T15:19", "event": "step_done", "workflow": "first-build-in-sim", "step": 2, "check": "simulation status running"}
-{"t": "2026-12-04T15:26", "event": "prediction", "workflow": "first-build-in-sim", "step": 3, "predicted": "an arm and a camera", "saw": "an arm, a gripper, three cameras and a sim world", "result": "partial"}
-{"t": "2026-12-04T15:27", "event": "step_done", "workflow": "first-build-in-sim", "step": 3, "check": "config shows the fragment; CONTROL tab shows the arm"}
-{"t": "2026-12-04T15:33", "event": "step_done", "workflow": "first-build-in-sim", "step": 4, "check": "pointed to arm, gripper and table; said +z is up"}
-{"t": "2026-12-04T15:38", "event": "friction", "workflow": "first-build-in-sim", "step": 5, "what": "the first obstacle had no frame and the planner went through it", "fixed_by": "adding the frame and reading the config back"}
-{"t": "2026-12-04T15:39", "event": "hint", "workflow": "first-build-in-sim", "step": 5, "level": 2}
-{"t": "2026-12-04T15:42", "event": "step_done", "workflow": "first-build-in-sim", "step": 5, "check": "config shows the box with a frame, parent world"}
-{"t": "2026-12-04T15:46", "event": "prediction", "workflow": "first-build-in-sim", "step": 6, "predicted": "it will stop at the edge of the box", "saw": "it refused to move at all", "result": "miss"}
-{"t": "2026-12-04T15:47", "event": "step_done", "workflow": "first-build-in-sim", "step": 6, "check": "planning error, arm didn't move on camera"}
-{"t": "2026-12-04T15:53", "event": "prediction", "workflow": "first-build-in-sim", "step": 7, "predicted": "partway there", "saw": "stopped partway and stayed", "result": "hit"}
-{"t": "2026-12-04T15:54", "event": "step_done", "workflow": "first-build-in-sim", "step": 7, "check": "arm stopped short of the target on camera"}
-{"t": "2026-12-04T15:57", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Create a machine and run it in simulation", "result": "shown", "evidence": "did both by hand"}
-{"t": "2026-12-04T15:58", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Build a scene from a fragment without editing the fragment", "result": "explained", "evidence": "said a fragment is a shared template you add, not change"}
-{"t": "2026-12-04T15:59", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Add an obstacle the motion planner respects, and prove that it does", "result": "shown", "evidence": "explained why the frame matters, then showed the refused move"}
-{"t": "2026-12-04T16:00", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Stop a move on purpose", "result": "shown", "evidence": "stopped a move on camera"}
-{"t": "2026-12-04T16:01", "event": "workflow_done", "workflow": "first-build-in-sim"}
+{"t": "2026-12-04T15:14", "event": "step_done", "workflow": "first-build-in-simulation", "step": 1, "check": "list_machines showed the new machine"}
+{"t": "2026-12-04T15:19", "event": "step_done", "workflow": "first-build-in-simulation", "step": 2, "check": "simulation status running"}
+{"t": "2026-12-04T15:26", "event": "prediction", "workflow": "first-build-in-simulation", "step": 3, "predicted": "an arm and a camera", "saw": "an arm, a gripper, three cameras and a simulation world", "result": "partial"}
+{"t": "2026-12-04T15:27", "event": "step_done", "workflow": "first-build-in-simulation", "step": 3, "check": "config shows the fragment; CONTROL tab shows the arm"}
+{"t": "2026-12-04T15:33", "event": "step_done", "workflow": "first-build-in-simulation", "step": 4, "check": "pointed to arm, gripper and table; said +z is up"}
+{"t": "2026-12-04T15:38", "event": "friction", "workflow": "first-build-in-simulation", "step": 5, "what": "the first obstacle had no frame and the planner went through it", "fixed_by": "adding the frame and reading the config back"}
+{"t": "2026-12-04T15:39", "event": "hint", "workflow": "first-build-in-simulation", "step": 5, "level": 2}
+{"t": "2026-12-04T15:42", "event": "step_done", "workflow": "first-build-in-simulation", "step": 5, "check": "config shows the box with a frame, parent world"}
+{"t": "2026-12-04T15:46", "event": "prediction", "workflow": "first-build-in-simulation", "step": 6, "predicted": "it will stop at the edge of the box", "saw": "it refused to move at all", "result": "miss"}
+{"t": "2026-12-04T15:47", "event": "step_done", "workflow": "first-build-in-simulation", "step": 6, "check": "planning error, arm didn't move on camera"}
+{"t": "2026-12-04T15:53", "event": "prediction", "workflow": "first-build-in-simulation", "step": 7, "predicted": "partway there", "saw": "stopped partway and stayed", "result": "hit"}
+{"t": "2026-12-04T15:54", "event": "step_done", "workflow": "first-build-in-simulation", "step": 7, "check": "arm stopped short of the target on camera"}
+{"t": "2026-12-04T15:57", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Create a machine and run it in simulation", "result": "shown", "evidence": "did both by hand"}
+{"t": "2026-12-04T15:58", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Build a scene from a fragment without editing the fragment", "result": "explained", "evidence": "said a fragment is a shared template you add, not change"}
+{"t": "2026-12-04T15:59", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Add an obstacle the motion planner respects, and prove that it does", "result": "shown", "evidence": "explained why the frame matters, then showed the refused move"}
+{"t": "2026-12-04T16:00", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Stop a move on purpose", "result": "shown", "evidence": "stopped a move on camera"}
+{"t": "2026-12-04T16:01", "event": "workflow_done", "workflow": "first-build-in-simulation"}
 {"t": "2026-12-04T16:02", "event": "credential", "concept": "machine-in-simulation", "level": "claimed", "evidence": "created the machine by hand and started its simulation", "facts": ["list_machines shows a machine the learner created", "read_simulation shows a simulation for that machine"]}
 {"t": "2026-12-04T16:03", "event": "credential", "concept": "frame-system-and-obstacles", "level": "claimed", "evidence": "explained why the frame matters, then showed the refused move", "facts": ["the config has a component with model viam:obstacle-pack:obstacle that isn't part of the fragment", "that component has a frame with a parent"]}
 {"t": "2026-12-04T16:04", "event": "credential", "concept": "look-before-you-move", "level": "claimed", "evidence": "stopped a move on camera, and listed what was read before the first move", "facts": []}
-{"t": "2026-12-04T16:12", "event": "challenge", "workflow": "first-build-in-sim", "name": "Add a bin as an obstacle and plan a move over its wall", "result": "done_with_help", "hints": 1, "evidence": "bin in the 3D scene; gripper cleared the wall on camera"}
+{"t": "2026-12-04T16:12", "event": "challenge", "workflow": "first-build-in-simulation", "name": "Add a bin as an obstacle and plan a move over its wall", "result": "done_with_help", "hints": 1, "evidence": "bin in the 3D scene; gripper cleared the wall on camera"}
 {"t": "2026-12-11T10:03", "event": "session_start", "version": "0.3.0-dev", "agent": "example-agent 2.1", "model": "example-model", "group": "open-lab-example"}
-{"t": "2026-12-11T10:05", "event": "recall", "workflow": "first-build-in-sim", "question": "What does the planner need before it can see an obstacle?", "result": "yes"}
-{"t": "2026-12-11T10:20", "event": "note", "milestone": "finished first-build-in-sim", "shared": true}
+{"t": "2026-12-11T10:05", "event": "recall", "workflow": "first-build-in-simulation", "question": "What does the planner need before it can see an obstacle?", "result": "yes"}
+{"t": "2026-12-11T10:20", "event": "note", "milestone": "finished first-build-in-simulation", "shared": true}

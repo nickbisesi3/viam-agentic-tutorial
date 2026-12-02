@@ -6,9 +6,9 @@ It is empty until a host adds a group. `examples/records/` shows what the files 
 
 ## What's in a file
 
-`records/<group>/<nickname>.json` is the data block from one learner's latest learning note: a nickname, the group, a date, the repo version and tutor setup, the concepts they claimed, counts of outcomes, predictions and help, and their own short answers on what surprised them, where they got stuck and what they want to build next.
+`records/<group>/<nickname>.json` is the data block from one learner's latest learning note: a nickname, the group, a date, the repo version and tutor setup, the concepts they claimed, counts of outcomes, predictions, and help, and their own short answers on what surprised them, where they got stuck and what they want to build next.
 
-It never holds a real name, a key, a machine name or an ID. `scripts/learning_note.py` refuses to write a note that looks like it holds one, and `scripts/learning_dashboard.py` checks every value again before saving.
+It never holds a real name, a key, a machine name, or an ID. `scripts/learning_note.py` refuses to write a note that looks like it holds one, and `scripts/learning_dashboard.py` checks every value again before saving.
 
 ## How a file gets here
 

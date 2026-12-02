@@ -6,9 +6,9 @@
   "version": "0.3.0-dev",
   "agent": "example-agent 2.1",
   "model": "example-model",
-  "milestone": "finished first-build-in-sim",
+  "milestone": "finished first-build-in-simulation",
   "workflows_done": [
-    "first-build-in-sim"
+    "first-build-in-simulation"
   ],
   "credentials": [
     "machine-in-simulation",
@@ -43,7 +43,7 @@
   "checkpoints": 0,
   "stuck": [
     {
-      "workflow": "first-build-in-sim",
+      "workflow": "first-build-in-simulation",
       "step": "5",
       "what": "the first obstacle had no frame and the planner went through it",
       "fixed_by": "adding the frame and reading the config back"

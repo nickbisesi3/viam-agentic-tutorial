@@ -8,7 +8,7 @@ It checks four things:
   1. Each skills/<name>/SKILL.md has the contract's sections and frontmatter.
   2. Learner-facing files name capabilities, not agent products or models,
      and use Viam's own wording for its product.
-  3. Each block in fragments/ is valid JSON, is listed in fragments/README.md,
+  3. Each fragment in fragments/ is valid JSON, is listed in fragments/README.md,
      and gives every variable a default.
   4. credentials/concepts.json is well formed, and concepts and workflows
      name each other on **Credentials:** lines.
@@ -25,9 +25,9 @@ NOT_TEACHING = {"start-here", "host-a-group"}
 SECTIONS = [
     "## The problem",
     "## End state",
-    "## You'll be able to",
+    "## You will learn",
     "## Before you start",
-    "## Debrief",
+    "## Recap",
     "## Tutor notes",
 ]
 STATUSES = {"draft", "written", "tested"}
@@ -117,9 +117,9 @@ def check_workflow(path):
     if text.count("**Opens up:**") < 2:
         errors.append("needs at least 2 **Opens up:** lines")
     if "**Agentic lesson:**" not in text:
-        errors.append("debrief needs an **Agentic lesson:**")
+        errors.append("recap needs an **Agentic lesson:**")
     if "**Go deeper:**" not in text:
-        errors.append("debrief needs a **Go deeper:** link to a Viam course or doc")
+        errors.append("recap needs a **Go deeper:** link to a Viam course or doc")
     if len(re.findall(r"^### ", text, re.M)) > 9 and "## Steps (" not in text:
         errors.append("more than 9 steps: split the workflow")
     return errors
@@ -160,6 +160,7 @@ VIAM_WORDING = [
     (re.compile(r"\bon the app\b"), "write 'in the app'"),
     (re.compile(r"\b[Vv]iam org\b"), "spell out 'organization'"),
     (re.compile(r"\s[—–]\s"), "no spaces around a dash; a comma or a full stop usually reads better"),
+    (re.compile(r"(?<!Stop )(?<!Restart )(?<![\w/-])sims?(?![\w-])"), "write 'simulation'; only the app's buttons say 'sim'"),
 ]
 
 
@@ -204,7 +205,7 @@ def check_fragment(path, manifest):
         errors.append("add a row for it to fragments/README.md")
     for secret in ("api_key", "secret", "location_secret"):
         if secret in path.read_text().lower():
-            errors.append(f"contains '{secret}': blocks must not carry credentials")
+            errors.append(f"contains '{secret}': fragments must not carry credentials")
     return errors
 
 

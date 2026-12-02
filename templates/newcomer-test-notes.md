@@ -10,7 +10,7 @@ Use one copy per person. The protocol is in `docs/TESTING.md`: you watch, and yo
 > 3. Clone the repo: `git clone <repo URL>`
 >
 > That's all. Don't read ahead; I want to see where the instructions are unclear.
-> The simulator we'll use bills by the minute after Viam's free tier. An hour is about an hour of sim time.
+> The simulator we'll use is billed by the minute while it runs. An hour is about an hour of simulation time.
 
 ## Session
 
@@ -60,7 +60,7 @@ They pass if they finished the workflow and could answer 1 and 2 without help.
 
 ## Afterwards
 
-- Minutes taken, and sim minutes billed:
+- Minutes taken, and simulation minutes billed:
 - Top three things to fix, in order:
 - Did they agree to share a friction report?
-- Is every sim stopped?
+- Is every simulation stopped?

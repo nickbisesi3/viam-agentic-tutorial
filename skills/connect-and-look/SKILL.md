@@ -12,13 +12,13 @@ metadata:
 
 ## The problem
 
-Before you build anything, you need a map: what Viam calls an organization, a location, a machine, a part and a resource, and where each one lives. This workflow draws that map from your own account, using only tools that change nothing.
+Before you build anything, you need a map: what Viam calls an organization, a location, a machine, a part, and a resource, and where each one lives. This workflow draws that map from your own account, using only tools that change nothing.
 
 ## End state
 
 You can name each level of your Viam account (organization → location → machine → part → resources) from what the agent showed you, you've read one machine's config, and you've seen the agent look something up in Viam's docs.
 
-## You'll be able to
+## You will learn
 
 - Name each level of a Viam account, from organization down to resource, and say what lives there
 - Read a machine's config and say what each part is for
@@ -74,14 +74,14 @@ Sources: [MCP reference](https://docs.viam.com/reference/mcp/) (tool names and c
 **Check:** They can name the risk category of `call_machine_api` (live machine, destructive) and of `read_machine_config` (read-only).
 **Opens up:** Every action in Viam is a tool that any agent with an MCP client can call. Which agent you use is your choice. You could run a fleet by asking questions instead of clicking through dashboards (supported, per the [MCP reference](https://docs.viam.com/reference/mcp/)).
 
-## Debrief
+## Recap
 
-- Recap: organization → location → machine → part → resources; config holds components, services, modules, fragments, frames.
+- What you did: organization → location → machine → part → resources; config holds components, services, modules, fragments, frames.
 - **Agentic lesson:** every action is a tool call, and the category tells you what you're approving (`guide/directing-agents.md` §1 and §3).
 - **What you can build now:** `guide/possibilities.md` → "Seeing your fleet through an agent". Stretch (free): "Summarize every component on my machine and what each one is for, in one table."
 - Clean-up: none.
 - **Go deeper:** [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) is the full model of a machine, written for agents and the people setting them up.
-- Next: `first-build-in-sim`.
+- Next: `first-build-in-simulation`.
 
 ## Tutor notes
 

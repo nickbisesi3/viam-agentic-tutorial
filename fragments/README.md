@@ -1,28 +1,28 @@
-# Blocks
+# Fragments
 
 Small pieces of Viam config you can add to a machine in one step.
-On Viam these are **fragments**, and the app lists them under **Blocks**.
+Each one is a Viam **fragment**. In the Viam app you add one from the **Blocks** menu.
 Each file here is the JSON for one.
 
 They do two jobs:
 
-- **Checkpoints.** If you're stuck on a workflow step, the block puts your machine in the state that step should have reached, so you can keep going and come back to it.
-- **Starting points.** `publish-your-own-block` teaches you to make your own, and these are examples to read.
+- **Checkpoints.** If you're stuck on a workflow step, the fragment puts your machine in the state that step should have reached, so you can keep going and come back to it.
+- **Starting points.** `publish-your-own-fragment` teaches you to make your own, and these are examples to read.
 
 ## What's here
 
 | File | Adds | Variables | Needs on the machine | Checkpoint for | Status |
 |---|---|---|---|---|---|
-| `obstacle-box.json` | A 100 × 100 × 200 mm box the motion planner avoids, with its frame set | none | A `world` frame; an arm to plan for | `first-build-in-sim` step 5 | seed, not yet run on a machine |
+| `obstacle-box.json` | A 100 × 100 × 200 mm box the motion planner avoids, with its frame set | none | A `world` frame; an arm to plan for | `first-build-in-simulation` step 5 | seed, not yet run on a machine |
 | `color-detector.json` | A `color_detector` vision service | `block_color` (default `#FF0000`), `camera_name` (default `scene-cam`) | A camera with that name | `see-with-vision` step 2 | seed, not yet run on a machine |
 | `sensor-data-capture.json` | A fake sensor capturing `Readings` at 0.2 Hz, and a data management service with capture switched **off** | none | Nothing | `capture-and-review-data` steps 1–3 | seed, not yet run on a machine |
 
 **Seed** means the JSON was written from Viam's documentation and parses, but nobody has added it to a machine yet.
-A block becomes **tested** when its JSON is replaced with an export from a machine where the workflow's check passed, with the date.
+A fragment becomes **tested** when its JSON is replaced with an export from a machine where the workflow's check passed, with the date.
 Two things to check first when testing:
 
 - `obstacle-box.json`: the `modules` entry for `viam:obstacle-pack` was written from the registry module format, not copied from a working machine. The component and frame follow the agentic kit's `obstacle-setup` skill.
-- `sensor-data-capture.json`: capture is off so that adding the block never starts storing data. Turn it on with the **Capturing** toggle on the data management service.
+- `sensor-data-capture.json`: capture is off so that adding the fragment never starts storing data. Turn it on with the **Capturing** toggle on the data management service.
 
 ## Use one
 
@@ -34,11 +34,11 @@ These files are JSON for you to turn into a fragment in your own organization. T
 
 Your agent can do steps 1 and 2 with `create_fragment` and `add_fragment_config_item`. Both are write tools, so read what it's about to send.
 
-A block changes your machine's config as soon as you save. Read the JSON before you add it. Anything a block adds, you can remove by removing the block.
+A fragment changes your machine's config as soon as you save. Read the JSON before you add it. Anything a fragment adds, you can remove by removing the fragment.
 
 ## Add one
 
-Run `publish-your-own-block`, then:
+Run `publish-your-own-fragment`, then:
 
 1. Save your fragment's JSON here as `<what-it-adds>.json`. Take out organization IDs, machine addresses and keys.
 2. Give every variable a `default_value`. A variable with no default that a machine doesn't set stops that machine's config from loading.

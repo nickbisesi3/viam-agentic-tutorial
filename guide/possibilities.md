@@ -6,7 +6,7 @@ Each row has three parts:
 
 - **What it lets you build:** the kind of system the capability makes possible.
 - **Real examples:** things that exist, with a link, so you can see them.
-- **Try it in your sim:** a one-line brief to give your agent after the workflow, in the machine you already built. Billable steps are marked.
+- **Try it in your simulation:** a one-line brief to give your agent after the workflow, in the machine you already built. Billable steps are marked.
 
 The tutor draws from this page. If you think of something that isn't here, tell the agent and it'll add it to your ideas list in `.learner/progress.md`.
 
@@ -15,38 +15,38 @@ The tutor draws from this page. If you think of something that isn't here, tell 
 ### Seeing your fleet through an agent (`connect-and-look`)
 
 - **What it lets you build:** an operator who asks questions instead of clicking through dashboards. "Which machines are offline?" "What changed in this config since yesterday?"
-- **Real examples:** the [MCP server](https://docs.viam.com/reference/mcp/) exposes fleet, config, data and training tools to any agent that can connect to it. The [air-quality fleet tutorial](https://docs.viam.com/tutorials/control/air-quality-fleet/) runs one config across many machines.
-- **Try it in your sim:** "Summarize every component on my machine and what each one is for, in one table."
+- **Real examples:** the [MCP server](https://docs.viam.com/reference/mcp/) exposes fleet, config, data, and training tools to any agent that can connect to it. The [air-quality fleet tutorial](https://docs.viam.com/tutorials/control/air-quality-fleet/) runs one config across many machines.
+- **Try it in your simulation:** "Summarize every component on my machine and what each one is for, in one table."
 
-### Config, fragments and simulation (`first-build-in-sim`)
+### Config, fragments, and simulation (`first-build-in-simulation`)
 
-- **What it lets you build:** a machine you can copy. A fragment is a template, so one tested setup becomes ten, or a hundred. A sim lets you build and break that setup before any hardware exists.
+- **What it lets you build:** a machine you can copy. A fragment is a template, so one tested setup becomes ten, or a hundred. A simulation lets you build and break that setup before any hardware exists.
 - **Real examples:** [Viam 103](https://www.viam.com/education/viam-103) builds a simulated three-arm cell that assembles and inspects a mailbox. The [quality inspection pathway](https://docs.viam.com/try/quality-inspection/overview/) inspects a simulated canning line.
-- **Try it in your sim:** "Add a second camera looking down at the table, and show me its first image." *(sim time bills)*
+- **Try it in your simulation:** "Add a second camera looking down at the table, and show me its first image." *(simulation time bills)*
 
-### Obstacles and motion planning (`first-build-in-sim`)
+### Obstacles and motion planning (`first-build-in-simulation`)
 
 - **What it lets you build:** arms that work near fixtures, bins and people without you hand-coding every path. You describe the world, and the planner finds a safe route through it.
 - **Real examples:** [miniature palletizing](https://docs.viam.com/tutorials/so-arm101-palletizing/) stacks cubes while the planner avoids obstacles. [Vision-guided pick-and-place](https://docs.viam.com/tutorials/pick-and-place/) sorts blocks into a bin. Viam lists surface finishing and fiberglass sanding as industrial solutions on [viam.com](https://www.viam.com).
-- **Try it in your sim:** "Add a bin next to the table as an obstacle, then plan a move that reaches over its wall without touching it." *(sim time bills)*
+- **Try it in your simulation:** "Add a bin next to the table as an obstacle, then plan a move that reaches over its wall without touching it." *(simulation time bills)*
 
 ### Learning from demonstrations (`train-a-policy`)
 
 - **What it lets you build:** a robot that learns a task from examples, not from code. Change the task by changing the data.
-- **Real examples:** the [Cosmos 3 sim tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) trains a pick policy on simulated episodes. The [SO-101 VLA course](https://www.viam.com/education/vla-training) records real demonstrations and runs the policy from a typed instruction, with no code.
-- **Try it in your sim:** "Change the oracle task to place the block on the right side of the table, and capture 5 episodes so I can watch them." *(sim time bills)*
+- **Real examples:** the [Cosmos 3 simulation tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) trains a pick policy on simulated episodes. The [SO-101 VLA course](https://www.viam.com/education/vla-training) records real demonstrations and runs the policy from a typed instruction, with no code.
+- **Try it in your simulation:** "Change the oracle task to place the block on the right side of the table, and capture 5 episodes so I can watch them." *(simulation time bills)*
 
 ### Seeing with vision (`see-with-vision`)
 
 - **What it lets you build:** robots that find things: a part on a line, a block on a table, safety gear on a person.
-- **Real examples:** the [quality inspection pathway](https://docs.viam.com/try/quality-inspection/overview/) writes inspection logic on a vision pipeline. The [helmet detection tutorial](https://docs.viam.com/tutorials/projects/helmet/) flags missing safety gear. [Viam 103](https://www.viam.com/education/viam-103) teaches classification, 3D localization and point-cloud grasping.
-- **Try it in your sim:** "Add a second color detector for a different block, and tell me which block is closer to the gripper." *(sim time bills)*
+- **Real examples:** the [quality inspection pathway](https://docs.viam.com/try/quality-inspection/overview/) writes inspection logic on a vision pipeline. The [helmet detection tutorial](https://docs.viam.com/tutorials/projects/helmet/) flags missing safety gear. [Viam 103](https://www.viam.com/education/viam-103) teaches classification, 3D localization, and point-cloud grasping.
+- **Try it in your simulation:** "Add a second color detector for a different block, and tell me which block is closer to the gripper." *(simulation time bills)*
 
 ### Capturing data (`capture-and-review-data`)
 
-- **What it lets you build:** a robot that records what it sees and senses, for training, debugging and monitoring.
-- **Real examples:** the [air-quality fleet tutorial](https://docs.viam.com/tutorials/control/air-quality-fleet/) captures sensor data across machines. [Manage data](https://docs.viam.com/data/) covers tagging, annotating and building datasets for training.
-- **Try it in your sim:** "Capture only when the arm is moving, then compare how many images I get." *(sim time bills)*
+- **What it lets you build:** a robot that records what it sees and senses, for training, debugging, and monitoring.
+- **Real examples:** the [air-quality fleet tutorial](https://docs.viam.com/tutorials/control/air-quality-fleet/) captures sensor data across machines. [Manage data](https://docs.viam.com/data/) covers tagging, annotating, and building datasets for training.
+- **Try it in your simulation:** "Capture only when the arm is moving, then compare how many images I get." *(simulation time bills)*
 
 ### Teleoperation and demonstration (later workflow)
 
@@ -55,32 +55,32 @@ The tutor draws from this page. If you think of something that isn't here, tell 
 
 ### Modules and the Viam Registry (later workflow)
 
-- **What it lets you build:** your own driver, behavior or service, packaged so any Viam machine can use it.
+- **What it lets you build:** your own driver, behavior, or service, packaged so any Viam machine can use it.
 - **Real examples:** [Viam 102](https://www.viam.com/education/viam-102) turns a control script into a module and publishes it to the Viam Registry.
 
-### Blocks you can share (`publish-your-own-block`)
+### Fragments you can share (`publish-your-own-fragment`)
 
-- **What it lets you build:** a setup other people can add to their machine in one step, and a fleet you update by changing one block.
+- **What it lets you build:** a setup other people can add to their machine in one step, and a fleet you update by changing one fragment.
 - **Real examples:** the scene in Viam's [Cosmos 3 tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) is a fragment, `viam-labs/cosmos-tutorial`. Viam's docs describe rolling a change out with `stable` and `development` tags ([Reuse configuration](https://docs.viam.com/fleet/reuse-configuration/), supported). The blocks in this repo's `fragments/` folder are small ones to start from.
-- **Try it in your sim:** "Put two of my blocks inside one parent fragment, so a new machine gets the whole cell in one step."
+- **Try it in your simulation:** "Put two of my fragments inside one parent fragment, so a new machine gets the whole cell in one step."
 
-### Tests you can run again (`build-a-sim-test`)
+### Tests you can run again (`build-a-simulation-test`)
 
 - **What it lets you build:** a robot task with a pass rate. Once a test resets itself and can fail, you can compare two approaches, measure where a task stops working, or check a trained policy against the same bar as hand-written code.
-- **Real examples:** the [Cosmos 3 tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) keeps or drops each recorded episode by a success check. The skeleton in `templates/sim-test/` is a small one to start from.
-- **Try it in your sim:** "Run the test ten times with the block in a random spot each time, and report the pass rate." *(sim time bills)*
+- **Real examples:** the [Cosmos 3 tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) keeps or drops each recorded episode by a success check. The skeleton in `templates/simulation-test/` is a small one to start from.
+- **Try it in your simulation:** "Run the test ten times with the block in a random spot each time, and report the pass rate." *(simulation time bills)*
 
 ### Diagnosing a machine (`debug-with-your-agent`)
 
 - **What it lets you build:** the habit that makes everything else safe to run. An agent that reads an error, gathers evidence and changes one thing is one you can hand a real machine.
 - **Real examples:** Viam's [guide for agents](https://docs.viam.com/build-apps/use-viam-from-an-agent/) lists what the common errors mean and what a machine won't tell you. An agent that watches a fleet and reports problems on its own is an idea, not something shown here.
-- **Try it in your sim:** "Break the detector by changing its camera name, and find it from the error alone." *(sim time bills)*
+- **Try it in your simulation:** "Break the detector by changing its camera name, and find it from the error alone." *(simulation time bills)*
 
 ### Teaching others (`write-your-own-workflow`)
 
 - **What it lets you build:** a lesson for your own lab, class or team, on your own hardware, that any coding agent can lead.
 - **Real examples:** every workflow in this repo follows the same contract (`docs/METHODOLOGY.md`). Viam's [courses](https://www.viam.com/education) show how full courses state their outcomes.
-- **Try it in your sim:** "Write the same workflow for a learner with real hardware, and list what has to change."
+- **Try it in your simulation:** "Write the same workflow for a learner with real hardware, and list what has to change."
 
 ### Putting it together
 
@@ -97,4 +97,4 @@ The tutor separates three things:
 - **Supported:** the docs say the platform does it.
 - **Idea:** plausible, but nobody here has built it yet.
 
-Ideas are welcome. The tutor just labels them as ideas.
+Ideas are welcome. The tutor labels them as ideas.

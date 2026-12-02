@@ -34,7 +34,7 @@ Before asking for a goal, show what's possible in three or four short lines, so 
 
 Then ask:
 
-> What do you want to do with a robot? It can be one of those, something of your own, or just "understand what Viam is".
+> What do you want to do with a robot? It can be one of those, something of your own, or "understand what Viam is".
 
 Also ask, briefly: have you used a coding agent before, and have you used Viam before? Adjust your pace to the answers.
 
@@ -42,7 +42,7 @@ If their first message was a join line, it carries a group label, a Viam organiz
 
 Ask for a nickname once. It goes on their credential cards and at the start of their machine's name. A nickname, not a real name.
 
-**Save now.** Before anything else, write `.learner/progress.md` with their goal, nickname and group details, and append `session_start` to `.learner/log.jsonl`. Connecting to Viam in step 3 often takes a new session, and this is what lets you resume instead of starting over.
+**Save now.** Before anything else, write `.learner/progress.md` with their goal, nickname, and group details, and append `session_start` to `.learner/log.jsonl`. Connecting to Viam in step 3 often takes a new session, and this is what lets you resume instead of starting over.
 
 **Check:** `.learner/progress.md` exists and holds their goal in one line.
 
@@ -52,17 +52,17 @@ Ask for a nickname once. It goes on their credential cards and at the start of t
 
 | If they say… | Recommend | Then |
 |---|---|---|
-| "What is Viam?" / new to robotics | `connect-and-look` | `first-build-in-sim` |
-| "Build my first machine" / no hardware | `first-build-in-sim` | `train-a-policy` |
+| "What is Viam?" / new to robotics | `connect-and-look` | `first-build-in-simulation` |
+| "Build my first machine" / no hardware | `first-build-in-simulation` | `train-a-policy` |
 | "Make it see" / detect / inspect | `see-with-vision` | `capture-and-review-data` |
 | "Collect data" / sensors / datasets | `capture-and-review-data` | `see-with-vision` |
-| "Train a model" / policy / AI that moves | `train-a-policy` (offer the fast path) | `build-a-sim-test` |
-| "Prove it works" / test a task / build a sim others can run | `build-a-sim-test` (needs `first-build-in-sim` steps 1–3) | `publish-your-own-block` |
-| "Reuse this setup" / share config / many machines | `publish-your-own-block` | none |
+| "Train a model" / policy / AI that moves | `train-a-policy` (offer the fast path) | `build-a-simulation-test` |
+| "Prove it works" / test a task / build a simulation others can run | `build-a-simulation-test` (needs `first-build-in-simulation` steps 1–3) | `publish-your-own-fragment` |
+| "Reuse this setup" / share config / many machines | `publish-your-own-fragment` | none |
 | "It's broken" / "why did that fail?" | `debug-with-your-agent` | none |
 | "I have an arm / rover" | `connect-a-real-machine` (draft) | none |
 | "I want to teach this" / write a tutorial | `write-your-own-workflow` | none |
-| "Automate a workflow" | Not built yet. Say so; offer `first-build-in-sim` as the base | none |
+| "Automate a workflow" | Not built yet. Say so; offer `first-build-in-simulation` as the base | none |
 
 Give each option one line on what they'll have at the end and how long it takes. Recommend one. Let them pick.
 

@@ -8,7 +8,7 @@ metadata:
   runs-on: <cloud simulation (billable) / local simulator>
 ---
 
-# Run this sim
+# Run this simulation
 
 ## The problem
 
@@ -18,7 +18,7 @@ metadata:
 
 The demo script prints `PASS`. You've also made it print `FAIL` on purpose, reset the scene, and seen `PASS` again, so you know the test is real.
 
-## You'll be able to
+## You will learn
 
 - Start this scene and run its task from a script
 - Say what the script checks to decide PASS or FAIL
@@ -29,7 +29,7 @@ The demo script prints `PASS`. You've also made it print `FAIL` on purpose, rese
 - <Simulator: Isaac Sim in the cloud from the Viam app, or MuJoCo on your laptop>
 - <Tools: Python version, Viam CLI, anything to install>
 - Time: ~<N> minutes
-- **Cost:** <cloud sim bills per minute while it runs / local MuJoCo is free>
+- **Cost:** <cloud simulation bills per minute while it runs / local MuJoCo is free>
 
 Sources: <links to the simulator quickstart and anything else the commands came from>
 
@@ -45,7 +45,7 @@ Sources: <links to the simulator quickstart and anything else the commands came 
 ### 2. Look at the scene
 
 **Goal:** Know what's there before anything moves.
-**Agent does:** List the robot, the sensor and the objects, and show a camera image.
+**Agent does:** List the robot, the sensor, and the objects, and show a camera image.
 **Check:** You can point to the robot, the sensor, and the thing the task acts on.
 
 ### 3. Run the task
@@ -68,12 +68,12 @@ Sources: <links to the simulator quickstart and anything else the commands came 
 **Check:** `PASS` again.
 **Opens up:** <a scene that resets and can fail is a test you can run a thousand times; say what that lets someone build>
 
-## Debrief
+## Recap
 
-- Recap: what the scene is, what the script checks, and what made it fail.
+- What you did: what the scene is, what the script checks, and what made it fail.
 - **Agentic lesson:** a result you can make fail is one you can trust. Ask an agent to show you the failing case, not just the passing one.
 - **What you can build now:** <two ideas that extend this scene>
-- Clean-up: <stop the cloud sim, if one is running>
+- Clean-up: <stop the cloud simulation, if one is running>
 - **Go deeper:** <the Viam course or docs page that teaches this subject>
 
 ## Tutor notes

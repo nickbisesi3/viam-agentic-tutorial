@@ -1,6 +1,6 @@
 ---
 name: train-a-policy
-description: Tutor workflow. Guides the learner through Viam's NVIDIA Cosmos 3 Edge sim tutorial - run a pretrained policy (fast path), or design a task, capture randomized demonstration episodes, review them, submit a short training job, and deploy the policy back to the sim. Uses the agentic kit's workcell-design and episode-capture skills. Billable sim and training.
+description: Tutor workflow. Guides the learner through Viam's NVIDIA Cosmos 3 Edge simulation tutorial - run a pretrained policy (fast path), or design a task, capture randomized demonstration episodes, review them, submit a short training job, and deploy the policy back to the simulation. Uses the agentic kit's workcell-design and episode-capture skills. Billable simulation and training.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Needs shell commands (Viam CLI, uv, Python); without a shell the learner runs them.
 metadata:
   track: teach-the-robot
@@ -20,7 +20,7 @@ This follows Viam's tutorial [Training NVIDIA Cosmos 3 from Start to Finish in V
 
 | Track | You end with | Time | Training cost |
 |---|---|---|---|
-| **Fast path** | Viam's pretrained policy picking a block in your sim | ~45 min | None |
+| **Fast path** | Viam's pretrained policy picking a block in your simulation | ~45 min | None |
 | **Smoke loop** | Your own task, 5–10 reviewed episodes, a 10-iteration training run proving the pipeline | ~2 hrs | ~15–20 min of training |
 | **Full** | A usable policy you trained (~100 episodes, ~1,500 iterations) | a day, mostly waiting | ~12 hrs of training |
 
@@ -29,9 +29,9 @@ Recommend the fast path first, then the smoke loop. The full run is mostly waiti
 ## End state
 
 - **Fast path:** the scene camera shows the arm executing the pretrained policy from a typed prompt.
-- **Smoke loop:** you've watched episodes you generated, a training job you submitted shows complete, and its model is deployed to your sim.
+- **Smoke loop:** you've watched episodes you generated, a training job you submitted shows complete, and its model is deployed to your simulation.
 
-## You'll be able to
+## You will learn
 
 - Run a pretrained policy from a typed prompt
 - Judge whether a set of demonstration episodes is good enough to train on
@@ -42,11 +42,11 @@ Recommend the fast path first, then the smoke loop. The full run is mostly waiti
 
 ## Before you start
 
-- A running sim machine with the `viam-labs/cosmos-tutorial` fragment (do `first-build-in-sim` steps 1–3, or the tutorial's own steps)
+- A running simulation machine with the `viam-labs/cosmos-tutorial` fragment (do `first-build-in-simulation` steps 1–3, or the tutorial's own steps)
 - Viam CLI installed and `viam login` done; `uv` installed; `git`
 - `git clone https://github.com/viam-labs/cosmos-tutorial && cd cosmos-tutorial`
 - Machine cloud credentials in `/etc/viam.json` (the tutorial explains this; from the app's Online dropdown → "Machine cloud credentials")
-- **Cost:** sim bills per minute while running; training bills per minute of compute after the free tier. You'll get an email when training finishes or fails.
+- **Cost:** simulation is billed by the minute while it runs, and training is billed for compute. Viam shows the current rate before you start either. You'll get an email when training finishes or fails.
 - **Can't be undone:** submitting a training job starts billed work, and it isn't safe to repeat. Config writes save immediately.
 - **Model note:** this workflow asks more of the agent than the others, and spatial judgment is where agents are weakest. Viam's agentic kit names the models it recommends in its README. Whatever the learner uses, the checks below don't depend on the agent's opinion.
 
@@ -55,7 +55,7 @@ Sources: [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/t
 ## Steps (fast path)
 
 ### F1. Add the pretrained model
-**You do:** Open `app.viam.com/ml-model/viam/cosmos-xarm-pick`, click **Add to machine**, and choose your sim machine.
+**You do:** Open `app.viam.com/ml-model/viam/cosmos-xarm-pick`, click **Add to machine**, and choose your simulation machine.
 **Check:** A `generic-1` resource appears on the **CONFIGURE** tab; the **LOGS** tab shows the download finishing.
 
 ### F2. Start the policy server
@@ -69,12 +69,12 @@ Sources: [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/t
 **Opens up:** Nobody wrote a pick routine. The behavior came from data. Change the data and you change the task, which is how one arm can learn many jobs. The [SO-101 VLA course](https://www.viam.com/education/vla-training) does the same with real demonstrations and a typed instruction.
 **If it can't connect:** Recheck the credentials in `/etc/viam.json`.
 
-Then debrief, or continue to the smoke loop.
+Then do the recap, or continue to the smoke loop.
 
 ## Steps (smoke loop)
 
 ### S1. Design the task
-**Agent does:** Read the agentic kit's `workcell-design` skill (installed, or in the kit's `skills/` folder). Walk the learner through one task change in `oracle_episode.py` (e.g. a different block color or target). Explain **oracle** episodes: they use perfect sim state, not vision, to produce clean demonstrations.
+**Agent does:** Read the agentic kit's `workcell-design` skill (installed, or in the kit's `skills/` folder). Walk the learner through one task change in `oracle_episode.py` (e.g. a different block color or target). Explain **oracle** episodes: they use perfect simulation state, not vision, to produce clean demonstrations.
 **You do:** Approve or edit the task.
 **Check:** Before any capture, the agent runs the motion once directly while the learner watches the camera.
 
@@ -86,8 +86,8 @@ Then debrief, or continue to the smoke loop.
 
 ### S3. Check the randomization
 **Goal:** Data that varies is data that teaches.
-**Check:** Across episodes, start arm pose, object positions and rotations, clutter and small nudges all vary. If they don't, the policy will memorize one scene.
-**Opens up:** In sim, varied data costs you nothing but compute, and that variety is what lets a policy cope with a messier real table. Simulate first, then move to hardware: Viam's tutorial reports a usable policy from about 100 simulated demonstrations.
+**Check:** Across episodes, start arm pose, object positions and rotations, clutter, and small nudges all vary. If they don't, the policy will memorize one scene.
+**Opens up:** In simulation, varied data costs you nothing but compute, and that variety is what lets a policy cope with a messier real table. Simulate first, then move to hardware: Viam's tutorial reports a usable policy from about 100 simulated demonstrations.
 
 ### S4. Scale to 10, aim for 9–10 successes
 **Agent does:** Generate a batch of 10; adjust until 9 or 10 succeed. Use a new dataset if the logic changed.
@@ -103,12 +103,12 @@ Then debrief, or continue to the smoke loop.
 **You do:** Data → Models → Deploy to the same robot layout used for collection. Then repeat F2 and F3 with your model.
 **Check:** The policy runs. With 10 iterations, expect motion without much purpose. That's the expected result for a smoke test, not a failure.
 
-## Debrief
+## Recap
 
-- Recap: task → data → training → deployment, and what each check proved.
+- What you did: task → data → training → deployment, and what each check proved.
 - **Agentic lesson:** review the agent's output as data. You judged episodes by watching them, not by the script's exit code (`guide/directing-agents.md` §7).
-- **What you can build now:** `guide/possibilities.md` → "Learning from demonstrations". Stretch: "Change the oracle task to place the block on the right side of the table, and capture 5 episodes so I can watch them." *(sim time bills)*
-- Clean-up: is the sim still running? Is a training job still running? Ask what to stop.
+- **What you can build now:** `guide/possibilities.md` → "Learning from demonstrations". Stretch: "Change the oracle task to place the block on the right side of the table, and capture 5 episodes so I can watch them." *(simulation time bills)*
+- Clean-up: is the simulation still running? Is a training job still running? Ask what to stop.
 - **Go deeper:** the full [Cosmos 3 tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) for a usable policy, then [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (free) for the same loop on a real arm.
 - Next: the full run (double the data, double the iterations; ~100 episodes ≈ 1,500 iterations), or `connect-a-real-machine`.
 

@@ -11,7 +11,7 @@ The note is Markdown for people, with one small block of JSON at the end for
 the host's dashboard (scripts/learning_dashboard.py). It holds a nickname and
 counts. It never holds a real name, a key, a machine name or an ID.
 
-    python3 scripts/learning_note.py --milestone "finished first-build-in-sim"
+    python3 scripts/learning_note.py --milestone "finished first-build-in-simulation"
     python3 scripts/learning_note.py FILE --surprised "..." --next "..." --out-dir DIR
 
 This script writes a file and prints where it is. It sends nothing anywhere.

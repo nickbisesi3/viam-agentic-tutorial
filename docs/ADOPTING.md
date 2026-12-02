@@ -13,13 +13,13 @@ This is a community project and isn't affiliated with or endorsed by Viam.
 | The test protocols | `docs/TESTING.md`, `templates/newcomer-test-notes.md` | Watching a newcomer in silence, and recording where they got stuck |
 | The friction report | `.github/ISSUE_TEMPLATE/friction-report.md` | Turning a learner's stuck points into feedback on the product and its docs |
 | The learner record | `docs/EVALUATION.md`, `scripts/learner_report.py` | Seeing whether learners can do the thing afterwards, and which steps stop a group |
-| The blocks | `fragments/` | Checkpoints for learners, and examples of small fragments |
-| The sim test skeleton | `templates/sim-test/` | A reset, run, check script and a tutor workflow to ship with a simulation |
+| The fragments | `fragments/` | Checkpoints for learners, and examples of small fragments |
+| The simulation test skeleton | `templates/simulation-test/` | A reset, run, check script and a tutor workflow to ship with a simulation |
 | The guides | `guide/` | Teaching people to direct and review an agent, apart from any one task |
 
 ## Add a tutor workflow to your own repo
 
-If you maintain a Viam module, a sim scene or a tutorial, you can ship a tutor with it:
+If you maintain a Viam module, a simulation scene or a tutorial, you can ship a tutor with it:
 
 1. Copy `templates/workflow/SKILL.md` to `skills/<name>/SKILL.md` in your repo.
 2. Copy the "How to teach" section of `AGENTS.md` into an `AGENTS.md` of your own.

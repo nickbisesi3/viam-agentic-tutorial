@@ -29,14 +29,14 @@ The read-only tools are: `list_organizations`, `list_organization_locations`, `l
 |---|---|---|---|
 | `agent-connected` | Connect a coding agent to Viam and tell a read from a change | 1 | `start-here`, `connect-and-look` |
 | `machine-model` | Name each level of a Viam account and read a machine's config | 2 | `connect-and-look` |
-| `machine-in-simulation` | Create a machine and run it in simulation | 2 | `first-build-in-sim` |
-| `fragments` | Build a scene from a fragment without editing it | 1 | `first-build-in-sim` |
-| `frame-system-and-obstacles` | Add an obstacle the motion planner respects, and prove it | 2 | `first-build-in-sim` |
-| `look-before-you-move` | Say what to read before a robot moves, and stop a move | none | `first-build-in-sim`, `debug-with-your-agent` |
+| `machine-in-simulation` | Create a machine and run it in simulation | 2 | `first-build-in-simulation` |
+| `fragments` | Build a scene from a fragment without editing it | 1 | `first-build-in-simulation` |
+| `frame-system-and-obstacles` | Add an obstacle the motion planner respects, and prove it | 2 | `first-build-in-simulation` |
+| `look-before-you-move` | Say what to read before a robot moves, and stop a move | none | `first-build-in-simulation`, `debug-with-your-agent` |
 | `vision-service` | Add a vision service to a camera and tune it | 3 | `see-with-vision` |
 | `data-capture` | Capture data, build a dataset, and switch capture off | 5 | `capture-and-review-data` |
-| `fragment-published` | Turn working config into a fragment with a variable | 1 | `publish-your-own-block` |
-| `sim-test` | Decide pass or fail from what the simulation measures | none | `build-a-sim-test` |
+| `fragment-published` | Turn working config into a fragment with a variable | 1 | `publish-your-own-fragment` |
+| `simulation-test` | Decide pass or fail from what the simulation measures | none | `build-a-simulation-test` |
 | `policy-training` | Judge demonstration episodes, and say what a short run proves | none | `train-a-policy` |
 | `debugging` | Read an error, gather evidence, change one thing | none | `debug-with-your-agent` |
 

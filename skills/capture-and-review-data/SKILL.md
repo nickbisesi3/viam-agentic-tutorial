@@ -1,6 +1,6 @@
 ---
 name: capture-and-review-data
-description: Tutor workflow. In the learner's sim machine, add the data management service, capture images from the scene camera and readings from a fake sensor, find the data in the Viam app, put images in a dataset, then turn capture off. Teaches capture vs sync, sensors, and datasets, the raw material for training. Uses billable simulation; captured data counts toward the learner's plan.
+description: Tutor workflow. In the learner's simulation machine, add the data management service, capture images from the scene camera and readings from a fake sensor, find the data in the Viam app, put images in a dataset, then turn capture off. Teaches capture vs sync, sensors, and datasets, the raw material for training. Uses billable simulation; captured data counts toward the learner's plan.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Seeing images helps; without it the learner checks cameras in the Viam app.
 metadata:
   track: see-and-record
@@ -18,7 +18,7 @@ Every trained model starts as data, and every incident review starts with "what 
 
 Images from `scene-cam` and readings from a sensor are visible on the **DATA** tab of the Viam app. Some of the images are in a dataset you named. Capture is switched off, so nothing keeps piling up.
 
-## You'll be able to
+## You will learn
 
 - Turn on data capture for a camera and a sensor, at a rate you chose
 - Find captured data in the Viam app and build a dataset from it
@@ -28,9 +28,9 @@ Images from `scene-cam` and readings from a sensor are visible on the **DATA** t
 
 ## Before you start
 
-- A running sim machine with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-sim` steps 1–3)
+- A running simulation machine with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-simulation` steps 1–3)
 - Time: ~40 minutes
-- **Cost:** the sim bills per minute. Captured data is stored in Viam's cloud and counts toward your plan, so this workflow captures slowly and switches off at the end.
+- **Cost:** the simulation bills per minute. Captured data is stored in Viam's cloud and counts toward your plan, so this workflow captures slowly and switches off at the end.
 - **Can't be undone:** config writes save immediately. Deleting data isn't part of this workflow.
 
 Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (UI steps, methods, frequency), [Manage data](https://docs.viam.com/data/), [fake sensor](https://docs.viam.com/reference/components/sensor/fake/), [MCP reference](https://docs.viam.com/reference/mcp/) (dataset and config tools).
@@ -64,7 +64,7 @@ Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (
 ### 4. Make something worth capturing
 
 **Goal:** Data that varies.
-**Agent does:** While capture runs, move the arm through two or three planned poses (`call_machine_api`, live machine, destructive; it's the sim, but say so).
+**Agent does:** While capture runs, move the arm through two or three planned poses (`call_machine_api`, live machine, destructive; it's the simulation, but say so).
 **You do:** Watch `scene-cam` Live as it moves.
 **Check:** The arm visibly moved on camera.
 
@@ -89,12 +89,12 @@ Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (
 **Agent does:** Set `capture_disabled` to `true` on the data management service (`update_machine_config_item`, write, destructive; confirm first). The learner can also use the **Capturing** toggle on the service's card.
 **Check:** After a minute, the DATA page shows no new images.
 
-## Debrief
+## Recap
 
-- Recap: sensors and cameras → capture (local) → sync (cloud) → DATA page → datasets.
+- What you did: sensors and cameras → capture (local) → sync (cloud) → DATA page → datasets.
 - **Agentic lesson:** cost is part of the brief. You told the agent how often to capture before it configured anything (`guide/directing-agents.md` §4 and §8).
-- **What you can build now:** `guide/possibilities.md` → "Capturing data". Stretch: "Capture only when the arm is moving, then compare how many images I get." *(sim time bills)*
-- Clean-up: capture is off. Ask whether to stop the sim too.
+- **What you can build now:** `guide/possibilities.md` → "Capturing data". Stretch: "Capture only when the arm is moving, then compare how many images I get." *(simulation time bills)*
+- Clean-up: capture is off. Ask whether to stop the simulation too.
 - **Go deeper:** [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (free) covers recording demonstrations as data and checking them before you train. [Manage data](https://docs.viam.com/data/) covers tagging and labeling.
 - Next: `see-with-vision`, or `train-a-policy`.
 

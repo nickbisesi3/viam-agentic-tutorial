@@ -12,7 +12,7 @@ On Viam there are three ways in, and they all reach the same APIs ([source](http
 - **SDK**: the agent writes and runs Python or TypeScript. Use it when you need loops, streaming, or state across steps.
 - **MCP server**: the agent calls tools on `https://app.viam.com/mcp` directly. No code. The server runs in Viam's cloud and holds the machine connection for you.
 
-## 2. Tools, skills and helpers
+## 2. Tools, skills, and helpers
 
 - **Tools** are actions: `list_machines`, `read_machine_config`, `start_simulation`, `call_machine_api`. The Viam MCP server has about 50, sorted into seven risk categories.
 - **Skills** are instructions: Markdown files that tell the agent how to do a multi-step task well. They add no new powers. Viam ships skills in two places: on the MCP server itself (`deploy-ml-model`, `set-up-obstacles`, `resource-notes`) and in the agentic kit (`workcell-design`, `episode-capture`, `obstacle-setup`, `isaac-sim-module`). This repo's workflows are skills too, written for teaching.
@@ -42,7 +42,7 @@ A good brief has four parts:
 
 1. **Goal**: what done looks like. "A table obstacle 1000×700×25 mm under the arm" beats "add a table".
 2. **Context**: which machine, which part, what's already there.
-3. **Constraints**: what it must not do. "Don't edit the shared fragment." "Sim only."
+3. **Constraints**: what it must not do. "Don't edit the shared fragment." "Simulation only."
 4. **Check**: how you'll both know it worked. "Read the config back and show me the frame."
 
 Vague briefs get confident guesses. On a robot, a confident guess about a dimension is a collision.
@@ -59,9 +59,9 @@ Software agents can retry freely. Physical ones can't: a wrong motion can't be u
 
 `StopAll` stops everything. Motion-service moves keep going if the client disconnects, so `StopAll` is how you end one for sure.
 
-## 6. Sim first
+## 6. Simulation first
 
-A simulation is the place where being wrong is cheap. Build the scene, rehearse the motion, collect data, train, and only then touch hardware. Viam can run the same machine config in sim and on real hardware, which is the point.
+A simulation is the place where being wrong is cheap. Build the scene, rehearse the motion, collect data, train, and only then touch hardware. Viam can run the same machine config in simulation and on real hardware, which is the point.
 
 ## 7. Reviewing what the agent did
 
@@ -76,7 +76,7 @@ Then ask: is this what I meant? Agents do what you said, which isn't always what
 
 ## 8. Money
 
-Simulations bill per minute while running; training jobs bill per minute of compute; log reads bill egress. A good agent tells you before a billable call. You decide. You also decide when to stop a sim. Agents are told not to stop one mid-setup, because restarting takes minutes.
+Simulations bill per minute while running; training jobs bill per minute of compute; log reads bill egress. A good agent tells you before a billable call. You decide. You also decide when to stop a simulation. Agents are told not to stop one mid-setup, because restarting takes minutes.
 
 ## 9. When the agent is wrong
 

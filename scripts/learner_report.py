@@ -22,7 +22,7 @@ EVENTS = {
     "step_done": ["workflow", "step", "check"],
     "prediction": ["workflow", "step", "predicted", "saw", "result"],
     "hint": ["workflow", "level"],
-    "checkpoint": ["workflow", "step", "block"],
+    "checkpoint": ["workflow", "step", "fragment"],
     "friction": ["workflow", "what"],
     "outcome": ["workflow", "outcome", "result"],
     "challenge": ["workflow", "name", "result", "hints"],
@@ -167,8 +167,8 @@ def suggestions(summary):
     if told >= 3:
         lines.append(f"The tutor gave the answer {told} times. Next workflow, try each step yourself before asking.")
     if summary["checkpoints"]:
-        blocks = ", ".join(f"`{event.get('block')}`" for event in summary["checkpoints"])
-        lines.append(f"A checkpoint block was used ({blocks}). Redo that step without it when you have time.")
+        fragments = ", ".join(f"`{event.get('fragment')}`" for event in summary["checkpoints"])
+        lines.append(f"A checkpoint fragment was used ({fragments}). Redo that step without it when you have time.")
     if summary["workflows_done"] and not summary["challenges"]:
         lines.append("No challenge tried yet. Ask the tutor for the challenge of a workflow you finished.")
     for event in summary["challenges"]:
@@ -225,7 +225,7 @@ def learner_report(name, events):
     h = s["hints"]
     out.append(f"- Help during workflows: {h.get(1, 0)} nudges, {h.get(2, 0)} pointers, {h.get(3, 0)} answers given.")
     if s["checkpoints"]:
-        out.append(f"- Checkpoint blocks used: {len(s['checkpoints'])}.")
+        out.append(f"- Checkpoint fragments used: {len(s['checkpoints'])}.")
     out.append("")
 
     out += ["## Predictions", ""]
@@ -314,7 +314,7 @@ def group_report(records):
                    f"{sum(len(s['credentials']) for s in members) / count:.1f} | "
                    f"{share(sum(s['prediction_hits'] for s in members), predictions)} | "
                    f"{sum(s['hints'].get(3, 0) for s in members) / count:.1f} |")
-    out += ["", "A step where several people got stuck is a problem with the workflow, the agent or the platform, not with the learners. Fix it, or report it."]
+    out += ["", "A step where several people got stuck is a problem with the workflow, the agent, or the platform, not with the learners. Fix it, or report it."]
     return "\n".join(out) + "\n"
 
 

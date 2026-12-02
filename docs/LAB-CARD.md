@@ -33,18 +33,18 @@ Each of these makes you leave the chat on the day if it isn't done. Do them ahea
 | 2 | It suggests a workflow and you choose | No |
 | 3 | It checks it can reach Viam with one read-only call | Only if the MCP server isn't connected: add it, sign in, start a new session, paste one line. The tutor resumes from the saved file |
 | 4 | It confirms the organization and location from the join line, and tells you the host can see your machine | No |
-| 5 | The workflow starts. In `first-build-in-sim` you create a machine in the Viam app and click Simulate | Yes, on purpose: doing it once by hand shows you where machines live |
+| 5 | The workflow starts. In `first-build-in-simulation` you create a machine in the Viam app and click **Start simulation** | Yes, on purpose: doing it once by hand shows you where machines live |
 
 ## What the host can see
 
 - Every machine in the shared organization, including its config, whether it's online, and whether a simulation is running. Start your machine's name with your nickname.
-- Not your chat, your files, your progress file or your learner record. Those stay on your computer unless you choose to share them.
+- Not your chat, your files, your progress file, or your learner record. Those stay on your computer unless you choose to share them.
 
 ## Simulations and cost
 
 A simulation bills per minute while it runs. In a shared organization the owner is billed: `<what the owner said>`.
 
-To stop yours, tell your tutor "stop my simulation". It names the machine, asks for your yes, and calls `stop_simulation`. You can also stop it on the machine's page in the Viam app. Do this before you leave.
+To stop yours, tell your tutor "stop my simulation". It names the machine, asks for your yes, and calls `stop_simulation`. You can also click **Stop sim** on the machine's page in the Viam app. Do this before you leave.
 
 ## Your credentials
 
@@ -54,9 +54,9 @@ A card says: claimed, checked by your tutor agent, not verified by a host, and i
 
 ## Your learning note
 
-At a milestone, such as finishing a workflow or the end of the session, the tutor offers to write a short note: what you can do now, what surprised you, where you got stuck and what you want to build next. It asks you two questions and drafts the rest.
+At a milestone, such as finishing a workflow or the end of the session, the tutor offers to write a short note: what you can do now, what surprised you, where you got stuck, and what you want to build next. It asks you two questions and drafts the rest.
 
-If you say yes, it posts the note on the group's thread, or gives you the text to paste. A posted note is public and appears under your GitHub username. It holds your nickname and a few counts, and no names, keys or IDs. Sharing is your choice.
+If you say yes, it posts the note on the group's thread, or gives you the text to paste. A posted note is public and appears under your GitHub username. It holds your nickname and a few counts, and no names, keys, or IDs. Sharing is your choice.
 
 ## For the host
 

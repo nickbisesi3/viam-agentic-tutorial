@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""A sim test that resets the scene, runs a task once, and prints PASS or FAIL.
+"""A simulation test that resets the scene, runs a task once, and prints PASS or FAIL.
 
 This is a skeleton. It ships with no task, so it prints FAIL until you and your
 agent write run_task(). That is on purpose: see it fail first, then make it pass.
 
 It is written for the scene in Viam's Cosmos 3 tutorial (a Lite 6 arm, a gripper,
-a block, and a "sim-world" component). The commands it sends to the sim world
+a block, and a "sim-world" component). The commands it sends to the simulation world
 (set_prop_pose, get_prop_pose) come from viam-labs/cosmos-tutorial,
 episodes/oracle_episode.py. For another scene, change reset() and check().
 
@@ -15,7 +15,7 @@ Usage:
     python demo.py <machine-address>                  # reset, run, check: PASS or FAIL
     python demo.py <machine-address> --block-at 0.9 0.9 0.05   # break it on purpose
 
-Units: the sim world reports positions in meters. Viam poses for motion are in
+Units: the simulation world reports positions in meters. Viam poses for motion are in
 millimeters. Convert when you pass one to the other.
 """
 import argparse
@@ -44,7 +44,7 @@ async def connect(address):
 
 
 async def get_pose(world, prop):
-    """Ask the sim where the prop really is. Returns (position_m, orientation_wxyz)."""
+    """Ask the simulation where the prop really is. Returns (position_m, orientation_wxyz)."""
     reply = await asyncio.wait_for(
         world.do_command({"command": "get_prop_pose", "prop": prop}), CALL_TIMEOUT_S
     )
@@ -94,7 +94,7 @@ async def run_task(machine, args):
 
 
 async def check(machine, world, args, home):
-    """Decide PASS or FAIL from what the sim measures, not from what the task believes."""
+    """Decide PASS or FAIL from what the simulation measures, not from what the task believes."""
     position, _ = await get_pose(world, args.prop)
     lifted_m = position[2] - home["position"][2]
     gripper = Gripper.from_robot(machine, args.gripper)
@@ -147,7 +147,7 @@ async def main(args):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Reset the scene, run the task once, print PASS or FAIL.")
     parser.add_argument("address", help="machine address from the CONNECT tab in the Viam app")
-    parser.add_argument("--world", default="sim-world", help="name of the sim world component")
+    parser.add_argument("--world", default="sim-world", help="name of the simulation world component")
     parser.add_argument("--prop", default="pick_block", help="name of the prop the task acts on")
     parser.add_argument("--gripper", default="pick-gripper")
     parser.add_argument("--lift-m", type=float, default=0.05, help="how far the prop must rise to pass")

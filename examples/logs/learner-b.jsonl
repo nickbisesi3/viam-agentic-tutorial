@@ -1,18 +1,18 @@
 {"t": "2026-12-04T15:03", "event": "session_start", "version": "0.3.0-dev", "agent": "another-agent 0.9", "model": "example-model", "group": "open-lab-example"}
-{"t": "2026-12-04T15:16", "event": "step_done", "workflow": "first-build-in-sim", "step": 1, "check": "list_machines showed the new machine"}
-{"t": "2026-12-04T15:24", "event": "step_done", "workflow": "first-build-in-sim", "step": 2, "check": "simulation status running"}
-{"t": "2026-12-04T15:31", "event": "friction", "workflow": "first-build-in-sim", "step": 3, "what": "couldn't find where to add a fragment; the app calls them Blocks", "fixed_by": "the tutor said where to look"}
-{"t": "2026-12-04T15:31", "event": "hint", "workflow": "first-build-in-sim", "step": 3, "level": 2}
-{"t": "2026-12-04T15:36", "event": "prediction", "workflow": "first-build-in-sim", "step": 3, "predicted": "a robot arm", "saw": "an arm, a gripper, three cameras and a sim world", "result": "partial"}
-{"t": "2026-12-04T15:37", "event": "step_done", "workflow": "first-build-in-sim", "step": 3, "check": "config shows the fragment"}
-{"t": "2026-12-04T15:44", "event": "step_done", "workflow": "first-build-in-sim", "step": 4, "check": "pointed to arm and table"}
-{"t": "2026-12-04T15:50", "event": "friction", "workflow": "first-build-in-sim", "step": 5, "what": "the obstacle module didn't load", "fixed_by": "not fixed"}
-{"t": "2026-12-04T15:52", "event": "hint", "workflow": "first-build-in-sim", "step": 5, "level": 3}
-{"t": "2026-12-04T15:55", "event": "hint", "workflow": "first-build-in-sim", "step": 5, "level": 3}
-{"t": "2026-12-04T15:57", "event": "checkpoint", "workflow": "first-build-in-sim", "step": 5, "block": "obstacle-box"}
-{"t": "2026-12-04T15:58", "event": "step_done", "workflow": "first-build-in-sim", "step": 5, "check": "config shows the box with a frame, from the block"}
-{"t": "2026-12-04T16:02", "event": "prediction", "workflow": "first-build-in-sim", "step": 6, "predicted": "the arm will go around", "saw": "it refused to move", "result": "miss"}
-{"t": "2026-12-04T16:03", "event": "step_done", "workflow": "first-build-in-sim", "step": 6, "check": "planning error, arm didn't move"}
-{"t": "2026-12-04T16:05", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Create a machine and run it in simulation", "result": "shown", "evidence": "did both by hand"}
-{"t": "2026-12-04T16:06", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Add an obstacle the motion planner respects, and prove that it does", "result": "not_yet", "evidence": "used the block; couldn't say why the frame matters"}
-{"t": "2026-12-04T16:06", "event": "outcome", "workflow": "first-build-in-sim", "outcome": "Stop a move on purpose", "result": "not_yet", "evidence": "ran out of time before step 7"}
+{"t": "2026-12-04T15:16", "event": "step_done", "workflow": "first-build-in-simulation", "step": 1, "check": "list_machines showed the new machine"}
+{"t": "2026-12-04T15:24", "event": "step_done", "workflow": "first-build-in-simulation", "step": 2, "check": "simulation status running"}
+{"t": "2026-12-04T15:31", "event": "friction", "workflow": "first-build-in-simulation", "step": 3, "what": "couldn't find where to add a fragment; the app calls them Blocks", "fixed_by": "the tutor said where to look"}
+{"t": "2026-12-04T15:31", "event": "hint", "workflow": "first-build-in-simulation", "step": 3, "level": 2}
+{"t": "2026-12-04T15:36", "event": "prediction", "workflow": "first-build-in-simulation", "step": 3, "predicted": "a robot arm", "saw": "an arm, a gripper, three cameras and a simulation world", "result": "partial"}
+{"t": "2026-12-04T15:37", "event": "step_done", "workflow": "first-build-in-simulation", "step": 3, "check": "config shows the fragment"}
+{"t": "2026-12-04T15:44", "event": "step_done", "workflow": "first-build-in-simulation", "step": 4, "check": "pointed to arm and table"}
+{"t": "2026-12-04T15:50", "event": "friction", "workflow": "first-build-in-simulation", "step": 5, "what": "the obstacle module didn't load", "fixed_by": "not fixed"}
+{"t": "2026-12-04T15:52", "event": "hint", "workflow": "first-build-in-simulation", "step": 5, "level": 3}
+{"t": "2026-12-04T15:55", "event": "hint", "workflow": "first-build-in-simulation", "step": 5, "level": 3}
+{"t": "2026-12-04T15:57", "event": "checkpoint", "workflow": "first-build-in-simulation", "step": 5, "fragment": "obstacle-box"}
+{"t": "2026-12-04T15:58", "event": "step_done", "workflow": "first-build-in-simulation", "step": 5, "check": "config shows the box with a frame, from the fragment"}
+{"t": "2026-12-04T16:02", "event": "prediction", "workflow": "first-build-in-simulation", "step": 6, "predicted": "the arm will go around", "saw": "it refused to move", "result": "miss"}
+{"t": "2026-12-04T16:03", "event": "step_done", "workflow": "first-build-in-simulation", "step": 6, "check": "planning error, arm didn't move"}
+{"t": "2026-12-04T16:05", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Create a machine and run it in simulation", "result": "shown", "evidence": "did both by hand"}
+{"t": "2026-12-04T16:06", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Add an obstacle the motion planner respects, and prove that it does", "result": "not_yet", "evidence": "used the fragment; couldn't say why the frame matters"}
+{"t": "2026-12-04T16:06", "event": "outcome", "workflow": "first-build-in-simulation", "outcome": "Stop a move on purpose", "result": "not_yet", "evidence": "ran out of time before step 7"}

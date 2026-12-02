@@ -214,7 +214,7 @@ def page(notes, concepts, skipped, title):
     ignored = f" {skipped} comment{'' if skipped == 1 else 's'} or file{'' if skipped == 1 else 's'} held no valid note and were left out." if skipped else ""
     out.append("<footer>Built from notes learners chose to share. Each one was written by the learner's own tutor agent "
                "from their record: claimed, not verified by a host. A step where several people got stuck is a problem "
-               "with the workflow, the agent or the platform, not with the learners." + ignored +
+               "with the workflow, the agent, or the platform, not with the learners." + ignored +
                " viam-agentic-tutorial is a community project, not Viam's.</footer>\n</main>\n</body>\n</html>\n")
     return "\n".join(out)
 

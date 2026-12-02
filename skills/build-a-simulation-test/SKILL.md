@@ -1,6 +1,6 @@
 ---
-name: build-a-sim-test
-description: Tutor workflow. The learner builds a test for a robot task in simulation - a script that resets the scene, runs the task once, measures the result in the sim, and prints PASS or FAIL - then breaks it on purpose and packages it so a stranger can run it. Teaches verification, briefing an agent to write code, and reproducible demos. Uses billable simulation.
+name: build-a-simulation-test
+description: Tutor workflow. The learner builds a test for a robot task in simulation - a script that resets the scene, runs the task once, measures the result in the simulation, and prints PASS or FAIL - then breaks it on purpose and packages it so a stranger can run it. Teaches verification, briefing an agent to write code, and reproducible demos. Uses billable simulation.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Needs Python and shell commands; without a shell the learner runs them. Seeing images helps.
 metadata:
   track: build-and-move
@@ -8,7 +8,7 @@ metadata:
   runs-on: cloud simulation (billable)
 ---
 
-# Build a sim test
+# Build a simulation test
 
 ## The problem
 
@@ -18,22 +18,22 @@ metadata:
 
 One command resets your scene, runs your task once, and prints `PASS` or `FAIL`. You've seen it fail before the task existed, pass once it did, fail again when you moved the block out of reach, and pass three times in a row after a reset. Someone who has never seen it could run it from your README.
 
-## You'll be able to
+## You will learn
 
 - Write down what "it worked" means before any code exists
 - Brief an agent to write robot code, and review what it wrote
 - Decide pass or fail from what the simulation measures, not from what the code reports
 - Make a failing case on purpose, and package a test a stranger can run
 
-**Credentials:** `sim-test`
+**Credentials:** `simulation-test`
 
 ## Before you start
 
-- A running sim machine with a robot, something to act on, and a way to ask the sim where things are. The scene from `first-build-in-sim` steps 1–3 (the `viam-labs/cosmos-tutorial` fragment) has all three.
+- A running simulation machine with a robot, something to act on, and a way to ask the simulation where things are. The scene from `first-build-in-simulation` steps 1–3 (the `viam-labs/cosmos-tutorial` fragment) has all three.
 - Python 3 and the Viam Python SDK (`pip install viam-sdk`)
 - An API key for that one machine, set in your shell as `VIAM_API_KEY_ID` and `VIAM_API_KEY`
 - Time: ~60 minutes
-- **Cost:** the simulation bills per minute while it runs, after Viam's free tier. Running the script costs nothing more.
+- **Cost:** the simulation is billed by the minute to the machine's organization while it runs. Running the script costs nothing more.
 - **Can't be undone:** nothing here deletes anything. The script moves the simulated arm and block.
 
 Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutorial), `episodes/oracle_episode.py` (the `set_prop_pose` and `get_prop_pose` commands, component names, and a working pick sequence), [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (planning moves, units, timeouts, verifying a grasp, key scoping), the agentic kit's `isaac-sim-module` skill (building scenes).
@@ -44,16 +44,16 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 
 **Goal:** One sentence, written before any code.
 **You do:** Finish this sentence: "The task worked if, after one run, …". For the starter scene: "the block is at least 5 cm above where it started and the gripper is holding it."
-**Teach:** Both halves are things the sim can measure. "The arm finished its moves" isn't, because an arm can finish every move and miss.
+**Teach:** Both halves are things the simulation can measure. "The arm finished its moves" isn't, because an arm can finish every move and miss.
 **Check:** The sentence is in your progress file, and it names something measurable.
 
 ### 2. Connect the script
 
 **Goal:** The test script can see your scene.
-**You do:** Copy `templates/sim-test/` to a new folder. In the Viam app, open the machine's CONNECT tab, create an API key for this machine only, and set the two environment variables in your shell. Then run `python demo.py <machine-address> --show-pose`.
+**You do:** Copy `templates/simulation-test/` to a new folder. In the Viam app, open the machine's CONNECT tab, create an API key for this machine only, and set the two environment variables in your shell. Then run `python demo.py <machine-address> --show-pose`.
 **Teach:** The key goes in your shell, never in the chat. A key for one machine can't touch your other machines.
 **Check:** The script prints the block's position, in meters.
-**If it fails:** `resource … not found` means a name is different in your scene. List the machine's resources and pass `--world`, `--prop` or `--gripper`.
+**If it fails:** `resource … not found` means a name is different in your scene. List the machine's resources and pass `--world`, `--prop`, or `--gripper`.
 
 ### 3. Watch it fail first
 
@@ -66,10 +66,10 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 ### 4. Brief the agent to write the task
 
 **Goal:** `run_task()` written by the agent, to your brief.
-**You do:** Write the brief yourself, in four parts: the goal (your sentence from step 1), the context (which arm, gripper and block), the constraints ("plan through the motion service, a timeout on every call, don't change `check()`"), and the check ("I run the script").
+**You do:** Write the brief yourself, in four parts: the goal (your sentence from step 1), the context (which arm, gripper, and block), the constraints ("plan through the motion service, a timeout on every call, don't change `check()`"), and the check ("I run the script").
 **Agent does:** Look before writing: resources, the frame system, a camera image (`read_machine_api`, live machine read-only). Read `oracle_episode.py` for a pick sequence that works in this scene. Then write `run_task()` and explain each move in a line.
 **Check:** You can read the function aloud and say what each move is for. The agent didn't touch `check()`.
-**Teach:** Positions from the sim are in meters. Viam poses for motion are in millimeters. Ask where the conversion happens.
+**Teach:** Positions from the simulation are in meters. Viam poses for motion are in millimeters. Ask where the conversion happens.
 
 ### 5. Run to PASS
 
@@ -99,14 +99,14 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 **You do:** Give the folder to someone who hasn't seen it, with `templates/newcomer-test-notes.md`. Watch, and don't help.
 **Check:** They reach `PASS` and `FAIL` on their own, or you have a list of where they got stuck.
 
-## Debrief
+## Recap
 
-- Recap: you defined PASS, saw FAIL first, had the agent write the task to your brief, measured the result in the sim, broke it on purpose, and checked it repeats.
+- What you did: you defined PASS, saw FAIL first, had the agent write the task to your brief, measured the result in the simulation, broke it on purpose, and checked it repeats.
 - **Agentic lesson:** the agent writes the task and you own the check. Never let the code that does the work also decide whether the work succeeded (`guide/directing-agents.md` §4 and §7).
-- **What you can build now:** `guide/possibilities.md` → "Tests you can run again". Stretch: "Run the test ten times with the block in a random spot each time, and report the pass rate." *(sim time bills)*
-- Clean-up: the sim is still billing. Ask whether to stop it.
+- **What you can build now:** `guide/possibilities.md` → "Tests you can run again". Stretch: "Run the test ten times with the block in a random spot each time, and report the pass rate." *(simulation time bills)*
+- Clean-up: the simulation is still billing. Ask whether to stop it.
 - **Go deeper:** [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) (free) teaches the pick-and-place logic this test exercises, written by hand. [Viam 103](https://www.viam.com/education/viam-103) adds vision to it.
-- Next: `publish-your-own-block` to share the scene, or `train-a-policy` to train a model and run this same test against it.
+- Next: `publish-your-own-fragment` to share the scene, or `train-a-policy` to train a model and run this same test against it.
 
 ## Tutor notes
 

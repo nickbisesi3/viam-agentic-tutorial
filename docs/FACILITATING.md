@@ -12,7 +12,7 @@ Send this a day ahead, so nobody spends the session installing things:
 - Create a free Viam account at app.viam.com.
 - Install a coding agent. Any one that can open a folder and connect to a remote MCP server will do (`docs/CLIENTS.md`). In a group, a mix of agents is fine and worth comparing afterwards.
 - Clone this repo.
-- Read the cost note: simulations bill per minute after Viam's free tier. A 60-minute session uses about that much sim time per person.
+- Read the cost note: simulations are billed by the minute while they run. A 60-minute session uses about that much simulation time per person.
 
 Do a full run yourself the day before, on the same network if you can.
 
@@ -22,18 +22,18 @@ Do a full run yourself the day before, on the same network if you can.
 |---|---|
 | 0:00 | Why we're here. Show one finished result on a screen. |
 | 0:05 | Everyone opens the repo in their agent and says "hi". The tutor runs `start-here`. |
-| 0:15 | Everyone starts `first-build-in-sim`. Sims take a few minutes to come up; use the wait to explain machines, fragments and frames. |
+| 0:15 | Everyone starts `first-build-in-simulation`. Simulations take a few minutes to come up; use the wait to explain machines, fragments and frames. |
 | 0:40 | The room reaches "watch the planner say no". Ask two people to share their prediction and what happened. |
 | 0:50 | Practice stopping. Everyone stops a move on purpose. |
-| 0:55 | Debrief: one thing you'd build with this. Remind everyone to stop their sim. |
+| 0:55 | Recap: one thing you'd build with this. Remind everyone to stop their simulation. |
 
 ## A five-day cohort (25 minutes a day)
 
 | Day | Workflow |
 |---|---|
 | 1 | `start-here`, `connect-and-look` |
-| 2 | `first-build-in-sim`, steps 1 to 4 |
-| 3 | `first-build-in-sim`, steps 5 to 7 |
+| 2 | `first-build-in-simulation`, steps 1 to 4 |
+| 3 | `first-build-in-simulation`, steps 5 to 7 |
 | 4 | `see-with-vision` or `capture-and-review-data` |
 | 5 | `train-a-policy` fast path, then share what you'd build next |
 
@@ -41,7 +41,7 @@ Do a full run yourself the day before, on the same network if you can.
 
 - Don't fix people's problems for them. Ask what their agent said, and what they expected.
 - When several people hit the same wall, stop the room and deal with it once.
-- Watch the clock on billable things: sims left running, training jobs submitted twice.
+- Watch the clock on billable things: simulations left running, training jobs submitted twice.
 - Write down where people get stuck. That's a friction report.
 
 ## Seeing how the room is doing
@@ -53,7 +53,7 @@ You can't watch every screen, and you don't need to.
 - **After the session:** ask who is willing to share their record. Save each one as `<a nickname>.jsonl` in one folder and run `python3 scripts/learner_report.py folder/*.jsonl` for a group view: who finished, which outcomes weren't reached, and which steps stopped several people.
 - **A week later:** ask each person to try one thing from their Ideas list on their own. Whether they can is the real result.
 
-The record is the learner's. Sharing is opt-in, it holds no names or IDs, and the script flags anything that looks like a credential. A step where several people got stuck is a problem with the workflow, the agent or the platform. Fix it or report it; don't grade people on it.
+The record is the learner's. Sharing is opt-in, it holds no names or IDs, and the script flags anything that looks like a credential. A step where several people got stuck is a problem with the workflow, the agent, or the platform. Fix it or report it; don't grade people on it.
 
 ## In a shared Viam organization
 
@@ -72,7 +72,7 @@ Tell the group at the start:
 - That you can see the machines in the organization, including their config.
 - To stop their simulation before they leave.
 
-Your agent's host mode writes a join line that carries the organization, the location, a group label and what the owner said about simulations. Each learner pastes it to start, so nobody has to type those in. It also carries the link to the group's notes thread, where learners post a learning note at a milestone; your agent turns those into a dashboard and can keep them in `records/`.
+Your agent's host mode writes a join line that carries the organization, the location, a group label, and what the owner said about simulations. Each learner pastes it to start, so nobody has to type those in. It also carries the link to the group's notes thread, where learners post a learning note at a milestone; your agent turns those into a dashboard and can keep them in `records/`.
 
 The tutor follows the matching rules in `AGENTS.md` ("In a shared organization"): it works only on the learner's own machine and says the machine's name before any change.
 
@@ -80,11 +80,11 @@ The tutor follows the matching rules in `AGENTS.md` ("In a shared organization")
 
 - One person per arm has the stop. Agree on it before anything moves.
 - Keep hands and faces out of the arm's reach while an agent is connected.
-- Run the motion in sim first, then on the arm.
+- Run the motion in simulation first, then on the arm.
 - Use `connect-a-real-machine`, and have someone who knows the hardware in the room.
 
 ## After the session
 
 - Ask who is willing to share friction notes, and open reports for them.
 - Point people to the Viam course that goes deeper (`guide/viam-courses.md`).
-- Check that every sim is stopped.
+- Check that every simulation is stopped.

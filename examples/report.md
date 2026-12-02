@@ -1,6 +1,6 @@
 # Learning report: learner-a
 
-2026-12-04 to 2026-12-11. Sessions: 2. Steps checked: 7. Workflows finished: `first-build-in-sim`.
+2026-12-04 to 2026-12-11. Sessions: 2. Steps checked: 7. Workflows finished: `first-build-in-simulation`.
 
 Tutor setup: example-agent 2.1, example-model, repo 0.3.0-dev.
 
@@ -29,8 +29,8 @@ Claimed means your tutor agent checked the evidence. No host has verified it. `p
 ## Predictions
 
 1 of 3 matched what happened.
-- `first-build-in-sim` step 3: predicted "an arm and a camera", saw "an arm, a gripper, three cameras and a sim world"
-- `first-build-in-sim` step 6: predicted "it will stop at the edge of the box", saw "it refused to move at all"
+- `first-build-in-simulation` step 3: predicted "an arm and a camera", saw "an arm, a gripper, three cameras and a simulation world"
+- `first-build-in-simulation` step 6: predicted "it will stop at the edge of the box", saw "it refused to move at all"
 
 A miss isn't a mark against you. It shows where your picture of the robot changed.
 
@@ -40,7 +40,7 @@ A miss isn't a mark against you. It shows where your picture of the robot change
 
 ## Where you got stuck
 
-- `first-build-in-sim` step 5: the first obstacle had no frame and the planner went through it. Fixed by: adding the frame and reading the config back.
+- `first-build-in-simulation` step 5: the first obstacle had no frame and the planner went through it. Fixed by: adding the frame and reading the config back.
 
 ## Things you want to build
 

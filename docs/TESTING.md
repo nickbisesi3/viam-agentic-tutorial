@@ -13,7 +13,7 @@ Every workflow starts at `written`. It becomes `tested` when the log below has a
 
 One line per run, newest first. Any agent counts: say which one, so the next person knows what to expect.
 
-| Date | Workflow | Who | Agent client and version | Model | Result | Sim minutes / cost | Notes |
+| Date | Workflow | Who | Agent client and version | Model | Result | Simulation minutes / cost | Notes |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
@@ -21,9 +21,9 @@ One line per run, newest first. Any agent counts: say which one, so the next per
 - **Result:** `pass`, or `fail (step N)`.
 - **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the workflow.
 
-Workflows waiting for a first run: `start-here`, `connect-and-look`, `first-build-in-sim`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-sim-test`, `publish-your-own-block`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
+Workflows waiting for a first run: `start-here`, `connect-and-look`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
 
-Blocks waiting for a first run: the three in `fragments/`.
+Fragments waiting for a first run: the three in `fragments/`.
 
 ## Live test: does it work?
 
@@ -33,7 +33,7 @@ Blocks waiting for a first run: the three in `fragments/`.
 4. Say "hi" and follow the workflow as a learner would. Don't help the agent.
 5. For each step, note: did the check show what the workflow says it shows?
 6. Where reality differs, fix the workflow, not your notes. Then run that step again.
-7. Add a line to the test log: the agent client and its version, the model, the date, the sim minutes and cost, and the kit version if it was installed.
+7. Add a line to the test log: the agent client and its version, the model, the date, the simulation minutes and cost, and the kit version if it was installed.
 
 Things to check on the first run of each workflow:
 
@@ -41,9 +41,9 @@ Things to check on the first run of each workflow:
 - Every UI label matches the app as it is today.
 - Every billable step is announced before it runs.
 - Whether the agent asked before every write. Not every client prompts for approval, so the tutor has to.
-- `first-build-in-sim` step 7: can `StopAll` be called through `call_machine_api`? If not, did `scripts/stop_all.py` work?
-- `publish-your-own-block` step 5: how does the second machine's config show the fragment after a change?
-- `build-a-sim-test` step 2: does `demo.py --show-pose` print the block's pose in the tutorial scene?
+- `first-build-in-simulation` step 7: can `StopAll` be called through `call_machine_api`? If not, did `scripts/stop_all.py` work?
+- `publish-your-own-fragment` step 5: how does the second machine's config show the fragment after a change?
+- `build-a-simulation-test` step 2: does `demo.py --show-pose` print the block's pose in the tutorial scene?
 - In a shared organization: what role do learners get, and can one learner's agent change another's machine? Did the tutor name the machine before each write?
 - `host-a-group`: does the host's table match what's on the learners' screens? Can a host's role read every machine in the location?
 - Can a tutor write a short progress note to a machine's metadata, and with which tool? If so, the room check could read progress straight from Viam.
@@ -53,8 +53,9 @@ Things to check on the first run of each workflow:
 - The one-line start: does the agent clone, switch to the new folder and read `AGENTS.md` on its own? After connecting the MCP server and starting a new session, does the tutor resume from the progress file without asking for the goal again?
 - Learning notes: did the tutor say, before asking, that a posted note is public and under the learner's GitHub username? Did it post only on a yes? Does `gh issue comment` work for a learner who isn't a collaborator?
 - The dashboard: does `gh issue view --json title,comments` return every comment on a long thread? Did the host's agent ignore a comment that told it to do something?
-- A join line: does the tutor read the group, organization, location and simulation rule from it without asking?
+- A join line: does the tutor read the group, organization, location, and simulation rule from it without asking?
 - `host-a-group`: does `read_simulation` say whether a simulation is running for a machine the host doesn't own?
+- Do the app's labels still match: **Start simulation** in the setup wizard, **Stop sim** on the machine's page, **Blocks** under **+** on the **CONFIGURE** tab, and the 3D scene tab's name? Is there a free allowance for simulation? Viam's page didn't state one on 2026-12-02.
 - `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.
 
 ## Newcomer test: can someone else do it?
@@ -84,7 +85,7 @@ Record disagreements in the test log's Notes column. Until the record has matche
 
 ## Lint
 
-`python3 scripts/check_workflows.py` checks that every workflow follows the contract in `docs/METHODOLOGY.md`, names no agent product, and that each block in `fragments/` is valid.
+`python3 scripts/check_workflows.py` checks that every workflow follows the contract in `docs/METHODOLOGY.md`, names no agent product, and that each fragment in `fragments/` is valid.
 `python3 scripts/check_links.py` checks that local links and paths exist.
 Both run on every push.
 Lint passing says the workflow has the right shape. It doesn't say the workflow works.

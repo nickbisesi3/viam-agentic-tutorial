@@ -1,6 +1,6 @@
 ---
 name: see-with-vision
-description: Tutor workflow. In the learner's sim machine, add a vision service that finds a colored block on the scene camera (color_detector, no training data), tune it, then compare against an ML-model detector from the registry and see why a detector only finds what it was trained on. Teaches the camera → ML model service → vision service pipeline. Uses billable simulation.
+description: Tutor workflow. In the learner's simulation machine, add a vision service that finds a colored block on the scene camera (color_detector, no training data), tune it, then compare against an ML-model detector from the registry and see why a detector only finds what it was trained on. Teaches the camera → ML model service → vision service pipeline. Uses billable simulation.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Seeing images helps; without it the learner checks cameras in the Viam app.
 metadata:
   track: see-and-record
@@ -18,7 +18,7 @@ Your arm can move, but it can't see. Before a robot can pick up what's in front 
 
 On the **CONTROL** tab, the vision service draws a box around the block on `scene-cam`, labeled with your label. You've changed one setting and seen the boxes change. You can explain why an ML model detector from the registry found something different, or nothing.
 
-## You'll be able to
+## You will learn
 
 - Add a vision service to a camera and tune it
 - Explain how a camera, an ML model service and a vision service fit together
@@ -29,9 +29,9 @@ On the **CONTROL** tab, the vision service draws a box around the block on `scen
 
 ## Before you start
 
-- A running sim machine with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-sim` steps 1–3)
+- A running simulation machine with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-simulation` steps 1–3)
 - Time: ~45 minutes
-- **Cost:** the sim bills per minute while it runs. Adding services doesn't bill.
+- **Cost:** the simulation bills per minute while it runs. Adding services doesn't bill.
 - **Can't be undone:** config writes save immediately. Nothing here deletes anything.
 
 Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detector reference](https://docs.viam.com/reference/services/vision/color_detector/), [Deploy an ML model](https://docs.viam.com/train/deploy-a-model/), MCP server skill `deploy-ml-model`.
@@ -85,13 +85,13 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 **Teach:** A pixel box isn't a position the arm can reach. Getting there takes camera intrinsics, or a depth camera and `GetDetections3D`. That's how vision connects to motion.
 **Check:** You can say what the arm would still need to know to pick this block.
 
-## Debrief
+## Recap
 
-- Recap: camera → (ML model service) → vision service → detections; tuning trades misses for false alarms; trained models only know their labels.
+- What you did: camera → (ML model service) → vision service → detections; tuning trades misses for false alarms; trained models only know their labels.
 - **Agentic lesson:** check the agent's claims against the picture. "It's detecting the block" means a box you can see on the feed (`guide/directing-agents.md` §7).
-- **What you can build now:** `guide/possibilities.md` → "Seeing with vision". Stretch: "Add a second color detector for a different block, and tell me which block is closer to the gripper." *(sim time bills)*
-- Clean-up: the sim is still billing. Ask whether to stop it.
-- **Go deeper:** [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) (free, 140 min). Classification, pixel-to-world conversion, point-cloud grasping and error-cost thresholds, on a three-arm line.
+- **What you can build now:** `guide/possibilities.md` → "Seeing with vision". Stretch: "Add a second color detector for a different block, and tell me which block is closer to the gripper." *(simulation time bills)*
+- Clean-up: the simulation is still billing. Ask whether to stop it.
+- **Go deeper:** [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) (free, 140 min). Classification, pixel-to-world conversion, point-cloud grasping, and error-cost thresholds, on a three-arm line.
 - Next: `capture-and-review-data`, or the planned "Pick and place with vision".
 
 ## Verify from outside
@@ -106,6 +106,6 @@ Whether the box sat on the right block can't be read back. The learner record is
 
 ## Tutor notes
 
-- Sample the color from the sim image, not from the block's name; rendered colors shift with lighting.
+- Sample the color from the simulation image, not from the block's name; rendered colors shift with lighting.
 - If the learner picks a registry model, read its labels with them before deploying, so the prediction in step 5 is informed.
 - For questions about where the block is in 3D, work from one image and the frame system, state the numbers, and have the learner confirm in the 3D scene. Use the kit's `visual-spatial` reviewer if your client can hand off to a second agent and it's installed.

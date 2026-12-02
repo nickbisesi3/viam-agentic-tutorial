@@ -10,7 +10,7 @@ It isn't written for one product, and the workflows name none.
 | Reads files in the folder you open | Everything | Paste the workflow file into the chat |
 | Connects to a remote MCP server with sign-in | Everything on Viam | The tutorial can't run |
 | Writes files | Saving your progress between sessions | The agent keeps progress in the chat |
-| Runs shell commands | The Viam CLI, the sim test script, training | You run the commands and paste the output |
+| Runs shell commands | The Viam CLI, the simulation test script, training | You run the commands and paste the output |
 | Shows or reads images | Camera checks | You look at the camera in the Viam app |
 
 ## Connect to Viam
@@ -37,7 +37,7 @@ The key names differ between clients, so check your client's own MCP documentati
 
 ## Viam's agentic kit (optional)
 
-The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) bundles the same MCP connection with Viam's own skills for workcell design, obstacles, Isaac Sim and episode capture.
+The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) bundles the same MCP connection with Viam's own skills for workcell design, obstacles, Isaac Sim, and episode capture.
 The workflows here use those skills when they're installed and work without them when they aren't.
 
 The kit's README has install steps for the clients Viam supports.
