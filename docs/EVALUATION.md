@@ -103,6 +103,22 @@ Each `session_start` carries the repo's `version`, the `agent` and the `model`. 
 Without them you can't tell whether learners improved or the workflow did, or whether a step that stops people in one agent is fine in another.
 A `group` label, such as the session's name and date, lets you compare one room with the next.
 
+## One place for the records, measured over time
+
+One learner's record shows how that learner is doing. To see whether the tutorial is getting better, the records people chose to share have to end up in one place and be read together.
+
+What exists today:
+
+- Put shared records in one folder, one subfolder per group: `records/<group label>/<nickname>.jsonl`.
+- `python3 scripts/learner_report.py --check records/` validates every record in it and flags anything that looks like a credential or an address.
+- `python3 scripts/learner_report.py records/` reads them all. Besides the row per learner, it prints **Over time, by group**: one row per group label, oldest first, with the repo version, outcomes shown or explained, credentials and answers given per learner, and predictions matched.
+
+That table is the measure over time. A group label and a repo version on every `session_start` are what make the rows comparable, so the tutor fills them in from the join line and the `VERSION` file.
+
+What isn't decided: where that one folder lives. The tutor never sends a record anywhere. A learner hands their file to the host, and the host adds it. The choices are a private repository the maintainer owns, a shared drive the hosts already use, or Viam's own data platform. Each puts learner records, without names, somewhere other than the learner's computer, so the maintainer has to choose it and learners have to be told before they share.
+
+Until the same questions are asked of at least a few groups, treat a difference between two rows as a prompt to look closer, not a result.
+
 ## Who sees it
 
 - The record stays in `.learner/` on the learner's computer. That folder is gitignored. Nothing is sent anywhere.

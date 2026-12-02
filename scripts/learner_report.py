@@ -8,6 +8,7 @@ sends nothing anywhere. Standard library only.
 
     python3 scripts/learner_report.py                   # report on .learner/log.jsonl
     python3 scripts/learner_report.py a.jsonl b.jsonl   # several learners: a group view
+    python3 scripts/learner_report.py records/          # every record in a folder, by group over time
     python3 scripts/learner_report.py --check FILE...   # validate records, exit 1 on errors
 """
 import argparse
@@ -132,6 +133,8 @@ def summarize(events):
         credentials[event.get("concept")] = event
     return {
         "credentials": list(credentials.values()),
+        "group": next((str(event["group"]) for event in by["session_start"] if event.get("group")), "no group"),
+        "versions": sorted({str(event["version"]) for event in by["session_start"] if event.get("version")}),
         "days": sorted({str(event.get("t", ""))[:10] for event in events if event.get("t")}),
         "setups": sorted({setup_label(event) for event in by["session_start"]} - {""}),
         "sessions": len(by["session_start"]),
@@ -261,8 +264,10 @@ def group_report(records):
            "|---|---|---|---|---|---|---|---|---|"]
     stuck = collections.Counter()
     not_yet = collections.Counter()
+    groups = collections.defaultdict(list)
     for name, events in records:
         s = summarize(events)
+        groups[s["group"]].append(s)
         good = sum(1 for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
         out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['workflows_done'])} | {good} of {len(s['outcomes'])} | "
                    f"{len(s['credentials'])} | {s['prediction_hits']} of {len(s['predictions'])} | {s['hints'].get(3, 0)} | "
@@ -284,6 +289,30 @@ def group_report(records):
             out.append(f"- `{workflow}`: {outcome} ({count} of {len(records)})")
     else:
         out.append("- None.")
+    out += ["", "## Over time, by group", "",
+            "One row per group label, oldest first. Compare rows to see whether a change to a workflow, "
+            "the tutor's rules or the agent helped.", "",
+            "| Group | First day | Repo version | Learners | Workflows finished each | Outcomes shown or explained | "
+            "Credentials each | Predictions matched | Answers given each |",
+            "|---|---|---|---|---|---|---|---|---|"]
+
+    def share(part, whole):
+        return f"{round(100 * part / whole)}% ({part} of {whole})" if whole else "none recorded"
+
+    def first_day(members):
+        return min((s["days"][0] for s in members if s["days"]), default="no dates")
+
+    for label, members in sorted(groups.items(), key=lambda item: first_day(item[1])):
+        count = len(members)
+        outcomes = sum(len(s["outcomes"]) for s in members)
+        good = sum(1 for s in members for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
+        predictions = sum(len(s["predictions"]) for s in members)
+        versions = ", ".join(sorted({v for s in members for v in s["versions"]})) or "not recorded"
+        out.append(f"| {label} | {first_day(members)} | {versions} | {count} | "
+                   f"{sum(len(s['workflows_done']) for s in members) / count:.1f} | {share(good, outcomes)} | "
+                   f"{sum(len(s['credentials']) for s in members) / count:.1f} | "
+                   f"{share(sum(s['prediction_hits'] for s in members), predictions)} | "
+                   f"{sum(s['hints'].get(3, 0) for s in members) / count:.1f} |")
     out += ["", "A step where several people got stuck is a problem with the workflow, the agent or the platform, not with the learners. Fix it, or report it."]
     return "\n".join(out) + "\n"
 
@@ -295,8 +324,12 @@ def main():
     parser.add_argument("--out", help="write the report to this file instead of printing it")
     args = parser.parse_args()
 
+    files = []
+    for path in args.files:  # a folder means every record inside it
+        folder = pathlib.Path(path)
+        files += sorted(str(found) for found in folder.rglob("*.jsonl")) if folder.is_dir() else [path]
     records, failed = [], False
-    for path in args.files:
+    for path in files:
         if not pathlib.Path(path).exists():
             sys.exit(f"{path} doesn't exist. The tutor creates .learner/log.jsonl during your first workflow.")
         events, problems = load(path)
