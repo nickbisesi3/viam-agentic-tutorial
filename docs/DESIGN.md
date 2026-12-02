@@ -10,7 +10,7 @@ Style is not authorship. This is a community project, so:
 
 ## The tokens
 
-Read from the styles of [viam.com/education](https://www.viam.com/education) on 2026-12-02. Check them again before a large piece of work; a site's styles change.
+Read from the styles of [viam.com/education](https://www.viam.com/education) on 2026-12-02. Viam's own component library is [prime](https://github.com/viamrobotics/prime); it is between versions, so nothing here is taken from it yet. Check them again before a large piece of work; a site's styles change.
 
 | Token | Value | Used for |
 |---|---|---|

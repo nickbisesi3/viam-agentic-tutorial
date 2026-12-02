@@ -1,0 +1,484 @@
+{
+  "about": "Every piece of Viam's own work this repo builds on, and the pieces it knows about and doesn't use yet. This is a community project; listing a source doesn't mean Viam endorses it.",
+  "sources": [
+    {
+      "id": "viam-mcp-server",
+      "title": "Viam MCP server",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/reference/mcp/",
+      "kind": "docs",
+      "what": "Exposes the Viam platform as tools an agent can call, and serves Viam's own skills. Every step that touches Viam goes through it.",
+      "read": "2026-12-02",
+      "workflows": [
+        "capture-and-review-data",
+        "connect-and-look",
+        "debug-with-your-agent",
+        "first-build-in-simulation",
+        "first-build-on-your-computer",
+        "publish-your-own-fragment",
+        "train-a-policy"
+      ],
+      "files": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "use-viam-from-an-agent",
+      "title": "Use Viam from an AI agent",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/build-apps/use-viam-from-an-agent/",
+      "kind": "docs",
+      "what": "What an agent needs to operate a machine safely: look before you move, timeouts, stopping, and what a machine won't tell you.",
+      "read": "2026-12-02",
+      "workflows": [
+        "build-a-simulation-test",
+        "connect-a-real-machine",
+        "connect-and-look",
+        "debug-with-your-agent",
+        "first-build-in-simulation",
+        "first-build-on-your-computer",
+        "write-your-own-workflow"
+      ],
+      "files": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "viam-agentic-kit",
+      "title": "Viam agentic kit",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/viam-agentic-kit",
+      "kind": "repo",
+      "what": "Viam's skills for obstacles, Isaac Sim, episode capture, and workcell design, plus two helper agents. The tutor uses them for the doing and adds the teaching.",
+      "read": "2026-12-02",
+      "version": "0.1.4",
+      "mentions": [
+        "agentic kit"
+      ],
+      "workflows": [
+        "build-a-simulation-test",
+        "connect-a-real-machine",
+        "connect-and-look",
+        "first-build-in-simulation",
+        "start-here",
+        "train-a-policy"
+      ],
+      "files": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "viam-mujoco-sim",
+      "title": "viam-mujoco-sim",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/viam-mujoco-sim",
+      "kind": "repo",
+      "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells.",
+      "read": "2026-12-02",
+      "version": "commit 05fea90",
+      "workflows": [
+        "first-build-on-your-computer"
+      ],
+      "files": [
+        "guide/possibilities.md"
+      ]
+    },
+    {
+      "id": "simulate-a-machine",
+      "title": "Simulate a machine",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/set-up-a-machine/simulate-a-machine/",
+      "kind": "docs",
+      "what": "How to start, stop, and pay for Viam's cloud simulation.",
+      "read": "2026-12-02",
+      "workflows": [
+        "first-build-in-simulation"
+      ],
+      "files": []
+    },
+    {
+      "id": "cosmos-tutorial",
+      "title": "Training NVIDIA Cosmos 3 in Viam Sim",
+      "owner": "Viam Labs",
+      "url": "https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim",
+      "kind": "tutorial",
+      "what": "The tutorial and scene fragment behind the cloud simulation workflows: an arm, a table, cameras, and blocks.",
+      "read": "2026-12-02",
+      "mentions": [
+        "cosmos-tutorial"
+      ],
+      "workflows": [
+        "build-a-simulation-test",
+        "capture-and-review-data",
+        "first-build-in-simulation",
+        "publish-your-own-fragment",
+        "see-with-vision",
+        "train-a-policy"
+      ],
+      "files": []
+    },
+    {
+      "id": "fragments-docs",
+      "title": "Reuse configuration with fragments",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/fleet/reuse-configuration/",
+      "kind": "docs",
+      "what": "Creating a fragment, adding it to a machine from Blocks, variables, versions, and visibility.",
+      "read": "2026-12-02",
+      "workflows": [
+        "first-build-in-simulation",
+        "publish-your-own-fragment"
+      ],
+      "files": []
+    },
+    {
+      "id": "vision-docs",
+      "title": "Vision",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/vision/overview/",
+      "kind": "docs",
+      "what": "How a camera, an ML model service, and a vision service fit together.",
+      "read": "2026-12-02",
+      "workflows": [
+        "see-with-vision"
+      ],
+      "files": []
+    },
+    {
+      "id": "data-docs",
+      "title": "Capture and sync data",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/data/capture-sync/",
+      "kind": "docs",
+      "what": "Data capture, sync, and datasets.",
+      "read": "2026-12-02",
+      "workflows": [
+        "capture-and-review-data"
+      ],
+      "files": []
+    },
+    {
+      "id": "viam-agent",
+      "title": "Viam Agent",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/agent",
+      "kind": "repo",
+      "what": "Installs viam-server on a device, keeps it updated, and restarts it.",
+      "read": "2026-12-02",
+      "workflows": [
+        "connect-a-real-machine"
+      ],
+      "files": []
+    },
+    {
+      "id": "sim-jam",
+      "title": "Viam Sim Jam",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/sim-jam",
+      "kind": "repo",
+      "what": "A simulation hackathon whose entries are a test with reset and run, the shape build-a-simulation-test teaches.",
+      "read": "2026-12-02",
+      "workflows": [
+        "build-a-simulation-test"
+      ],
+      "files": [
+        "guide/possibilities.md"
+      ]
+    },
+    {
+      "id": "beanjamin",
+      "title": "beanjamin",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/beanjamin",
+      "kind": "repo",
+      "what": "The module behind a robot barista: a brew cycle run by moving an arm through named poses.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [
+        "guide/possibilities.md"
+      ]
+    },
+    {
+      "id": "system-vitals",
+      "title": "system-vitals",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/system-vitals",
+      "kind": "repo",
+      "what": "A sensor module that reports the health of the computer viam-server runs on.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [
+        "guide/possibilities.md"
+      ]
+    },
+    {
+      "id": "viam-education",
+      "title": "Viam Education",
+      "owner": "Viam Education",
+      "url": "https://www.viam.com/education",
+      "kind": "course",
+      "what": "Viam's free courses. Every concept here points at the lesson that teaches it properly.",
+      "read": "2026-12-02",
+      "workflows": [
+        "write-your-own-workflow"
+      ],
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "viam-101",
+      "title": "Viam 101: Robotics Fundamentals",
+      "owner": "Viam Education",
+      "url": "https://www.viam.com/education/viam-101",
+      "kind": "course",
+      "what": "Machines, the frame system, motion planning, pick and place, obstacles and worldstate.",
+      "read": "2026-12-02",
+      "workflows": [
+        "build-a-simulation-test",
+        "debug-with-your-agent",
+        "first-build-in-simulation",
+        "first-build-on-your-computer"
+      ],
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "viam-102",
+      "title": "Viam 102: Module Development",
+      "owner": "Viam Education",
+      "url": "https://www.viam.com/education/viam-102",
+      "kind": "course",
+      "what": "Turning a script into a released module.",
+      "read": "2026-12-02",
+      "workflows": [
+        "publish-your-own-fragment"
+      ],
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "viam-103",
+      "title": "Viam 103: Intro to Computer Vision",
+      "owner": "Viam Education",
+      "url": "https://www.viam.com/education/viam-103",
+      "kind": "course",
+      "what": "Classification, detection, pixel to world, and point-cloud grasping.",
+      "read": "2026-12-02",
+      "workflows": [
+        "build-a-simulation-test",
+        "first-build-in-simulation",
+        "see-with-vision"
+      ],
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "so-101-teleop",
+      "title": "SO-101: Teleop and Motion Capture",
+      "owner": "Viam Education",
+      "url": "https://www.viam.com/education/so101",
+      "kind": "course",
+      "what": "A real two-arm rig: teleoperation, recorded motions, and gestures.",
+      "read": "2026-12-02",
+      "workflows": [
+        "connect-a-real-machine"
+      ],
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "so-101-vla",
+      "title": "SO-101: Training a VLA Policy",
+      "owner": "Viam Education",
+      "url": "https://www.viam.com/education/vla-training",
+      "kind": "course",
+      "what": "Demonstrations as data, training, deploying, and evaluating a policy.",
+      "read": "2026-12-02",
+      "workflows": [
+        "capture-and-review-data",
+        "train-a-policy"
+      ],
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "viam-docs-style",
+      "title": "Viam's docs style rules and glossary",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/docs",
+      "kind": "repo",
+      "what": "The Vale styles and glossary this repo's wording follows.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [
+        "CONTRIBUTING.md"
+      ],
+      "mentions": [
+        "github.com/viamrobotics/docs/"
+      ]
+    },
+    {
+      "id": "prime",
+      "title": "prime",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/prime",
+      "kind": "repo",
+      "what": "Viam's UI component library. Between versions, so the design tokens here come from Viam's site instead.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [
+        "docs/DESIGN.md"
+      ]
+    },
+    {
+      "id": "rdk",
+      "title": "RDK",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/rdk",
+      "kind": "repo",
+      "what": "viam-server and the Viam CLI.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "A workflow on reading a resource's source to see what it really does."
+    },
+    {
+      "id": "viam-python-sdk",
+      "title": "Viam Python SDK",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/viam-python-sdk",
+      "kind": "repo",
+      "what": "The SDK the two scripts here use to reach a machine.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "A workflow where the learner writes their first control script, as Viam 101 does."
+    },
+    {
+      "id": "viam-typescript-sdk",
+      "title": "Viam TypeScript SDK",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/viam-typescript-sdk",
+      "kind": "repo",
+      "what": "The SDK for web apps that talk to a machine.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "A workflow that builds a small web page showing a camera and a button."
+    },
+    {
+      "id": "api",
+      "title": "Viam API",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/api",
+      "kind": "repo",
+      "what": "The protocol definitions every SDK and component implements.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "A reference for the debugging workflow, when an error names a method."
+    },
+    {
+      "id": "visualization",
+      "title": "Viam Visualization",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/visualization",
+      "kind": "repo",
+      "what": "A 3D viewer for frame systems, geometries, and point clouds.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "A step in the obstacle workflows that shows the planner's view of the scene."
+    },
+    {
+      "id": "test-widgets",
+      "title": "test-widgets",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/test-widgets",
+      "kind": "repo",
+      "what": "Components for testing and controlling each kind of resource.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "The base for a learner's own control page."
+    },
+    {
+      "id": "inspection-module-starter",
+      "title": "inspection-module-starter",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/inspection-module-starter",
+      "kind": "repo",
+      "what": "Starter code for Viam's Your First Project tutorial.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "The planned write-a-module workflow."
+    },
+    {
+      "id": "build-action",
+      "title": "build-action",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/build-action",
+      "kind": "repo",
+      "what": "Builds a module for several architectures in CI.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "The planned write-a-module workflow, for releasing."
+    },
+    {
+      "id": "samples",
+      "title": "samples",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/samples",
+      "kind": "repo",
+      "what": "Sample apps and templates.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "Starting points for a learner's own project."
+    },
+    {
+      "id": "micro-rdk",
+      "title": "Micro-RDK",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/micro-rdk",
+      "kind": "repo",
+      "what": "viam-server for microcontrollers.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "A real-hardware workflow for a microcontroller."
+    },
+    {
+      "id": "motion-testing",
+      "title": "motion-testing",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/motion-testing",
+      "kind": "repo",
+      "what": "Scenes that test Viam's motion planner.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "Harder planning challenges once a learner holds the obstacle concept."
+    },
+    {
+      "id": "homebrew-brews",
+      "title": "Viam Brews",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/homebrew-brews",
+      "kind": "repo",
+      "what": "Homebrew formulae for Viam's tools.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "A one-command install step in first-build-on-your-computer, once the formula names are checked."
+    }
+  ]
+}

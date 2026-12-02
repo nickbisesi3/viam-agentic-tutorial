@@ -89,6 +89,32 @@ These are what people built when they combined the pieces:
 - At Viam's hackathons, software engineers built juggling robots, robot baristas, Jenga players, watercolor painters, and arms that follow your gaze ([video](https://www.youtube.com/watch?v=CGBPuu7W0nA)).
 - [Gambit Robotics](https://www.viam.com/post/gambit-robotics) built an AI cooking assistant on Viam.
 
+## Cells to try on your own computer
+
+Viam Labs' [viam-mujoco-sim](https://github.com/viam-labs/viam-mujoco-sim) module runs a simulated cell on a Mac or a Linux computer, and nothing is billed. `first-build-on-your-computer` builds the smallest one. Each cell below is a config and a task script in that repo's `examples/` folder, with its own walkthrough. Ask your tutor for one as a challenge: it gives you the goal and the check, and no steps.
+
+| Cell | What it is | Concepts it exercises |
+|---|---|---|
+| `pick` | One arm picks a block into a bin | The frame system and obstacles; look before you move |
+| `vision-pick` | A wrist camera finds blocks and the arm sorts them into three bins | A vision service |
+| `gantry-sort` | An XYZ gantry with a suction cup sorts blocks into two bins | The frame system and obstacles |
+| `conveyor-pick` | An arm picks parcels off a running belt | Read errors and gather evidence |
+| `parcel-sort` | A belt, a photo-eye, and a scale sort parcels by weight | Data capture and datasets |
+| `depalletize` | An arm unloads cartons onto a conveyor | The frame system and obstacles |
+| `mobile-nav` | A rover in a walled pen: LIDAR, navigation, and avoidance | Look before you move |
+| `mobile-pick` | An arm rides a mobile base between two tables | The frame system and obstacles |
+| `aloha-handover` | Two arms pass a block across a table | A test that proves the task |
+
+The concepts are a guide to where the evidence could come from. None of these cells has been run as a challenge yet.
+
+## More from Viam's teams
+
+- **A robot barista.** [beanjamin](https://github.com/viamrobotics/beanjamin) is the module behind one: a service that runs a brew cycle by moving an arm through named poses. Label: shipped.
+- **A simulation hackathon.** The [Viam Sim Jam](https://github.com/viamrobotics/sim-jam) asks each team for a test with `reset` and `run`, which is what `build-a-simulation-test` teaches. Label: shipped.
+- **A machine that reports its own health.** [system-vitals](https://github.com/viamrobotics/system-vitals) is a sensor module for CPU, memory, disk, and temperature, ready to capture with data management. Label: shipped.
+
+`sources/sources.json` lists every piece of Viam's work this repo builds on, and the ones it doesn't use yet.
+
 ## Keeping it honest
 
 The tutor separates three things:
