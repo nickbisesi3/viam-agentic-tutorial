@@ -22,7 +22,7 @@ Your device runs `viam-server` and shows online. The agent works through a key s
 
 ## You'll be able to
 
-- Bring a real machine online with viam-agent
+- Bring a real machine online with `viam-agent`
 - Limit an agent's access to one machine
 - Configure a measured obstacle so the planner knows the real table
 - Make one small planned move, and stop it
@@ -39,7 +39,7 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 ## Steps
 
 1. **Install and come online.** **You do:** create the machine in the app and follow its setup instructions to install `viam-agent` on the device. **Check:** `read_part_status` shows online.
-2. **Add the hardware.** Configure the arm (and gripper, camera) from the registry. **Check:** each resource appears in `read_machine_config` and on the Control page without errors.
+2. **Add the hardware.** Configure the arm (and gripper, camera) from the Viam Registry. **Check:** each resource appears in `read_machine_config` and on the **CONTROL** tab without errors.
 3. **Scope the key.** **Teach:** by default a key has full write access to its scope; give the agent a machine-scoped key when it needs only one machine. **You do:** create one (`viam machines api-key create --machine-id=<id> --name=agent-key`) if the agent works through CLI or SDK. **Check:** you can say what that key can and can't reach.
 4. **Measure, then configure the table.** **You do:** measure the table and where the arm base sits. **Agent does:** follow Viam's `set-up-obstacles` skill (through `retrieve_skill`) or the agentic kit's `obstacle-setup` skill, with your numbers. **Check:** the obstacle has a frame, and the 3D scene matches the real table. **Opens up:** the 3D scene now matches the real cell, so what you rehearse in sim is what the arm will do. That match is what lets [palletizing](https://docs.viam.com/tutorials/so-arm101-palletizing/) and [pick-and-place](https://docs.viam.com/tutorials/pick-and-place/) run safely on real arms.
 5. **Look.** Resources, frame system, camera image. **Check:** you and the agent agree on where the gripper is now.

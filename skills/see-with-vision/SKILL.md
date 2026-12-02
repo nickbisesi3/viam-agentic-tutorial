@@ -16,7 +16,7 @@ Your arm can move, but it can't see. Before a robot can pick up what's in front 
 
 ## End state
 
-On the Control page, the vision service draws a box around the block on `scene-cam`, labeled with your label. You've changed one setting and seen the boxes change. You can explain why an ML model detector from the registry found something different, or nothing.
+On the **CONTROL** tab, the vision service draws a box around the block on `scene-cam`, labeled with your label. You've changed one setting and seen the boxes change. You can explain why an ML model detector from the registry found something different, or nothing.
 
 ## You'll be able to
 
@@ -42,7 +42,7 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 
 **Goal:** Pick a target.
 **Agent does:** Get an image from `scene-cam` (`read_machine_api`, live machine read-only) and show it. Describe the blocks and their colors.
-**You do:** Open `scene-cam` on the Control page and switch it to Live.
+**You do:** Open `scene-cam` on the **CONTROL** tab and switch it to Live.
 **Check:** You've picked one block, by color.
 
 ### 2. Add a color detector
@@ -56,10 +56,10 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 ### 3. See the boxes
 
 **Predict:** "How many boxes will it draw? Where?"
-**You do:** On the Control page, select the vision service and choose `scene-cam` in its Camera dropdown.
+**You do:** On the **CONTROL** tab, select the vision service and choose `scene-cam` in its Camera dropdown.
 **Check:** A box sits on your block, with your label. Compare with your prediction.
 **If there are no boxes:** The color is probably too far off (lighting changes it) or the blob is smaller than `segment_size_px`. Lower the size, or resample the color.
-**Opens up:** That's detection with no training at all. Simple cases like sorting by color or spotting a marker often need nothing more. The [quality inspection pathway](https://docs.viam.com/try/quality-inspection/overview/) builds inspection logic on a vision pipeline.
+**Opens up:** That's detection with no training at all. Cases like sorting by color or spotting a marker often need nothing more. The [quality inspection pathway](https://docs.viam.com/try/quality-inspection/overview/) builds inspection logic on a vision pipeline.
 
 ### 4. Tune it, and break it on purpose
 
@@ -73,7 +73,7 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 
 **Goal:** See the other kind of detector.
 **Teach:** An `mlmodel` vision service wraps a trained model that runs in the **ML model service**. You configure both.
-**Agent does:** Load the server skill `deploy-ml-model` (`retrieve_skill`). With the learner, pick a general object-detection model from the registry (`get_registry_item_information` to read its labels first) and deploy it with an `mlmodel` vision service on `scene-cam`. Confirm each write.
+**Agent does:** Load the server skill `deploy-ml-model` (`retrieve_skill`). With the learner, pick a general object-detection model from the Viam Registry (`get_registry_item_information` to read its labels first) and deploy it with an `mlmodel` vision service on `scene-cam`. Confirm each write.
 **Predict:** "Will it find the block?"
 **Check:** Compare its boxes and labels with the color detector's. A general model often labels the block as something else, or finds nothing, because it only finds what it was trained on.
 **Opens up:** To detect *your* objects, you capture images, label them, and train. That's `capture-and-review-data`, then Viam's training. [Viam 103](https://www.viam.com/education/viam-103) teaches the full perception pipeline.

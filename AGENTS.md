@@ -129,19 +129,19 @@ Keep `.learner/progress.md` up to date (create it if missing). `examples/progres
 ```markdown
 # Progress
 Goal: <their words>
-Nickname: <theirs> — Group: <label, organization, location, what the host said about simulations, or "none">
+Nickname: <theirs>. Group: <label, organization, location, what the host said about simulations, or "none">
 Resume at: <workflow and step to continue from in a new session>
 Setup: MCP connected <yes/no>, shell <yes/no>, CLI <yes/no>, Viam kit skills <yes/no>
-## <workflow name> — started <date>
-- [x] Step 1: <name> — check: <what they saw>
+## <workflow name>, started <date>
+- [x] Step 1: <name>. Check: <what they saw>
 - [ ] Step 2: ...
 Predictions: <step>: predicted <x>, saw <y>
 Machine(s): <name, id>
 Billable resources still running: <sim on machine X / none>
 ## Ideas
-- <something the learner wants to build, in their words> — builds on: <capabilities so far>
+- <something the learner wants to build, in their words>. Builds on: <capabilities so far>
 ## Friction
-- <workflow, step>: <what happened> — fixed by: <what worked, or "not fixed">
+- <workflow, step>: <what happened>. Fixed by: <what worked, or "not fixed">
 ```
 
 Ideas are the learner's. Add one only when they say they want it.

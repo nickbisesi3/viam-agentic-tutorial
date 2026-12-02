@@ -22,13 +22,13 @@ When the agent says "loading the X skill", it's reading instructions. When it ca
 
 ## 3. Reading a permission prompt
 
-Most agent clients ask before tool calls that change things. If yours doesn't, tell the agent to ask you in the chat before any write. The Viam server sorts its tools into categories, and the category tells you what you're approving:
+Most agent clients ask before tool calls that change things. If yours doesn't, tell the agent to ask you in the chat before any write. Viam's MCP server sorts its tools into categories, and the category tells you what you're approving:
 
 | Category | Means | Your posture |
 |---|---|---|
 | Read-only | Looks, changes nothing | Fine to allow |
 | Read-only (external) | Searches an outside index, such as Viam's docs | Fine to allow |
-| Read (billable) | Reading logs bills your org for egress | Allow when you need logs |
+| Read (billable) | Reading logs bills your organization for egress | Allow when you need logs |
 | Live machine, read-only | Reads a running machine; may create an API key | Allow |
 | Write | Adds config or data, saved immediately, no undo | Read the arguments first |
 | Write (destructive) | Changes or deletes, or starts or cancels billable work | Read every argument |

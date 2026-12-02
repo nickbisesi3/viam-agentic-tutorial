@@ -156,7 +156,7 @@ records/                   learning notes hosts have kept, one folder per group
 docs/METHODOLOGY.md        the contract every workflow follows
 docs/CLIENTS.md            what your agent needs, and how to connect it to Viam
 docs/TESTING.md            how to test a workflow, and the log of what has been tested
-docs/EVALUATION.md         how we tell whether a learner is learning, and the record format
+docs/EVALUATION.md         how to tell whether a learner is learning, and the record format
 docs/CREDENTIALS.md        a design for credentials a host can verify (not built)
 docs/LAB-CARD.md           one page for a group session: the join line, what to do beforehand
 docs/DESIGN.md             build it in Viam's style: the colors, type and layout to use

@@ -57,7 +57,7 @@ The record is the learner's. Sharing is opt-in, it holds no names or IDs, and th
 
 ## In a shared Viam organization
 
-Many groups work in one organization that the host owns, such as a class or hackathon organization. It makes the room easy to see, and it needs a few agreements first.
+Many groups work in one organization that the host owns, such as a class or hackathon organization. It lets you see the whole room, and it needs a few agreements first.
 
 Before the session, with the organization's owner:
 

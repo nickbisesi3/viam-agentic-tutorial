@@ -32,7 +32,7 @@ Evaluation, credentials and group sessions. None of it has been run with a learn
 - `guide/viam-courses.md` maps each concept to lesson names, read from Viam's pages on 2026-12-02.
 - The lint checks the concept map, and that workflows and concepts name each other.
 
-## 0.2.0 — 2026-12-02
+## 0.2.0 (2026-12-02)
 
 Agent agnostic, with blocks and four new workflows. Nothing in this release has been run on a live Viam account yet; `docs/TESTING.md` tracks that.
 
@@ -59,6 +59,6 @@ Agent agnostic, with blocks and four new workflows. Nothing in this release has 
 - `scripts/stop_all.py`, `scripts/check_links.py`, `examples/progress.md`, `prompts/start.md`, `docs/CLIENTS.md`, `docs/ADOPTING.md`.
 - Skill frontmatter: `compatibility` and `metadata` (track, status, runs-on).
 
-## 0.1.0 — 2026-12-01
+## 0.1.0 (2026-12-01)
 
 First version: seven workflows, the contract, the guides, the lint, and the test protocols.

@@ -1,6 +1,6 @@
 ---
 name: connect-and-look
-description: Tutor workflow. A read-only tour of the learner's Viam organization through the MCP server - orgs, locations, machines, parts, resources, config - plus how the docs serve agents. No billable or write steps. Use for learners who want to understand what Viam is before building.
+description: Tutor workflow. A read-only tour of the learner's Viam organization through the MCP server - organizations, locations, machines, parts, resources, config - plus how the docs serve agents. No billable or write steps. Use for learners who want to understand what Viam is before building.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server.
 metadata:
   track: get-started
@@ -16,7 +16,7 @@ Before you build anything, you need a map: what Viam calls an organization, a lo
 
 ## End state
 
-You can name each level of your Viam account (org → location → machine → part → resources) from what the agent showed you, you've read one machine's config, and you've seen the agent look something up in Viam's docs.
+You can name each level of your Viam account (organization → location → machine → part → resources) from what the agent showed you, you've read one machine's config, and you've seen the agent look something up in Viam's docs.
 
 ## You'll be able to
 
@@ -40,9 +40,9 @@ Sources: [MCP reference](https://docs.viam.com/reference/mcp/) (tool names and c
 ### 1. Organizations and locations
 
 **Goal:** See the top of the hierarchy.
-**Agent does:** `list_organizations`, then `list_organization_locations` for the org they pick (both read-only).
-**Check:** They can say which org and location they'll work in.
-**Teach:** An org is the billing and permission boundary. Locations group machines, usually by site.
+**Agent does:** `list_organizations`, then `list_organization_locations` for the organization they pick (both read-only).
+**Check:** They can say which organization and location they'll work in.
+**Teach:** An organization is the billing and permission boundary. Locations group machines, usually by site.
 
 ### 2. Machines
 
@@ -76,7 +76,7 @@ Sources: [MCP reference](https://docs.viam.com/reference/mcp/) (tool names and c
 
 ## Debrief
 
-- Recap: org → location → machine → part → resources; config holds components, services, modules, fragments, frames.
+- Recap: organization → location → machine → part → resources; config holds components, services, modules, fragments, frames.
 - **Agentic lesson:** every action is a tool call, and the category tells you what you're approving (`guide/directing-agents.md` §1 and §3).
 - **What you can build now:** `guide/possibilities.md` → "Seeing your fleet through an agent". Stretch (free): "Summarize every component on my machine and what each one is for, in one table."
 - Clean-up: none.

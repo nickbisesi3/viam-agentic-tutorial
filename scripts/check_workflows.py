@@ -6,7 +6,8 @@ This checks shape, not truth: a passing workflow still needs a live test.
 
 It checks four things:
   1. Each skills/<name>/SKILL.md has the contract's sections and frontmatter.
-  2. Learner-facing files name capabilities, not agent products or models.
+  2. Learner-facing files name capabilities, not agent products or models,
+     and use Viam's own wording for its product.
   3. Each block in fragments/ is valid JSON, is listed in fragments/README.md,
      and gives every variable a default.
   4. credentials/concepts.json is well formed, and concepts and workflows
@@ -145,6 +146,36 @@ def check_neutral(path):
     return errors
 
 
+# Wording that differs from how Viam writes about its own product. Taken from
+# the Vale styles in viamrobotics/docs; CONTRIBUTING.md has the full list.
+VIAM_WORDING = [
+    (re.compile(r"\b(Control|Configure|Data) page\b"), "name the tab as Viam does: the **CONTROL** tab"),
+    (re.compile(r"(?<!\*)\b(CONTROL|CONFIGURE|DATA) tab\b"), "put the tab name in bold: **CONFIGURE** tab"),
+    (re.compile(r"\bViam App\b|\bviam app\b"), "write 'Viam app'"),
+    (re.compile(r"\bViam[- ][Ss]erver\b"), "write `viam-server`, or 'Viam's MCP server' if that's what is meant"),
+    (re.compile(r"\b[Vv]iam registry\b"), "write 'Viam Registry'"),
+    (re.compile(r"\b(Vision|Motion|Data [Mm]anagement) [Ss]ervice\b"), "service names are lower case"),
+    (re.compile(r"\bsubpart\b"), "write 'sub-part'"),
+    (re.compile(r"\bdrop[- ]down\b"), "write 'dropdown'"),
+    (re.compile(r"\bon the app\b"), "write 'in the app'"),
+    (re.compile(r"\b[Vv]iam org\b"), "spell out 'organization'"),
+    (re.compile(r"\s[—–]\s"), "no spaces around a dash; a comma or a full stop usually reads better"),
+]
+
+
+def check_wording(path):
+    if path.suffix != ".md":
+        return []
+    errors = []
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        if line.lstrip().startswith(("|---", "```")):
+            continue
+        for pattern, advice in VIAM_WORDING:
+            if pattern.search(line):
+                errors.append(f"line {number}: {advice}")
+    return errors
+
+
 def variables_without_default(node):
     missing = []
     if isinstance(node, dict):
@@ -246,6 +277,12 @@ def main():
         for error in check_neutral(path):
             names.append(f"{path.relative_to(ROOT)}: {error}")
     failed |= report("agent-neutral wording", names)
+
+    wording = []
+    for path in neutral_files():
+        for error in check_wording(path):
+            wording.append(f"{path.relative_to(ROOT)}: {error}")
+    failed |= report("Viam's wording", wording)
 
     manifest_path = ROOT / "fragments" / "README.md"
     manifest = manifest_path.read_text() if manifest_path.exists() else ""

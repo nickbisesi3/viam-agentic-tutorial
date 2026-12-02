@@ -46,17 +46,17 @@ The tutor draws from this page. If you think of something that isn't here, tell 
 
 - **What it lets you build:** a robot that records what it sees and senses, for training, debugging and monitoring.
 - **Real examples:** the [air-quality fleet tutorial](https://docs.viam.com/tutorials/control/air-quality-fleet/) captures sensor data across machines. [Manage data](https://docs.viam.com/data/) covers tagging, annotating and building datasets for training.
-- **Try it in your sim:** "Capture only when the arm is moving, then compare how many images we get." *(sim time bills)*
+- **Try it in your sim:** "Capture only when the arm is moving, then compare how many images I get." *(sim time bills)*
 
 ### Teleoperation and demonstration (later workflow)
 
 - **What it lets you build:** a person drives the robot remotely, or by hand, and every motion becomes reusable data.
 - **Real examples:** [SO-101 Teleop and Motion Capture](https://www.viam.com/education/so101) drives a follower arm from a leader arm and triggers recorded motions with hand gestures. Teleoperation is one of Viam's listed [use cases](https://www.viam.com/use-cases).
 
-### Modules and the registry (later workflow)
+### Modules and the Viam Registry (later workflow)
 
 - **What it lets you build:** your own driver, behavior or service, packaged so any Viam machine can use it.
-- **Real examples:** [Viam 102](https://www.viam.com/education/viam-102) turns a control script into a module and publishes it to the registry.
+- **Real examples:** [Viam 102](https://www.viam.com/education/viam-102) turns a control script into a module and publishes it to the Viam Registry.
 
 ### Blocks you can share (`publish-your-own-block`)
 

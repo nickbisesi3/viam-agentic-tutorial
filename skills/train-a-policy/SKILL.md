@@ -56,7 +56,7 @@ Sources: [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/t
 
 ### F1. Add the pretrained model
 **You do:** Open `app.viam.com/ml-model/viam/cosmos-xarm-pick`, click **Add to machine**, and choose your sim machine.
-**Check:** A `generic-1` resource appears on the Configure page; the Logs tab shows the download finishing.
+**Check:** A `generic-1` resource appears on the **CONFIGURE** tab; the **LOGS** tab shows the download finishing.
 
 ### F2. Start the policy server
 **You do:** In `generic-1`'s DoCommand panel, run `{"command": "policy_server", "action": "start"}`. Keep the tab open; startup takes ~30 s.
@@ -65,7 +65,7 @@ Sources: [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/t
 ### F3. Run it
 **Predict:** "Given 'Pick up the block', what will the arm do first?"
 **You do:** From `cosmos-tutorial/episodes`: `uv run arm-policy-workflow <machine_address> --policy generic-1 --prompt "Pick up the block" --action-prefix-duration-sec 1.0 --world sim-world`
-**Check:** On the Control page, `scene-cam` Live shows the arm reach for and lift the block. Compare with the prediction.
+**Check:** On the **CONTROL** tab, `scene-cam` Live shows the arm reach for and lift the block. Compare with the prediction.
 **Opens up:** Nobody wrote a pick routine. The behavior came from data. Change the data and you change the task, which is how one arm can learn many jobs. The [SO-101 VLA course](https://www.viam.com/education/vla-training) does the same with real demonstrations and a typed instruction.
 **If it can't connect:** Recheck the credentials in `/etc/viam.json`.
 
@@ -117,4 +117,4 @@ Then debrief, or continue to the smoke loop.
 - Don't call `stop_simulation` between capture runs to save money; restarting interrupts the learner's work.
 - The tutorial's defaults assume a 6-DOF arm with a gripper. Changing DOF changes the action space and needs a custom training script (`cosmos_train/README.md`).
 - If grip commands relax when the connection closes, see the `episode-capture` skill's note on `disable_sessions`.
-- Cosmos 3 Edge is a world action model, not a classic VLA. If the learner asks, explain the difference simply and point to Viam's SO-101 VLA course for the VLA path.
+- Cosmos 3 Edge is a world action model, not a classic VLA. If the learner asks, explain the difference in a sentence and point to Viam's SO-101 VLA course for the VLA path.

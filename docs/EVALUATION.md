@@ -5,7 +5,7 @@ This page says what the tutor records to tell the difference, how to read it, an
 
 Nothing here has been run with a real learner yet. Treat the measures as a first design.
 
-## What we want to know
+## What the record needs to show
 
 The bar is the one Viam Education uses for its own courses: can the person build something on their own afterwards?
 That breaks into six questions, each with something the tutor can observe.

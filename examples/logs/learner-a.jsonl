@@ -3,7 +3,7 @@
 {"t": "2026-12-04T15:14", "event": "step_done", "workflow": "first-build-in-sim", "step": 1, "check": "list_machines showed the new machine"}
 {"t": "2026-12-04T15:19", "event": "step_done", "workflow": "first-build-in-sim", "step": 2, "check": "simulation status running"}
 {"t": "2026-12-04T15:26", "event": "prediction", "workflow": "first-build-in-sim", "step": 3, "predicted": "an arm and a camera", "saw": "an arm, a gripper, three cameras and a sim world", "result": "partial"}
-{"t": "2026-12-04T15:27", "event": "step_done", "workflow": "first-build-in-sim", "step": 3, "check": "config shows the fragment; Control page shows the arm"}
+{"t": "2026-12-04T15:27", "event": "step_done", "workflow": "first-build-in-sim", "step": 3, "check": "config shows the fragment; CONTROL tab shows the arm"}
 {"t": "2026-12-04T15:33", "event": "step_done", "workflow": "first-build-in-sim", "step": 4, "check": "pointed to arm, gripper and table; said +z is up"}
 {"t": "2026-12-04T15:38", "event": "friction", "workflow": "first-build-in-sim", "step": 5, "what": "the first obstacle had no frame and the planner went through it", "fixed_by": "adding the frame and reading the config back"}
 {"t": "2026-12-04T15:39", "event": "hint", "workflow": "first-build-in-sim", "step": 5, "level": 2}

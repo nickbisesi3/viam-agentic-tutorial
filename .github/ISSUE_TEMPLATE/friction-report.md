@@ -5,7 +5,7 @@ title: "Friction: <workflow> step <N>"
 labels: friction
 ---
 
-Before you post: remove any API keys, credentials, org or machine IDs, and machine addresses.
+Before you post: remove any API keys, credentials, organization or machine IDs, and machine addresses.
 
 **Workflow and step**
 

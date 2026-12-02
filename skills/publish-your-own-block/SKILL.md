@@ -43,7 +43,7 @@ Sources: [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-
 
 **Goal:** One working item, and what it depends on.
 **Agent does:** `read_machine_config` (read-only) on the machine that has the working item. Show the item's JSON.
-**Predict:** "If we gave only this JSON to a brand-new machine, would it work? What else would that machine need?"
+**Predict:** "If you gave only this JSON to a brand-new machine, would it work? What else would that machine need?"
 **Teach:** A block has to carry what it depends on. An obstacle from a registry module needs the module entry. A detector needs a camera with the name it expects. A frame needs its parent to exist.
 **Check:** You can list the item's dependencies, and the agent's reading of the config agrees.
 
@@ -67,9 +67,9 @@ Sources: [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-
 ### 4. Use it on a second machine
 
 **Goal:** Proof that the block travels.
-**You do:** Create a second machine, or pick one you don't mind changing. On its CONFIGURE tab click **+**, choose **Blocks**, find yours, click **Add to machine** twice (the second confirms), set the variable in the fragment card's **Variables** section, and **Save**. With the Viam CLI: `viam machines part fragments add --part=<part-id> --fragment=<fragment-name-or-id>`.
+**You do:** Create a second machine, or pick one you don't mind changing. On its **CONFIGURE** tab click **+**, choose **Blocks**, find yours, click **Add to machine** twice (the second confirms), set the variable in the fragment card's **Variables** section, and **Save**. With the Viam CLI: `viam machines part fragments add --part=<part-id> --fragment=<fragment-name-or-id>`.
 **Agent does:** `read_machine_config` on the second machine.
-**Check:** The second machine's config shows the fragment and your variable's value. If that machine is running, the item appears there too: the box in the 3D scene, or the detector on the Control page.
+**Check:** The second machine's config shows the fragment and your variable's value. If that machine is running, the item appears there too: the box in the 3D scene, or the detector on the **CONTROL** tab.
 **If it fails:** A missing dependency is the usual cause. Go back to your list from step 1.
 
 ### 5. Change it once

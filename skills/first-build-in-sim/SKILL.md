@@ -57,10 +57,10 @@ Sources: [Cosmos sim tutorial](https://www.viam.com/resources/train-nvidia-cosmo
 
 **Goal:** An arm, a table, cameras and blocks, without writing config by hand.
 **Teach:** A **fragment** is a shared config template. The app calls them blocks. You add it to your machine; you don't edit the original.
-**You do:** On the machine's CONFIGURE tab, click **+**, choose **Blocks**, search for `cosmos-tutorial` (from `viam-labs`), click **Add to machine** twice (the second confirms), and **Save**. If you have the Viam CLI, `viam machines part fragments add --part=<part-id> --fragment=<fragment-name-or-id>` does the same.
+**You do:** On the machine's **CONFIGURE** tab, click **+**, choose **Blocks**, search for `cosmos-tutorial` (from `viam-labs`), click **Add to machine** twice (the second confirms), and **Save**. If you have the Viam CLI, `viam machines part fragments add --part=<part-id> --fragment=<fragment-name-or-id>` does the same.
 **Agent does:** Watch startup with `read_part_status` (read-only).
 **Predict:** "What components do you expect the fragment to add?"
-**Check:** `read_machine_config` shows the fragment. In the app, the Control page shows a running robot. Startup takes about 90 seconds; Isaac Sim can take several minutes the first time while it builds shaders.
+**Check:** `read_machine_config` shows the fragment. In the app, the **CONTROL** tab shows a running machine. Startup takes about 90 seconds; Isaac Sim can take several minutes the first time while it builds shaders.
 **If it fails:** Check the machine's Logs tab. Don't restart repeatedly; first starts are slow.
 **Opens up:** A whole workcell, arm, table, cameras and props, came from one template. That's how one tested cell becomes many. [Viam 103](https://www.viam.com/education/viam-103) does it with a simulated three-arm cell that assembles and inspects a mailbox.
 
@@ -68,7 +68,7 @@ Sources: [Cosmos sim tutorial](https://www.viam.com/resources/train-nvidia-cosmo
 
 **Goal:** Know what's there before commanding anything.
 **Agent does:** `get_world_state` and `read_machine_api` (live machine, read-only) to list resources and the frame system; get an image from `scene-cam`.
-**You do:** On the Control page, open `scene-cam` and switch it to Live. Open the 3D scene tab.
+**You do:** On the **CONTROL** tab, open `scene-cam` and switch it to Live. Open the 3D scene tab.
 **Check:** You can point to the arm (`pick-arm`), the gripper, and the table, and say which way +x and +z go (the 3D scene shows axes).
 **Teach:** The **frame system** is the tree of where everything is, relative to `world`. The motion planner plans against it. Units are millimeters.
 

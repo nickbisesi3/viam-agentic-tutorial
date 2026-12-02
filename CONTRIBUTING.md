@@ -46,6 +46,19 @@ If you ran a workflow in any agent, add a line to the log in `docs/TESTING.md`. 
 Plain words, short sentences, no emoji.
 Define a term the first time it appears.
 
+Write the way Viam's own docs do, so a learner meets one vocabulary. Viam's rules are public: the Vale styles in [viamrobotics/docs](https://github.com/viamrobotics/docs/tree/main/.github/vale/styles/Viam) and the [glossary](https://docs.viam.com/reference/glossary/). The ones that come up most here:
+
+- **Viam's names for things.** A configured thing is a *machine*, made of *parts*, which hold *resources*: *components* and *services*. Reusable config is a *fragment*. Spell out *organization* and *location*.
+- **Exact product names.** Viam app, Viam Registry, Viam Agent, `viam-server`. Service names are lower case: vision service, motion service, data management service.
+- **Tabs in bold capitals.** The **CONFIGURE** tab, the **CONTROL** tab, the **DATA** tab. Buttons and menu items in bold, as the app writes them.
+- **Address the reader as "you".** No "we" or "let's" in a guide or a workflow. A learner's own note is the exception: it is theirs, so it says "I".
+- **Present tense where it reads naturally.** "The planner refuses the move", not "the planner will refuse".
+- **No words that promise ease.** Leave out "simply", "easy" and "just".
+- **No spaces around an em dash**, and don't use one where a comma or a full stop does the job.
+- **Sentence case for headings.**
+
+`python3 scripts/check_workflows.py` checks the terms it can check mechanically. Read from Viam's styles on 2026-12-02.
+
 ## License
 
 Apache-2.0. By contributing you agree your work is released under it.

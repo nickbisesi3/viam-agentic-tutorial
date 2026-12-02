@@ -20,7 +20,7 @@ One or two sentences, in the learner's terms: what's hard or unknown, and why th
 
 What will exist, and how they'll see it, once the workflow is done. Write it so a stranger could check it:
 
-> A machine named `my-first-sim` is online in your Viam org, its scene camera shows the arm above the table, and asking the planner to move into the box you added returns an error instead of a motion.
+> A machine named `my-first-sim` is online in your Viam organization, its scene camera shows the arm above the table, and asking the planner to move into the box you added returns an error instead of a motion.
 
 ## 3. You'll be able to
 

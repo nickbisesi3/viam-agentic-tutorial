@@ -58,11 +58,11 @@ Ask for a nickname once. It goes on their credential cards and at the start of t
 | "Collect data" / sensors / datasets | `capture-and-review-data` | `see-with-vision` |
 | "Train a model" / policy / AI that moves | `train-a-policy` (offer the fast path) | `build-a-sim-test` |
 | "Prove it works" / test a task / build a sim others can run | `build-a-sim-test` (needs `first-build-in-sim` steps 1–3) | `publish-your-own-block` |
-| "Reuse this setup" / share config / many machines | `publish-your-own-block` | — |
-| "It's broken" / "why did that fail?" | `debug-with-your-agent` | — |
-| "I have an arm / rover" | `connect-a-real-machine` (draft) | — |
-| "I want to teach this" / write a tutorial | `write-your-own-workflow` | — |
-| "Automate a workflow" | Not built yet. Say so; offer `first-build-in-sim` as the base | — |
+| "Reuse this setup" / share config / many machines | `publish-your-own-block` | none |
+| "It's broken" / "why did that fail?" | `debug-with-your-agent` | none |
+| "I have an arm / rover" | `connect-a-real-machine` (draft) | none |
+| "I want to teach this" / write a tutorial | `write-your-own-workflow` | none |
+| "Automate a workflow" | Not built yet. Say so; offer `first-build-in-sim` as the base | none |
 
 Give each option one line on what they'll have at the end and how long it takes. Recommend one. Let them pick.
 

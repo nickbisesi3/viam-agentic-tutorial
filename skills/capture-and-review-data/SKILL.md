@@ -16,7 +16,7 @@ Every trained model starts as data, and every incident review starts with "what 
 
 ## End state
 
-Images from `scene-cam` and readings from a sensor are visible on the app's DATA page. Some of the images are in a dataset you named. Capture is switched off, so nothing keeps piling up.
+Images from `scene-cam` and readings from a sensor are visible on the **DATA** tab of the Viam app. Some of the images are in a dataset you named. Capture is switched off, so nothing keeps piling up.
 
 ## You'll be able to
 
@@ -43,14 +43,14 @@ Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (
 **Teach:** A `fake` sensor needs no hardware. It's for testing, and its readings never change.
 **Agent does:** Propose a sensor component: `api` `rdk:component:sensor`, `model` `fake`, no attributes. On a yes, `add_machine_config_item` (write).
 **Predict:** "What will it read?"
-**Check:** Its Test panel (Configure or Control page) shows `{"a": 1, "b": 2, "c": 3}`. Docs say a fake sensor always returns exactly that.
+**Check:** Its Test panel (**CONFIGURE** or **CONTROL** tab) shows `{"a": 1, "b": 2, "c": 3}`. Docs say a fake sensor always returns exactly that.
 **Opens up:** Swap the fake for a real air-quality or temperature sensor, and the rest of this workflow is unchanged. The [air-quality fleet tutorial](https://docs.viam.com/tutorials/control/air-quality-fleet/) runs that pattern across many machines.
 
 ### 2. Turn on the data management service
 
 **Goal:** The recorder.
 **Teach:** The service does two separate things. **Capture** writes data to the machine's disk; **sync** uploads it to the cloud on an interval. Either can run without the other.
-**You do:** On the CONFIGURE tab, open `scene-cam`'s card and click **Data Capture**. If a banner says the data management service is missing, click **Create data management service**, then **Save**. Doing this one by hand shows you where capture lives.
+**You do:** On the **CONFIGURE** tab, open `scene-cam`'s card and click **Data Capture**. If a banner says the data management service is missing, click **Create data management service**, then **Save**. Doing this one by hand shows you where capture lives.
 **Check:** `read_machine_config` shows a service with `api` `rdk:service:data_manager`.
 
 ### 3. Choose what to capture, and how often
@@ -93,7 +93,7 @@ Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (
 
 - Recap: sensors and cameras → capture (local) → sync (cloud) → DATA page → datasets.
 - **Agentic lesson:** cost is part of the brief. You told the agent how often to capture before it configured anything (`guide/directing-agents.md` §4 and §8).
-- **What you can build now:** `guide/possibilities.md` → "Capturing data". Stretch: "Capture only when the arm is moving, then compare how many images we get." *(sim time bills)*
+- **What you can build now:** `guide/possibilities.md` → "Capturing data". Stretch: "Capture only when the arm is moving, then compare how many images I get." *(sim time bills)*
 - Clean-up: capture is off. Ask whether to stop the sim too.
 - **Go deeper:** [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (free) covers recording demonstrations as data and checking them before you train. [Manage data](https://docs.viam.com/data/) covers tagging and labeling.
 - Next: `see-with-vision`, or `train-a-policy`.

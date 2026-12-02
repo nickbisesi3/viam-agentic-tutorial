@@ -30,7 +30,7 @@ These files are JSON for you to turn into a fragment in your own organization. T
 
 1. At [app.viam.com/fragments](https://app.viam.com/fragments), click **Create fragment**, name it, keep it private, and **Save**.
 2. Open the JSON view, paste the file's contents, and **Save**.
-3. On your machine's CONFIGURE tab, click **+**, choose **Blocks**, find your fragment, click **Add to machine** twice, set any variables on its card, and **Save**.
+3. On your machine's **CONFIGURE** tab, click **+**, choose **Blocks**, find your fragment, click **Add to machine** twice, set any variables on its card, and **Save**.
 
 Your agent can do steps 1 and 2 with `create_fragment` and `add_fragment_config_item`. Both are write tools, so read what it's about to send.
 
