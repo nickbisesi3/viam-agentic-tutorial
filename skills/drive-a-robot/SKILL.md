@@ -1,0 +1,136 @@
+---
+name: drive-a-robot
+description: Tutor workflow. The learner drives a simulated arm on their own computer through the motion service's teleop commands - start, send goals, read status, stop - and learns what teleoperation checks and what it leaves out. A draft second route drives a real SO-101 follower arm from a leader arm, following Viam's Teleop course. Teaches teleoperation, look-before-you-move and stopping. The simulation is not billed.
+compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Sending a DoCommand to a service is needed; if the agent's tools can't, the learner runs a script. Seeing images helps; without it the learner checks the 3D Scene tab.
+metadata:
+  track: drive
+  status: written
+  runs-on: local simulation on your computer (not billed); a real SO-101 on the draft route
+---
+
+# Drive a robot
+
+Door 1 of three. The simulation route below is written and has not been run on a live machine. The real-arm route at the end is a draft.
+
+## The problem
+
+A planned move is one question and one answer: here is a goal, plan it, run it, tell me when it's done. Driving is different. You send a stream of goals and the robot keeps chasing the newest one. That's teleoperation, and it's how most demonstrations for a learned policy get recorded. You want to feel the difference before you rely on it.
+
+## End state
+
+A simulated arm on your computer follows goals you call out, one after another, without stopping between them. You've stopped it on purpose, and you can say what the planner checked while you drove and what it didn't.
+
+## You will learn
+
+- Drive an arm through the motion service's teleop commands, and stop it
+- Say how teleoperation differs from a planned move
+- Say what teleoperation checks for collisions, and what it leaves out
+
+**Credentials:** `teleoperation`, `look-before-you-move`
+
+## Before you start
+
+- `start-here` passed
+- A machine running Viam Labs' pick cell on your computer. If you don't have one, the tutor runs steps 1 and 2 of `first-build-on-your-computer` first, which adds about 25 minutes
+- `viam-server` v1.15 or later. The teleop commands were read in that version and in the current source. Unverified: the earliest version that has them
+- Time: ~35 minutes with the cell already running
+- **Cost:** none. The simulation runs on your computer, not in Viam's cloud
+- **Can't be undone:** nothing here changes config. Every teleop command moves the simulated arm
+
+Sources: [viam-mujoco-sim](https://github.com/viam-labs/viam-mujoco-sim) by Viam Labs (the pick cell, and the `conveyor-pick` example's `Teleop` class and README), read at commit `05fea90` on 2026-12-02; the [RDK](https://github.com/viamrobotics/rdk) motion service source (`services/motion/builtin/teleop.go` and `builtin.go`: the four teleop commands and what the teleop planner leaves out), read at commit `082bace` on 2026-12-02; [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (look before you move, stopping); [MCP reference](https://docs.viam.com/reference/mcp/) (tools and their categories); [SO-101 module](https://github.com/viam-devrel/so-101) and [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) for the real-arm route.
+
+Important: Viam's docs don't document the teleop commands. Everything here about them comes from the RDK source and Viam Labs' example, so they may change without notice.
+
+## Steps
+
+### 1. Get the cell running
+
+**Goal:** A machine online on your computer with an arm, a gripper, and a camera.
+**Agent does:** `list_machines`, `read_part_status`, and `read_machine_config` (all read-only). If there is no machine with a `viam-labs:mujoco-sim:world` component, run steps 1 and 2 of `first-build-on-your-computer`, then come back.
+**Check:** The part shows online, and the config has `pick-arm`, `pick-gripper`, and `scene-cam`.
+**If it fails:** Read the terminal where `viam-server` is running. The last lines usually say why.
+
+### 2. Look before you drive
+
+**Goal:** Know where the gripper is, in numbers, before anything moves.
+**Agent does:** Read the resources and the frame system (`read_machine_api` and `get_world_state`, live machine read-only). Read the gripper's pose in the `world` frame. Get one image from `scene-cam` and show it. Unverified: the MCP reference doesn't list which methods `read_machine_api` can call, so a camera's `GetImages` may not be one of them. If it isn't, the learner opens `scene-cam` on the **CONTROL** tab.
+**You do:** Open the **3D Scene** tab and keep it where you can see it.
+**Teach:** Positions are in millimeters, in the `world` frame. Say the unit and the frame with every number.
+**Check:** You can say the gripper's x, y, and z in millimeters, and point to which way +x goes in the **3D Scene** tab.
+
+### 3. Start teleop without moving
+
+**Goal:** A teleop session that is running and holding still.
+**Teach:** `Move` plans, runs, and waits. Teleop is four commands sent to the motion service's `DoCommand`: `teleop_start` registers a component and a first goal, `teleop_move` replaces the goal, `teleop_status` says what's running, and `teleop_stop` ends it. The planner works in the background and always runs the newest plan.
+**Agent does:** Build a `teleop_start` request for `pick-gripper` whose first goal is the pose you just read, so nothing moves. Copy the request's shape from the `Teleop` class in the `conveyor-pick` example; don't guess field names. Send it with `run_docommand` (live machine, destructive). Say the tool, the category, and the goal, and get a yes. Then send `teleop_status`.
+**Check:** `teleop_status` shows the session running with `pick-gripper` registered, and the arm hasn't moved in the **3D Scene** tab.
+**If it fails:** If `run_docommand` can't reach a service, that's a limit of the tool, not of your machine. The learner runs `python scripts/teleop.py <machine-address> start <x> <y> <z>` with a machine-scoped key in environment variables. Note which route worked in the progress file. Unverified: whether `run_docommand` accepts a service.
+**Opens up:** The same four commands drive any arm the motion service can plan for, so what you learn on this cell carries to another one.
+
+### 4. Drive
+
+**Goal:** The gripper goes where you say, one goal after another.
+**Predict:** "I'm going to send two goals a second apart, 100 mm left and then 100 mm right of where it is now. What does the arm do with the first one?"
+**You do:** Call the moves, in millimeters: "50 up", "100 toward the bin". Start with moves of 100 mm or less.
+**Agent does:** Turn each call into a pose in the `world` frame and send it with `teleop_move` (`run_docommand`, live machine, destructive). Say the numbers before each send. After each one, read the gripper's pose back.
+**Check:** The gripper moves in the **3D Scene** tab and on `scene-cam`, and the pose read back is within a few millimeters of the goal you called. Compare the two-goal result with your prediction.
+**Teach:** The newest goal wins. The arm doesn't finish the first move before it starts the second, which is why teleop can follow a hand or a moving target and `Move` can't.
+**If it fails:** Read `teleop_status`. A goal the planner can't reach shows up there as an error, not as a failed call.
+
+### 5. What teleop checks, and what it doesn't
+
+**Goal:** Know the limit before you trust it near anything.
+**Teach:** Caution: teleop plans without the `world_state` obstacles it is given, and without constraints. The RDK source says this is on purpose, to plan fast enough to follow you. It still checks the frame system's own geometry: the arm against itself, and against anything configured with a `frame` and a `geometry`, such as this cell's `bin`.
+**Predict:** "If you call a goal inside the bin's wall, what happens? And if I had passed that wall only as a `world_state` obstacle?"
+**Agent does:** Send one `teleop_move` goal inside the `bin` geometry, then read `teleop_status` and the gripper's pose.
+**Check:** `teleop_status` reports a planning error and the gripper is not inside the bin on `scene-cam`. Unverified on a live machine: write down what you saw if it differs.
+**Opens up:** You now know where an obstacle has to live to count while you drive: in the config, with a frame and a geometry. `first-build-on-your-computer` step 4 adds one.
+
+### 6. Stop
+
+**Goal:** End the session on purpose, and know the bigger stop.
+**Agent does:** Send `teleop_stop`, then `teleop_status`. Then say how to stop everything: `StopAll` through `call_machine_api` (live machine, destructive), or the learner runs `python scripts/stop_all.py <machine-address>`.
+**Check:** `teleop_status` shows nothing running, and the arm stays still on `scene-cam` for ten seconds.
+**Teach:** A teleop session keeps running after the client that started it goes away. Closing the chat doesn't stop the arm. `teleop_stop` or `StopAll` does.
+
+### 7. Shut it down
+
+**Goal:** Nothing left running that you didn't mean to leave.
+**You do:** Stop `viam-server` in its terminal with Ctrl+C, or leave it running if you're carrying on.
+**Check:** `read_part_status` shows the part offline, or you chose to keep it.
+
+## Recap
+
+- What you did: you looked before you drove, started a teleop session that held still, drove the gripper goal by goal, found what the teleop planner checks and what it leaves out, and stopped it.
+- **Agentic lesson:** say the numbers before the move. You called the direction, the agent said the pose it would send, and you both checked the pose that came back (`guide/directing-agents.md` §5).
+- **What you can build now:** `guide/possibilities.md` → "Teleoperation and demonstration". Try it in your simulation: "Drive the gripper to hover 100 mm over `pick_block`, then stop." The tutor gives the goal and the check, and no steps.
+- Clean-up: nothing is billing. Stop `viam-server` when you're done.
+- **Go deeper:** [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) (free, 14 lessons, 60 min, needs an SO-101 kit). You drive a real follower arm by moving a leader arm with your hand, then record and replay motions.
+- Next: door 2, teach it by showing (`capture-and-review-data`). For the foundations under what you just did, `first-build-on-your-computer` covers frames and obstacles.
+
+## On a real SO-101 (draft)
+
+This route is a draft. Nobody has run it with this tutor, and it needs an SO-ARM101 kit: a leader arm, a follower arm, power supplies, and USB cables, assembled and calibrated. Offer it only when the learner has the kit in front of them, and say it's a draft.
+
+The course is the guide here, not this file. Open [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) and work through its lessons 2 to 7 with the learner. The tutor adds the predictions and the checks:
+
+1. **Configure both arms** (lessons 2 and 3). Each arm is a `devrel:so101:arm` component with its own USB port, from the [SO-101 module](https://github.com/viam-devrel/so-101). **Check:** `read_machine_config` shows two arms, and each reports joint positions.
+2. **Place the arms** (lesson 4). **Check:** both appear in the **3D Scene** tab where they sit on the table.
+3. **Look before you drive.** Clear the workspace. Caution: when the mirror loop starts, the follower travels to meet the leader, even if they start far apart. Put the two arms in the same pose first.
+4. **Teleoperate** (lessons 6 and 7). The module's `devrel:so101:teleop` service takes `leader_arm` and `follower_arm`, and its `DoCommand` takes `{"command": "start"}`, `{"command": "status"}`, and `{"command": "stop"}`. **Predict:** what happens to the leader's motors when the loop starts? **Check:** `status` shows `running` true, and the follower mirrors the leader's hand-guided motion.
+5. **Stop.** `{"command": "stop"}`. **Check:** `status` shows `running` false, and the leader holds its pose again.
+
+The difference from the simulation route is worth saying out loud: here the goals are joint positions read from a second arm 100 times a second, with no planner in between. Nothing checks for collisions.
+
+## Verify from outside
+
+Nothing a teleop session does is written to the machine's config, so there is nothing to read back afterwards with read-only tools. The learner record is the evidence. On the real-arm route, `read_machine_config` shows a service with model `devrel:so101:teleop`.
+
+## Tutor notes
+
+- Viam Labs' `conveyor-pick` example is the reference for the request shapes. `teleop_start` takes a `MoveRequest` serialized as JSON in a string, and `teleop_move` takes a `PoseInFrame` the same way, with `component_name` beside it. Read the example before step 3.
+- Keep goals small and inside the arm's reach. A goal the planner can't solve doesn't move the arm; it shows in `teleop_status`.
+- Keep the gripper's orientation the same as the pose you read in step 2 unless the learner asks to change it. A new orientation makes the arm swing.
+- The teleop commands belong to the motion service, so they should also work on Viam's cloud simulation. That is unverified, and the cloud simulation is billed. Don't offer it as the default.
+- Viam Labs' module has no SO-101 model. The SO-101 module has its own hardware-free arm, `devrel:so101:simulated`, which animates the arm's kinematics without physics. Mention it if the learner wants to see an SO-101 on screen before they have one.
+- A join line may name a group or an event. Say it back, and teach the same workflow.

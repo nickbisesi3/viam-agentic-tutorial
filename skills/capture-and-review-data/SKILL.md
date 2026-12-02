@@ -10,6 +10,8 @@ metadata:
 
 # Capture and review data
 
+Door 2 of three: teach it by showing. This is the simulation route. On a real SO-101, Viam's VLA course teaches recording demonstrations in lessons 4 to 7; that route isn't built here.
+
 ## The problem
 
 Every trained model starts as data, and every incident review starts with "what did the robot see?" A robot that doesn't record anything can't learn or explain itself. On Viam, the **data management service** records from your components in the background and syncs it to the cloud. This workflow turns that on, checks what arrives, and turns it off again.

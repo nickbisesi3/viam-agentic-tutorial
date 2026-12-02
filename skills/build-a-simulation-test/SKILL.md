@@ -98,7 +98,7 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 **Agent does:** Fill in `README.md` and `SKILL.md` in your folder from the templates: what the scene is, what it costs, and the commands.
 **You do:** Give the folder to someone who hasn't seen it, with `templates/newcomer-test-notes.md`. Watch, and don't help.
 **Check:** They reach `PASS` and `FAIL` on their own, or you have a list of where they got stuck.
-**Opens up:** This is the shape Viam's own simulation hackathon asks for. An entry to the [Viam Sim Jam](https://github.com/viamrobotics/sim-jam) is a service with a `reset` command and a `run` command that reports whether the task passed.
+**Opens up:** A `reset` command and a `run` command that reports pass or fail is a shape someone else can run without you. That's what a shared simulation, a team's regression check, or a contest entry needs.
 
 ## Recap
 

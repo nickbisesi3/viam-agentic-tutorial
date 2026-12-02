@@ -34,7 +34,8 @@ The read-only tools are: `list_organizations`, `list_organization_locations`, `l
 | `machine-in-simulation` | Create a machine and run it in simulation | 2 | `first-build-in-simulation`, `first-build-on-your-computer` |
 | `fragments` | Build a scene from a fragment without editing it | 1 | `first-build-in-simulation` |
 | `frame-system-and-obstacles` | Add an obstacle the motion planner respects, and prove it | 2 | `first-build-in-simulation`, `first-build-on-your-computer` |
-| `look-before-you-move` | Say what to read before a robot moves, and stop a move | none | `first-build-in-simulation`, `first-build-on-your-computer`, `debug-with-your-agent` |
+| `look-before-you-move` | Say what to read before a robot moves, and stop a move | none | `first-build-in-simulation`, `first-build-on-your-computer`, `debug-with-your-agent`, `drive-a-robot` |
+| `teleoperation` | Drive an arm with a stream of goals, stop it, and say what teleoperation leaves out | none | `drive-a-robot` |
 | `vision-service` | Add a vision service to a camera and tune it | 3 | `see-with-vision` |
 | `data-capture` | Capture data, build a dataset, and switch capture off | 5 | `capture-and-review-data` |
 | `fragment-published` | Turn working config into a fragment with a variable | 1 | `publish-your-own-fragment` |

@@ -7,12 +7,13 @@
       "owner": "Viam",
       "url": "https://docs.viam.com/reference/mcp/",
       "kind": "docs",
-      "what": "Exposes the Viam platform as tools an agent can call, and serves Viam's own skills. Every step that touches Viam goes through it.",
+      "what": "Exposes the Viam platform as tools an agent can call, and serves Viam's own skills. Every step that touches Viam goes through it. The reference names no tool for a camera image: `read_machine_api` (live machine, read-only) is the nearest, and the page doesn't list its methods.",
       "read": "2026-12-02",
       "workflows": [
         "capture-and-review-data",
         "connect-and-look",
         "debug-with-your-agent",
+        "drive-a-robot",
         "first-build-in-simulation",
         "first-build-on-your-computer",
         "publish-your-own-fragment",
@@ -35,6 +36,7 @@
         "connect-a-real-machine",
         "connect-and-look",
         "debug-with-your-agent",
+        "drive-a-robot",
         "first-build-in-simulation",
         "first-build-on-your-computer",
         "write-your-own-workflow"
@@ -42,6 +44,19 @@
       "files": [
         "AGENTS.md"
       ]
+    },
+    {
+      "id": "cli-drive-a-machine",
+      "title": "Drive a machine from the CLI",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/cli/drive-a-machine/",
+      "kind": "docs",
+      "what": "CLI commands for calling a machine: `viam machines part run` with `--method=GetImages` for a camera image, and `StopAll` to stop everything.",
+      "read": "2026-12-02",
+      "workflows": [
+        "connect-a-real-machine"
+      ],
+      "files": []
     },
     {
       "id": "viam-agentic-kit",
@@ -73,15 +88,30 @@
       "owner": "Viam Labs",
       "url": "https://github.com/viam-labs/viam-mujoco-sim",
       "kind": "repo",
-      "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells.",
+      "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells. Its conveyor-pick example drives an arm with the motion service's teleop commands. It ships no SO-101 model: its robots are the Lite 6, UR5e, ALOHA, Husky, TIAGo, and Viam rover.",
       "read": "2026-12-02",
       "version": "commit 05fea90",
       "workflows": [
+        "drive-a-robot",
         "first-build-on-your-computer"
       ],
       "files": [
         "guide/possibilities.md"
       ]
+    },
+    {
+      "id": "so-101-module",
+      "title": "SO-101 module",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/so-101",
+      "kind": "repo",
+      "what": "Module `devrel:so101-arm` for the SO-101 arm. Seven models: the arm, the gripper, a calibration sensor, a discovery service, a leader/follower teleop service (`devrel:so101:teleop`, with `start`, `stop`, and `status` commands), and a hardware-free simulated arm and gripper that animate the kinematics without physics.",
+      "read": "2026-12-02",
+      "version": "1c284e3",
+      "workflows": [
+        "drive-a-robot"
+      ],
+      "files": []
     },
     {
       "id": "simulate-a-machine",
@@ -102,7 +132,7 @@
       "owner": "Viam Labs",
       "url": "https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim",
       "kind": "tutorial",
-      "what": "The tutorial and scene fragment behind the cloud simulation workflows: an arm, a table, cameras, and blocks.",
+      "what": "The tutorial and scene fragment behind the cloud simulation workflows: an arm, a table, cameras, and blocks. The arm is a UFACTORY Lite 6 in Viam's cloud simulation. Episodes are scripted, not teleoperated, and the model is NVIDIA Cosmos 3 Edge.",
       "read": "2026-12-02",
       "mentions": [
         "cosmos-tutorial"
@@ -116,6 +146,45 @@
         "train-a-policy"
       ],
       "files": []
+    },
+    {
+      "id": "vla-inference-service",
+      "title": "VLA inference service",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/vla-inference-service",
+      "kind": "repo",
+      "what": "Module `viam-labs:vla`, marked public in its `meta.json`. Two services: `viam-labs:vla:policy` runs a LeRobot checkpoint such as SmolVLA, and `viam-labs:vla:controller` runs the loop from cameras to the arm. The MuJoCo module's gripper speaks the command shape its controller uses.",
+      "read": "2026-12-02",
+      "version": "c11e6a7",
+      "workflows": [],
+      "files": [],
+      "idea": "A VLA route in simulation: the controller driving a MuJoCo cell. Not built or verified here, and its registry page couldn't be read without signing in."
+    },
+    {
+      "id": "smolvla-so101-training",
+      "title": "SmolVLA training script for the SO-101",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/smolvla-so101-training",
+      "kind": "repo",
+      "what": "A Viam custom training script that fine-tunes SmolVLA on sequence datasets recorded from an SO-101, and produces a model the `viam-labs:vla:policy` service runs.",
+      "read": "2026-12-02",
+      "version": "dee67ad",
+      "workflows": [],
+      "files": [],
+      "idea": "The real-arm route of door 3: train on the learner's own demonstrations, following the VLA course's lessons 8 to 13."
+    },
+    {
+      "id": "arm-policy",
+      "title": "Arm policy module",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/arm-policy",
+      "kind": "repo",
+      "what": "Module `viam-labs:arm-policy`: serves a Cosmos policy export over the ML model API and runs it on an arm with bounded, safety-conditioned execution. It provides the `arm-policy-workflow` command the Cosmos tutorial runs.",
+      "read": "2026-12-02",
+      "version": "195f28a",
+      "workflows": [],
+      "files": [],
+      "idea": "`train-a-policy` could explain what the controller checks before it lets a policy move the arm."
     },
     {
       "id": "fragments-docs",
@@ -178,12 +247,9 @@
       "kind": "repo",
       "what": "A simulation hackathon whose entries are a test with reset and run, the shape build-a-simulation-test teaches.",
       "read": "2026-12-02",
-      "workflows": [
-        "build-a-simulation-test"
-      ],
-      "files": [
-        "guide/possibilities.md"
-      ]
+      "workflows": [],
+      "files": [],
+      "idea": "An entry is a test with `reset` and `run` that reports pass or fail, the shape `build-a-simulation-test` teaches. A group working toward it names it in the host's join line."
     },
     {
       "id": "beanjamin",
@@ -232,7 +298,7 @@
       "owner": "Viam Education",
       "url": "https://www.viam.com/education/viam-101",
       "kind": "course",
-      "what": "Machines, the frame system, motion planning, pick and place, obstacles and worldstate.",
+      "what": "Machines, the frame system, motion planning, pick and place, obstacles and worldstate. 18 lessons, and all of it runs in Viam's cloud simulation.",
       "read": "2026-12-02",
       "workflows": [
         "build-a-simulation-test",
@@ -282,10 +348,11 @@
       "owner": "Viam Education",
       "url": "https://www.viam.com/education/so101",
       "kind": "course",
-      "what": "A real two-arm rig: teleoperation, recorded motions, and gestures.",
+      "what": "Free course, 14 lessons, 60 minutes, real hardware only: an SO-ARM101 kit with a leader arm, a follower arm, and a webcam. Configure both arms, teleoperate the follower, record and replay motions, react to gestures.",
       "read": "2026-12-02",
       "workflows": [
-        "connect-a-real-machine"
+        "connect-a-real-machine",
+        "drive-a-robot"
       ],
       "files": [
         "guide/viam-courses.md"
@@ -297,7 +364,7 @@
       "owner": "Viam Education",
       "url": "https://www.viam.com/education/vla-training",
       "kind": "course",
-      "what": "Demonstrations as data, training, deploying, and evaluating a policy.",
+      "what": "Free course, 13 lessons, real hardware only: an SO-ARM101 kit and a second webcam. Record demonstrations (lessons 4 to 7), fine-tune SmolVLA with a Viam custom training job, deploy, and evaluate (lessons 8 to 13).",
       "read": "2026-12-02",
       "workflows": [
         "capture-and-review-data",
@@ -342,11 +409,13 @@
       "owner": "Viam",
       "url": "https://github.com/viamrobotics/rdk",
       "kind": "repo",
-      "what": "viam-server and the Viam CLI.",
+      "what": "viam-server and the Viam CLI. Its motion service has four undocumented teleop commands (`teleop_start`, `teleop_move`, `teleop_status`, `teleop_stop`); the teleop planner leaves out `world_state` obstacles and constraints on purpose.",
       "read": "2026-12-02",
-      "workflows": [],
+      "workflows": [
+        "drive-a-robot"
+      ],
       "files": [],
-      "idea": "A workflow on reading a resource's source to see what it really does."
+      "version": "082bace"
     },
     {
       "id": "viam-python-sdk",

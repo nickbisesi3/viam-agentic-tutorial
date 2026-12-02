@@ -10,6 +10,8 @@ metadata:
 
 # Train a policy
 
+Door 3 of three: train and run a policy. This is the simulation route. On a real SO-101, Viam's VLA course teaches training and running SmolVLA in lessons 8 to 13; that route isn't built here.
+
 ## The problem
 
 You want a robot to learn a task from examples instead of hand-coded motion. Training a modern robot policy used to need a team and a fleet of hardware. With a pretrained world action model like NVIDIA Cosmos 3 Edge, Viam's tutorial reports a usable policy from about 100 simulated demonstrations. This workflow takes you through that loop and makes sure you understand each stage: task, data, training, deployment.
