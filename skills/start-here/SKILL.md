@@ -45,7 +45,7 @@ If the first message was a join line, read the group, organization, location, si
 
 Ask for a nickname. It goes on their credential cards and at the start of their machine's name. A nickname, not a real name.
 
-Write `.learner/progress.md` and append `session_start` to `.learner/log.jsonl`. Ask nothing else in this beat: no questions about experience, and no goal yet.
+Write `.learner/progress.md` and append `session_start` to `.learner/log.jsonl` straight away, so the clock starts with their first message. When they answer with a nickname, append a `nickname` event and update the progress file. Ask nothing else in this beat: no questions about experience, and no goal yet.
 
 **Check:** `.learner/progress.md` exists and holds their nickname and group.
 
@@ -53,7 +53,7 @@ Write `.learner/progress.md` and append `session_start` to `.learner/log.jsonl`.
 
 **Goal:** They choose where to start, after seeing what's on offer.
 
-Show the three doors in plain words. They follow Viam's own course path. Say what is built and what isn't, and what bills:
+Show the three doors in plain words, in your conversation voice, in about a hundred words. The table below is for you; give the learner three short lines and one sentence on what bills, and offer the detail if they ask. Leave out the hardware column unless the join line or the learner says there's hardware.
 
 | Door | In simulation | On a real arm (all drafts) |
 |---|---|---|
@@ -84,6 +84,8 @@ Other things people ask for, and where they go:
 
 These are the foundations under the doors. The door workflows send learners to them when a concept is needed.
 
+Once they choose, show the path behind that door from `guide/learning-paths.md` in three or four lines: the stages, which ones are built, and what they'll be able to show at the end. Name one resource from Viam for the first stage. Don't paste the table.
+
 Write the choice and `Resume at: start-here beat 3` in the progress file, and record `goal_set`.
 
 **Check:** They chose, and the progress file says what.
@@ -107,7 +109,7 @@ Wait for the prediction. Call it. Show the result and compare. Record the `predi
 3. Sign in when the browser opens.
 4. Start a new session in this folder and paste: `Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.`
 
-Give them that line before they leave. In the new session, read the progress file and come straight back to this beat. Don't ask for the nickname or the door again. Record `left_chat` with `left` true if they had to do this, and false if they didn't.
+Give them that line before they leave. The trip takes a few minutes, so name one video from `guide/viam-videos.md` → "Understanding Viam" they can watch while the sign-in loads. In the new session, read the progress file and come straight back to this beat. Don't ask for the nickname or the door again. Record `left_chat` with `left` true if they had to do this, and false if they didn't.
 
 If every tool returns a terms-of-service error, they need to log in at app.viam.com and accept the terms.
 

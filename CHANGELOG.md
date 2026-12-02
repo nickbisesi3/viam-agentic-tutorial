@@ -33,6 +33,8 @@ Three doors and a ten-minute start, evaluation, credentials, and group sessions.
 - Research recorded in `sources/`: the SO-101 module, Viam Labs' VLA inference service, its SmolVLA training script, the arm policy module, and the CLI page for driving a machine.
 - `guide/viam-videos.md`: Viam's own YouTube videos mapped to workflow steps, and a **Watch:** line in eleven workflows. The tutor suggests one at a wait or a recap. Matched by title; not checked against each step.
 - The join line can say what hardware is on each table. For an SO-101, tutors offer the real-arm route of `drive-a-robot` after asking whether the kit is calibrated. For a lab workstation that's already a machine in Viam, the tutor reads the bench's config and offers what it's set up for: driving the arm from a leader arm through Viam's teleop module (`drive-a-robot`), recording demonstrations with the capture web app (`capture-and-review-data`), or one small planned move (`connect-a-real-machine`). All are drafts.
+- `guide/learning-paths.md`: the stages behind each door, with the evidence a learner can show at each and a lesson, a video, and a page or repository from Viam.
+- `scripts/teaching_audit.py`: audits a learner record against the tutor's own rules, reading each workflow file for its steps and outcomes. A `consent` event records each time the tutor asked before a call that writes, moves, or bills.
 - The README is now the one line and the disclosure. What it used to hold is in `docs/OVERVIEW.md`.
 - An optional **Credentials:** line in the workflow contract, on ten workflows.
 - One-line onboarding: a single pasted line for a learner or a host, in `README.md` and `prompts/start.md`, with a fallback for agents that can't run `git`.
