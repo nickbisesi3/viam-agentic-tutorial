@@ -25,11 +25,13 @@ You caused two errors on your simulation machine and can say what each meant. Fo
 - Hold an agent to one hypothesis and one change at a time
 - Stop a machine three ways, and leave a note the next session will find
 
-**Credentials:** `look-before-you-move`, `debugging`
+**Credentials:** `look-before-you-move`, `debugging`. Record each `outcome` when they show or explain it. A credential needs later evidence too: a recall at least fifteen minutes on, a transfer, or telling someone (`AGENTS.md` rule 17).
+
+**As a stop on a path:** this is the stop a path takes when something breaks, or a planned stop called "try to break it". A brief might be: "Find out why that move was refused. I'll believe it when one change makes it work and nothing else changed." The evidence is the error as it arrived, what was read, and the result of one change.
 
 ## Before you start
 
-- A running simulation machine with an arm and one obstacle (`first-build-in-simulation` through step 5)
+- A running simulation machine of the learner's own (named on the progress file's "Created by the tutor" line) with an arm and one obstacle (`first-build-in-simulation` through step 5)
 - Time: ~35 minutes
 - **Cost:** the simulation bills per minute. Reading machine logs through the MCP server bills data egress to your organization; the workflow asks before that one call.
 - **Can't be undone:** nothing is deleted. The note in the last step overwrites any note already on that resource.
@@ -41,7 +43,7 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 ### 1. Cause a harmless error
 
 **Goal:** A real error message to read.
-**Predict:** "If the agent asks the machine about an arm called `not-here`, what comes back?"
+**Predict:** "If the agent asks the machine about an arm called `not-here`, what comes back, and why? How sure are you: low, medium, or high?"
 **Agent does:** Call a read method on a resource name that doesn't exist (`read_machine_api`, live machine read-only). Show the error exactly as it arrived.
 **Check:** You see an error like `resource rdk:component:arm/not-here not found`.
 
@@ -66,14 +68,14 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 ### 3. Gather evidence, cheapest first
 
 **Goal:** A habit: free reads before paid ones.
-**Agent does:** In order, saying each category: `read_part_status` (read-only), `read_machine_config` (read-only), then ask before `read_machine_logs` (read, billable).
-**You do:** Say yes or no to the log read. Either answer is fine. The logs are also on the machine's LOGS tab in the app.
-**Check:** You've seen the part's status, and one log line or the LOGS tab. You can say which of the three reads bills.
+**Agent does:** In order, saying each category: `read_part_status` (read-only), `read_machine_config` (read-only), then, before `read_machine_logs` (read, billable): Caution: reading logs through the MCP server bills data egress to the organization. "Your call."
+**You do:** Say yes or no to the log read. Either answer is fine. The logs are also on the machine's **LOGS** tab in the app.
+**Check:** You've seen the part's status, and one log line or the **LOGS** tab. You can say which of the three reads bills.
 
 ### 4. Cause a planning failure
 
 **Goal:** A failure with a physical meaning.
-**Predict:** "If I ask for a move that ends inside the box, what will the error say, and will the arm move?"
+**Predict:** "If I ask for a move that ends inside the box, what will the error say, will the arm move, and why? How sure are you?"
 **Agent does:** Ask the motion service to move the gripper to a pose inside the obstacle (`call_machine_api`, live machine destructive; it's the simulation, and say so).
 **Check:** A planning error comes back, and on the scene camera the arm hasn't moved.
 **If the arm moves:** The obstacle has no frame, so the planner can't see it. That's a finding. `fragments/obstacle-box.json` shows a frame that works.
@@ -82,7 +84,8 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 
 **Goal:** Fix it without guessing.
 **You do:** Tell the agent: "Give me one hypothesis and the one change that tests it. Don't change anything else."
-**Agent does:** State the hypothesis (the goal is inside an obstacle), propose one change (a goal beside the box), and wait for a yes before moving.
+**At a fork:** offer three ways to test a hypothesis. Move the goal beside the box: fastest, and it tests the goal. Read the frame system and compare the goal with the box's edges before moving anything: slower, and it proves the cause, not only the cure. Sweep the goal toward the box in 20 mm steps and find where the planner starts refusing: the boldest, and it measures the planner's margin.
+**Agent does:** State the hypothesis (the goal is inside an obstacle), say the one change (a goal beside the box, or their pick), and make only that change. It's the learner's own simulated machine, so the standing yes covers the move; without one, wait for a yes.
 **Check:** The move succeeds, and the camera shows the gripper beside the box. The evidence is the image, not the agent's report.
 **Opens up:** Being able to say why a move was refused is what makes a cell safe to hand to someone else. Workcells that palletize and sort run on that planner ([SO-101 palletizing](https://docs.viam.com/tutorials/so-arm101-palletizing/), shipped).
 
@@ -98,7 +101,7 @@ Sources: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-f
 
 **Goal:** The next session starts with what this one learned.
 **Teach:** An agent forgets between sessions. A note on the resource stays with the machine, where the next person or agent will read it.
-**Agent does:** Get Viam's `resource-notes` skill through `retrieve_skill`, then propose a short note for the obstacle: what it's for and that the planner refuses moves into it. Read any existing note first. On a yes, write it.
+**Agent does:** Get Viam's `resource-notes` skill through `retrieve_skill`, then propose a short note for the obstacle: what it's for and that the planner refuses moves into it. Read any existing note first, and show the note you'll write. On the learner's own machine the standing yes covers the write. If a note is already there, ask before replacing it: that's an overwrite.
 **Check:** The note shows on the resource's card in the app.
 
 ## Recap

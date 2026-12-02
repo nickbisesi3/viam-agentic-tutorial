@@ -1,23 +1,23 @@
 # Viam's videos, and when to watch them
 
-Viam publishes short videos for each of its courses on [its YouTube channel](https://www.youtube.com/@viamrobotics). This page maps them to the workflows here, so the tutor can suggest the right one at the right moment.
+Viam publishes short videos for each of its courses on [its YouTube channel](https://www.youtube.com/@viamrobotics). This page maps them to the building blocks a path draws on, so the tutor can suggest the right one at the right moment.
 
 Important: the videos were matched to steps by their titles, read from the channel's playlists on 2026-12-02. Nobody on this project has checked each one against the step beside it. If a video doesn't fit where it's suggested, that's worth a friction report.
 
 ## How the tutor uses this page
 
 - It suggests one video at a time, by its title, with the link. It says the video is Viam's.
-- It picks a moment when you'd otherwise be waiting or have just finished something: a module download, a simulation starting, a recap.
+- It picks a moment when you'd otherwise be waiting or have just finished a stop: a module download, a simulation starting, a training job, a recap.
 - Watching is your choice. Nothing in a workflow depends on it, and no check asks about it.
 - It doesn't describe what's in a video beyond the title, because it can't watch one.
 
-## Door 1: drive a robot (`drive-a-robot`)
+## Teleoperation (`drive-a-robot`)
 
 | When | Video | Why then |
 |---|---|---|
 | Step 1, while the module downloads | [What Teleoperation Is](https://www.youtube.com/watch?v=RGlcFCY0HJg) | The idea, before you try it |
 | Step 3, before the first command | [Viam 102: DoCommand and the Generic Service](https://www.youtube.com/watch?v=C_tGi0qj_6Y) | The teleop commands are sent through `DoCommand` |
-| Recap | [Capturing Motion by Demonstration](https://www.youtube.com/watch?v=Yc8j6EQCbMI) | Where driving leads: door 2 |
+| Recap | [Capturing Motion by Demonstration](https://www.youtube.com/watch?v=Yc8j6EQCbMI) | Where driving leads: recording demonstrations |
 
 On a real SO-101:
 
@@ -30,7 +30,7 @@ On a real SO-101:
 | After step 5 | [Record and Replay Motions](https://www.youtube.com/watch?v=HuHng9vDMLM), then [React to Gestures](https://www.youtube.com/watch?v=jy3nNCCHopA) | What the course does next |
 | Recap | [Course Recap: From Teleop to Gesture Control](https://www.youtube.com/watch?v=83y0ypLQbXg) | The whole course in one pass |
 
-## Door 2: teach it by showing (`capture-and-review-data`)
+## Demonstrations and data (`capture-and-review-data`)
 
 | When | Video | Why then |
 |---|---|---|
@@ -38,7 +38,7 @@ On a real SO-101:
 | While capture runs | [Recording Walkthrough](https://www.youtube.com/watch?v=eodsPW8OtjY) | The same job on a real arm |
 | Recap | [SO-101: The Sense, Think, Act Loop for Robots](https://www.youtube.com/watch?v=6OcuZX-u1j0) | Where data sits in the loop |
 
-## Door 3: train and run a policy (`train-a-policy`)
+## Policies (`train-a-policy`)
 
 | When | Video | Why then |
 |---|---|---|
@@ -48,7 +48,7 @@ On a real SO-101:
 | After the policy runs | [Running the Policy](https://www.youtube.com/watch?v=GhVLo5UB_bQ), then [Evaluating the Policy](https://www.youtube.com/watch?v=XBQFRfav9mE) | The same steps on a real arm |
 | Recap | [SO-101: Training a VLA Policy, Course Overview](https://www.youtube.com/watch?v=rNJdNHISZQ0) | The course to take next |
 
-## Foundations
+## The pieces under every path
 
 ### A first machine, frames, and obstacles (`first-build-on-your-computer`, `first-build-in-simulation`)
 
@@ -59,7 +59,7 @@ On a real SO-101:
 | After the planner says no | [Viam 101: Obstacles and WorldState](https://www.youtube.com/watch?v=hHWUdbJWnIg) | Why it refused |
 | Recap | [Viam 101: Course Overview](https://www.youtube.com/watch?v=zA6cfRCHRTI) | The course to take next |
 
-### Understanding Viam (`connect-and-look`, and `start-here` after beat 6)
+### Understanding Viam (`connect-and-look`, and any wait in `start-here`)
 
 | When | Video | Why then |
 |---|---|---|

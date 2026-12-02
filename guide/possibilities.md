@@ -1,24 +1,24 @@
 # What's possible
 
-Every workflow here teaches one capability. This page maps each capability to what people actually build with it, so you can see where each step could take you.
+Every stop on a path gives you one capability. This page maps each capability to what people actually build with it, so you can see where each stop could take you, and find a destination of your own.
 
 Each row has three parts:
 
 - **What it lets you build:** the kind of system the capability makes possible.
 - **Real examples:** things that exist, with a link, so you can see them.
-- **Try it in your simulation:** a one-line brief to give your agent after the workflow, in the machine you already built. Billable steps are marked.
+- **Try it in your simulation:** a one-line brief to give your agent, in the machine you already built. Add how you'll know it worked, and it's a complete brief. Billable steps are marked.
 
 The tutor draws from this page. If you think of something that isn't here, tell the agent and it'll add it to your ideas list in `.learner/progress.md`.
 
-## Three doors
+## Places people start
 
-`start-here` offers three ways in. They follow Viam's own course path, and each capability below sits under one of them.
+`start-here` asks what you want to build and lays out a path to it (`guide/paths.md`). These three destinations follow Viam's own course path, and they're examples, not a menu. Your own idea gets a path the same way.
 
-| Door | In simulation | On a real arm (all drafts) |
+| Destination | In simulation | On a real arm (all drafts) |
 |---|---|---|
-| 1. Drive a robot | `drive-a-robot`, on your own computer, not billed | Two draft routes in `drive-a-robot`: a lab workstation with a leader arm, or an SO-101 kit, following Viam's [Teleop course](https://www.viam.com/education/so101) |
-| 2. Teach it by showing | `capture-and-review-data`, in Viam's cloud simulation, billed | A draft route in `capture-and-review-data` for a lab workstation with a capture web app. Otherwise Viam's [VLA course](https://www.viam.com/education/vla-training), lessons 4 to 7 |
-| 3. Train and run a policy | `train-a-policy`, in Viam's cloud simulation, billed | Not built here. The same course, lessons 8 to 13 |
+| Drive a robot | `drive-a-robot`, on your own computer, not billed | Two draft routes in `drive-a-robot`: a lab workstation with a leader arm, or an SO-101 kit, following Viam's [Teleop course](https://www.viam.com/education/so101) |
+| Teach it by showing | `capture-and-review-data`, in Viam's cloud simulation, billed | A draft route in `capture-and-review-data` for a lab workstation with a capture web app. Otherwise Viam's [VLA course](https://www.viam.com/education/vla-training), lessons 4 to 7 |
+| Train and run a policy | `train-a-policy`, in Viam's cloud simulation, billed | Not built here. The same course, lessons 8 to 13 |
 
 ## Capabilities
 

@@ -25,11 +25,13 @@ One command resets your scene, runs your task once, and prints `PASS` or `FAIL`.
 - Decide pass or fail from what the simulation measures, not from what the code reports
 - Make a failing case on purpose, and package a test a stranger can run
 
-**Credentials:** `simulation-test`
+**Credentials:** `simulation-test`. Record each `outcome` when they show or explain it. A credential needs later evidence too: a recall at least fifteen minutes on, a transfer, or telling someone (`AGENTS.md` rule 17).
+
+**As a stop on a path:** this serves any stop whose evidence is a success rate over N trials: "sort ten blocks and count", "intercept the ball in N of 10", "run the policy against the planner". A brief might be: "Write a test that resets the scene, runs the pick once, and prints PASS or FAIL. It works when it fails before the task exists, passes after, and fails again when I move the block out of reach." The evidence is what the simulation measured.
 
 ## Before you start
 
-- A running simulation machine with a robot, something to act on, and a way to ask the simulation where things are. The scene from `first-build-in-simulation` steps 1–3 (the `viam-labs/cosmos-tutorial` fragment) has all three.
+- A running simulation machine of the learner's own (named on the progress file's "Created by the tutor" line) with a robot, something to act on, and a way to ask the simulation where things are. The scene from `first-build-in-simulation` steps 1–3 (the `viam-labs/cosmos-tutorial` fragment) has all three.
 - Python 3 and the Viam Python SDK (`pip install viam-sdk`)
 - An API key for that one machine, set in your shell as `VIAM_API_KEY_ID` and `VIAM_API_KEY`
 - Time: ~60 minutes
@@ -50,7 +52,7 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 ### 2. Connect the script
 
 **Goal:** The test script can see your scene.
-**You do:** Copy `templates/simulation-test/` to a new folder. In the Viam app, open the machine's CONNECT tab, create an API key for this machine only, and set the two environment variables in your shell. Then run `python demo.py <machine-address> --show-pose`.
+**You do:** Copy `templates/simulation-test/` to a new folder. In the Viam app, open the machine's **CONNECT** tab, create an API key for this machine only, and set the two environment variables in your shell. This part is yours because the key is a secret. Then run `python demo.py <machine-address> --show-pose`.
 **Teach:** The key goes in your shell, never in the chat. A key for one machine can't touch your other machines.
 **Check:** The script prints the block's position, in meters.
 **If it fails:** `resource … not found` means a name is different in your scene. List the machine's resources and pass `--world`, `--prop`, or `--gripper`.
@@ -58,8 +60,8 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 ### 3. Watch it fail first
 
 **Goal:** Know the test can say no.
-**Predict:** "The task isn't written yet. What will the script print?"
-**You do:** Run `python demo.py <machine-address>`.
+**Predict:** "The task isn't written yet. What will the script print, and why? How sure are you: low, medium, or high?"
+**You do:** Run `python demo.py <machine-address>`. Running it stays yours because the key lives in your shell's environment, where the tutor shouldn't read it. Paste the output back.
 **Check:** It prints `FAIL: run_task() is not written yet`, and a `home.json` file now holds the block's starting pose.
 **Opens up:** A test that fails before the work exists is how you know it's testing the work. Policy training leans on the same idea: in the [Cosmos 3 tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim), each recorded episode is kept or dropped by a success check.
 
@@ -73,7 +75,7 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 
 ### 5. Run to PASS
 
-**Predict:** "PASS or FAIL on the first try? If FAIL, what will the reason be?"
+**Predict:** "PASS or FAIL on the first try? If FAIL, what will the reason be? How sure are you?"
 **You do:** Open the scene camera in the app, then run the script.
 **Check:** The script prints `PASS`, and on camera the block is off the table in the gripper.
 **If it fails:** Read the reason. It names what was measured. Fix one thing and run again. `debug-with-your-agent` has the method.
@@ -81,7 +83,7 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 ### 6. Break it on purpose
 
 **Goal:** A failing case you chose.
-**Predict:** "If the block starts somewhere the arm can't reach, what will the script print?"
+**Predict:** "If the block starts somewhere the arm can't reach, what will the script print, and why? How sure are you?"
 **You do:** Run `python demo.py <machine-address> --block-at <x> <y> <z>` with a position well outside the arm's reach.
 **Check:** `FAIL`, with a reason you can explain.
 **Opens up:** Now you have a tool for questions. Move the block a little further each run and you've measured the task's working area. Change the lighting or the block's color and you've tested a vision step. This is what a benchmark is.
@@ -89,7 +91,8 @@ Sources: [`viam-labs/cosmos-tutorial`](https://github.com/viam-labs/cosmos-tutor
 ### 7. Run it three times
 
 **Goal:** Know whether it's repeatable.
-**You do:** Run the plain command three times.
+**At a fork:** offer three ways to ask whether it repeats. Three plain runs: fastest, and it tests the reset. Ten runs with the block in a random spot each time, reporting the pass rate: slower, and it's a number you can try to beat. A sweep that moves the block further out each run until it fails: the boldest, and it maps where the task works. Every run uses billed simulation minutes.
+**You do:** Run the plain command three times, or the option you picked.
 **Check:** Three results, written in your progress file as they came out. Three passes means the reset works. Two of three is worth knowing too: write it down as it is.
 
 ### 8. Hand it to a stranger

@@ -7,7 +7,7 @@
       "owner": "Viam",
       "url": "https://docs.viam.com/reference/mcp/",
       "kind": "docs",
-      "what": "Exposes the Viam platform as tools an agent can call, and serves Viam's own skills. Every step that touches Viam goes through it. The reference names no tool for a camera image: `read_machine_api` (live machine, read-only) is the nearest, and the page doesn't list its methods.",
+      "what": "Exposes the Viam platform as tools an agent can call, each with a risk category, and serves Viam's own skills (`deploy-ml-model`, `set-up-obstacles`, `resource-notes`). Read 2026-12-02: `create_machine`, `add_machine_config_item` and `start_simulation` are Write; `update_machine_config_item`, `delete_machine_config_item`, `set_machine_config` and `stop_simulation` are Write (destructive); `read_machine_api` and `get_world_state` are Live machine (read-only); `call_machine_api` and `run_docommand` are Live machine (destructive). The page names no tool for adding a fragment to a machine, and doesn't list which methods `read_machine_api` or `call_machine_api` can call.",
       "read": "2026-12-02",
       "workflows": [
         "capture-and-review-data",
@@ -29,7 +29,7 @@
       "owner": "Viam",
       "url": "https://docs.viam.com/build-apps/use-viam-from-an-agent/",
       "kind": "docs",
-      "what": "What an agent needs to operate a machine safely: look before you move, timeouts, stopping, and what a machine won't tell you.",
+      "what": "What an agent needs to operate a machine safely: look before you move, timeouts, stopping, and what a machine won't tell you. It says MCP tools don't expose every method the CLI and SDK do, that motion-service moves continue after the client disappears, and to plan through the motion service. It says nothing about asking a person before a write: that rule is this project's.",
       "read": "2026-12-02",
       "workflows": [
         "build-a-simulation-test",
@@ -51,7 +51,7 @@
       "owner": "Viam",
       "url": "https://docs.viam.com/cli/drive-a-machine/",
       "kind": "docs",
-      "what": "CLI commands for calling a machine: `viam machines part run` with `--method=GetImages` for a camera image, and `StopAll` to stop everything.",
+      "what": "CLI commands for calling a machine: `viam machines part run` with `--method=GetImages` for a camera image, and `StopAll` to stop everything. Also `--method=GetEndPosition`, and `viam machines part motion get-pose`. `scripts/lab_check.py` uses the read-only ones.",
       "read": "2026-12-02",
       "workflows": [
         "connect-a-real-machine"
@@ -88,7 +88,7 @@
       "owner": "Viam Labs",
       "url": "https://github.com/viam-labs/viam-mujoco-sim",
       "kind": "repo",
-      "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells. Its conveyor-pick example drives an arm with the motion service's teleop commands. It ships no SO-101 model: its robots are the Lite 6, UR5e, ALOHA, Husky, TIAGo, and Viam rover.",
+      "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells. Its conveyor-pick example drives an arm with the motion service's teleop commands. It ships no SO-101 model: its robots are the Lite 6, UR5e, ALOHA, Husky, TIAGo, and Viam rover. Read at 05fea90 for stress-testing: the world component takes `reset`, `play`, `pause`, `set_prop_pose`, `get_prop_pose`; the IMU, force-torque sensor and lidar have noise attributes with a `seed`; simulated depth has no noise; nothing applies a force to a body, adds latency, or reads a keyboard or gamepad. Platforms: linux/amd64 and darwin/arm64.",
       "read": "2026-12-02",
       "version": "commit 05fea90",
       "workflows": [
@@ -96,6 +96,7 @@
         "first-build-on-your-computer"
       ],
       "files": [
+        "guide/paths.md",
         "guide/possibilities.md"
       ]
     },
@@ -119,10 +120,11 @@
       "owner": "Viam",
       "url": "https://github.com/viam-modules/teleop",
       "kind": "repo",
-      "what": "Module `viam:teleop`. Its `leader-follower` service mirrors a hand-guided leader arm onto a follower arm of different kinematics through the motion service's teleop pipeline, with speed caps that can't be turned off. Commands: `start`, `stop`, `status`, `set_rotation_mode`. A second model, `clutch`, drags the follower between a start and a stop.",
+      "what": "Module `viam:teleop`. Its `leader-follower` service mirrors a hand-guided leader arm onto a follower arm of different kinematics through the motion service's teleop pipeline, with speed caps that can't be turned off. Commands: `start`, `stop`, `status`, `set_rotation_mode`. A second model, `clutch`, drags the follower between a start and a stop. Its `leader-follower` model caps a session at `max_speed_mm_per_s` (default 250) and `max_rotation_deg_per_s` (default 180).",
       "read": "2026-12-02",
       "version": "4d1da95",
       "workflows": [
+        "connect-a-real-machine",
         "drive-a-robot"
       ],
       "files": []
@@ -409,11 +411,11 @@
       "read": "2026-12-02",
       "workflows": [
         "capture-and-review-data",
-        "start-here",
         "train-a-policy"
       ],
       "files": [
-        "guide/viam-courses.md"
+        "guide/viam-courses.md",
+        "guide/paths.md"
       ]
     },
     {
@@ -604,6 +606,45 @@
       "workflows": [],
       "files": [],
       "idea": "A one-command install step in first-build-on-your-computer, once the formula names are checked."
+    },
+    {
+      "id": "ufactory-xarm-module",
+      "title": "UFactory xArm module",
+      "owner": "Viam",
+      "url": "https://github.com/viam-modules/viam-ufactory-xarm",
+      "kind": "repo",
+      "what": "The arm module on most lab benches. `speed_degs_per_sec` defaults to 60 and `acceleration_degs_per_sec_per_sec` to 381.67; a `set_speed` DoCommand changes speed at run time; `collision_sensitivity` defaults to 3.",
+      "read": "2026-12-02",
+      "version": "commit 13d195c",
+      "workflows": [
+        "connect-a-real-machine"
+      ],
+      "files": []
+    },
+    {
+      "id": "add-an-arm",
+      "title": "Add an arm",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/hardware/common-components/add-an-arm/",
+      "kind": "docs",
+      "what": "How to configure an arm. On speed: range 3 to 180, default 60, and start low (15 to 30) when testing a new setup. The range differs from the xArm module's README (0.25 to 180).",
+      "read": "2026-12-02",
+      "workflows": [
+        "connect-a-real-machine"
+      ],
+      "files": []
+    },
+    {
+      "id": "3d-scene-docs",
+      "title": "The 3D SCENE tab",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/visualization/3d-scene/",
+      "kind": "docs",
+      "what": "The **3D SCENE** tab on a machine's page: four modes (Monitor, Build, Move, Replay) and a World panel. Viam's docs also name the **CONFIGURE**, **CONTROL**, **CONNECT**, **LOGS** and **DATA** tabs, and a **MOTION** tab in one tutorial. The docs give no URL format for a machine's page or its tabs.",
+      "read": "2026-12-02",
+      "workflows": [],
+      "files": [],
+      "idea": "Link the 3D SCENE tab's Move mode from the obstacle and teleoperation stops once the machine page's URL format is verified (lab check M4)."
     }
   ]
 }

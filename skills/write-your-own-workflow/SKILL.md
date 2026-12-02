@@ -25,6 +25,8 @@ A new folder in `skills/` holds your workflow. It passes the lint. You ran it fr
 - Separate what the agent does from what the person must do themselves
 - Test teaching material the way you'd test code
 
+**As a stop on a path:** this is for a learner whose goal is to teach. A brief might be: "Help me turn my pick-and-place into a workflow. It works when a stranger finishes it with me watching in silence." The evidence is the lint passing and an observer's notes.
+
 ## Before you start
 
 - A task you've completed yourself on Viam, start to finish
@@ -62,15 +64,16 @@ Sources: `docs/METHODOLOGY.md` (the contract), `docs/TESTING.md` (the two tests)
 ### 4. Turn the log into steps with checks
 
 **Goal:** Steps of a few minutes, each ending in evidence.
-**Agent does:** Draft the steps from the log. For each, propose a check the learner can see, and mark what must be a **You do**.
+**Agent does:** Draft the steps from the log. For each, propose a check the learner can see. Mark as **You do** only what a person has to do: a sign-in, a secret, a hand on hardware, a judgment. Everything else is the agent's, with the app for watching. Add one line saying what brief a learner might give for this workflow as a stop on a path, and what evidence judges it.
 **You do:** Reject any check that amounts to "the agent says it worked".
-**Predict:** "Which step will a newcomer get stuck on?" Write your answer down. You'll compare in step 7.
+**Predict:** "Which step will a newcomer get stuck on, why, and how sure are you: low, medium, or high?" Write your answer down. You'll compare in step 7.
 **Check:** Every step has a check, and more than eight steps means you split the workflow.
 
 ### 5. Add the teaching
 
 **Goal:** The parts that make it a lesson.
-**Agent does:** Draft one prediction, two **Opens up** lines with real links, the agentic lesson, and the **Go deeper** link. Label each example shipped, supported or idea.
+**Agent does:** Draft one prediction that asks for a mechanism and a confidence, two **Opens up** lines with real links, the agentic lesson, and the **Go deeper** link. Label each example shipped, supported or idea.
+**At a fork:** every workflow should hold one real design choice for its learner. Offer the author three ways to write it: two options that differ in effort; two that differ in what they prove; or three, with one that tries to break the build. Mark anything you couldn't verify as new or idea, and anything that needs a live check as VERIFY with a row in `docs/lab-checks.json`.
 **You do:** Open every link. Cut any example you can't stand behind.
 **Check:** Each example has a link that loads, or the word "idea".
 

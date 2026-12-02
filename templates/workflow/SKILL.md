@@ -35,6 +35,8 @@ What will exist and how the learner will see it. Specific enough that a stranger
 
 Sources: links to the docs and repos every command and number came from.
 
+**As a stop on a path:** a brief a learner might give for this, and the evidence that judges it
+
 ## Steps
 
 ### 1. Step name
@@ -42,7 +44,8 @@ Sources: links to the docs and repos every command and number came from.
 **Goal:**
 **Agent does:** tools/skills, each with its risk category
 **You do:** (optional)
-**Predict:** (at least once per workflow)
+**Predict:** (at least once per workflow) what they expect, why, and how sure they are
+**At a fork:** (once per workflow) two or three ways to do it with their trade-offs, one of them ambitious; label anything unverified as new or idea
 **Check:** what the learner sees
 **If it fails:**
 **Opens up:** (at least two steps) what this lets people build, with a real example and link

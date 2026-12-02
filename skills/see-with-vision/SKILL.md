@@ -25,11 +25,13 @@ On the **CONTROL** tab, the vision service draws a box around the block on `scen
 - Say why a detector misses what it wasn't trained on
 - Say what an arm still needs to know to pick up what the camera found
 
-**Credentials:** `vision-service`
+**Credentials:** `vision-service`. Record each `outcome` when they show or explain it. A credential needs later evidence too: a recall at least fifteen minutes on, a transfer, or telling someone (`AGENTS.md` rule 17).
+
+**As a stop on a path:** steps 1 to 4 serve "a camera that finds the thing", and step 6 "from a pixel to a point the arm can reach". A brief might be: "Find the red block with the scene camera. It works when the box sits on the block in ten frames out of ten." The evidence is the boxes on the feed and the raw detections, counted.
 
 ## Before you start
 
-- A running simulation machine with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-simulation` steps 1–3)
+- A running simulation machine of the learner's own (named on the progress file's "Created by the tutor" line) with the `viam-labs/cosmos-tutorial` fragment (`first-build-in-simulation` steps 1–3)
 - Time: ~45 minutes
 - **Cost:** the simulation bills per minute while it runs. Adding services doesn't bill.
 - **Can't be undone:** config writes save immediately. Nothing here deletes anything.
@@ -41,22 +43,23 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 ### 1. Look at what the camera sees
 
 **Goal:** Pick a target.
-**Agent does:** Get an image from `scene-cam` (`read_machine_api`, live machine read-only) and show it. Describe the blocks and their colors.
-**You do:** Open `scene-cam` on the **CONTROL** tab and switch it to Live.
+**Agent does:** Get an image from `scene-cam` (`read_machine_api`, live machine read-only) and show it. Describe the blocks and their colors. VERIFY (`docs/LAB-CHECKS.md`, M1): if it can't return an image, use `viam machines part run --part=<part id> --component=scene-cam --method=GetImages`, and failing that the **CONTROL** tab.
+**Watch in the app:** `scene-cam` on the **CONTROL** tab, switched to Live.
 **Check:** You've picked one block, by color.
 
 ### 2. Add a color detector
 
 **Goal:** A vision service that needs no training data.
 **Teach:** `color_detector` finds regions of one hue. It needs three settings: `detect_color` (a hex color, not gray), `hue_tolerance_pct` (how far from that hue still counts; start near 0.05), and `segment_size_px` (the smallest blob that counts).
-**Agent does:** Propose the config: `api` `rdk:service:vision`, `model` `color_detector`, `detect_color` sampled from the block in the step 1 image, `hue_tolerance_pct` 0.05, `segment_size_px` 100, a `label`, and `camera_name` `scene-cam`. Wait for a yes, then `add_machine_config_item` (write).
+**At a fork:** offer three ways to find the block. A color detector: no training, and it breaks when the light changes. A general trained model from the Viam Registry: no tuning, and it only knows its own labels (step 5). A color detector scored over twenty frames with the block somewhere different each time: new here, and it gives you a number, not an impression. Nothing was verified about moving props in Viam's cloud simulation, so say that the last one starts with finding out how.
+**Agent does:** Add the service under the standing yes: `api` `rdk:service:vision`, `model` `color_detector`, `detect_color` sampled from the block in the step 1 image, `hue_tolerance_pct` 0.05, `segment_size_px` 100, a `label`, and `camera_name` `scene-cam`, with `add_machine_config_item` (write). Show the color you sampled and the values you used.
 **Check:** `read_machine_config` shows the service. No errors in the Logs tab.
 **Checkpoint:** `fragments/color-detector.json` is this service with the color and camera left as variables.
 
 ### 3. See the boxes
 
-**Predict:** "How many boxes will it draw? Where?"
-**You do:** On the **CONTROL** tab, select the vision service and choose `scene-cam` in its Camera dropdown.
+**Predict:** "How many boxes will it draw, where, and why? How sure are you: low, medium, or high?"
+**Watch in the app:** on the **CONTROL** tab, select the vision service and choose `scene-cam` in its Camera dropdown.
 **Check:** A box sits on your block, with your label. Compare with your prediction.
 **If there are no boxes:** The color is probably too far off (lighting changes it) or the blob is smaller than `segment_size_px`. Lower the size, or resample the color.
 **Opens up:** That's detection with no training at all. Cases like sorting by color or spotting a marker often need nothing more. The [quality inspection pathway](https://docs.viam.com/try/quality-inspection/overview/) builds inspection logic on a vision pipeline.
@@ -64,8 +67,8 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 ### 4. Tune it, and break it on purpose
 
 **Goal:** Feel what the settings do.
-**Agent does:** Raise `hue_tolerance_pct` (for example to 0.25) with `update_machine_config_item` (write, destructive; confirm first).
-**Predict:** "What happens to the boxes?"
+**Agent does:** Raise `hue_tolerance_pct` (for example to 0.25) with `update_machine_config_item` (write, destructive; the learner's own machine, so the standing yes covers it).
+**Predict:** "What happens to the boxes, and why? How sure are you?"
 **Check:** You see extra boxes on things that aren't your block, or one box swallowing several things. Then set it back and confirm the clean result returns.
 **Teach:** Every detector trades misses against false alarms. Tuning is choosing which mistake you can live with.
 
@@ -73,8 +76,8 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 
 **Goal:** See the other kind of detector.
 **Teach:** An `mlmodel` vision service wraps a trained model that runs in the **ML model service**. You configure both.
-**Agent does:** Load the server skill `deploy-ml-model` (`retrieve_skill`). With the learner, pick a general object-detection model from the Viam Registry (`get_registry_item_information` to read its labels first) and deploy it with an `mlmodel` vision service on `scene-cam`. Confirm each write.
-**Predict:** "Will it find the block?"
+**Agent does:** Load the server skill `deploy-ml-model` (`retrieve_skill`). With the learner, pick a general object-detection model from the Viam Registry (`get_registry_item_information` to read its labels first) and deploy it with an `mlmodel` vision service on `scene-cam`. Name each write as you make it.
+**Predict:** "Will it find the block, and why? How sure are you?"
 **Check:** Compare its boxes and labels with the color detector's. A general model often labels the block as something else, or finds nothing, because it only finds what it was trained on.
 **Opens up:** To detect *your* objects, you capture images, label them, and train. That's `capture-and-review-data`, then Viam's training. [Viam 103](https://www.viam.com/education/viam-103) teaches the full perception pipeline.
 
@@ -109,4 +112,4 @@ Whether the box sat on the right block can't be read back. The learner record is
 
 - Sample the color from the simulation image, not from the block's name; rendered colors shift with lighting.
 - If the learner picks a registry model, read its labels with them before deploying, so the prediction in step 5 is informed.
-- For questions about where the block is in 3D, work from one image and the frame system, state the numbers, and have the learner confirm in the **3D Scene** tab. Use the kit's `visual-spatial` reviewer if your client can hand off to a second agent and it's installed.
+- For questions about where the block is in 3D, work from one image and the frame system, state the numbers, and have the learner confirm in the **3D SCENE** tab. Use the kit's `visual-spatial` reviewer if your client can hand off to a second agent and it's installed.

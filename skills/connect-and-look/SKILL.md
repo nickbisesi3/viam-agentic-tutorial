@@ -24,7 +24,9 @@ You can name each level of your Viam account (organization → location → mach
 - Read a machine's config and say what each part is for
 - Tell a read-only tool call from one that changes something
 
-**Credentials:** `agent-connected`, `machine-model`
+**Credentials:** `agent-connected`, `machine-model`. Record each `outcome` when they show or explain it. A credential needs later evidence too: a recall at least fifteen minutes on, a transfer, or telling someone (`AGENTS.md` rule 17).
+
+**As a stop on a path:** this serves "know what a machine is made of before I build one", and it's the first look at a demo machine or a lab bench. A brief might be: "Read that machine and tell me what it can do. I'll know you read it if I can name its arm, its cameras, and one thing it can't do." The evidence is the config, read back and summarized. Nothing here writes or bills.
 
 ## Before you start
 
@@ -54,7 +56,8 @@ Sources: [MCP reference](https://docs.viam.com/reference/mcp/) (tool names and c
 ### 3. One machine, up close
 
 **Goal:** Read a machine's status and config.
-**Predict first:** Ask: "What do you think a machine's config contains?"
+**Predict first:** Ask: "What do you think a machine's config contains, why, and how sure are you: low, medium, or high?"
+**At a fork:** offer three ways to read it. One machine, top to bottom: fastest. Two machines side by side, listing what differs: slower, and it shows what a fragment shares. A lab bench's config set against what's on the table in front of them: the boldest, because the config is a claim about the room and they can check it.
 **Agent does:** `read_machine_metadata`, `read_part_status`, `read_machine_config` (all read-only). Summarize the config: components (hardware like arms and cameras), services (software like motion and vision), modules (code from the registry), fragments (shared config templates), and any `frame` entries.
 **Check:** They see the config. Compare it with their prediction.
 **Teach:** A machine has one or more **parts**; the main part is the one you talk to. Each **resource** (component or service) has an API, a model, and a name.
@@ -69,7 +72,7 @@ Sources: [MCP reference](https://docs.viam.com/reference/mcp/) (tool names and c
 ### 5. How Viam serves agents
 
 **Goal:** See the agent-facing layer.
-**You do:** Open https://docs.viam.com/llms.txt in a browser.
+**Watch, if you're curious:** https://docs.viam.com/llms.txt in a browser. It's optional.
 **Teach:** That file is an index written for agents. The MCP reference lists every tool by risk category. The agentic kit adds skills. Show them the category table in `guide/directing-agents.md` §3.
 **Check:** They can name the risk category of `call_machine_api` (live machine, destructive) and of `read_machine_config` (read-only).
 **Opens up:** Every action in Viam is a tool that any agent with an MCP client can call. Which agent you use is your choice. You could run a fleet by asking questions instead of clicking through dashboards (supported, per the [MCP reference](https://docs.viam.com/reference/mcp/)).
@@ -82,7 +85,7 @@ Sources: [MCP reference](https://docs.viam.com/reference/mcp/) (tool names and c
 - Clean-up: none.
 - **Go deeper:** [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) is the full model of a machine, written for agents and the people setting them up.
 - **Watch:** `guide/viam-videos.md` → "Understanding Viam" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
-- Next: `first-build-in-simulation`.
+- Next: the next stop on the path. A first machine is `first-build-on-your-computer` (not billed) or `first-build-in-simulation` (billed).
 
 ## Tutor notes
 

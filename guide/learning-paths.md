@@ -1,24 +1,26 @@
-# Learning paths
+# Building blocks, stage by stage
 
-Three paths, one behind each door. Each path is a short run of stages. A stage says what you'll be able to do, where you do it, what you can show as evidence, and what to read or watch from Viam while you're there.
+Your path is made for your goal (`guide/paths.md` says how, and works two through). This page is what paths are made from: the stages that are built here, in the order they usually depend on each other, with what to read and watch from Viam at each one. The tutor draws on it when it plans your stops and labels them built, new, or idea.
 
-You don't have to walk a path in order, and you can leave it for a project of your own at any stage. The tutor keeps track of which concepts you've shown either way.
+The three runs below follow Viam's own course path: driving, demonstrations, policies. They're common routes, not the only ones. A path can take stages from more than one, skip some, or add stops that are new.
 
 How to read the tables:
 
 - **Do it in** names a workflow and its steps. *Written* means nobody has run it live yet. *Draft* means it's a first version for real hardware. *Not built* means this repo has nothing, and Viam's own material is the way.
-- **Evidence** is what you can show someone. A credential needs it.
+- **Evidence** is what you can show someone. A credential needs it, and then later evidence too: a recall at least fifteen minutes on, a transfer to a changed problem, or explaining it to another person.
 - **Concept** is the credential the stage can earn (`credentials/README.md`).
 - **From Viam** lists a lesson, a video, and a page or repository. Lesson numbers are Viam's. Videos are from [Viam's YouTube channel](https://www.youtube.com/@viamrobotics) and were matched by title (`guide/viam-videos.md`).
 
-## Before any path: the first ten minutes
+## Before any path: the first minutes
 
 | Stage | Do it in | Evidence | Concept | From Viam |
 |---|---|---|---|---|
-| Connect your agent, and tell a call that reads from one that changes something | `start-here`, beats 3 to 5 | You predicted a read-only call, saw the result, and said which calls need your yes | `agent-connected` | Read: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), "Ways in". Reference: [MCP tools and their categories](https://docs.viam.com/reference/mcp/). Watch: [Viam is the harness for physical AI](https://www.youtube.com/watch?v=mZ3F8urZuA8) |
+| Connect your agent, and tell a call that reads from one that changes something | `start-here`: the setup check and the standing yes | The tutor's first call to Viam answered, and you can say which four kinds of call always need your yes | `agent-connected` | Read: [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), "Ways in". Reference: [MCP tools and their categories](https://docs.viam.com/reference/mcp/). Watch: [Viam is the harness for physical AI](https://www.youtube.com/watch?v=mZ3F8urZuA8) |
+| Say a goal and see the path to it | `start-here`: the goal and the path | A path of four to seven stops in your progress file, each labeled built, new, or idea | | Read: `guide/paths.md` here. Watch: [We Gave Software Engineers Robot Arms. Here's What They Built.](https://www.youtube.com/watch?v=CGBPuu7W0nA) |
+| Brief the agent and judge what comes back | Every stop, from the first | Three briefs that carried their own check, and one problem you caught in the agent's evidence | `brief-and-verify` | Read: `guide/directing-agents.md` here, sections 4 and 7. Read: agent docs, "What the machine will not tell you" |
 | Know what a machine is made of | `connect-and-look`, steps 1 to 3, or the first look at a demo machine or your bench | You read a machine's config and named its arm, gripper, and cameras | `machine-model` | Course: Viam 101, lessons 2 and 5. Watch: [Viam Platform Architecture](https://www.youtube.com/watch?v=OIGP7ZnYzJU), [Configuring Your Robot in Viam](https://www.youtube.com/watch?v=G92zorpkIcY) |
 
-## Path 1: drive a robot
+## Driving a robot
 
 You finish able to drive an arm with a stream of goals, stop it, and say what was and wasn't checked for collisions while you drove.
 
@@ -32,11 +34,13 @@ You finish able to drive an arm with a stream of goals, stop it, and say what wa
 | 6. Stop on purpose | `drive-a-robot`, step 6 | Status shows nothing running, and the arm stays still | `look-before-you-move` | Read: agent docs, "Moving with the motion service". Read: [Drive a machine from the CLI](https://docs.viam.com/cli/drive-a-machine/), `StopAll` |
 | 7. On hardware | Lab bench with a leader arm: `drive-a-robot`, "On a lab workstation with a leader arm" (draft). SO-101 kit: "On a real SO-101" (draft) | The follower mirrors your hand, and you stopped it | `teleoperation` | Watch: [Teleoperate the Follower](https://www.youtube.com/watch?v=dnUGdA4tE9U), [Place the Arms](https://www.youtube.com/watch?v=a6lZeG0LGmI). Course: SO-101 Teleop, lessons 2 to 7. Repos: [teleop module](https://github.com/viam-modules/teleop), [SO-101 module](https://github.com/viam-devrel/so-101) |
 
-**Challenge:** "Drive the gripper to hover 100 mm over the block, then stop." The tutor gives the goal and the check, and no steps.
+**A transfer to try:** "Drive the gripper to hover 100 mm over the block, then stop." The tutor gives the goal and the check, and no steps.
 
-**Then:** path 2. Driving is how demonstrations get recorded.
+**New stops a path can add here:** live control from a keyboard script, and a stress test with added delay (`guide/paths.md`, worked path 1).
 
-## Path 2: teach it by showing
+**Leads to:** demonstrations. Driving is how they get recorded.
+
+## Teaching it by showing
 
 You finish with a small dataset you recorded, reviewed, and can explain, and with capture switched off.
 
@@ -49,11 +53,11 @@ You finish with a small dataset you recorded, reviewed, and can explain, and wit
 | 5. Switch it off | Step 7 | The config shows capture disabled | `data-capture` | Read: capture and sync, on what stored data costs |
 | 6. On hardware | Lab bench with a capture web app: `capture-and-review-data`, "On a lab workstation" (draft). SO-101 kit: not built; the VLA course, lessons 4 to 7 | Three episodes recorded, each kept or discarded, and found in Viam | `data-capture` | Repos: [capture control web app](https://github.com/viam-labs/capture-control-webapp), [capture control sensor](https://github.com/viam-labs/capture-control-sensor). Watch: [Capturing Motion by Demonstration](https://www.youtube.com/watch?v=Yc8j6EQCbMI) |
 
-**Challenge:** "Capture only while the arm is moving, then compare how many images you get."
+**A transfer to try:** "Capture only while the arm is moving, then compare how many images you get."
 
-**Then:** path 3. A dataset is what a policy trains on.
+**Leads to:** policies. A dataset is what a policy trains on.
 
-## Path 3: train and run a policy
+## Training and running a policy
 
 You finish having run a trained policy, judged a set of episodes, and able to say what a short training run does and doesn't prove.
 
@@ -67,11 +71,11 @@ You finish having run a trained policy, judged a set of episodes, and able to sa
 | 6. Prove it, repeatably | `build-a-simulation-test` (written) | A script that resets the scene, runs the task, and prints PASS or FAIL three times | `simulation-test` | Course: Viam 101, lessons 12 to 14 |
 | 7. On hardware | Not built here. Viam's SO-101 VLA course, lessons 8 to 13 | | | Repos: [SmolVLA training script](https://github.com/viam-labs/smolvla-so101-training), [VLA inference service](https://github.com/viam-labs/vla-inference-service) |
 
-**Challenge:** "Change the task's instruction, run the trained policy again, and say what changed."
+**A transfer to try:** "Change the task's instruction, run the trained policy again, and say what changed."
 
-**Then:** Viam's [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) course, on a real arm.
+**Leads to:** Viam's [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) course, on a real arm.
 
-## Foundations, when a path needs one
+## Other blocks a path can draw on
 
 | You need to | Do it in | Concept | From Viam |
 |---|---|---|---|
@@ -79,11 +83,12 @@ You finish having run a trained policy, judged a set of episodes, and able to sa
 | Work out why something failed | `debug-with-your-agent` | `debugging` | Read: agent docs, "Reading errors" and "What the machine will not tell you" |
 | Reuse a setup on another machine | `publish-your-own-fragment` | `fragments`, `fragment-published` | Read: [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) |
 | Package your code | Not built here | | Course: Viam 102. Watch: [Viam 102: Course Overview](https://www.youtube.com/watch?v=knSccoMo3IA) |
-| Connect your own hardware | `connect-a-real-machine` (draft) | | Watch: [Connect Hardware to a Unified API in Minutes](https://www.youtube.com/watch?v=6CC4WfMy0nI) |
+| Move to a real arm | `connect-a-real-machine` (draft), "Before any real motion" | | Watch: [Connect Hardware to a Unified API in Minutes](https://www.youtube.com/watch?v=6CC4WfMy0nI) |
 
-## What's honest to say about these paths
+## What's honest to say about these blocks
 
 - No stage has been run with a learner yet. `docs/TESTING.md` tracks that.
-- Path 1 in simulation is free. Paths 2 and 3 in simulation use Viam's cloud, which is billed.
+- Driving in simulation runs on your own computer and bills nothing. Demonstrations and policies in simulation use Viam's cloud, which is billed.
+- Stops that are new or ideas, such as keyboard control, stress tests, and catching a ball, aren't on this page. `guide/paths.md` says what was read in Viam's code about each and what still needs checking (`docs/LAB-CHECKS.md`).
 - Every hardware stage is a draft or not built.
 - A stage with no concept beside it teaches something no credential covers yet.

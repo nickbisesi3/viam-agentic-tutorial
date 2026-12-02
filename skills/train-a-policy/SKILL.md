@@ -1,6 +1,6 @@
 ---
 name: train-a-policy
-description: Tutor workflow. Guides the learner through Viam's NVIDIA Cosmos 3 Edge simulation tutorial - run a pretrained policy (fast path), or design a task, capture randomized demonstration episodes, review them, submit a short training job, and deploy the policy back to the simulation. Uses the agentic kit's workcell-design and episode-capture skills. Billable simulation and training.
+description: Tutor workflow, and the building block for a path's policy stops. Guides the learner through Viam's NVIDIA Cosmos 3 Edge simulation tutorial - run a pretrained policy (fast path), or design a task, capture randomized demonstration episodes, review them, submit a short training job, and deploy the policy back to the simulation. Uses the agentic kit's workcell-design and episode-capture skills. Billable simulation and training.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Needs shell commands (Viam CLI, uv, Python); without a shell the learner runs them.
 metadata:
   track: teach-the-robot
@@ -10,7 +10,7 @@ metadata:
 
 # Train a policy
 
-Door 3 of three: train and run a policy. This is the simulation route. On a real SO-101, Viam's VLA course teaches training and running SmolVLA in lessons 8 to 13; that route isn't built here.
+This is the simulation route. On a real SO-101, Viam's VLA course teaches training and running SmolVLA in lessons 8 to 13; that route isn't built here.
 
 ## The problem
 
@@ -40,11 +40,13 @@ Recommend the fast path first, then the smoke loop. The full run is mostly waiti
 - Submit a training job safely, follow it, and deploy its model
 - Explain what a short training run does and doesn't prove
 
-**Credentials:** `policy-training`
+**Credentials:** `policy-training`. Record each `outcome` when they show or explain it. A credential needs later evidence too: a recall at least fifteen minutes on, a transfer, or telling someone (`AGENTS.md` rule 17).
+
+**As a stop on a path:** the fast path serves "watch a trained policy run", and the smoke loop "a policy trained on my own episodes". A brief might be: "Run the trained policy ten times. It works if the block ends up lifted, and I want the count." The evidence is what the camera shows and a success count over N tries, never the script's exit code.
 
 ## Before you start
 
-- A running simulation machine with the `viam-labs/cosmos-tutorial` fragment (do `first-build-in-simulation` steps 1–3, or the tutorial's own steps)
+- A running simulation machine of the learner's own (named on the progress file's "Created by the tutor" line) with the `viam-labs/cosmos-tutorial` fragment (do `first-build-in-simulation` steps 1–3, or the tutorial's own steps)
 - Viam CLI installed and `viam login` done; `uv` installed; `git`
 - `git clone https://github.com/viam-labs/cosmos-tutorial && cd cosmos-tutorial`
 - Machine cloud credentials in `/etc/viam.json` (the tutorial explains this; from the app's Online dropdown → "Machine cloud credentials")
@@ -61,12 +63,13 @@ Sources: [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/t
 **Check:** A `generic-1` resource appears on the **CONFIGURE** tab; the **LOGS** tab shows the download finishing.
 
 ### F2. Start the policy server
-**You do:** In `generic-1`'s DoCommand panel, run `{"command": "policy_server", "action": "start"}`. Keep the tab open; startup takes ~30 s.
+**Agent does:** Send `{"command": "policy_server", "action": "start"}` to `generic-1` with `run_docommand` (live machine, destructive), on the learner's own simulation machine under the standing yes. Startup takes ~30 s. If the tool can't do it, the learner runs the same command in `generic-1`'s DoCommand panel and keeps the tab open.
 **Teach:** The policy is a model served on the machine. A separate client sends it camera frames and a prompt, and gets back action chunks.
 
 ### F3. Run it
-**Predict:** "Given 'Pick up the block', what will the arm do first?"
-**You do:** From `cosmos-tutorial/episodes`: `uv run arm-policy-workflow <machine_address> --policy generic-1 --prompt "Pick up the block" --action-prefix-duration-sec 1.0 --world sim-world`
+**Predict:** "Given 'Pick up the block', what will the arm do first, and why? How sure are you: low, medium, or high?"
+**At a fork:** offer three ways to judge it. One run, watched: fastest. Ten runs with a success count: slower, and a number you can compare later. Ten runs with the prompt reworded each time: new here, and it shows how much the words matter. Each run uses billed simulation minutes, so say so.
+**Agent does:** With a shell, run this from `cosmos-tutorial/episodes`. Without one, it's a **You do**: `uv run arm-policy-workflow <machine_address> --policy generic-1 --prompt "Pick up the block" --action-prefix-duration-sec 1.0 --world sim-world`
 **Check:** On the **CONTROL** tab, `scene-cam` Live shows the arm reach for and lift the block. Compare with the prediction.
 **Opens up:** Nobody wrote a pick routine. The behavior came from data. Change the data and you change the task, which is how one arm can learn many jobs. The [SO-101 VLA course](https://www.viam.com/education/vla-training) does the same with real demonstrations and a typed instruction.
 **If it can't connect:** Recheck the credentials in `/etc/viam.json`.
@@ -82,7 +85,7 @@ Then do the recap, or continue to the smoke loop.
 
 ### S2. Capture 5 episodes
 **Agent does:** Read the agentic kit's `episode-capture` skill (installed, or in the kit's `skills/` folder). Run `uv run batch_episodes.py <address> --count 5 --dataset <name>` (check the script's current flags first). Make a contact sheet of end states.
-**Predict:** "How many of 5 will succeed?"
+**Predict:** "How many of 5 will succeed, why, and how sure are you?"
 **You do:** Watch all three cameras for episode 1, the scene camera for a few more.
 **Check:** You can say which episodes succeeded and why. For uncertain ones, the agent shows the end-state image and the measured block pose, and the learner decides. A second agent's opinion is welcome if the client supports it, but it isn't the check.
 
@@ -96,7 +99,7 @@ Then do the recap, or continue to the smoke loop.
 **Check:** Success count, shown on a contact sheet.
 
 ### S5. Submit a short training job
-**Teach first:** This bills, and submitting is not safe to repeat. If a submit times out, check the job list before retrying.
+**Teach first:** Caution: this bills for compute, and submitting is not safe to repeat. If a submit times out, check the job list before retrying. In a shared organization the owner is billed, so follow the join line. Then: "Your call. Tell me when to submit it."
 **You do:** Run the tutorial's `viam train submit custom from-registry …` command with your `ORG_ID`, `DATASET_ID`, and a low iteration count (10). Copy it from the tutorial page; don't retype the container and script IDs.
 **Agent does:** `list_training_jobs`, then `read_training_job` to watch status (read-only).
 **Check:** The job reaches a completed state (10 iterations ≈ 15–20 min). The learner can say what one iteration is and why 10 is only a pipeline test.
@@ -112,7 +115,7 @@ Then do the recap, or continue to the smoke loop.
 - **What you can build now:** `guide/possibilities.md` → "Learning from demonstrations". Stretch: "Change the oracle task to place the block on the right side of the table, and capture 5 episodes so I can watch them." *(simulation time bills)*
 - Clean-up: is the simulation still running? Is a training job still running? Ask what to stop.
 - **Go deeper:** the full [Cosmos 3 tutorial](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) for a usable policy, then [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (free) for the same loop on a real arm.
-- **Watch:** `guide/viam-videos.md` → "Door 3: train and run a policy" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
+- **Watch:** `guide/viam-videos.md` → "Policies" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: the full run (double the data, double the iterations; ~100 episodes ≈ 1,500 iterations), or `connect-a-real-machine`.
 
 ## Tutor notes
