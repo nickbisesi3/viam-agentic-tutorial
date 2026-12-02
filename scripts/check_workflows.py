@@ -4,11 +4,13 @@
 Standard library only. Exits 1 if anything fails.
 This checks shape, not truth: a passing workflow still needs a live test.
 
-It checks three things:
+It checks four things:
   1. Each skills/<name>/SKILL.md has the contract's sections and frontmatter.
   2. Learner-facing files name capabilities, not agent products or models.
   3. Each block in fragments/ is valid JSON, is listed in fragments/README.md,
      and gives every variable a default.
+  4. credentials/concepts.json is well formed, and every workflow it names
+     exists.
 """
 import json
 import pathlib
@@ -35,7 +37,7 @@ PRODUCT_NAMES = re.compile(
 )
 ALLOWED_PHRASES = ["CLAUDE.md"]
 NEUTRAL_PATHS = ["AGENTS.md", "README.md", "CONTRIBUTING.md", "skills", "guide",
-                 "templates", "fragments", "examples", "prompts",
+                 "templates", "fragments", "examples", "prompts", "credentials",
                  "docs/METHODOLOGY.md", "docs/FACILITATING.md", "docs/ADOPTING.md",
                  ".github/ISSUE_TEMPLATE"]
 
@@ -149,6 +151,54 @@ def check_fragment(path, manifest):
     return errors
 
 
+CONCEPT_FIELDS = ["id", "title", "you_can", "evidence", "workflows", "go_deeper"]
+READ_ONLY_TOOLS = {"list_organizations", "list_organization_locations", "list_machines",
+                   "read_part_status", "read_simulation", "read_machine_config", "list_datasets"}
+
+
+def load_concepts():
+    """Return (concepts by id, errors) for credentials/concepts.json."""
+    path = ROOT / "credentials" / "concepts.json"
+    if not path.exists():
+        return {}, []
+    try:
+        data = json.loads(path.read_text())
+    except json.JSONDecodeError as error:
+        return {}, [f"not valid JSON: {error}"]
+    errors, concepts = [], {}
+    if "not by viam" not in data.get("issuer", "").lower() and "not issued" not in data.get("issuer", "").lower():
+        errors.append("issuer must say the credential is not issued by Viam")
+    if set(data.get("read_only_tools", [])) - READ_ONLY_TOOLS:
+        errors.append("read_only_tools lists a tool that isn't on the read-only list")
+    workflows = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+    for concept in data.get("concepts", []):
+        name = concept.get("id", "?")
+        for field in CONCEPT_FIELDS:
+            if field not in concept:
+                errors.append(f"{name}: missing '{field}'")
+        if name in concepts:
+            errors.append(f"{name}: id is used twice")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+            errors.append(f"{name}: id must be lowercase words joined by hyphens")
+        if not concept.get("you_can", "").startswith("You can "):
+            errors.append(f"{name}: you_can must start with 'You can '")
+        evidence = concept.get("evidence", {})
+        if not evidence.get("learner"):
+            errors.append(f"{name}: evidence needs what the learner shows or explains")
+        if not isinstance(evidence.get("viam"), list):
+            errors.append(f"{name}: evidence.viam must be a list (empty if nothing can be read back)")
+        if not concept.get("workflows"):
+            errors.append(f"{name}: name at least one workflow that can evidence it")
+        for workflow in concept.get("workflows", []):
+            if workflow not in workflows:
+                errors.append(f"{name}: workflow '{workflow}' doesn't exist")
+        for pointer in concept.get("go_deeper", []):
+            if not str(pointer.get("url", "")).startswith("https://"):
+                errors.append(f"{name}: each go_deeper entry needs an https url")
+        concepts[name] = concept
+    return concepts, errors
+
+
 def report(label, errors):
     print(f"{'ok' if not errors else 'FAIL':4} {label}")
     for error in errors:
@@ -175,6 +225,10 @@ def main():
     manifest = manifest_path.read_text() if manifest_path.exists() else ""
     for path in sorted((ROOT / "fragments").glob("*.json")):
         failed |= report(f"fragments/{path.name}", check_fragment(path, manifest))
+
+    concepts, concept_errors = load_concepts()
+    if concepts or concept_errors:
+        failed |= report(f"credentials/concepts.json ({len(concepts)} concepts)", concept_errors)
     return 1 if failed else 0
 
 
