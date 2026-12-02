@@ -31,4 +31,29 @@ A good order for a newcomer:
 3. Back here for `see-with-vision`, `capture-and-review-data` or `train-a-policy`, depending on your goal.
 4. The matching Viam course from the table.
 
-Course details were read from Viam's pages on 2026-12-01 and may have changed. Docs pages were read on 2026-12-02.
+## Concepts, and the lesson that teaches each one
+
+The tutor keeps track of concepts you've shown you can use (`credentials/README.md`).
+Each one points at the lesson in Viam's own material that teaches it properly. Lesson names are Viam's.
+
+| Concept | Go deeper in | Lessons |
+|---|---|---|
+| Use Viam from an AI agent | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs page) | "The model in one screen", "Ways in" |
+| Machines, parts and resources | The same docs page, then [Viam 101](https://www.viam.com/education/viam-101) | "The model in one screen"; 2. Create your machine; 5. Add the Arm and Gripper |
+| A machine in simulation | [Viam 101](https://www.viam.com/education/viam-101) | 2. Create your machine; 3. Run viam-server |
+| Build with a fragment | [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) (docs page) | None of the courses read has a lesson on fragments |
+| The frame system and obstacles | [Viam 101](https://www.viam.com/education/viam-101) | 6. The Frame System and Geometry; 15. Obstacles and Worldstate |
+| Look before you move, and stop | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), then [Viam 101](https://www.viam.com/education/viam-101) | "Look before you move", "Moving with the motion service"; 11. Move |
+| A vision service | [Viam 103](https://www.viam.com/education/viam-103), or [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) on a real arm | 9. Your first detection; 7. From a pixel to a point. SO-101: 11. What a vision service does |
+| Data capture and datasets | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 4. Demonstrations as data; 7. Check your demonstrations and build a dataset |
+| Publish your own fragment | [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) (docs page) | None of the courses read has a lesson on fragments |
+| A test that proves the task | [Viam 101](https://www.viam.com/education/viam-101) | 12. Pick; 13. Place; 14. Run. These teach the task a test exercises, not testing itself |
+| Train and run a policy | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 2. What a VLA learns; 8. How training works; 12. Evaluate the policy |
+| Read errors and gather evidence | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs page) | "Reading errors", "What the machine will not tell you" |
+
+Two things to know before you pick a course:
+
+- Viam 101, 102 and 103 run in simulation. The two SO-101 courses need a real SO-101 arm and don't run in simulation.
+- Viam 102 (modules) has no concept here yet, because no workflow teaches writing a module.
+
+Course pages and the agent docs page were read on 2026-12-02 and may have changed. The fragments docs page was not re-read that day.
