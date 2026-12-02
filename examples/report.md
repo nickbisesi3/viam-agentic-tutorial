@@ -13,6 +13,14 @@ Tutor setup: example-agent 2.1, example-model, repo 0.3.0-dev.
 | Add an obstacle the motion planner respects, and prove that it does | Shown | explained why the frame matters, then showed the refused move |
 | Stop a move on purpose | Shown | stopped a move on camera |
 
+## Credentials
+
+- A machine in simulation (`machine-in-simulation`): claimed 2026-12-04, 2 facts read from Viam
+- The frame system and obstacles (`frame-system-and-obstacles`): claimed 2026-12-04, 2 facts read from Viam
+- Look before you move, and stop (`look-before-you-move`): claimed 2026-12-04, nothing to read from Viam
+
+Claimed means your tutor agent checked the evidence. No host has verified it. `python3 scripts/credential.py` makes a card for each.
+
 ## On your own
 
 - Add a bin as an obstacle and plan a move over its wall: done with help, 1 hint

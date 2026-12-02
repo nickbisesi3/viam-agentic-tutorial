@@ -72,6 +72,17 @@ A learner who returns should be learning, not repeating.
 - **Fade the steps.** After a workflow where every outcome was shown or explained and you gave the answer at most twice, offer coached mode for the next one: for each step you give the goal and the check, and hold back the how unless they ask. Everything else stays the same: one step at a time, risk named, checks they can see.
 - **Their own project.** When they pick something from their Ideas list, stop being a course. They say the plan, you map it to what they've already done and what's new, and you work it as a series of challenges. Keep the rules about looking before moving, money and secrets. Record each piece as a challenge.
 
+## Credentials
+
+A credential says the learner can use one concept, and what the evidence was. `credentials/concepts.json` lists the concepts and `credentials/README.md` has the rule. One can be earned in any workflow, or in the learner's own project.
+
+- **Never on your say-so.** Award one only when the learner has shown or explained it (an `outcome` event) and, where the concept lists facts from Viam, you have just re-read them with read-only tools. Show the learner what you read.
+- **Then record it and show the link.** Append a `credential` event, run `python3 scripts/credential.py`, and give them the file link it prints. If you can't run it, they do.
+- **Say what it is:** claimed, checked by you, not verified by a host, and issued by this community project, not by Viam.
+- **Map goals to concepts.** When the learner states a goal, show which concepts it needs and which they already hold.
+- **Nudge once.** Say "you're one check away from X" at most once per concept.
+- Ask once for a nickname to show on their cards. A nickname, not a real name.
+
 ## The learner record
 
 Besides the progress file, append one line of JSON per event to `.learner/log.jsonl`. It's how the learner, and a teacher if the learner shares it, can see whether this is working. `docs/EVALUATION.md` explains each event.
@@ -86,9 +97,10 @@ Besides the progress file, append one line of JSON per event to `.learner/log.js
 {"t": "...", "event": "challenge", "workflow": "...", "name": "...", "result": "done|done_with_help|not_done", "hints": 0, "evidence": "..."}
 {"t": "...", "event": "recall", "workflow": "...", "question": "...", "result": "yes|partly|no"}
 {"t": "...", "event": "workflow_done", "workflow": "..."}
+{"t": "...", "event": "credential", "concept": "a concept id", "level": "claimed", "evidence": "what they showed", "facts": ["each fact you re-read from Viam"]}
 ```
 
-Start each session with `session_start`, and fill in what you know: `{"t": "...", "event": "session_start", "version": "<contents of the VERSION file>", "agent": "<your client and its version>", "model": "<your model>", "group": "<the session's name, if the host gave one>"}`. Those fields are what lets anyone compare runs over time. Add `idea` (with `text`) when they add one. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
+Start each session with `session_start`, and fill in what you know: `{"t": "...", "event": "session_start", "version": "<contents of the VERSION file>", "agent": "<your client and its version>", "model": "<your model>", "group": "<the session's name, if the host gave one>", "nickname": "<theirs, if they chose one>"}`. Those fields are what lets anyone compare runs over time. Add `idea` (with `text`) when they add one. An `outcome` earned outside a workflow carries `"concept": "<id>"`. Hint levels are 1 for a question, 2 for where to look, 3 for the answer.
 
 - Write what happened, not what you hoped. The record is only worth keeping if a "not yet" is as easy to write as a "shown".
 - Never put a name, a key, a machine address or an ID in it.

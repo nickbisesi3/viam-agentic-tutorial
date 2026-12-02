@@ -28,6 +28,7 @@ EVENTS = {
     "recall": ["workflow", "question", "result"],
     "workflow_done": ["workflow"],
     "idea": ["text"],
+    "credential": ["concept", "level", "evidence", "facts"],
 }
 RESULTS = {
     "prediction": {"hit", "partial", "miss"},
@@ -35,14 +36,46 @@ RESULTS = {
     "challenge": {"done", "done_with_help", "not_done"},
     "recall": {"yes", "partly", "no"},
 }
+CONCEPTS_FILE = pathlib.Path(__file__).resolve().parent.parent / "credentials" / "concepts.json"
 # Things that must never be in a record. The tutor is told to leave them out;
 # this is a second check before a record is shared.
 SECRET_MARKS = ["api_key", "api-key", "secret", "password", ".viam.cloud", "bearer "]
 
 
+def load_concepts():
+    """Return {id: concept} from credentials/concepts.json, or {} if it isn't there."""
+    try:
+        return {c["id"]: c for c in json.loads(CONCEPTS_FILE.read_text())["concepts"]}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def credential_problems(event, earlier, concepts):
+    """A credential is never the tutor's say-so: check the evidence is in the record."""
+    problems = []
+    if event.get("level") != "claimed":
+        problems.append("credential level must be 'claimed'")
+    if not str(event.get("evidence", "")).strip():
+        problems.append("credential needs the learner's evidence")
+    if not isinstance(event.get("facts"), list):
+        problems.append("credential 'facts' must be a list of what was read from Viam")
+    concept = concepts.get(event.get("concept"))
+    if concepts and concept is None:
+        problems.append(f"credential names an unknown concept '{event.get('concept')}'")
+    if concept:
+        if concept["evidence"]["viam"] and not event.get("facts"):
+            problems.append(f"credential '{concept['id']}' has facts to read from Viam, and none are recorded")
+        shown = [e for e in earlier if e.get("event") == "outcome" and e.get("result") in ("shown", "explained")
+                 and (e.get("concept") == concept["id"] or e.get("workflow") in concept["workflows"])]
+        if not shown:
+            problems.append(f"credential '{concept['id']}' has no earlier outcome the learner showed or explained")
+    return problems
+
+
 def load(path):
     """Return (events, problems) for one record file."""
     events, problems = [], []
+    concepts = load_concepts()
     for number, line in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
         if not line.strip():
             continue
@@ -65,6 +98,8 @@ def load(path):
             problems.append(f"line {number}: {kind} result must be one of: {allowed}")
         if kind == "hint" and event.get("level") not in (1, 2, 3):
             problems.append(f"line {number}: hint level must be 1, 2 or 3")
+        if kind == "credential":
+            problems += [f"line {number}: {problem}" for problem in credential_problems(event, events, concepts)]
         lowered = line.lower()
         for mark in SECRET_MARKS:
             if mark in lowered:
@@ -92,7 +127,11 @@ def summarize(events):
     predictions = by["prediction"]
     hints = collections.Counter(event.get("level") for event in by["hint"])
     challenges = by["challenge"]
+    credentials = {}
+    for event in by["credential"]:  # the latest award for a concept wins
+        credentials[event.get("concept")] = event
     return {
+        "credentials": list(credentials.values()),
         "days": sorted({str(event.get("t", ""))[:10] for event in events if event.get("t")}),
         "setups": sorted({setup_label(event) for event in by["session_start"]} - {""}),
         "sessions": len(by["session_start"]),
@@ -160,6 +199,17 @@ def learner_report(name, events):
         out.append("No outcomes checked yet. They're checked at the end of each workflow.")
     out.append("")
 
+    if s["credentials"]:
+        concepts = load_concepts()
+        out += ["## Credentials", ""]
+        for event in s["credentials"]:
+            title = concepts.get(event.get("concept"), {}).get("title", event.get("concept"))
+            read = len(event.get("facts") or [])
+            checked = f"{read} fact{'' if read == 1 else 's'} read from Viam" if read else "nothing to read from Viam"
+            out.append(f"- {title} (`{event.get('concept')}`): claimed {str(event.get('t', ''))[:10]}, {checked}")
+        out += ["", "Claimed means your tutor agent checked the evidence. No host has verified it. "
+                "`python3 scripts/credential.py` makes a card for each.", ""]
+
     out += ["## On your own", ""]
     if s["challenges"]:
         label = {"done": "done unaided", "done_with_help": "done with help", "not_done": "not done"}
@@ -207,15 +257,15 @@ def learner_report(name, events):
 
 def group_report(records):
     out = ["# Group report", "", f"{len(records)} learners. Names come from the file names.", "",
-           "| Learner | Tutor setup | Workflows finished | Outcomes shown or explained | Predictions matched | Answers given | Challenges unaided | Stuck points |",
-           "|---|---|---|---|---|---|---|---|"]
+           "| Learner | Tutor setup | Workflows finished | Outcomes shown or explained | Credentials claimed | Predictions matched | Answers given | Challenges unaided | Stuck points |",
+           "|---|---|---|---|---|---|---|---|---|"]
     stuck = collections.Counter()
     not_yet = collections.Counter()
     for name, events in records:
         s = summarize(events)
         good = sum(1 for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
         out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['workflows_done'])} | {good} of {len(s['outcomes'])} | "
-                   f"{s['prediction_hits']} of {len(s['predictions'])} | {s['hints'].get(3, 0)} | "
+                   f"{len(s['credentials'])} | {s['prediction_hits']} of {len(s['predictions'])} | {s['hints'].get(3, 0)} | "
                    f"{s['challenges_unaided']} of {len(s['challenges'])} | {len(s['friction'])} |")
         for event in s["friction"]:
             stuck[(event.get("workflow"), str(event.get("step", "?")))] += 1

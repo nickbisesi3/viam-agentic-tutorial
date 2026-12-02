@@ -29,19 +29,40 @@ One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and 
 
 | Event | Fields |
 |---|---|
-| `session_start` | `version`, `agent`, `model`, `group` (all optional, and worth filling in) |
+| `session_start` | `version`, `agent`, `model`, `group`, `nickname` (all optional, and worth filling in) |
 | `step_done` | `workflow`, `step`, `check` |
 | `prediction` | `workflow`, `step`, `predicted`, `saw`, `result`: `hit`, `partial` or `miss` |
 | `hint` | `workflow`, `step` (optional), `level`: 1 a question, 2 where to look, 3 the answer |
 | `checkpoint` | `workflow`, `step`, `block` |
 | `friction` | `workflow`, `step` (optional), `what`, `fixed_by` (optional) |
-| `outcome` | `workflow`, `outcome`, `result`: `shown`, `explained` or `not_yet`, `evidence` (optional) |
+| `outcome` | `workflow`, `outcome`, `result`: `shown`, `explained` or `not_yet`, `evidence` (optional), `concept` (optional, for an outcome earned outside a workflow) |
 | `challenge` | `workflow`, `name`, `result`: `done`, `done_with_help` or `not_done`, `hints`, `evidence` (optional) |
 | `recall` | `workflow`, `question`, `result`: `yes`, `partly` or `no` |
 | `workflow_done` | `workflow` |
 | `idea` | `text` |
+| `credential` | `concept`, `level`: `claimed`, `evidence`, `facts`: a list of what was re-read from Viam |
 
 `examples/logs/` has two records, and `examples/report.md` is the report made from the first.
+
+## Credentials
+
+A `credential` event says the learner can use one concept from `credentials/concepts.json`. `credentials/README.md` has the evidence rule: the learner showed or explained it, and the tutor re-read the concept's facts from Viam with read-only tools at that moment.
+
+The `--check` mode holds the tutor to that rule. It fails a credential that:
+
+- has no earlier `outcome` the learner showed or explained, in one of the concept's workflows or tagged with the concept;
+- lists no facts when the concept has facts to read from Viam;
+- names a concept that doesn't exist, or a level other than `claimed`.
+
+To make a card for each credential:
+
+```sh
+python3 scripts/credential.py
+```
+
+It writes one HTML file per concept to `.learner/credentials/` and prints a link to each. The files hold everything they need and load nothing from the network. `examples/credentials/` has three made from the first example record.
+
+A card is a claim. The learner's own tutor agent checked it, no host verified it, and the file can be edited by hand. Every card says so, and says it was issued by this community project, not by Viam.
 
 ## Reading it
 
