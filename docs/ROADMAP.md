@@ -18,7 +18,7 @@ A learner says what they want to build, and the tutor lays out a path to it: fou
 | Real hardware | `connect-a-real-machine` (draft), Rover, Sensor-driven automation, Talking robot | SO-101 Teleop |
 | Ship and scale | `publish-your-own-fragment`, Fleet rollout, Automate a workflow, Write a module, Build an app | Viam 102 |
 | Direct agents well | `debug-with-your-agent`, `write-your-own-workflow`, Teach an agent your lab, Configure with the app's AI assistant | MCP reference |
-| Stress and measure | Keyboard teleoperation from a script, Latency and noise stress tests, Randomized trials with a success rate, A timing budget for a fast move | Viam 101, the MuJoCo simulation module's examples |
+| Stress and measure | `stress-and-measure` (keyboard teleoperation, delay and noise, a timing budget, randomized trials, a catch experiment), Camera noise, A real network link | Viam 101, the MuJoCo simulation module's examples |
 
 Names in `code` are written. The rest are planned. A planned one can still be a stop on a learner's path today, labeled new or idea.
 

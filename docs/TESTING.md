@@ -23,7 +23,7 @@ One line per run, newest first. Any agent counts: say which one, so the next per
 - **Result:** `pass`, or `fail (step N)`.
 - **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the workflow.
 
-Workflows waiting for a first run: `start-here`, `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
+Workflows waiting for a first run: `start-here`, `stress-and-measure` (and each script in `templates/experiments/`, which have only run against their stand-in cell), `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
 
 Fragments waiting for a first run: the three in `fragments/`.
 

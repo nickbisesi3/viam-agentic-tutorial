@@ -54,7 +54,8 @@ A path draws on these. When a stop is built, the block's steps are the how and i
 | `see-with-vision` | A camera, a vision service, and a detection turned into a point in the world | Cloud simulation, billed |
 | `capture-and-review-data` | Recording what a robot does into a dataset | Cloud simulation, billed; a lab bench on the draft route |
 | `train-a-policy` | Running a trained policy, then a short training run | Cloud simulation and training, billed |
-| `build-a-simulation-test` | A script that resets, runs, and prints PASS or FAIL, for success rates over many trials | Cloud simulation, billed |
+| `build-a-simulation-test` | A script that resets, runs, and prints PASS or FAIL | Cloud simulation, billed |
+| `stress-and-measure` | Keyboard control, delay and noise, a timing budget, success rates over randomized trials, and a catch experiment, with the scripts in `templates/experiments/` | Your own computer, not billed |
 | `publish-your-own-fragment` | One machine to many with a fragment | Config only |
 | `debug-with-your-agent` | Diagnosing a failure | Simulation |
 | `connect-a-real-machine` | The move to a real arm (draft) | An arm or a rover |
@@ -127,7 +128,7 @@ sources/         Viam's own work this repo builds on, and what it doesn't use ye
 guide/           for you: how a path is built, what to read and watch at each stage, directing agents, what's possible, Viam's courses, and Viam's videos
 credentials/     the concept map: what earns each credential, and where Viam teaches it
 fragments/       Viam fragments, used as checkpoints when you're stuck
-templates/       a new workflow, a simulation test, a notes thread, an observer's sheet
+templates/       a new workflow, a simulation test, the experiment scripts, a notes thread, an observer's sheet
 scripts/         the lint, the report, the teaching audit, the cards, the notes, the dashboard, the lab checks, stop_all, and teleop
 examples/        two learner records and everything the scripts make from them
 records/         learning notes hosts have kept, one folder per group

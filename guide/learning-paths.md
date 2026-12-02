@@ -69,6 +69,7 @@ You finish having run a trained policy, judged a set of episodes, and able to sa
 | 4. Train, briefly | S5 (billed training job) | A finished job, and what its short run can and can't tell you | `policy-training` | Watch: [How Training Works](https://www.youtube.com/watch?v=pawo3iv8b9U). Course: SO-101 VLA, lessons 8 and 9 |
 | 5. Run it and judge it | S6 | The policy runs, and you compare it with the trained one from stage 2 | `policy-training` | Watch: [Running the Policy](https://www.youtube.com/watch?v=GhVLo5UB_bQ), [Evaluating the Policy](https://www.youtube.com/watch?v=XBQFRfav9mE). Course: SO-101 VLA, lessons 10 to 12 |
 | 6. Prove it, repeatably | `build-a-simulation-test` (written) | A script that resets the scene, runs the task, and prints PASS or FAIL three times | `simulation-test` | Course: Viam 101, lessons 12 to 14 |
+| 6b. Stress it and measure it | `stress-and-measure` (written; your own computer, not billed) | Tables from your own machine: tracking error against delay, a timing budget, a success rate over randomized trials | `simulation-test`, `teleoperation` | Repo: [viam-mujoco-sim](https://github.com/viam-labs/viam-mujoco-sim), the world component's commands |
 | 7. On hardware | Not built here. Viam's SO-101 VLA course, lessons 8 to 13 | | | Repos: [SmolVLA training script](https://github.com/viam-labs/smolvla-so101-training), [VLA inference service](https://github.com/viam-labs/vla-inference-service) |
 
 **A transfer to try:** "Change the task's instruction, run the trained policy again, and say what changed."

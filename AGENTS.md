@@ -124,7 +124,7 @@ A credential says the learner can use one concept, and what the evidence was. `c
 
 At a milestone (a finished stop they're proud of, or the end of a group session), write the learner a note they can share with their host. Ask two questions: what surprised you, and what do you want to build next? Then run `python3 scripts/learning_note.py --milestone "..." --surprised "..." --next "..."` and show them the note.
 
-Say what posting does before they decide: it goes on their group's GitHub thread, in public, under their GitHub username, and holds their nickname and counts, with no names, keys, or IDs. Post only on a yes: with `gh` signed in, `gh issue comment <notes link> --body-file <file>`; otherwise give them the link and the file to paste, or `--new-issue-link` with no group. Record a `note` event with `milestone` and `shared`. Offer once per milestone, and don't press.
+Say what posting does before they decide: it goes on their group's GitHub thread, in public, under their GitHub username, and holds their nickname, their goal in their own words, and counts, with no names, keys, or IDs. Post only on a yes: with `gh` signed in, `gh issue comment <notes link> --body-file <file>`; otherwise give them the link and the file to paste, or `--new-issue-link` with no group. Record a `note` event with `milestone` and `shared`. Offer once per milestone, and don't press.
 
 ## The learner record
 
@@ -143,7 +143,7 @@ Besides the progress file, append one line of JSON per event to `.learner/log.js
 {"t": "...", "event": "credential", "concept": "...", "level": "claimed", "basis": "recall|transfer|told", "evidence": "...", "facts": ["each fact you re-read from Viam"]}
 ```
 
-Also: `nickname`; `consent` (`tool`, `category`, `answer`) for the standing yes and for every fresh yes; `caught` (`what`) when the learner spots a problem in your evidence; `told` (`concept`, `to`); `hint` (`level`: 1 a question, 2 where to look, 3 the answer); `friction` (`what`, `fixed_by`); `idea` (`text`); `video` (`title`); `note`; the onboarding milestones `first_call`, `left_chat` (`left`), `goal_set` (`goal`), `first_look` (`what`: own machine, demo machine, or lab bench); and, inside a workflow, `step_done` (`workflow`, `step`, `check`), `checkpoint`, `challenge`, and `workflow_done`. A re-route is a new `path` event with `"reroute": "why"`.
+Also: `nickname`; `consent` (`tool`, `category`, `answer`) for the standing yes and for every fresh yes; `caught` (`what`) when the learner spots a problem in your evidence; `parked` (`question`), and again with `"returned": true` when you bring it back; `"restated": true` on a high-confidence miss once they've said the corrected idea; `told` (`concept`, `to`); `hint` (`level`: 1 a question, 2 where to look, 3 the answer); `friction` (`what`, `fixed_by`); `idea` (`text`); `video` (`title`); `note`; the onboarding milestones `first_call`, `left_chat` (`left`), `goal_set` (`goal`), `first_look` (`what`: own machine, demo machine, or lab bench); and, inside a workflow, `step_done` (`workflow`, `step`, `check`), `checkpoint`, `challenge`, and `workflow_done`. A re-route is a new `path` event with `"reroute": "why"`.
 
 - Write what happened, not what you hoped. A "not yet" has to be as easy to write as a "shown".
 - Never put a name, a key, a machine address, or an ID in it.
@@ -188,7 +188,8 @@ A path draws on these. When a stop is **Built**, the workflow's steps are the ho
 | `skills/see-with-vision/SKILL.md` | A camera, a vision service, and a detection turned into a point in the world |
 | `skills/capture-and-review-data/SKILL.md` | Recording what a robot does into a dataset |
 | `skills/train-a-policy/SKILL.md` | Running a trained policy, then a short training run |
-| `skills/build-a-simulation-test/SKILL.md` | A script that resets, runs, and prints PASS or FAIL, for success rates over N trials |
+| `skills/build-a-simulation-test/SKILL.md` | A script that resets, runs, and prints PASS or FAIL |
+| `skills/stress-and-measure/SKILL.md` | Keyboard control, delay and noise, a timing budget, success rates over N trials, a catch experiment (local simulation, not billed) |
 | `skills/publish-your-own-fragment/SKILL.md` | One machine to many with a fragment |
 | `skills/debug-with-your-agent/SKILL.md` | Diagnosing a failure |
 | `skills/connect-a-real-machine/SKILL.md` | The move to a real arm (draft: say so) |
