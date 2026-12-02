@@ -6,7 +6,7 @@ A later phase starts only after the gate before it is met.
 
 ## Tracks
 
-The front door is three doors that follow Viam's course path: drive a robot (`drive-a-robot`), teach it by showing (`capture-and-review-data`), and train and run a policy (`train-a-policy`). Each has a simulation route. Only door 1 has a real-arm route, and it's a draft. The other tracks are the foundations under the doors.
+The front door is three doors that follow Viam's course path: drive a robot (`drive-a-robot`), teach it by showing (`capture-and-review-data`), and train and run a policy (`train-a-policy`). Each has a simulation route. Doors 1 and 2 have draft routes on real hardware; door 3 has none. The other tracks are the foundations under the doors.
 
 | Track | Workflows | Go deeper with Viam |
 |---|---|---|

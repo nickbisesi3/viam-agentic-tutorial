@@ -87,7 +87,7 @@ The tutor follows the matching rules in `AGENTS.md` ("In a shared organization")
 - Keep hands and faces out of the arm's reach while an agent is connected.
 - Run the motion in simulation first, then on the arm.
 - Use `connect-a-real-machine`, and have someone who knows the hardware in the room.
-- Say what's on the tables when your agent writes the join line. At a lab with workstation arms that are already set up, tutors offer `connect-a-real-machine`, "At a lab workstation": it reads the machine, looks through its cameras, and makes one small planned move, and only if you've said agents may move the arms. It's a draft.
+- Say what's on the tables when your agent writes the join line. At a lab with workstations that are already machines in Viam, each tutor reads its bench's config and offers what the bench is set up for: driving the arm with a leader arm (`drive-a-robot`), recording demonstrations (`capture-and-review-data`), or one small planned move (`connect-a-real-machine`). All three hardware routes are drafts. The learner starts teleop the way your staff show them.
 - Decide before the session whether learners' agents may command the lab's arms, and tell everyone where the physical stop is.
 - With SO-101 kits, the lab's or ones people bring, say so too. Tutors then offer the real-arm route of `drive-a-robot`. It's a draft that follows Viam's Teleop course, and nobody has run it with this tutor yet, so expect to help.
 - Assemble and calibrate the kits before the session. That is first-time setup with LeRobot's tools, not something a learner starts in an hour. Label each kit's leader and follower, and its USB ports if you can.

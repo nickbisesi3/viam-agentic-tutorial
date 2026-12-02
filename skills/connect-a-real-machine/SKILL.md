@@ -59,7 +59,9 @@ Use this when the arm is already set up: a shared lab bench with an arm, a gripp
 
 From here the learner is in an open lab with their own project. Work it as a series of challenges (`AGENTS.md`, "Coming back, and needing you less"), and keep every move planned, shown, and agreed.
 
-Caution: don't use the motion service's teleop commands from `drive-a-robot` on this arm. They plan without `world_state` obstacles and without constraints, and they haven't been tested on hardware here.
+If the config has a teleop service and a leader arm, `drive-a-robot` has a route for this bench: "On a lab workstation with a leader arm". If it has a capture sensor, `capture-and-review-data` has one too.
+
+Caution: don't send the motion service's raw teleop commands to this arm yourself. They plan without `world_state` obstacles and without constraints. On hardware, a person drives through the lab's own teleop service.
 
 ## Recap
 

@@ -114,6 +114,47 @@
       "files": []
     },
     {
+      "id": "viam-teleop-module",
+      "title": "Teleop module",
+      "owner": "Viam",
+      "url": "https://github.com/viam-modules/teleop",
+      "kind": "repo",
+      "what": "Module `viam:teleop`. Its `leader-follower` service mirrors a hand-guided leader arm onto a follower arm of different kinematics through the motion service's teleop pipeline, with speed caps that can't be turned off. Commands: `start`, `stop`, `status`, `set_rotation_mode`. A second model, `clutch`, drags the follower between a start and a stop.",
+      "read": "2026-12-02",
+      "version": "4d1da95",
+      "workflows": [
+        "drive-a-robot"
+      ],
+      "files": []
+    },
+    {
+      "id": "capture-control-webapp",
+      "title": "Capture control web app",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/capture-control-webapp",
+      "kind": "repo",
+      "what": "A Viam app served from the machine for recording demonstrations: sessions, episodes tagged with a task, teleop toggle, home reset, and a review screen to keep or discard each episode. Each episode becomes one Viam sequence.",
+      "read": "2026-12-02",
+      "version": "2a07d5d",
+      "workflows": [
+        "capture-and-review-data"
+      ],
+      "files": []
+    },
+    {
+      "id": "capture-control-sensor",
+      "title": "Capture control sensor",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/capture-control-sensor",
+      "kind": "repo",
+      "what": "Module `viam:capture-control`: a sensor that turns the data manager's capture on and off at runtime and opens and closes sequences, through `start_capture`, `stop_capture`, and `start_sequence` commands.",
+      "read": "2026-12-02",
+      "version": "212adee",
+      "workflows": [],
+      "files": [],
+      "idea": "`capture-and-review-data` could teach gating capture on an event in simulation, using this sensor instead of a fixed capture rate."
+    },
+    {
       "id": "simulate-a-machine",
       "title": "Simulate a machine",
       "owner": "Viam",
@@ -158,7 +199,7 @@
       "version": "c11e6a7",
       "workflows": [],
       "files": [],
-      "idea": "A VLA route in simulation: the controller driving a MuJoCo cell. Not built or verified here, and its registry page couldn't be read without signing in."
+      "idea": "A VLA route in simulation: the controller driving a MuJoCo cell. Not built or verified here. A lab machine read on 2026-12-02 loads the module from the Viam Registry and runs its controller on a real arm, so the module is published and in use."
     },
     {
       "id": "smolvla-so101-training",

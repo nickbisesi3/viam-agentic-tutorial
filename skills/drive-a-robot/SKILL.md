@@ -1,6 +1,6 @@
 ---
 name: drive-a-robot
-description: Tutor workflow. The learner drives a simulated arm on their own computer through the motion service's teleop commands - start, send goals, read status, stop - and learns what teleoperation checks and what it leaves out. A draft second route drives a real SO-101 follower arm from a leader arm, following Viam's Teleop course. Teaches teleoperation, look-before-you-move and stopping. The simulation is not billed.
+description: Tutor workflow. The learner drives a simulated arm on their own computer through the motion service's teleop commands - start, send goals, read status, stop - and learns what teleoperation checks and what it leaves out. Two draft routes on hardware: a lab workstation whose leader arm drives a larger arm through Viam's teleop module, and an SO-101 leader and follower, following Viam's Teleop course. Teaches teleoperation, look-before-you-move and stopping. The simulation is not billed.
 compatibility: Any agent that can read this repo and call tools on the Viam MCP server. Sending a DoCommand to a service is needed; if the agent's tools can't, the learner runs a script. Seeing images helps; without it the learner checks the 3D Scene tab.
 metadata:
   track: drive
@@ -10,7 +10,7 @@ metadata:
 
 # Drive a robot
 
-Door 1 of three. The simulation route below is written and has not been run on a live machine. The real-arm route at the end is a draft.
+Door 1 of three. The simulation route below is written and has not been run on a live machine. The two hardware routes at the end are drafts.
 
 ## The problem
 
@@ -37,7 +37,7 @@ A simulated arm on your computer follows goals you call out, one after another, 
 - **Cost:** none. The simulation runs on your computer, not in Viam's cloud
 - **Can't be undone:** nothing here changes config. Every teleop command moves the simulated arm
 
-Sources: [viam-mujoco-sim](https://github.com/viam-labs/viam-mujoco-sim) by Viam Labs (the pick cell, and the `conveyor-pick` example's `Teleop` class and README), read at commit `05fea90` on 2026-12-02; the [RDK](https://github.com/viamrobotics/rdk) motion service source (`services/motion/builtin/teleop.go` and `builtin.go`: the four teleop commands and what the teleop planner leaves out), read at commit `082bace` on 2026-12-02; [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (look before you move, stopping); [MCP reference](https://docs.viam.com/reference/mcp/) (tools and their categories); [SO-101 module](https://github.com/viam-devrel/so-101) and [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) for the real-arm route.
+Sources: [viam-mujoco-sim](https://github.com/viam-labs/viam-mujoco-sim) by Viam Labs (the pick cell, and the `conveyor-pick` example's `Teleop` class and README), read at commit `05fea90` on 2026-12-02; the [RDK](https://github.com/viamrobotics/rdk) motion service source (`services/motion/builtin/teleop.go` and `builtin.go`: the four teleop commands and what the teleop planner leaves out), read at commit `082bace` on 2026-12-02; [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (look before you move, stopping); [MCP reference](https://docs.viam.com/reference/mcp/) (tools and their categories); [SO-101 module](https://github.com/viam-devrel/so-101) and [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) for the SO-101 route; Viam's [teleop module](https://github.com/viam-modules/teleop) (`viam:teleop:leader-follower`: its attributes, its `start`, `stop`, and `status` commands, and how it uses the motion service's teleop pipeline), read at commit `4d1da95` on 2026-12-02, for the workstation route.
 
 Important: Viam's docs don't document the teleop commands. Everything here about them comes from the RDK source and Viam Labs' example, so they may change without notice.
 
@@ -109,6 +109,22 @@ Important: Viam's docs don't document the teleop commands. Everything here about
 - **Watch:** `guide/viam-videos.md` → "Door 1: drive a robot" lists Viam's videos for this workflow and the step each one fits. Suggest one at a time; watching is optional.
 - Next: door 2, teach it by showing (`capture-and-review-data`). For the foundations under what you just did, `first-build-on-your-computer` covers frames and obstacles.
 
+## On a lab workstation with a leader arm (draft)
+
+This route is a draft. Nobody has run it with this tutor. Use it when the learner's bench is already a machine in Viam and its config has a teleop service of model `viam:teleop:leader-follower`: a small leader arm the learner moves by hand, and a larger follower arm that mirrors it. The equipment is the lab's, so the staff's rules come first.
+
+It is the same idea as the simulation route, on hardware. The lab's service sends the motion service's `teleop_start`, `teleop_move`, and `teleop_stop` for you, 60 times a second, and adds speed caps that can't be turned off.
+
+1. **Ask the staff.** **You do:** ask which machine is this bench, where the physical stop is, and how they want teleop started here. **Check:** the learner can point to the stop.
+2. **Read the bench.** **Agent does:** `read_part_status` and `read_machine_config` (read-only). Show the follower arm, its gripper, the cameras, the leader arm, the teleop service, and every obstacle that has a `frame` and a geometry, such as a table, walls, or a ceiling. Don't write to this config. **Check:** the learner can name the leader, the follower, and two obstacles.
+3. **Read the teleop settings.** **Agent does:** show the service's `scale`, its `pairs`, and whether it aligns on start. **Predict:** "The scale is the number in the config. If you move your hand 20 mm, how far does the big arm go?" **Teach:** a scale of 2.5 turns 20 mm of hand into 50 mm of arm. The follower's speed is capped whatever the hand does.
+4. **What will stop it, and what won't.** **Teach:** Caution: the teleop planner checks the frame system's own geometry, so the bench's configured table and walls count. It doesn't check `world_state` obstacles, and it knows nothing about a cup, a laptop, or a hand that isn't in the config. Clear the bench. **Check:** the learner says which things near the arm the planner knows about, and which it doesn't.
+5. **Start, with a hand on the leader.** **You do:** hold the leader arm, then start teleop the way the staff showed you. If they leave it to the tutor, the service's `DoCommand` takes `{"command": "start"}`: say the tool (`run_docommand`, live machine, destructive), the machine's name, and what will move, and get a yes. **Check:** `{"command": "status"}` shows the pair running, and the follower mirrors small, slow hand motions.
+6. **Drive.** Small moves first. **Predict:** "If you turn your wrist, does the big arm's tool turn too?" **Check:** eyes on the arm first, then the camera.
+7. **Stop.** `{"command": "stop"}`, or the way the staff showed. **Check:** `status` shows the pair stopped and the follower stays where it is. **Teach:** the service also ends a session on its own when the pipeline reports any error, such as a planner failure or an emergency stop. `status` gives the reason.
+
+Unverified: whether `run_docommand` reaches a service, and how each lab starts teleop. Many benches start it from a capture web app, where it also begins a recording. That is door 2.
+
 ## On a real SO-101 (draft)
 
 This route is a draft. Nobody has run it with this tutor, and it needs an SO-ARM101 kit: a leader arm, a follower arm, power supplies, and USB cables, assembled and calibrated. Offer it when the join line says the room has kits, or the learner has one in front of them, and say it's a draft.
@@ -127,7 +143,7 @@ The difference from the simulation route is worth saying out loud: here the goal
 
 ## Verify from outside
 
-Nothing a teleop session does is written to the machine's config, so there is nothing to read back afterwards with read-only tools. The learner record is the evidence. On the real-arm route, `read_machine_config` shows a service with model `devrel:so101:teleop`.
+Nothing a teleop session does is written to the machine's config, so there is nothing to read back afterwards with read-only tools. The learner record is the evidence. On the hardware routes, `read_machine_config` shows a teleop service: model `viam:teleop:leader-follower` at a lab workstation, or `devrel:so101:teleop` on an SO-101.
 
 ## Tutor notes
 
@@ -136,5 +152,5 @@ Nothing a teleop session does is written to the machine's config, so there is no
 - Keep the gripper's orientation the same as the pose you read in step 2 unless the learner asks to change it. A new orientation makes the arm swing.
 - The teleop commands belong to the motion service, so they should also work on Viam's cloud simulation. That is unverified, and the cloud simulation is billed. Don't offer it as the default.
 - Viam Labs' module has no SO-101 model. The SO-101 module has its own hardware-free arm, `devrel:so101:simulated`, which animates the arm's kinematics without physics. Mention it if the learner wants to see an SO-101 on screen before they have one.
-- This workflow's teleop commands are for the simulated cell. Don't send them to a real workstation arm: they skip `world_state` obstacles, and that hasn't been tested on hardware. A learner at a lab workstation goes to `connect-a-real-machine`.
+- Never send the raw `teleop_start` and `teleop_move` commands to a real arm yourself. On hardware, a person drives through the lab's teleop service, which adds speed caps and ends the session on any error. If a bench has no teleop service, the learner goes to `connect-a-real-machine`.
 - A join line may name a group or an event. Say it back, and teach the same workflow.

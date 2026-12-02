@@ -12,7 +12,7 @@ In about ten minutes the tutor shows you three doors, makes its first call to Vi
 
 Checking your setup before a session? Add "Just check my setup today." Hosting a group? End the line with "I'm hosting a group." and your agent becomes your assistant for the room. If your agent can't run `git`, [`prompts/start.md`](prompts/start.md) has the fallback.
 
-> **Status:** a community project, not affiliated with or endorsed by Viam. Twelve workflows and a host mode are written and pass lint. None has been run on a live Viam account or with a real learner yet, and the real-arm route in `drive-a-robot` is a draft. [`docs/TESTING.md`](docs/TESTING.md) tracks that.
+> **Status:** a community project, not affiliated with or endorsed by Viam. Twelve workflows and a host mode are written and pass lint. None has been run on a live Viam account or with a real learner yet, and every route on real hardware is a draft. [`docs/TESTING.md`](docs/TESTING.md) tracks that.
 
 ## Why this exists
 
@@ -40,10 +40,10 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 
 `start-here` offers three ways in. They follow Viam's own course path: drive a robot, teach it by showing, then train a policy and run it.
 
-| Door | In simulation | On a real SO-101 arm |
+| Door | In simulation | On a real arm (all drafts) |
 |---|---|---|
-| 1. Drive a robot | `drive-a-robot`: drive a simulated arm on your own computer with the motion service's teleop commands. Not billed | A draft route in `drive-a-robot`, following Viam's [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) course. Needs a kit. Not tested |
-| 2. Teach it by showing | `capture-and-review-data`: record what a robot does into a dataset, in Viam's cloud simulation. Billed by the minute | Not built here. Viam's [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) course, lessons 4 to 7, teaches it |
+| 1. Drive a robot | `drive-a-robot`: drive a simulated arm on your own computer with the motion service's teleop commands. Not billed | Two draft routes in `drive-a-robot`: a lab workstation whose leader arm drives a larger arm, and an SO-101 kit, following Viam's [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) course. Not tested |
+| 2. Teach it by showing | `capture-and-review-data`: record what a robot does into a dataset, in Viam's cloud simulation. Billed by the minute | A draft route in `capture-and-review-data` for a lab workstation with a capture web app. Otherwise Viam's [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) course, lessons 4 to 7 |
 | 3. Train and run a policy | `train-a-policy`: run Viam's trained policy, then a short training run, in Viam's cloud simulation. Billed | Not built here. The same course, lessons 8 to 13 |
 
 Or tell the tutor your own idea, and it maps the idea back to the doors and the foundations it needs.

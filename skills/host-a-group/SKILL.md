@@ -52,7 +52,7 @@ Ask two more things:
 - A group label, such as the session's name and date.
 - What the organization's owner said about simulations: allowed or not, and who is billed.
 - What hardware each learner has in front of them, if any. Write it the way a learner would recognize it, such as "a UFactory xArm with a gripper, a Linux computer, and a depth camera on the arm". Three cases matter to a tutor:
-  - **A lab workstation with an arm that's already set up.** Ask whether each workstation is already a machine in this organization, how a learner finds theirs, whether a learner's agent may command the arm, and where the physical stop is. Tutors then offer `connect-a-real-machine`, a draft: look first, then one small planned move.
+  - **A lab workstation with an arm that's already set up.** Ask whether each workstation is already a machine in this organization, how a learner finds theirs, whether a learner's agent may command the arm, and where the physical stop is. Then read one workstation's config with `read_machine_config` and tell the host what it's set up for: a leader arm and a teleop service, a capture sensor, a policy controller. Tutors read each bench the same way and offer the matching draft route.
   - **SO-101 kits**, the lab's or ones people bring. Ask whether they're assembled and calibrated. Tutors then offer the real-arm route of `drive-a-robot`, also a draft.
   - **None.** Tutors offer simulation only.
 
@@ -80,6 +80,8 @@ Say the two ways to run it, and let the host choose:
 
 - **In Viam's cloud.** Caution: a cloud simulation is billed by the minute to the organization's owner until it's stopped, and an idle one times out after at most 60 minutes. The host needs the owner's yes.
 - **On the host's own computer**, with Viam Labs' MuJoCo cell (`skills/first-build-on-your-computer` steps 1 and 2). Not billed. It's online only while that computer is on and `viam-server` is running.
+
+If the lab already keeps a demo machine in the location, use it: skip to the checks below.
 
 **You do** (the host): create a machine in the group's location, named so the room can find it, such as `demo-<label>`. For the cloud, add the scene the way `skills/first-build-in-simulation` steps 1 to 3 do, and click **Start simulation**. Wait for it to come up.
 

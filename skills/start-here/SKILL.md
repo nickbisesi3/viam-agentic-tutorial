@@ -55,17 +55,17 @@ Write `.learner/progress.md` and append `session_start` to `.learner/log.jsonl`.
 
 Show the three doors in plain words. They follow Viam's own course path. Say what is built and what isn't, and what bills:
 
-| Door | In simulation | On a real SO-101 arm |
+| Door | In simulation | On a real arm (all drafts) |
 |---|---|---|
-| 1. Drive a robot | `drive-a-robot`: drive a simulated arm on your own computer. Not billed | The draft route in `drive-a-robot`, following Viam's Teleop course. Needs a kit |
-| 2. Teach it by showing | `capture-and-review-data`: record what a robot does into a dataset, in Viam's cloud simulation. Billed by the minute | Not built here. Viam's [VLA course](https://www.viam.com/education/vla-training), lessons 4 to 7, teaches it |
+| 1. Drive a robot | `drive-a-robot`: drive a simulated arm on your own computer. Not billed | A draft route in `drive-a-robot`: a lab workstation with a leader arm, or an SO-101 kit |
+| 2. Teach it by showing | `capture-and-review-data`: record what a robot does into a dataset, in Viam's cloud simulation. Billed by the minute | A draft route in `capture-and-review-data` for a lab workstation with a capture web app. Otherwise Viam's [VLA course](https://www.viam.com/education/vla-training), lessons 4 to 7 |
 | 3. Train and run a policy | `train-a-policy`: run Viam's trained policy, then a short training run of your own, in Viam's cloud simulation. Billed | Not built here. The same course, lessons 8 to 13 |
 
 Then: "Which door? Or tell me your own idea."
 
 - Offer a real-arm route only if the join line says there's hardware, or the learner says it's in front of them. Both real-arm routes are drafts nobody has run with this tutor. Say so, and let them choose between it and simulation.
   - **An SO-101 with a leader and a follower:** the real-arm route in `drive-a-robot`. The kit has to be assembled and calibrated first. If they aren't sure it is, they ask the host.
-  - **A lab workstation arm**, such as a UFactory xArm or a Universal Robots arm: `connect-a-real-machine`, "At a lab workstation". It looks first and makes one small planned move. Caution: don't send the motion service's teleop commands to a real arm. They plan without `world_state` obstacles, and nobody has tested them on hardware here.
+  - **A lab workstation** that's already a machine in Viam: read its config in beat 4 before you offer anything, because the config says which doors this bench has. A teleop service and a leader arm: door 1, `drive-a-robot`, "On a lab workstation with a leader arm". A capture sensor: door 2, `capture-and-review-data`, "On a lab workstation". A policy controller: a policy is deployed here; running it isn't built in this tutor, so say so and point to the staff. An arm and nothing else: `connect-a-real-machine`, "At a lab workstation". Caution: never send the motion service's raw teleop commands to a real arm yourself.
 - If the join line says simulations aren't allowed, door 1 is the one that needs none of the host's money. Say so.
 - Their own idea: draw the path back from it in two or three lines. Say which doors and which foundations it needs, and which part is still an idea. Start their Ideas list with it.
 
@@ -124,7 +124,7 @@ If they can reach more than one organization, or they're in a group, confirm whi
 
 Unverified: Viam's MCP reference doesn't list which methods `read_machine_api` can call. If it can't get an image, the learner opens the demo machine's **CONTROL** tab in the Viam app and looks at the camera there. Add a friction line either way.
 
-**At a workstation that's already a machine in Viam:** the first look is their own workstation. Confirm its name with them, then read its config and one camera image the same way, read-only. Don't move it in this beat.
+**At a workstation that's already a machine in Viam:** the first look is their own workstation. Confirm its name with them, then read its config and one camera image the same way, read-only. Don't move it in this beat. Say in three lines what the bench has: the arm, the cameras, and which of the three doors its config is set up for. If beat 2 was left open until now, ask which door.
 
 **Solo, with no demo machine:** `list_machines` in their own organization (read-only), and show what's there, even if it's nothing. Then one docs lookup tied to their door with `read_viam_docs` (read-only, external): teleoperation for door 1, data capture for door 2, training for door 3. Show two or three lines of what it returned.
 

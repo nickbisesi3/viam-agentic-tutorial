@@ -35,6 +35,8 @@ Images from `scene-cam` and readings from a sensor are visible on the **DATA** t
 - **Cost:** the simulation bills per minute. Captured data is stored in Viam's cloud and counts toward your plan, so this workflow captures slowly and switches off at the end.
 - **Can't be undone:** config writes save immediately. Deleting data isn't part of this workflow.
 
+Sources for the workstation route: Viam Labs' [capture control web app](https://github.com/viam-labs/capture-control-webapp), read at commit `2a07d5d` on 2026-12-02.
+
 Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (UI steps, methods, frequency), [Manage data](https://docs.viam.com/data/), [fake sensor](https://docs.viam.com/reference/components/sensor/fake/), [MCP reference](https://docs.viam.com/reference/mcp/) (dataset and config tools).
 
 ## Steps
@@ -90,6 +92,18 @@ Sources: [Capture and sync overview](https://docs.viam.com/data/capture-sync/) (
 **Goal:** Stop collecting.
 **Agent does:** Set `capture_disabled` to `true` on the data management service (`update_machine_config_item`, write, destructive; confirm first). The learner can also use the **Capturing** toggle on the service's card.
 **Check:** After a minute, the DATA page shows no new images.
+
+## On a lab workstation (draft)
+
+This route is a draft. Nobody has run it with this tutor. Use it when the bench's config has a `viam:capture-control:capture-control-sensor` and, usually, a capture web app (`viam-labs:capture-control:webapp`). Together they record demonstrations: the learner drives the arm with the leader, and each attempt becomes one sequence tagged with its task.
+
+1. **Read what gets recorded.** **Agent does:** `read_machine_config` (read-only). Show the capture sensor's `resources` list: usually the arm's `JointPositions`, the gripper, and each camera's `GetImages`. **Predict:** "What does a policy need to see in order to copy you?" **Check:** the learner can say what one demonstration holds.
+2. **Record three demonstrations.** **You do:** open the capture web app the way the staff showed you, name one task, and record three short episodes. Its README lists the keys: Enter starts a session, T toggles teleop, Space ends an episode, H sends the arms home, Esc stops. The arm moves, so clear the bench and keep a hand near the stop. **Check:** three episodes show in the app.
+3. **Review them.** **You do:** open **Review session** and keep or discard each one. **Teach:** a policy learns your mistakes too. A demonstration you wouldn't want copied is one to discard.
+4. **Find them in Viam.** **Agent does:** `list_sequences` (read-only). Show the three, with their `task:` tags. **Check:** the count matches what the learner kept and discarded.
+5. **Make a dataset, if the host allows it.** **Agent does:** propose `create_dataset` and `add_sequences_to_dataset` (both write) with a name that starts with the learner's nickname. In a shared organization the dataset is the host's to pay for and to see, so say that, and get a yes.
+
+Recorded data is stored in the organization and stays there. Say so before step 2.
 
 ## Recap
 
