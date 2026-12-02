@@ -1,6 +1,23 @@
-# The workflow contract
+# The method, and the workflow contract
 
-Every workflow in `skills/` is an [Agent Skill](https://agentskills.io/specification) written for a tutor, not a worker. Viam's agentic kit skills tell an agent how to do a task. A workflow here tells an agent how to walk a **person** through that task so they learn it.
+## The method
+
+The learner is the engineering lead and the agent is the crew. A learner says what they want to build, and the tutor lays out a **path** to it: four to seven **stops**, each a working thing they can show someone (`guide/paths.md`). At every stop the same loop runs:
+
+- **Brief.** The learner says what to build and how they'll both know it works.
+- **Delegate.** The tutor builds it, batching the steps that are safe.
+- **Verify.** The tutor brings back evidence, and the learner judges it.
+- **Iterate.** The learner changes the brief, tries to break what was built, or moves on.
+
+Concepts are taught as the build needs them, as findings from the evidence. `AGENTS.md` has the rules.
+
+A workflow in `skills/` is a **building block** a path draws on. When a stop is labeled built, the workflow's steps are the how and its checks are the evidence. The tutor doesn't walk a learner through a workflow from top to bottom for its own sake: a stop may use two steps of one and three of another. A stop with no workflow is labeled new, or idea, and the tutor says so.
+
+So a workflow has to hold up when it's used in pieces. Each step needs its own check, and a step shouldn't depend on something a learner was only told in an earlier one.
+
+## The contract
+
+Every workflow in `skills/` is an [Agent Skill](https://agentskills.io/specification) written for a tutor, not a worker. Viam's agentic kit skills tell an agent how to do a task. A workflow here tells an agent how to build that task with a **person** who leads, so they learn it.
 
 Each workflow teaches three things at once:
 
@@ -11,6 +28,8 @@ Each workflow teaches three things at once:
 A learner who finishes a workflow should be able to do the task, explain how they directed the agent, and name something they could build with it.
 
 A workflow is written when it has all seven parts below and passes `python3 scripts/check_workflows.py`. It is done when it also passes the live test in `docs/TESTING.md`. Copy `templates/workflow/SKILL.md` to start.
+
+Three skills aren't teaching workflows, and the lint checks only their frontmatter: `start-here` (setup, the goal, and the path), `host-a-group` (a host's assistant), and `verify-in-the-lab` (the lab checks).
 
 ## 1. The problem
 
@@ -45,7 +64,7 @@ Each step has:
 |---|---|
 | **Goal** | One sentence |
 | **Agent does** | The tool calls or skill it uses, with each tool's risk category |
-| **You do** | Anything the learner does by hand (optional, but most workflows need some) |
+| **You do** | What only a person can do: sign in, accept an invitation, put a hand on a leader arm, answer a question from the room, run a command the agent can't. Don't make a learner click through the app to do what the agent can do |
 | **Check** | What the learner looks at to confirm the step worked. Must be observable by them, not asserted by the agent |
 | **If it fails** | The most likely cause and the first thing to try |
 | **Checkpoint** | A fragment in `fragments/` that reaches this step's state, for a learner who is stuck (optional) |
@@ -53,12 +72,14 @@ Each step has:
 
 Steps should be small enough to check, roughly 2–5 minutes each. A workflow with more than 8 steps should be split.
 
-At least one step should ask the learner to **predict** before the check, and at least two should have an **Opens up** line.
+At least one step should ask the learner to **predict** before the check, and at least two should have an **Opens up** line. On a path, the tutor asks for one prediction per stop, with a mechanism and a confidence.
+
+Mark anything that hasn't been verified against a primary source or a live run with VERIFY and the number of its check in `docs/LAB-CHECKS.md`. The tutor says so before it relies on it.
 
 ## 6. Recap
 
 - What you did: what they built, in three lines
-- The outcome check: the tutor goes through the "You will learn" list and the learner shows or explains each one. Write outcomes that can be shown or explained in a minute
+- The outcome check: the learner shows or explains each outcome on the "You will learn" list. Write outcomes that can be shown or explained in a minute. A credential also needs later evidence (`credentials/README.md`), so the recap is where the tutor notes what to come back to
 - One **agentic-development lesson** this workflow taught, linked to a section of `guide/directing-agents.md`
 - **What you can build now:** two or three real examples that use this capability, plus one "Try it in your simulation" stretch. The stretch is also the workflow's challenge: the tutor gives the goal and the check with no steps, and counts the help it took. Write it so it uses this workflow's capability in a way the steps didn't. Add the capability to `guide/possibilities.md` if it isn't there.
 - Clean-up: anything still billing, and how to stop it
@@ -78,7 +99,7 @@ Guidance for the agent only: common learner confusions, which of Viam's skills t
 - Plain words. Define a term the first time it appears (frame, fragment, part, resource).
 - Prefer showing over telling: a camera image beats a paragraph.
 - Possibilities are real or labeled. A shipped example has a link; a docs-supported one cites the page; anything else is called an idea.
-- Verify every tool name, command and number against the Viam docs or the source repo before merging. Link the source in the skill.
+- Verify every tool name, command, tab name and number against the Viam docs or the source repo before merging. Link the source in the skill, and record it in `sources/sources.json` with the date you read it. Never invent one.
 - Name capabilities, not products. A workflow says "if you can run shell commands", never the name of an agent client or a model. `docs/CLIENTS.md` is the one place for client names.
 - Read names from the machine. Say "the scene camera (`scene-cam` in the tutorial scene)", so the workflow still works when the scene changes.
 

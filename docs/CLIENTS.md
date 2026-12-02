@@ -33,6 +33,18 @@ If your client takes a JSON entry for MCP servers, this is the one Viam ships in
 
 The key names differ between clients, so check your client's own MCP documentation.
 
+### Adding the server from a command line
+
+Some clients have a command for adding an MCP server. If yours does and it can run shell commands, the tutor offers to run it for you.
+
+| Client | Command |
+|---|---|
+| Claude Code | `claude mcp add --transport http viam https://app.viam.com/mcp` |
+
+VERIFY: this project hasn't run that command. Check it against your client's own documentation before you rely on it. If you've run one for another client, add a row.
+
+After adding the server you sign in, then start a new session. An agent loads its tools when a session starts, so the new server shows up in the next one. The tutor saves your place first and gives you one line to paste.
+
 **Check:** ask your agent to call `list_organizations`. It should name your organization.
 
 ## Viam's agentic kit (optional)

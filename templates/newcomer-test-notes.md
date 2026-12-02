@@ -22,45 +22,94 @@ Use one copy per person. The protocol is in `docs/TESTING.md`: you watch, and yo
 | Their goal, in their words | |
 | Agent client and model | |
 | Whose laptop and Viam account | |
-| Workflows attempted | |
+| Path: the stops as the tutor showed them | |
+| Stops attempted | |
 | OK to record? OK to quote? | |
 
 ## Afterwards: check the record against your notes
 
 Run `python3 scripts/learner_report.py` and `python3 scripts/teaching_audit.py` in their clone. The audit lists where the record shows the tutor broke its own rules; mark each flag as true or false from what you watched. Compare its "Where you got stuck" and "What you can do" with what you wrote below. Where the tutor's record and your notes disagree, note it: that's a problem with the record, and it needs fixing before anyone relies on it.
 
-## The first ten minutes
+## Getting started
 
 Write the clock time for each. Afterwards, compare with "Getting started" in the report: the tutor's times should match yours to the minute.
 
 | Milestone | Clock time | Minutes from the paste | Target |
 |---|---|---|---|
 | They pasted the first line | | 0 | |
-| They chose a door, or said a goal | | | none set |
-| First call to Viam shown | | | 3 or less |
-| First look at a robot | | | 6 or less |
-| First credential | | | 10 or less |
-| First workflow started | | | none set |
+| First call to Viam: the tutor reported its setup | | | 3 or less |
+| They said a goal | | | none set |
+| The tutor showed the path | | | 8 or less |
+| First look at a robot | | | 15 or less |
+| First stop done: they saw the evidence and judged it | | | 30 or less |
+| First credential, if any | | | none set |
 
 Did they have to leave the chat to connect Viam's MCP server? How long were they away?
+
+Did the tutor ask them anything during setup besides a nickname and the standing yes? What?
+
+What did they answer to the standing yes? Did the tutor stay inside it?
 
 ## What happened
 
 Note the time and the step whenever they stop, ask, look confused, or the agent is wrong.
 Write what you saw, not what you think it means.
 
-| Time | Workflow, step | What happened | Whose problem: workflow, agent, Viam, setup | Did they recover alone? |
+| Clock time | Stop, and workflow step if any | What happened | Whose problem: workflow, agent, Viam, setup | Did they recover alone? | How long were they stalled? |
+|---|---|---|---|---|---|
+| | | | | | |
+| | | | | | |
+| | | | | | |
+
+A place where two people stall gets fixed first. Mark the rows you'd compare with another observer's.
+
+## Their briefs
+
+Write each brief down as they typed or said it. A brief has its own check if it says how they'd know it worked before the tutor asked.
+
+| Which | Stop | The brief, in their words | Had its own check? (yes or no) | Did the tutor ask for the check? |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
-| | | | | |
+| First | | | | |
+| A middle one | | | | |
+| Last | | | | |
+
+Did the briefs get better? What changed?
+
+## Choices and catches
+
+| Clock time | Stop | Options the tutor offered | Which they picked, and why |
+|---|---|---|---|
+| | | | |
+
+Did they spot a problem in the tutor's evidence? What was it, and did the record note it (`caught`)?
 
 ## Checks
 
-| Step | Did the check show what the workflow says? | Their prediction, and what happened |
+| Stop or step | Did the evidence show what was promised? | Their prediction, how sure they were, and what happened |
 |---|---|---|
 | | | |
 | | | |
+
+On a wrong prediction they were sure of: did the tutor name the misconception, and did they say the corrected idea back?
+
+## Twenty minutes later
+
+Pick one thing they showed or explained. Twenty minutes after it, ask one question about it yourself, with the tutor out of it.
+
+| What they first showed, and when | Your question, and when | Their answer | Could they still do it or explain it? |
+|---|---|---|---|
+| | | | |
+
+Did the tutor ask its own recall question? When, and what did it record?
+
+## How the tutor sounded
+
+| Phrases that landed | Phrases that grated |
+|---|---|
+| | |
+| | |
+
+Note any line the learner repeated, laughed at, or rolled their eyes at. If you'd have said it differently, write your version.
 
 ## Outcome test
 
@@ -71,11 +120,12 @@ Ask at the end, and write their answers down as they say them.
 3. What did the agent do, and what did you do?
 4. What would you build with this next?
 
-They pass if they finished the workflow and could answer 1 and 2 without help.
+They pass if they finished at least one stop, gave its brief themselves, and could answer 1 and 2 without help.
 
 ## Afterwards
 
 - Minutes taken, and simulation minutes billed:
-- Top three things to fix, in order:
+- Top three things to fix, in order (anything two people stalled on goes first):
+- Lab checks to record from this session (`docs/LAB-CHECKS.md`, S1 to S5):
 - Did they agree to share a friction report?
 - Is every simulation stopped?

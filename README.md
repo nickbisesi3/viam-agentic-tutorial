@@ -5,7 +5,7 @@
 Paste one line into the coding agent you already use:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or use the one you already cloned, then read AGENTS.md there and follow it. I'm here to learn.
 ```
 
 ## What you need

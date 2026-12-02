@@ -5,27 +5,27 @@ One pasted line starts everything, in any coding agent that can run shell comman
 ## To learn
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or use the one you already cloned, then read AGENTS.md there and follow it. I'm here to learn.
 ```
 
 ## To check your setup ahead of the day
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Just check my setup today.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or use the one you already cloned, then read AGENTS.md there and follow it. I'm here to learn. Just check my setup today.
 ```
 
-The tutor asks for a nickname, makes one read-only call to Viam, and stops. If your agent isn't connected to Viam yet, this is when you find out, not on the day. Next time, the resume line at the end of this page picks up where it stopped.
+The tutor checks its own setup, which includes one read-only call to Viam, asks for a nickname, and stops. If your agent isn't connected to Viam yet, this is when you find out, not on the day. Next time, the resume line at the end of this page picks up where it stopped: at the standing yes, then your goal.
 
 ## To host a group
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm hosting a group.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or use the one you already cloned, then read AGENTS.md there and follow it. I'm hosting a group.
 ```
 
 Your agent then writes a join line for the group. It's the learner's line with the group's details on the end, so nobody types them in. The demo machine is one the host starts, so everyone can look at a robot before building one:
 
 ```text
-Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Hardware: <what's on each table, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
+Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or use the one you already cloned, then read AGENTS.md there and follow it. I'm here to learn. Group: <label>. Viam organization: <organization>, location: <location>. Simulations: <what the owner said>. Hardware: <what's on each table, or none>. Demo machine: <name>. Notes: <link to the group's notes thread>.
 ```
 
 ## If your agent can't run git
@@ -48,4 +48,4 @@ In a new session, opened in the same folder:
 Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.
 ```
 
-You'll need this once on your first day: connecting your agent to Viam usually takes a new session. The tutor saves your goal before that, so nothing is lost.
+You'll need this once on your first day if your agent isn't connected to Viam yet: an agent loads its tools when a session starts, so a newly added server shows up in the next one. The tutor saves your place before that, so nothing is lost.

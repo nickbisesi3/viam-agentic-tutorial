@@ -6,15 +6,15 @@ What viam-agentic-tutorial is, what it teaches, and how the repository is laid o
 
 Viam is built to be driven by agents. The [Viam MCP server](https://docs.viam.com/reference/mcp/) exposes the platform as tools, the [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) adds skills, and the docs are written for agents ([Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/)).
 
-All of that tells an agent how to do a task. None of it teaches you what the agent is doing, why it looks before it moves, how to tell whether it worked, or how to direct it better next time. This repo is that teaching layer, and it runs on top of the rest.
+All of that tells an agent how to do a task. None of it teaches you how to direct that agent to build a robot: what to ask for, how to say what "working" means, how to judge the evidence it brings back, and which Viam and robotics ideas you need in order to do that well. This repo is that teaching layer, and it runs on top of the rest.
 
 It is also meant to be where the work of Viam's teams comes together for a learner. [`sources/`](../sources/README.md) lists every piece it builds on, from the MCP server and the courses to Viam Labs' MuJoCo simulator, and the pieces nothing here uses yet. Adding your team's work is one entry.
 
 | | Viam's skills for agents | This repo |
 |---|---|---|
 | Audience | The agent | The person |
-| A skill says | How to do the task | How to walk a learner through the task |
-| Success is | The task got done | The task got done, and you can explain it and check it yourself |
+| A skill says | How to do the task | How to build it with a learner who leads |
+| Success is | The task got done | The task got done, you can explain it and say how you checked it, and you could brief another agent to build the next thing |
 
 ## What you need
 
@@ -22,52 +22,56 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 - A coding agent that can open a folder and connect to a remote MCP server. Any one will do. [`docs/CLIENTS.md`](CLIENTS.md) lists what it has to be able to do.
 - The Viam MCP server, `https://app.viam.com/mcp`, added to that agent. The tutor walks you through it.
 
-**Cost:** reading is free, and so is a simulation on your own computer. Viam's cloud simulations are billed by the minute while they run, and training jobs are billed for compute. Viam shows the current rate before you start one. The tutor warns you before every billable step and never runs one without your yes.
+**Cost:** reading is free, and so is a simulation on your own computer. Viam's cloud simulations are billed by the minute while they run, and training jobs are billed for compute. Viam shows the current rate before you start one. The tutor states the cost before every billable step and waits for you to say when.
 
-## Three doors
+## How it works
 
-`start-here` offers three ways in. They follow Viam's own course path: drive a robot, teach it by showing, then train a policy and run it.
+You are the engineering lead, and your agent is the crew.
 
-| Door | In simulation | On a real arm (all drafts) |
+1. **You say what you want to build.** Drive a robot arm live, teach an arm by showing it, train a policy and watch it run, catch a ball, or something of your own.
+2. **The tutor lays out a path.** Four to seven stops, each a working thing you can show someone. Each stop names what gets built, the concept it teaches, the evidence that shows it works, and the credential it can earn. Simulation comes first, then real hardware, then learning from data.
+3. **Each stop is labeled.** **Built**: a building block below covers it. **New**: the tutor builds it from Viam's docs and skills, and looks things up before it acts. **Idea**: nobody here has verified it can be done, and the tutor says what it would check first.
+4. **At every stop: brief, delegate, verify, iterate.** You say what to build and how you'll both know it works. The tutor builds it, in one move where the steps are safe. It brings back evidence: numbers, an image, a config read back, a success rate over a number of trials. You judge it.
+5. **At a fork, you choose.** Where a stop has a real design choice, the tutor offers two or three ways with their trade-offs, and at least one is ambitious: a stress test that tries to break the build, randomized trials, a measured budget.
+
+The concepts arrive as the build needs them, as findings from the evidence in front of you. You can change the route at any stop.
+
+[`guide/paths.md`](../guide/paths.md) has the method and two worked paths: teleoperation from a simulation to a policy, and catching a ball. [`guide/learning-paths.md`](../guide/learning-paths.md) says what to read and watch from Viam at each stage.
+
+What's honest to say: nothing here has been run with a real learner. Real-arm stops are drafts. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
+
+## Building blocks
+
+A path draws on these. When a stop is built, the block's steps are the how and its checks are the evidence. Each is a workflow in `skills/`.
+
+| Building block | Covers | Runs on |
 |---|---|---|
-| 1. Drive a robot | `drive-a-robot`: drive a simulated arm on your own computer with the motion service's teleop commands. Not billed | Two draft routes in `drive-a-robot`: a lab workstation whose leader arm drives a larger arm, and an SO-101 kit, following Viam's [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) course. Not tested |
-| 2. Teach it by showing | `capture-and-review-data`: record what a robot does into a dataset, in Viam's cloud simulation. Billed by the minute | A draft route in `capture-and-review-data` for a lab workstation with a capture web app. Otherwise Viam's [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) course, lessons 4 to 7 |
-| 3. Train and run a policy | `train-a-policy`: run Viam's trained policy, then a short training run, in Viam's cloud simulation. Billed | Not built here. The same course, lessons 8 to 13 |
+| `start-here` | Always first: the tutor checks its own setup, asks for a nickname and a standing yes, hears your goal, shows the path, and starts the first stop | Nothing |
+| `drive-a-robot` | Teleoperation: driving an arm with a stream of goals, and stopping it | Your computer; a lab bench with a leader arm or an SO-101 on the draft routes |
+| `connect-and-look` | What a machine is made of, read from a real config | Nothing |
+| `first-build-on-your-computer` | A first arm with frames and obstacles, not billed | Your computer |
+| `first-build-in-simulation` | The same, in Viam's cloud, nothing to install | Cloud simulation, billed |
+| `see-with-vision` | A camera, a vision service, and a detection turned into a point in the world | Cloud simulation, billed |
+| `capture-and-review-data` | Recording what a robot does into a dataset | Cloud simulation, billed; a lab bench on the draft route |
+| `train-a-policy` | Running a trained policy, then a short training run | Cloud simulation and training, billed |
+| `build-a-simulation-test` | A script that resets, runs, and prints PASS or FAIL, for success rates over many trials | Cloud simulation, billed |
+| `publish-your-own-fragment` | One machine to many with a fragment | Config only |
+| `debug-with-your-agent` | Diagnosing a failure | Simulation |
+| `connect-a-real-machine` | The move to a real arm (draft) | An arm or a rover |
+| `write-your-own-workflow` | Teaching something with this method | Nothing |
 
-[`guide/learning-paths.md`](../guide/learning-paths.md) lays out the stages behind each door: what you'll be able to do, the evidence you can show, and what to read and watch from Viam at each one.
+Two skills aren't for learners: `host-a-group` (a host's assistant, which only reads) and `verify-in-the-lab` (the lab checks, for a maintainer or a host).
 
-Or tell the tutor your own idea, and it maps the idea back to the doors and the foundations it needs.
-
-## Workflows
-
-The doors come first. The rest are foundations: concepts you earn along the way, and places a door sends you when you need one.
-
-| Workflow | Use it when you say | Runs on |
-|---|---|---|
-| `start-here` | Anything. Six beats, about ten minutes: the doors, a first call, a first look, and how you'll work | Nothing |
-| `drive-a-robot` | Door 1. "I want to drive a robot" | Your computer; a real SO-101 on the draft route |
-| `capture-and-review-data` | Door 2. "I want to teach it by showing" or "I want to collect data" | Cloud simulation |
-| `train-a-policy` | Door 3. "I want to train a model that moves a robot" | Cloud simulation and training |
-| `connect-and-look` | "I want to understand what Viam is" | Nothing |
-| `first-build-on-your-computer` | "I want to build my first machine", with frames and obstacles, not billed | Your computer |
-| `first-build-in-simulation` | The same, in Viam's cloud, nothing to install | Cloud simulation |
-| `see-with-vision` | "I want it to see" | Cloud simulation |
-| `build-a-simulation-test` | "I want to prove it works" | Cloud simulation |
-| `publish-your-own-fragment` | "I want to reuse and share what I built" | Config only |
-| `debug-with-your-agent` | "It's broken, and I want to know why" | Simulation |
-| `write-your-own-workflow` | "I want to teach this to others" | Nothing |
-| `connect-a-real-machine` | "I have hardware" (draft) | An arm or a rover |
-| `host-a-group` | "I'm hosting a group" (not a tutor workflow) | Nothing. It only reads |
-
-Every workflow follows one contract ([`docs/METHODOLOGY.md`](METHODOLOGY.md)): a stated problem, an end state you can observe, what you will learn, steps that each end in a check, and a recap. Along the way the tutor asks you to predict what happens next, and says what each new capability lets you build.
+Every building block follows one contract ([`docs/METHODOLOGY.md`](METHODOLOGY.md)): a stated problem, an end state you can observe, what you will learn, steps that each end in a check, and a recap.
 
 ## What you can learn
 
-The tutor tracks thirteen concepts. Each one has a workflow that teaches it, evidence that earns it, and a lesson in Viam's own material that goes deeper. You can earn one in any workflow, or in a project of your own.
+The tutor tracks fourteen concepts. Each one has a workflow that teaches it, evidence that earns it, and a lesson in Viam's own material that goes deeper. You can earn one at any stop on your path. Each stop names the concept it can earn.
 
 | Concept | You can | Learn it in | Go deeper with |
 |---|---|---|---|
 | Use Viam from an AI agent | Connect a coding agent to Viam, and tell a call that reads from one that changes something | `start-here`, `connect-and-look` | Viam's agent docs |
+| Direct an agent: brief it, and judge its evidence | Brief an agent with what to build and how you'll know it works, and judge the evidence it brings back | Any stop | Viam's agent docs |
 | Machines, parts, and resources | Name each level of a Viam account, and read a machine's config | `connect-and-look` | Viam 101 |
 | A machine in simulation | Create a machine and run it in simulation | `first-build-on-your-computer`, `first-build-in-simulation` | Viam 101 |
 | Build with a fragment | Build a scene from a fragment without editing it | `first-build-in-simulation` | Viam's fragments docs |
@@ -81,16 +85,16 @@ The tutor tracks thirteen concepts. Each one has a workflow that teaches it, evi
 | Train and run a policy | Judge demonstration episodes, and say what a short training run proves | `train-a-policy` | SO-101: Training a VLA Policy |
 | Read errors and gather evidence | Read a Viam error, gather evidence, and change one thing at a time | `debug-with-your-agent` | Viam's agent docs |
 
-[`credentials/README.md`](../credentials/README.md) has the evidence for each one, and [`guide/viam-courses.md`](../guide/viam-courses.md) names the lessons.
+A right answer in the moment doesn't earn a credential. It takes later evidence too: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. [`credentials/README.md`](../credentials/README.md) has the evidence for each one, and [`guide/viam-courses.md`](../guide/viam-courses.md) names the lessons.
 
 ## What you take away
 
 - **Progress that survives a restart.** The tutor keeps `.learner/progress.md`, so a new session picks up where you stopped.
-- **A record of what you can do.** `.learner/log.jsonl` holds what you predicted, what you showed or explained, and how much help you needed. `python3 scripts/learner_report.py` turns it into a report ([`examples/report.md`](../examples/report.md)).
-- **Credentials.** The tutor tracks thirteen concepts, such as "the frame system and obstacles". You earn one by evidence, in any workflow or in your own project: you show or explain it, and the tutor re-reads the facts from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](../credentials/README.md)).
+- **A record of what you can do.** `.learner/log.jsonl` holds your path, your briefs, what you predicted and how sure you were, what you showed or explained, the problems you caught in the agent's evidence, and how much help you needed. `python3 scripts/learner_report.py` turns it into a report ([`examples/report.md`](../examples/report.md)).
+- **Credentials.** The tutor tracks fourteen concepts, such as "the frame system and obstacles". You earn one by evidence, at any stop: you show or explain it, there's later evidence that it stuck or carried over, and the tutor re-reads the facts from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](../credentials/README.md)).
 - **A learning note.** At a milestone the tutor drafts a short note on what you learned. You choose whether to post it for your host.
 - **A next step.** Each concept points at the lesson in [Viam's own courses](../guide/viam-courses.md) that teaches it properly.
-- **Viam's videos, at the right moment.** While a module downloads or at a recap, the tutor suggests one of [Viam's own videos](../guide/viam-videos.md) for the step you're on. Watching is optional.
+- **Viam's videos, at the right moment.** While a module downloads or a model trains, the tutor suggests one of [Viam's own videos](../guide/viam-videos.md) for what you're doing. Watching is optional.
 
 Everything stays on your computer unless you choose to post a learning note. A credential is a claim: checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam. [`docs/EVALUATION.md`](EVALUATION.md) says what is measured and what isn't.
 
@@ -107,7 +111,7 @@ Tell your agent you're hosting. It then:
 
 ## A companion to Viam's courses
 
-Viam's free courses at [viam.com/education](https://www.viam.com/education) teach robotics on Viam, and you do the work yourself. These workflows get you to a first result with an agent, teach you to direct it and check it, then hand you to the course that goes deeper. [`guide/viam-courses.md`](../guide/viam-courses.md) has the map, lesson by lesson.
+Viam's free courses at [viam.com/education](https://www.viam.com/education) teach robotics on Viam, and you do the work yourself. The paths here get you to working things with an agent, teach you to direct it and check it, then hand you to the course that goes deeper. [`guide/viam-courses.md`](../guide/viam-courses.md) has the map, lesson by lesson.
 
 The wording here follows Viam's own docs, so you meet one vocabulary in the tutor, the app, and the docs. [`CONTRIBUTING.md`](../CONTRIBUTING.md) lists the rules.
 
@@ -118,13 +122,13 @@ AGENTS.md        the tutor's instructions, for any coding agent
 CLAUDE.md        a pointer to AGENTS.md, for an agent that looks for that file name first
 VERSION          the repo version the tutor stamps on each session
 prompts/         the one line that starts a learner or a host, and the fallbacks
-skills/          one workflow per folder, each a SKILL.md
+skills/          one building block per folder, each a SKILL.md, plus the host's and the lab-check skills
 sources/         Viam's own work this repo builds on, and what it doesn't use yet
-guide/           for you: learning paths, directing agents, what's possible, Viam's courses, and Viam's videos
+guide/           for you: how a path is built, what to read and watch at each stage, directing agents, what's possible, Viam's courses, and Viam's videos
 credentials/     the concept map: what earns each credential, and where Viam teaches it
 fragments/       Viam fragments, used as checkpoints when you're stuck
 templates/       a new workflow, a simulation test, a notes thread, an observer's sheet
-scripts/         the lint, the report, the cards, the notes, the dashboard, stop_all, and teleop
+scripts/         the lint, the report, the teaching audit, the cards, the notes, the dashboard, the lab checks, stop_all, and teleop
 examples/        two learner records and everything the scripts make from them
 records/         learning notes hosts have kept, one folder per group
 docs/            for maintainers and hosts
@@ -134,12 +138,13 @@ In `docs/`:
 
 | File | What it covers |
 |---|---|
-| `METHODOLOGY.md` | The contract every workflow follows |
+| `METHODOLOGY.md` | The loop at every stop, and the contract every building block follows |
 | `CLIENTS.md` | What your agent needs, and how to connect it to Viam |
-| `EVALUATION.md` | The learner record, learning notes, and how to read them |
+| `EVALUATION.md` | The learner record, what each kind of evidence shows, learning notes, and how to read them |
 | `CREDENTIALS.md` | A design for credentials a host can verify. Not built |
 | `FACILITATING.md`, `LAB-CARD.md` | Running a group session, and the handout for it |
 | `TESTING.md` | How to test a workflow, and what has been tested |
+| `LAB-CHECKS.md` | What can only be settled on a live account, in the lab, or with real learners. `scripts/lab_check.py` runs and records the checks, and `skills/verify-in-the-lab` walks an agent through them |
 | `DESIGN.md` | Viam's visual style, for anything the project shows a person |
 | `ROADMAP.md`, `ADOPTING.md` | What's planned, and reusing the pieces elsewhere |
 

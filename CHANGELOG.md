@@ -2,7 +2,25 @@
 
 ## Unreleased
 
-Three doors and a ten-minute start, evaluation, credentials, and group sessions. None of it has been run with a learner or against a live Viam account yet.
+The tutor now teaches how to direct an agent to build robots on Viam: the learner is the engineering lead and the agent is the crew. None of it has been run with a learner yet. One script has run read-only against a live Viam account.
+
+### The redesign (0.5.0-dev)
+
+- **What's taught.** How to brief an agent, delegate, and judge its evidence, with Viam and robotics concepts arriving as the build needs them. `AGENTS.md` is rewritten around that.
+- **Paths, not menus.** The learner says a goal and the tutor lays out four to seven stops, each a working thing with its concept, its evidence, and the credential it can earn. Every stop is labeled built, new, or idea. `guide/paths.md` has the method, two worked paths (teleoperation, and catching a ball), and a table of what the simulation module can and can't do to stress a build, read from its source.
+- **The loop at every stop:** brief, delegate, verify, iterate. One prediction per stop, with a mechanism and a confidence. A high-confidence miss gets an extra beat. Questions the learner leaves behind are parked and brought back.
+- **Ambitious options at forks.** Where a stop has a real design choice the tutor offers two or three ways, at least one bold.
+- **A standing yes.** Asked once, and scoped to machines the tutor creates in the session. Money, a real arm, a machine it didn't create (a lab bench included), and deleting always get a fresh yes. The tutor creates and configures the learner's machines and says where to look in the app.
+- **`start-here` rewritten:** setup the tutor checks itself, a nickname and the standing yes, the goal, the path, the first stop. The three doors are now example destinations.
+- **The move to a real arm** is a stop of its own (`connect-a-real-machine`, "Before any real motion"): a name on the stop, the table height measured, what's within a meter, the config compared with the room, and a small slow first move.
+- **The voice:** short lines like texts from a very smart friend, with normal capitalization. Cost and safety stay plain and direct. Still provisional.
+- **Stronger evidence for a credential.** An outcome the learner showed or explained is no longer enough. It also needs a recall at least fifteen minutes later, a transfer with at most one hint, or telling another person, and the card says which. A fourteenth concept, `brief-and-verify`, recognizes directing an agent.
+- **New record events:** `path`, `brief`, `option_picked`, `stop_done`, `transfer`, `caught`, `told`; a prediction's `why` and `confidence`; a credential's `basis`. `scripts/learner_report.py` reports the path, briefs with a check, stops done unaided, and minutes to the first call, path, look, and stop. `scripts/teaching_audit.py` checks each stop for a brief with a check, a prediction, and real evidence.
+- **Lab checks.** `docs/LAB-CHECKS.md` lists the 34 things only a live account, the lab, or real learners can settle, each with the files it decides. `scripts/lab_check.py` runs the automatic ones read-only through the Viam CLI and records the rest. `skills/verify-in-the-lab` walks an agent through them. Workflows mark what depends on an open check with VERIFY and its number.
+- **Verified from Viam's own sources on 2026-12-02** and recorded in `sources/sources.json`: the MCP server's tool names and categories, the app's tab names (**3D SCENE**, not "3D Scene"), arm speed settings, the teleop module's speed cap, and CLI commands. Not found, and marked as such: a tool that adds a fragment to a machine, which methods `read_machine_api` can call, and the URL of a machine's page.
+- `examples/rehearsal-teleop.md` and `examples/rehearsal-ball-catch.md`: reference transcripts in the new voice and pace. Every tool result in them is illustrative.
+
+Earlier in this release:
 
 ### Added
 
