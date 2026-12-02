@@ -88,6 +88,19 @@ Sources: [Vision overview](https://docs.viam.com/vision/overview/), [color_detec
 **Teach:** A pixel box isn't a position the arm can reach. Getting there takes camera intrinsics, or a depth camera and `GetDetections3D`. That's how vision connects to motion.
 **Check:** You can say what the arm would still need to know to pick this block.
 
+## On your own computer (new)
+
+The steps above use Viam's cloud simulation, which bills. This route uses the MuJoCo simulation module's pick cell on the learner's own computer and bills nothing. It's new: nobody has run it, so say so, and go one check at a time.
+
+What's different, read from the module's docs at commit `05fea90`:
+
+1. **The scene.** The pick cell has `scene-cam` and a red block named `pick_block`, which starts parked out of reach. **Agent does:** move it into view with the world component's `set_prop_pose` command (`run_docommand`, live machine, destructive; VERIFY `docs/LAB-CHECKS.md`, M10). The machine has to be on the "Created by the tutor" line.
+2. **The detector.** Step 2 works as written: the color detector is built into `viam-server`, so it needs no module. `fragments/color-detector.json` has the config, with `scene-cam` as its camera.
+3. **Ground truth, which the cloud scene doesn't give you so directly.** The world component's `get_prop_pose` returns the block's true position, in meters. **At a fork:** offer to move the block to twenty random places and count how often it's detected, or to turn one detection into a point in millimeters and say how far it is from the true pose. Both are new.
+4. **Noise.** The module's cameras have none: its README says simulated depth is ideal. A detector that never misses here will miss on a real camera. Say that, and if they want to see it, add noise to the image in a script before detecting.
+
+**Check:** A box on the block on the **CONTROL** tab, and one number the learner chose to measure: a detection rate over N places, or an error in millimeters against the true pose.
+
 ## Recap
 
 - What you did: camera → (ML model service) → vision service → detections; tuning trades misses for false alarms; trained models only know their labels.

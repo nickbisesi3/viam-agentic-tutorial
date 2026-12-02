@@ -111,6 +111,17 @@ VERIFY (`docs/LAB-CHECKS.md`, R5): how a learner opens the capture web app diffe
 
 Recorded data is stored in the organization and stays there. Say so before step 2.
 
+## On your own computer (new)
+
+The steps above use Viam's cloud simulation, which bills by the minute. Data capture itself isn't part of the simulation: the data management service is built into `viam-server`, so it runs the same on a machine on the learner's own computer. This route is new: nobody has run it.
+
+1. **The machine.** The learner's own machine running the MuJoCo module's pick cell (`first-build-on-your-computer`, steps 1 and 2), on the "Created by the tutor" line.
+2. **What bills.** The simulation doesn't. Synced data still does: it's stored in Viam's cloud and counts toward the plan of whoever owns the organization. Say so and hand over the trigger, as in step 2 above. Capture with sync switched off writes to the learner's disk only and bills nothing: offer that first.
+3. **What to capture.** `scene-cam` with `GetImages`, and the arm with `JointPositions`, in place of the cloud scene's sensor. Steps 2 to 7 then apply as written.
+4. **Something worth capturing.** Drive the arm while capture runs: `drive-a-robot` step 4, or `templates/experiments/drive_keys.py` with `--csv`, which also logs every goal and pose. **At a fork:** offer to capture only while the arm is moving, or to line up the script's log with the captured images by time and see how well they agree.
+
+**Check:** Captured files on the learner's disk, or, with sync on and their yes, images on the **DATA** tab with the machine's name on them. Capture is switched off at the end.
+
 ## Recap
 
 - What you did: sensors and cameras → capture (local) → sync (cloud) → **DATA** tab → datasets.

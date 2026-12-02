@@ -131,10 +131,10 @@
       "id": "M8",
       "how": "agent",
       "question": "Can `run_docommand` send a DoCommand to a service, such as the motion service's `teleop_status`?",
-      "method": "On a simulated machine on your own computer, never on a lab arm: send `{\"command\": \"teleop_status\"}` to the motion service.",
+      "method": "On a simulated machine on your own computer, never on a lab arm: send `{\"teleop_status\": true}` to the motion service.",
       "risk": "live machine (destructive)",
       "needs": "A machine running the MuJoCo simulation module on your own computer.",
-      "decides": "`drive-a-robot` steps 3 to 6. If no: `scripts/teleop.py` is the route, and it needs its own first run."
+      "decides": "`drive-a-robot` steps 3 to 6. If no: `scripts/teleop.py` is the route, and it needs its own first run. Also every script in `templates/experiments/`, which send the same commands through the SDK: run `drive_keys.py` once for real."
     },
     {
       "id": "M9",
@@ -152,7 +152,7 @@
       "method": "Same simulated machine: send both to the world component, and read `get_prop_pose` before and after.",
       "risk": "live machine (destructive)",
       "needs": "M8 done.",
-      "decides": "`guide/paths.md`: the ball-catch path's stop 5, and the table of what the simulation can do."
+      "decides": "`guide/paths.md`: the ball-catch path's stop 5, and the table of what the simulation can do. Also `templates/experiments/drop_catch.py --check-fall` and `trials.py`."
     },
     {
       "id": "M11",
@@ -170,7 +170,7 @@
       "method": "Same simulated machine as M8: `first-build-on-your-computer`, step 5.",
       "risk": "live machine (destructive)",
       "needs": "M8 done.",
-      "decides": "Every refused-move step: `first-build-in-simulation` step 6 and `first-build-on-your-computer` step 5. If no: the learner makes the move on the **3D SCENE** tab, or with a script."
+      "decides": "Every refused-move step: `first-build-in-simulation` step 6 and `first-build-on-your-computer` step 5. If no: the learner makes the move on the **3D SCENE** tab, or with a script. Also `templates/experiments/timing_budget.py --via move` and `trials.py`."
     },
     {
       "id": "M13",
@@ -180,6 +180,24 @@
       "risk": "live machine (destructive)",
       "needs": "M12 done.",
       "decides": "Every stop step. If no: `scripts/stop_all.py` on the learner's own machines. On a lab bench the stop is the physical one and the lab's own, never a script that needs a key the learner doesn't have."
+    },
+    {
+      "id": "M14",
+      "how": "agent",
+      "question": "On a bench with a policy controller, does `{\"command\": \"status\"}` through `run_docommand` return the controller's state without moving anything?",
+      "method": "Send only `status`. Never `start` as part of a check.",
+      "risk": "live machine (destructive)",
+      "needs": "The host's OK and the bench's name. The tool's category is live machine (destructive) even though this command only reads.",
+      "decides": "`train-a-policy`, 'On a lab bench with a policy already deployed', steps 4 to 6."
+    },
+    {
+      "id": "M15",
+      "how": "agent",
+      "question": "Is the simulation's world origin the same as Viam's world frame, and does `get_prop_pose` reply with `pose.position` in meters?",
+      "method": "Same simulated machine as M8: put the block at a known point with `set_prop_pose`, read it back with `get_prop_pose`, then move the gripper over that point in millimeters and look at the **3D SCENE** tab and the camera.",
+      "risk": "live machine (destructive)",
+      "needs": "M8 done.",
+      "decides": "Every number in `templates/experiments/trials.py` and `drop_catch.py`, and the true-pose comparison in `see-with-vision`, 'On your own computer'."
     },
     {
       "id": "R1",
@@ -261,6 +279,15 @@
       "risk": "read-only",
       "needs": "",
       "decides": "Whether 'your first real-world bug' is likely to turn up, and how to frame it."
+    },
+    {
+      "id": "R10",
+      "how": "person",
+      "question": "May visitors run the deployed policy on a bench, and who starts and stops it?",
+      "method": "Ask the staff. Record their words.",
+      "risk": "read-only",
+      "needs": "",
+      "decides": "`train-a-policy`, 'On a lab bench with a policy already deployed', step 1."
     },
     {
       "id": "S1",

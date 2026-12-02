@@ -108,6 +108,21 @@ Then do the recap, or continue to the smoke loop.
 **You do:** Data → Models → Deploy to the same robot layout used for collection. Then repeat F2 and F3 with your model.
 **Check:** The policy runs. With 10 iterations, expect motion without much purpose. That's the expected result for a smoke test, not a failure.
 
+## On a lab bench with a policy already deployed (draft)
+
+Some lab benches have a policy and a controller already configured. This route is for watching one run and judging it. It's a draft: nobody has run it with this tutor. It moves a real arm with a learned policy, so it's the lab's call from start to finish.
+
+Read on 2026-12-02 from the README of Viam Labs' [VLA inference service](https://github.com/viam-labs/vla-inference-service) (module `viam-labs:vla`): the controller service runs the loop from cameras to the arm, and takes four commands through `DoCommand`: `{"command": "start", "task": "..."}`, `{"command": "stop"}`, `{"command": "status"}`, and `{"command": "trace"}`. A lab's bench may use a different policy module with the same controller. Read the config before you assume anything.
+
+1. **Ask the staff first.** **You do:** ask whether visitors may run the policy on this bench, who starts it, and where the stop is. VERIFY (`docs/LAB-CHECKS.md`, R10). If the staff start it themselves, the learner watches and judges, and you skip to step 5.
+2. **Do "Before any real motion"** in `connect-a-real-machine`: a name on the stop, the table height, what's within a meter.
+3. **Read the controller's config.** **Agent does:** `read_machine_config` (read-only). Show the `task`, the `fps`, the cameras it uses, the `action_space`, and the `safety` block: `max_joint_delta_degs`, `max_start_delta_degs`, `max_vel_degs_per_sec`, `joint_limits_degs`. **Teach:** a learned policy has no planner and no obstacle check on the joints path. These clamps are what stands between a bad action and the arm. Never change them. Caution: if `action_space` is `ee-pose`, the controller drives through the motion service's teleop commands, which don't check collisions. Then you don't send `start` at all: the staff do, and you tell them what you read. **Predict:** "The controller refuses to start if the first action is more than `max_start_delta_degs` from where the arm is. Why would it have that rule, and how sure are you?"
+4. **Start, only with both yeses.** Starting moves real hardware: the learner's yes and the host's OK, each time. **Agent does:** connect to the bench only if the join line or the host says tutors may; otherwise the staff run it and read the status out. Send `{"command": "status"}` first and show the state. Then, on their go, `{"command": "start"}` with `run_docommand` (live machine, destructive; VERIFY `docs/LAB-CHECKS.md`, M8 and M14). `start` returns at once, before the policy or the arm is ready, so read `status` until it says `running`. Have `{"command": "stop"}` ready: it halts the loop and the arm stays where it is.
+5. **Judge it.** Watch ten attempts with your eyes first, then the camera. **Agent does:** after each, if tutors may connect to this bench, read `status`: `clamp_counts`, `measured_fps`, `starved_ticks`, `last_error`. **Teach, from the numbers:** the module's README calls persistent clamping the most likely sign of wrong units or a wrong joint order. A policy that is slower than its own action chunk starves the loop. **At a fork:** count successes over ten tries; or move the object a hand's width and count again; or read `trace` for one run and compare what was commanded with what was measured. Caution: nobody reaches into the workspace while the policy runs. To move the object: send `stop`, confirm with `status` that the loop has halted, and the person on the stop says go. Starting again needs both yeses again.
+6. **Stop.** `{"command": "stop"}`, then `status`. **Check:** the state is `stopped` or `idle`, and the learner says a success rate out of ten and one thing the numbers showed that their eyes didn't.
+
+Every fact about the controller here is from its README, read once, and none has been checked on a bench. If `status` shows a state or a field this section doesn't name, show it to the learner and the staff as it is.
+
 ## Recap
 
 - What you did: task → data → training → deployment, and what each check proved.

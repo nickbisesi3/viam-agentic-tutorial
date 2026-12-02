@@ -39,6 +39,7 @@
         "drive-a-robot",
         "first-build-in-simulation",
         "first-build-on-your-computer",
+        "stress-and-measure",
         "write-your-own-workflow"
       ],
       "files": [
@@ -88,16 +89,18 @@
       "owner": "Viam Labs",
       "url": "https://github.com/viam-labs/viam-mujoco-sim",
       "kind": "repo",
-      "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells. Its conveyor-pick example drives an arm with the motion service's teleop commands. It ships no SO-101 model: its robots are the Lite 6, UR5e, ALOHA, Husky, TIAGo, and Viam rover. Read at 05fea90 for stress-testing: the world component takes `reset`, `play`, `pause`, `set_prop_pose`, `get_prop_pose`; the IMU, force-torque sensor and lidar have noise attributes with a `seed`; simulated depth has no noise; nothing applies a force to a body, adds latency, or reads a keyboard or gamepad. Platforms: linux/amd64 and darwin/arm64.",
+      "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells. Its conveyor-pick example drives an arm with the motion service's teleop commands. It ships no SO-101 model: its robots are the Lite 6, UR5e, ALOHA, Husky, TIAGo, and Viam rover. Read at 05fea90 for stress-testing: the world component takes `reset`, `play`, `pause`, `set_prop_pose`, `get_prop_pose`; the IMU, force-torque sensor and lidar have noise attributes with a `seed`; simulated depth has no noise; nothing applies a force to a body, adds latency, or reads a keyboard or gamepad. Platforms: linux/amd64 and darwin/arm64. A prop can be a sphere (`type`), so a ball is a config change. `templates/experiments/` builds on the world commands and the teleop request shapes.",
       "read": "2026-12-02",
       "version": "commit 05fea90",
       "workflows": [
         "drive-a-robot",
-        "first-build-on-your-computer"
+        "first-build-on-your-computer",
+        "stress-and-measure"
       ],
       "files": [
         "guide/paths.md",
-        "guide/possibilities.md"
+        "guide/possibilities.md",
+        "templates/experiments/README.md"
       ]
     },
     {
@@ -196,10 +199,12 @@
       "owner": "Viam Labs",
       "url": "https://github.com/viam-labs/vla-inference-service",
       "kind": "repo",
-      "what": "Module `viam-labs:vla`, marked public in its `meta.json`. Two services: `viam-labs:vla:policy` runs a LeRobot checkpoint such as SmolVLA, and `viam-labs:vla:controller` runs the loop from cameras to the arm. The MuJoCo module's gripper speaks the command shape its controller uses.",
+      "what": "Module `viam-labs:vla`, marked public in its `meta.json`. Two services: `viam-labs:vla:policy` runs a LeRobot checkpoint such as SmolVLA, and `viam-labs:vla:controller` runs the loop from cameras to the arm. The MuJoCo module's gripper speaks the command shape its controller uses. README read 2026-12-02: both models are generic services. The controller takes `start` (with an optional `task`), `stop`, `status` and `trace` through DoCommand, and clamps each action with its `safety` settings (`max_joint_delta_degs` 8, `max_start_delta_degs` 15, optional velocity and joint limits). The README says there is no driver-side ceiling on the joints path and that the `ee-pose` path's teleop doesn't check collisions. It says nothing about what happens when a client disconnects. Also from the README: `start` returns at once without waiting for the policy or the arm; `stop` \"halts the loop. The arm stays where it is\"; `start` refuses if the first action exceeds `max_start_delta_degs`; status states are idle, waiting_for_policy, running, stopped and error; config includes `task`, `fps` and `action_space`.",
       "read": "2026-12-02",
       "version": "c11e6a7",
-      "workflows": [],
+      "workflows": [
+        "train-a-policy"
+      ],
       "files": [],
       "idea": "A VLA route in simulation: the controller driving a MuJoCo cell. Not built or verified here. A lab machine read on 2026-12-02 loads the module from the Viam Registry and runs its controller on a real arm, so the module is published and in use."
     },
@@ -347,7 +352,8 @@
         "build-a-simulation-test",
         "debug-with-your-agent",
         "first-build-in-simulation",
-        "first-build-on-your-computer"
+        "first-build-on-your-computer",
+        "stress-and-measure"
       ],
       "files": [
         "guide/viam-courses.md"
@@ -395,7 +401,8 @@
       "read": "2026-12-02",
       "workflows": [
         "connect-a-real-machine",
-        "drive-a-robot"
+        "drive-a-robot",
+        "stress-and-measure"
       ],
       "files": [
         "guide/viam-courses.md"
@@ -411,6 +418,7 @@
       "read": "2026-12-02",
       "workflows": [
         "capture-and-review-data",
+        "stress-and-measure",
         "train-a-policy"
       ],
       "files": [
