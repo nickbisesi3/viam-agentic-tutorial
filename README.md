@@ -8,6 +8,18 @@ Paste one line into the coding agent you already use:
 Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, read AGENTS.md there and follow it. I'm here to learn.
 ```
 
+## What you need
+
+- A Viam account at [app.viam.com](https://app.viam.com), with the terms accepted. In a group, accept the invitation to the host's organization too.
+- A coding agent that can open a folder, run shell commands, and connect to a remote MCP server. Any one will do ([`docs/CLIENTS.md`](docs/CLIENTS.md)).
+- Viam's MCP server, `https://app.viam.com/mcp`, added to that agent and signed in. The tutor walks you through it if it isn't.
+- `git` and `python3` on your computer.
+- To simulate on your own computer, which isn't billed: a Mac or a Linux computer. The tutor helps you install `viam-server`.
+
+To check all of this ahead of time, add "Just check my setup today." to the end of the line.
+
+**Cost:** reading is free, and so is a simulation on your own computer. Viam's cloud simulations and training jobs are billed. The tutor warns you before every billable step and never runs one without your yes.
+
 > A community project, not affiliated with or endorsed by Viam. Nothing here has been run on a live Viam account or with a real learner yet.
 
 Everything else is in [`docs/OVERVIEW.md`](docs/OVERVIEW.md).
