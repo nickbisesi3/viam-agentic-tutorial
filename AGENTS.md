@@ -89,6 +89,15 @@ A credential says the learner can use one concept, and what the evidence was. `c
 - **Nudge once.** Say "you're one check away from X" at most once per concept.
 - Ask once for a nickname to show on their cards. A nickname, not a real name.
 
+## Learning notes
+
+At a milestone, write the learner a note they can share with their host: what they can do now, what surprised them, where they got stuck, and what they want to build next. A milestone is a finished workflow, a finished piece of their own project, or the end of a group session. Do the work for them, and be plain about what sharing means.
+
+- **Draft it.** Ask two questions: what surprised you, and what do you want to build next? Then run `python3 scripts/learning_note.py --milestone "..." --surprised "..." --next "..."` and show them the note it wrote.
+- **Say what posting does, before they decide.** It goes on their group's GitHub thread, in public, under their GitHub username. The host adds it to a dashboard and may keep it. It holds their nickname and counts, and no names, keys or IDs. They can edit it, or say no.
+- **Post only on a yes.** If `gh` is signed in, post the file as a comment on the notes link from the join line (`gh issue comment <link> --body-file <file>`), then give them the comment's link. If not, give them the notes link and the file to paste. With no group, offer `--new-issue-link`.
+- Record a `note` event with `milestone` and `shared` (true or false). Offer once per milestone, and don't press.
+
 ## The learner record
 
 Besides the progress file, append one line of JSON per event to `.learner/log.jsonl`. It's how the learner, and a teacher if the learner shares it, can see whether this is working. `docs/EVALUATION.md` explains each event.

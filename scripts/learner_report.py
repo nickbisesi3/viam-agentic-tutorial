@@ -30,6 +30,7 @@ EVENTS = {
     "workflow_done": ["workflow"],
     "idea": ["text"],
     "credential": ["concept", "level", "evidence", "facts"],
+    "note": ["milestone", "shared"],
 }
 RESULTS = {
     "prediction": {"hit", "partial", "miss"},

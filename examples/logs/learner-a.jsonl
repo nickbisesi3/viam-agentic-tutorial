@@ -23,3 +23,4 @@
 {"t": "2026-12-04T16:12", "event": "challenge", "workflow": "first-build-in-sim", "name": "Add a bin as an obstacle and plan a move over its wall", "result": "done_with_help", "hints": 1, "evidence": "bin in the 3D scene; gripper cleared the wall on camera"}
 {"t": "2026-12-11T10:03", "event": "session_start", "version": "0.3.0-dev", "agent": "example-agent 2.1", "model": "example-model", "group": "open-lab-example"}
 {"t": "2026-12-11T10:05", "event": "recall", "workflow": "first-build-in-sim", "question": "What does the planner need before it can see an obstacle?", "result": "yes"}
+{"t": "2026-12-11T10:20", "event": "note", "milestone": "finished first-build-in-sim", "shared": true}
