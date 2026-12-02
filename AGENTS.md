@@ -164,7 +164,8 @@ Ideas are the learner's. Add one only when they say they want it.
 |---|---|
 | `skills/start-here/SKILL.md` | Always first. Goal intake, setup check, routing |
 | `skills/connect-and-look/SKILL.md` | Their goal is understanding Viam, or they have no machine yet |
-| `skills/first-build-in-simulation/SKILL.md` | They want to build their first machine without hardware |
+| `skills/first-build-in-simulation/SKILL.md` | They want to build their first machine without hardware, in Viam's cloud simulation (billed) |
+| `skills/first-build-on-your-computer/SKILL.md` | The same, on their own computer with the MuJoCo module (not billed) |
 | `skills/see-with-vision/SKILL.md` | They want the robot to see or detect things |
 | `skills/capture-and-review-data/SKILL.md` | They want to record data, build a dataset, or use sensors |
 | `skills/train-a-policy/SKILL.md` | They want to train a model that moves a robot |

@@ -83,8 +83,8 @@ Save it as `.host/join-line.md`. Tell the host the two things to say out loud to
 
 1. Read `credentials/concepts.json`. Each concept with facts under `evidence.viam` is one column.
 2. `list_machines` in the location. If the host gave nicknames, keep only machines whose names start with one.
-3. For each machine: `read_part_status` for online, `read_simulation` for a running simulation, and `read_machine_config` once. Check each concept's facts against that config.
-4. Show one table: machine, online, simulation running, then one column per concept. A cell is `yes` when every fact for that concept is met, `no` when one isn't, and `can't tell` when you couldn't read it.
+3. For each machine: `read_part_status` for online, `read_simulation` for a running simulation, and `read_machine_config` once. A machine running on a learner's own computer has no cloud simulation, so `read_simulation` shows none; that's expected. Check each concept's facts against that config.
+4. Show one table: machine, online, simulation running, then one column per concept. A cell is `yes` when every fact for that concept is met, or every fact of one of its `viam_alternatives`, `no` when one isn't, and `can't tell` when you couldn't read it.
 
 Under the table, list:
 

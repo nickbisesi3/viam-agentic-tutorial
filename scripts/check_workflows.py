@@ -4,7 +4,7 @@
 Standard library only. Exits 1 if anything fails.
 This checks shape, not truth: a passing workflow still needs a live test.
 
-It checks four things:
+It checks five things:
   1. Each skills/<name>/SKILL.md has the contract's sections and frontmatter.
   2. Learner-facing files name capabilities, not agent products or models,
      and use Viam's own wording for its product.
@@ -12,6 +12,8 @@ It checks four things:
      and gives every variable a default.
   4. credentials/concepts.json is well formed, and concepts and workflows
      name each other on **Credentials:** lines.
+  5. sources/sources.json is well formed, and it and the workflows agree on
+     which of Viam's own work each workflow builds on.
 """
 import json
 import pathlib
@@ -39,7 +41,7 @@ PRODUCT_NAMES = re.compile(
 )
 ALLOWED_PHRASES = ["CLAUDE.md"]
 NEUTRAL_PATHS = ["AGENTS.md", "README.md", "CONTRIBUTING.md", "skills", "guide",
-                 "templates", "fragments", "examples", "prompts", "credentials",
+                 "templates", "fragments", "examples", "prompts", "credentials", "sources",
                  "docs/METHODOLOGY.md", "docs/FACILITATING.md", "docs/ADOPTING.md",
                  ".github/ISSUE_TEMPLATE"]
 
@@ -245,6 +247,9 @@ def load_concepts():
             errors.append(f"{name}: evidence needs what the learner shows or explains")
         if not isinstance(evidence.get("viam"), list):
             errors.append(f"{name}: evidence.viam must be a list (empty if nothing can be read back)")
+        for other in evidence.get("viam_alternatives", []):
+            if not other.get("when") or not other.get("facts"):
+                errors.append(f"{name}: each entry in viam_alternatives needs 'when' and a list of 'facts'")
         if not concept.get("workflows"):
             errors.append(f"{name}: name at least one workflow that can evidence it")
         for workflow in concept.get("workflows", []):
@@ -255,6 +260,61 @@ def load_concepts():
                 errors.append(f"{name}: each go_deeper entry needs an https url")
         concepts[name] = concept
     return concepts, errors
+
+
+SOURCE_FIELDS = ["id", "title", "owner", "url", "kind", "what", "read", "workflows", "files"]
+SOURCE_KINDS = {"docs", "repo", "course", "tutorial"}
+
+
+def cites(text, source):
+    """True if the text links to a source, or uses one of the other words for it."""
+    link = re.escape(source["url"].rstrip("/")) + r"/?(?![\w/-])"
+    return bool(re.search(link, text)) or any(word in text for word in source.get("mentions", []))
+
+
+def check_sources(workflows):
+    """sources/sources.json: well formed, and it and the workflows agree on who uses what."""
+    path = ROOT / "sources" / "sources.json"
+    if not path.exists():
+        return None
+    try:
+        sources = json.loads(path.read_text())["sources"]
+    except (ValueError, KeyError) as error:
+        return [f"not valid: {error}"]
+    errors, seen = [], set()
+    texts = {p.parent.name: p.read_text() for p in workflows}
+    for source in sources:
+        name = source.get("id", "?")
+        for field in SOURCE_FIELDS:
+            if field not in source:
+                errors.append(f"{name}: missing '{field}'")
+        if name in seen:
+            errors.append(f"{name}: id is used twice")
+        seen.add(name)
+        if not str(source.get("url", "")).startswith("https://"):
+            errors.append(f"{name}: url must start with https://")
+            continue
+        if source.get("kind") not in SOURCE_KINDS:
+            errors.append(f"{name}: kind must be one of {', '.join(sorted(SOURCE_KINDS))}")
+        for workflow in source.get("workflows", []):
+            if workflow not in texts:
+                errors.append(f"{name}: workflow '{workflow}' doesn't exist")
+            elif not cites(texts[workflow], source):
+                errors.append(f"{name}: lists '{workflow}', which doesn't link to it")
+        for workflow, text in texts.items():
+            if cites(text, source) and workflow not in source.get("workflows", []):
+                errors.append(f"{name}: '{workflow}' links to it; add that workflow to the entry")
+        for other in source.get("files", []):
+            if not (ROOT / other).exists():
+                errors.append(f"{name}: file '{other}' doesn't exist")
+            elif not cites((ROOT / other).read_text(), source):
+                errors.append(f"{name}: lists '{other}', which doesn't link to it")
+        if not source.get("workflows") and not source.get("files") and not source.get("idea"):
+            errors.append(f"{name}: nothing uses it, so say what could in 'idea'")
+    for workflow in texts:
+        if workflow not in NOT_TEACHING and not any(workflow in s.get("workflows", []) for s in sources):
+            errors.append(f"{workflow}: builds on no source; link to Viam's own material and list it")
+    return errors
 
 
 def report(label, errors):
@@ -294,6 +354,10 @@ def main():
     if concepts or concept_errors:
         failed |= report(f"credentials/concepts.json ({len(concepts)} concepts)", concept_errors)
         failed |= report("credentials named by workflows", check_credentials(workflows, concepts))
+
+    source_errors = check_sources(workflows)
+    if source_errors is not None:
+        failed |= report("sources/sources.json", source_errors)
     return 1 if failed else 0
 
 

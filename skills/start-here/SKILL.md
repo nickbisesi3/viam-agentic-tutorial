@@ -53,7 +53,7 @@ Ask for a nickname once. It goes on their credential cards and at the start of t
 | If they say… | Recommend | Then |
 |---|---|---|
 | "What is Viam?" / new to robotics | `connect-and-look` | `first-build-in-simulation` |
-| "Build my first machine" / no hardware | `first-build-in-simulation` | `train-a-policy` |
+| "Build my first machine" / no hardware | `first-build-on-your-computer` or `first-build-in-simulation` (ask which, below) | `debug-with-your-agent` or `train-a-policy` |
 | "Make it see" / detect / inspect | `see-with-vision` | `capture-and-review-data` |
 | "Collect data" / sensors / datasets | `capture-and-review-data` | `see-with-vision` |
 | "Train a model" / policy / AI that moves | `train-a-policy` (offer the fast path) | `build-a-simulation-test` |
@@ -63,6 +63,13 @@ Ask for a nickname once. It goes on their credential cards and at the start of t
 | "I have an arm / rover" | `connect-a-real-machine` (draft) | none |
 | "I want to teach this" / write a tutorial | `write-your-own-workflow` | none |
 | "Automate a workflow" | Not built yet. Say so; offer `first-build-in-simulation` as the base | none |
+
+**Two ways to simulate.** When the workflow needs a simulation, ask where it should run, and say the trade plainly:
+
+- **On their own computer** (`first-build-on-your-computer`): nothing is billed and it starts when they do. It needs a Mac or a Linux computer and `viam-server` installed.
+- **In Viam's cloud** (`first-build-in-simulation`): nothing to install. It is billed by the minute to the machine's organization, and can take a while to start when GPU capacity is short.
+
+If a host's join line says simulations aren't allowed, offer only the first. Write the choice in the progress file.
 
 Give each option one line on what they'll have at the end and how long it takes. Recommend one. Let them pick.
 
