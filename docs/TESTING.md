@@ -47,6 +47,12 @@ Things to check on the first run of each workflow:
 - In a shared organization: what role do learners get, and can one learner's agent change another's machine? Did the tutor name the machine before each write?
 - `host-a-group`: does the host's table match what's on the learners' screens? Can a host's role read every machine in the location?
 - Can a tutor write a short progress note to a machine's metadata, and with which tool? If so, the room check could read progress straight from Viam.
+- Credentials: for each concept in `credentials/concepts.json`, can every fact under `evidence.viam` really be read back with the seven read-only tools? Remove or reword any that can't. `fragment-published` and `agent-connected` have facts no workflow's "Verify from outside" list has tested.
+- Did the tutor re-read the Viam facts and show them before it awarded a credential? Did it ever award one the learner hadn't shown or explained?
+- Does `python3 scripts/credential.py` print a link the learner's agent or terminal makes clickable, and does the card open?
+- The one-line start: does the agent clone, switch to the new folder and read `AGENTS.md` on its own? After connecting the MCP server and starting a new session, does the tutor resume from the progress file without asking for the goal again?
+- A join line: does the tutor read the group, organization, location and simulation rule from it without asking?
+- `host-a-group`: does `read_simulation` say whether a simulation is running for a machine the host doesn't own?
 - `fragments/obstacle-box.json`: does the `modules` entry load? Replace the file with an export from the working machine.
 
 ## Newcomer test: can someone else do it?

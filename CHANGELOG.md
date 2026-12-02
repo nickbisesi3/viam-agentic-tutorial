@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Evaluation: a way to tell whether the tutor is helping. Not yet run with a learner.
+Evaluation, credentials and group sessions. None of it has been run with a learner or against a live Viam account yet.
 
 ### Added
 
@@ -14,6 +14,19 @@ Evaluation: a way to tell whether the tutor is helping. Not yet run with a learn
 - Host mode (`skills/host-a-group`): a join line for the group, and one read-only table of the room's progress.
 - Rules for working in a shared organization, for the tutor (`AGENTS.md`) and the host (`docs/FACILITATING.md`).
 - Each session is stamped with the repo version, the agent and the model, so runs can be compared over time.
+- Credentials: `credentials/concepts.json` maps twelve concepts to the evidence that earns each one and to the Viam lesson that teaches it. A concept can be earned in any workflow or in the learner's own project.
+- A `credential` event in the learner record, and `scripts/credential.py`, which writes a self-contained card for each one and prints its link. Every card says it is claimed, not verified by a host, and not issued by Viam.
+- An optional **Credentials:** line in the workflow contract, on nine workflows.
+- One-line onboarding: a single pasted line for a learner or a host, in `README.md` and `prompts/start.md`, with a fallback for agents that can't run `git`.
+- `docs/LAB-CARD.md`: one page for a group session.
+- `docs/CREDENTIALS.md`: a design for credentials a host can verify. Not built.
+
+### Changed
+
+- `start-here` asks whether the person is here to learn, host or work on the repo when it isn't clear, and saves the goal before the setup check so a new session resumes instead of starting over.
+- The check-the-room prompt is folded into host mode, so there is one way to read a room.
+- `guide/viam-courses.md` maps each concept to lesson names, read from Viam's pages on 2026-12-02.
+- The lint checks the concept map, and that workflows and concepts name each other.
 
 ## 0.2.0 — 2026-12-02
 

@@ -20,7 +20,7 @@ Every workflow teaches three things at once:
 
 It works with any agent that can read this folder and connect to Viam's MCP server. If yours can't run `git`, or doesn't pick up the instructions on its own, [`prompts/start.md`](prompts/start.md) has the fallback.
 
-> **Status:** community project, not affiliated with or endorsed by Viam. Ten workflows are written and pass lint. None has been tested on a live account yet; [`docs/TESTING.md`](docs/TESTING.md) tracks that.
+> **Status:** community project, not affiliated with or endorsed by Viam. Ten workflows and a host mode are written and pass lint. None has been tested on a live account or with a real learner yet; [`docs/TESTING.md`](docs/TESTING.md) tracks that.
 
 ## Why this exists
 
@@ -60,6 +60,7 @@ This repo is that teaching layer. It doesn't replace any of the above. It runs o
 | `debug-with-your-agent` | "It's broken, and I want to know why" | Cloud sim | written |
 | `write-your-own-workflow` | "I want to teach this to others" | Nothing | written |
 | `connect-a-real-machine` | "I have hardware" | An arm or rover | draft |
+| `host-a-group` | "I'm running a session for a group" (not a tutor workflow) | Nothing; it only reads | written |
 
 "Written" means it follows the contract and passes lint. It becomes "tested" after a live run ([`docs/TESTING.md`](docs/TESTING.md)). More are planned in seven tracks ([`docs/ROADMAP.md`](docs/ROADMAP.md)). To write one, see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
@@ -100,6 +101,18 @@ It stays on your computer. If you're learning with a teacher or a group, you can
 
 When you come back, the tutor starts with a question about last time, gives you fewer steps as you need fewer, and ends up coaching you on a project of your own.
 
+## Credentials
+
+Learners follow their own curiosity, so the structure follows them. The tutor tracks twelve concepts, such as "the frame system and obstacles" or "a vision service". You earn one by evidence, in whichever workflow or project of your own produced it: you show or explain it, and the tutor re-reads the facts from your machine with read-only tools.
+
+When you earn one, the tutor prints a link to a card on your computer. [`credentials/README.md`](credentials/README.md) has the concepts and the rule, and `examples/credentials/` has three cards. Each concept points at the lesson in [Viam's own courses](guide/viam-courses.md) that teaches it properly.
+
+A card is a claim: checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam. [`docs/CREDENTIALS.md`](docs/CREDENTIALS.md) is a design for credentials a host can verify. It isn't built.
+
+## Hosting a group
+
+Tell your agent you're hosting and it becomes your assistant, not a tutor. It writes one join line for the group, then reads the room from a shared Viam organization with read-only tools: one row per machine, one column per concept, and the simulations still running. [`docs/LAB-CARD.md`](docs/LAB-CARD.md) is a one-page handout, and [`docs/FACILITATING.md`](docs/FACILITATING.md) covers running the session.
+
 ## Blocks
 
 [`fragments/`](fragments/README.md) holds small pieces of Viam config: an obstacle with its frame, a color detector, a sensor with data capture. If you get stuck on a step, the matching block gets your machine to where that step should have left it. `publish-your-own-block` teaches you to make your own.
@@ -119,7 +132,8 @@ Each workflow ends by pointing at one section of that guide, so you pick it up w
 ```
 AGENTS.md                  the tutor's instructions, for any coding agent
 CLAUDE.md                  a pointer to AGENTS.md, for an agent that looks for that file name first
-prompts/start.md           a first message to paste if your agent doesn't read AGENTS.md
+prompts/start.md           the one line that starts a learner or a host, and the fallbacks
+credentials/               the concept map: what earns each credential, and where Viam teaches it
 VERSION                    the repo version the tutor stamps on each session
 skills/<workflow>/SKILL.md one Agent Skill per workflow
 guide/                     for you: directing agents, what's possible, which Viam course goes deeper
@@ -129,14 +143,18 @@ templates/sim-test/        a PASS/FAIL sim test skeleton and a tutor workflow to
 templates/newcomer-test-notes.md  notes sheet for watching a newcomer run a workflow
 examples/progress.md       what a learner's progress file looks like
 examples/logs/, report.md  two example learner records, and the report made from one
-scripts/check_workflows.py lint: the contract, agent-neutral wording, and the blocks
+examples/credentials/      three credential cards made from the first record
+scripts/check_workflows.py lint: the contract, agent-neutral wording, the blocks and the concept map
 scripts/check_links.py     lint: every local link and path exists
 scripts/stop_all.py        stop every actuator on a machine
 scripts/learner_report.py  turn learner records into a report, for one person or a group
+scripts/credential.py      make a card for each credential in a learner record
 docs/METHODOLOGY.md        the contract every workflow follows
 docs/CLIENTS.md            what your agent needs, and how to connect it to Viam
 docs/TESTING.md            how to test a workflow, and the log of what has been tested
 docs/EVALUATION.md         how we tell whether a learner is learning, and the record format
+docs/CREDENTIALS.md        a design for credentials a host can verify (not built)
+docs/LAB-CARD.md           one page for a group session: the join line, what to do beforehand
 docs/ROADMAP.md            tracks, phases and planned workflows
 docs/ADOPTING.md           using the contract, lint and templates in your own repo
 docs/FACILITATING.md       running a session for a group (draft)
