@@ -13,7 +13,7 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 | | Viam's skills for agents | This repo |
 |---|---|---|
 | Audience | The agent | The person |
-| A skill says | How to do the task | How to build it with a learner who leads |
+| It says | How to do the task | How to show one concept to a learner who leads, on their own project |
 | Success is | The task got done | The task got done, you can explain it and say how you checked it, and you could brief another agent to build the next thing |
 
 ## What you need
@@ -28,74 +28,64 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 
 You are the engineering lead, and your agent is the crew.
 
-1. **You say what you want to build.** Drive a robot arm live, teach an arm by showing it, train a policy and watch it run, catch a ball, or something of your own.
-2. **The tutor lays out a path.** Four to seven stops, each a working thing you can show someone. Each stop names what gets built, the concept it teaches, the evidence that shows it works, and the credential it can earn. Simulation comes first, then real hardware, then learning from data.
-3. **Each stop is labeled.** **Built**: a building block below covers it. **New**: the tutor builds it from Viam's docs and skills, and looks things up before it acts. **Idea**: nobody here has verified it can be done, and the tutor says what it would check first.
-4. **At every stop: brief, delegate, verify, iterate.** You say what to build and how you'll both know it works. The tutor builds it, in one move where the steps are safe. It brings back evidence: numbers, an image, a config read back, a success rate over a number of trials. You judge it.
-5. **At a fork, you choose.** Where a stop has a real design choice, the tutor offers two or three ways with their trade-offs, and at least one is ambitious: a stress test that tries to break the build, randomized trials, a measured budget.
+1. **You bring a project.** Drive a robot arm live, teach an arm by showing it, sort things by color, catch a ball, or something of your own. It's the spine of every session.
+2. **The tutor suggests the next feature.** A feature is the next working piece of your project, small enough to finish and show someone. The tutor says what it needs: "Your picker needs to know where the block is. That means a camera and the frame system."
+3. **Each feature pulls in concepts.** The curriculum is the toolbox: small concept units, one per Viam concept, in twelve layers. A feature pulls in two to four, in build order. Nobody walks the toolbox from top to bottom.
+4. **At every feature: brief, delegate, verify, iterate.** You say what to build and how you'll both know it works. The tutor builds it, in one move where the steps are safe. It brings back evidence: numbers, an image, a config read back, a success rate over a number of trials. You judge it.
+5. **At a fork, you choose.** Where a feature has a real choice, the tutor offers two or three ways with their trade-offs, and one is ambitious: a stress test that tries to break the build, randomized trials, a measured budget.
+6. **Design decisions are worked out together.** When a feature forces a choice about how the project is put together, the tutor is a design partner, not an examiner. The two of you start from what the product needs, and the decision comes out of the requirements.
 
-The concepts arrive as the build needs them, as findings from the evidence in front of you. You can change the route at any stop.
+The concepts arrive because your project needs them, as findings from the evidence in front of you. You can change the project or the next feature at any time.
 
-[`guide/paths.md`](../guide/paths.md) has the method and two worked paths: teleoperation from a simulation to a policy, and catching a ball. [`guide/learning-paths.md`](../guide/learning-paths.md) says what to read and watch from Viam at each stage.
+[`guide/features.md`](../guide/features.md) has the method and two worked projects: teleoperation from a simulation to a policy, and catching a ball. [`guide/design-decisions.md`](../guide/design-decisions.md) has the five decisions that keep coming back.
 
-What's honest to say: nothing here has been run with a real learner. Real-arm stops are drafts. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
+What's honest to say: nothing here has been run with a real learner. Every unit says its status, and [`concepts/README.md`](../concepts/README.md) shows which demonstrations the author has run and which nobody has. Nothing on a real arm has been run with this tutor. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
 
-## Building blocks
+## The toolbox
 
-A path draws on these. When a stop is built, the block's steps are the how and its checks are the evidence. Each is a workflow in `skills/`.
+The units are in `concepts/`, one file per layer. [`concepts/README.md`](../concepts/README.md) is the index: every unit, with its id, what you can do once you've met it, and its status. It's built from the units, so it's always current.
 
-| Building block | Covers | Runs on |
-|---|---|---|
-| `start-here` | Always first: the tutor checks its own setup, asks for a nickname and a standing yes, hears your goal, shows the path, and starts the first stop | Nothing |
-| `drive-a-robot` | Teleoperation: driving an arm with a stream of goals, and stopping it | Your computer; a lab bench with a leader arm or an SO-101 on the draft routes |
-| `connect-and-look` | What a machine is made of, read from a real config | Nothing |
-| `first-build-on-your-computer` | A first arm with frames and obstacles, not billed | Your computer |
-| `first-build-in-simulation` | The same, in Viam's cloud, nothing to install | Cloud simulation, billed |
-| `see-with-vision` | A camera, a vision service, and a detection turned into a point in the world | Cloud simulation, billed |
-| `capture-and-review-data` | Recording what a robot does into a dataset | Cloud simulation, billed; a lab bench on the draft route |
-| `train-a-policy` | Running a trained policy, then a short training run | Cloud simulation and training, billed |
-| `build-a-simulation-test` | A script that resets, runs, and prints PASS or FAIL | Cloud simulation, billed |
-| `stress-and-measure` | Keyboard control, delay and noise, a timing budget, success rates over randomized trials, and a catch experiment, with the scripts in `templates/experiments/` | Your own computer, not billed |
-| `publish-your-own-fragment` | One machine to many with a fragment | Config only |
-| `debug-with-your-agent` | Diagnosing a failure | Simulation |
-| `connect-a-real-machine` | The move to a real arm (draft) | An arm or a rover |
-| `write-your-own-workflow` | Teaching something with this method | Nothing |
+| Layer | File |
+|---|---|
+| 1. The machine | `concepts/01-the-machine.md` |
+| 2. Components | `concepts/02-components.md` |
+| 3. Services | `concepts/03-services.md` |
+| 4. Space and motion | `concepts/04-space-and-motion.md` |
+| 5. Perception | `concepts/05-perception.md` |
+| 6. Modules and the registry | `concepts/06-modules-and-the-registry.md` |
+| 7. Interfaces and apps | `concepts/07-interfaces-and-apps.md` |
+| 8. Data | `concepts/08-data.md` |
+| 9. Training and learned behavior | `concepts/09-training-and-learned-behavior.md` |
+| 10. Simulation | `concepts/10-simulation.md` |
+| 11. Fleet and config operations | `concepts/11-fleet-and-config-operations.md` |
+| 12. Agent tooling | `concepts/12-agent-tooling.md` |
 
-Two skills aren't for learners: `host-a-group` (a host's assistant, which only reads) and `verify-in-the-lab` (the lab checks, for a maintainer or a host).
+A unit is small: what the concept is, the problem that makes you reach for it, one live demonstration on your own project or machine, a check you can see, and where Viam teaches it properly. Every unit follows one contract ([`docs/METHODOLOGY.md`](METHODOLOGY.md)).
 
-Every building block follows one contract ([`docs/METHODOLOGY.md`](METHODOLOGY.md)): a stated problem, an end state you can observe, what you will learn, steps that each end in a check, and a recap.
+Each unit has a status, and the tutor says it:
+
+- **`run`**: the demonstration has run at least once on a live or simulated machine, by the author.
+- **`written`**: written from the source, and not run yet.
+- **`named`**: in the toolbox with a source, and the demonstration is an outline. The tutor reads the source first.
+
+Three skills in `skills/` aren't concept units. `start-here` always runs first: the tutor checks its own setup, asks for a nickname and a standing yes, lands on your project, and starts its first feature. Two aren't for learners: `host-a-group` (a host's assistant, which only reads) and `verify-in-the-lab` (the lab checks, for a maintainer or a host).
 
 ## What you can learn
 
-The tutor tracks fourteen concepts. Each one has a workflow that teaches it, evidence that earns it, and a lesson in Viam's own material that goes deeper. You can earn one at any stop on your path. Each stop names the concept it can earn.
+There is one credential per concept unit. You can earn one at any feature that uses the concept.
 
-| Concept | You can | Learn it in | Go deeper with |
-|---|---|---|---|
-| Use Viam from an AI agent | Connect a coding agent to Viam, and tell a call that reads from one that changes something | `start-here`, `connect-and-look` | Viam's agent docs |
-| Direct an agent: brief it, and judge its evidence | Brief an agent with what to build and how you'll know it works, and judge the evidence it brings back | Any stop | Viam's agent docs |
-| Machines, parts, and resources | Name each level of a Viam account, and read a machine's config | `connect-and-look` | Viam 101 |
-| A machine in simulation | Create a machine and run it in simulation | `first-build-on-your-computer`, `first-build-in-simulation` | Viam 101 |
-| Build with a fragment | Build a scene from a fragment without editing it | `first-build-in-simulation` | Viam's fragments docs |
-| The frame system and obstacles | Add an obstacle the motion planner respects, and prove it | `first-build-on-your-computer`, `first-build-in-simulation` | Viam 101 |
-| Look before you move, and stop | Say what to read before a robot moves, and stop a move on purpose | `drive-a-robot`, either first build, `debug-with-your-agent` | Viam's agent docs, Viam 101 |
-| Drive a robot with teleoperation | Drive an arm with a stream of goals, stop it, and say what teleoperation leaves out | `drive-a-robot` | SO-101: Teleop and Motion Capture |
-| A vision service | Add a vision service to a camera, and tune it | `see-with-vision` | Viam 103 |
-| Data capture and datasets | Capture data, build a dataset, and switch capture off | `capture-and-review-data` | SO-101: Training a VLA Policy |
-| Publish your own fragment | Turn working config into a fragment with a variable | `publish-your-own-fragment` | Viam's fragments docs |
-| A test that proves the task | Decide pass or fail from what the simulation measures | `build-a-simulation-test` | Viam 101 |
-| Train and run a policy | Judge demonstration episodes, and say what a short training run proves | `train-a-policy` | SO-101: Training a VLA Policy |
-| Read errors and gather evidence | Read a Viam error, gather evidence, and change one thing at a time | `debug-with-your-agent` | Viam's agent docs |
+A right answer in the moment doesn't earn a credential. You use the concept in your project, explain it, and say how you'd check it worked. Then it takes later evidence too: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. Where a concept came with a design decision, you can talk through the decision: the logic, not the answer.
 
-A right answer in the moment doesn't earn a credential. It takes later evidence too: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. [`credentials/README.md`](../credentials/README.md) has the evidence for each one, and [`guide/viam-courses.md`](../guide/viam-courses.md) names the lessons.
+[`credentials/README.md`](../credentials/README.md) has the rule. [`guide/viam-courses.md`](../guide/viam-courses.md) and [`guide/viam-videos.md`](../guide/viam-videos.md) name Viam's lessons and videos for each concept.
 
 ## What you take away
 
 - **Progress that survives a restart.** The tutor keeps `.learner/progress.md`, so a new session picks up where you stopped.
-- **A record of what you can do.** `.learner/log.jsonl` holds your path, your briefs, what you predicted and how sure you were, what you showed or explained, the problems you caught in the agent's evidence, and how much help you needed. `python3 scripts/learner_report.py` turns it into a report ([`examples/report.md`](../examples/report.md)).
-- **Credentials.** The tutor tracks fourteen concepts, such as "the frame system and obstacles". You earn one by evidence, at any stop: you show or explain it, there's later evidence that it stuck or carried over, and the tutor re-reads the facts from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](../credentials/README.md)).
+- **A record of what you can do.** `.learner/log.jsonl` holds your project, your briefs, what you predicted and how sure you were, the concepts you met, the design decisions you made and why, what you showed or explained, the problems you caught in the agent's evidence, and how much help you needed. `python3 scripts/learner_report.py` turns it into a report ([`examples/report.md`](../examples/report.md)).
+- **Credentials.** One per concept unit, such as reference frames or obstacles. You earn one by evidence: you used the concept in your project, you explained it, there's later evidence that it stuck or carried over, and where the unit lists facts Viam can show, the tutor re-reads them from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](../credentials/README.md)).
 - **A learning note.** At a milestone the tutor drafts a short note on what you learned. You choose whether to post it for your host.
-- **A next step.** Each concept points at the lesson in [Viam's own courses](../guide/viam-courses.md) that teaches it properly.
-- **Viam's videos, at the right moment.** While a module downloads or a model trains, the tutor suggests one of [Viam's own videos](../guide/viam-videos.md) for what you're doing. Watching is optional.
+- **Viam's own teaching, at the right moment.** Where Viam has a lesson, a video, or a docs page for a concept, the unit names it, and the tutor brings it into the conversation when the concept comes up ([Viam's courses](../guide/viam-courses.md)).
+- **Something to watch during a wait.** While a module downloads or a model trains, the tutor suggests one of [Viam's own videos](../guide/viam-videos.md) for what you're doing. Watching is optional.
 
 Everything stays on your computer unless you choose to post a learning note. A credential is a claim: checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam. [`docs/EVALUATION.md`](EVALUATION.md) says what is measured and what isn't.
 
@@ -112,7 +102,7 @@ Tell your agent you're hosting. It then:
 
 ## A companion to Viam's courses
 
-Viam's free courses at [viam.com/education](https://www.viam.com/education) teach robotics on Viam, and you do the work yourself. The paths here get you to working things with an agent, teach you to direct it and check it, then hand you to the course that goes deeper. [`guide/viam-courses.md`](../guide/viam-courses.md) has the map, lesson by lesson.
+Viam's free courses at [viam.com/education](https://www.viam.com/education) teach robotics on Viam, and you do the work yourself. Here you build your own project with an agent and learn to direct it and check it. When a concept comes up that a course already teaches well, the tutor brings in that lesson and doesn't explain it again. [`guide/viam-courses.md`](../guide/viam-courses.md) has the map, concept by concept.
 
 The wording here follows Viam's own docs, so you meet one vocabulary in the tutor, the app, and the docs. [`CONTRIBUTING.md`](../CONTRIBUTING.md) lists the rules.
 
@@ -123,13 +113,14 @@ AGENTS.md        the tutor's instructions, for any coding agent
 CLAUDE.md        a pointer to AGENTS.md, for an agent that looks for that file name first
 VERSION          the repo version the tutor stamps on each session
 prompts/         the one line that starts a learner or a host, and the fallbacks
-skills/          one building block per folder, each a SKILL.md, plus the host's and the lab-check skills
+skills/          three skills, each a SKILL.md: start-here, the host's assistant, and the lab checks
+concepts/        the toolbox: the concept units, one file per layer, and the index built from them
 sources/         Viam's own work this repo builds on, and what it doesn't use yet
-guide/           for you: how a path is built, what to read and watch at each stage, directing agents, what's possible, Viam's courses, and Viam's videos
-credentials/     the concept map: what earns each credential, and where Viam teaches it
-fragments/       Viam fragments, used as checkpoints when you're stuck
-templates/       a new workflow, a simulation test, the experiment scripts, a notes thread, an observer's sheet
-scripts/         the lint, the report, the teaching audit, the cards, the notes, the dashboard, the lab checks, stop_all, and teleop
+guide/           for you: how a project pulls in concepts, design decisions, directing agents, what's possible, Viam's courses, and Viam's videos
+credentials/     the rule for earning a credential, and the list of them, built from the units
+fragments/       Viam fragments, used as checkpoints when you're stuck on a unit
+templates/       a new concept unit, a simulation test, the experiment scripts, a notes thread, an observer's sheet
+scripts/         the lint, the toolbox builder, the report, the teaching audit, the cards, the notes, the dashboard, the lab checks, stop_all, and teleop
 examples/        two learner records and everything the scripts make from them
 records/         learning notes hosts have kept, one folder per group
 docs/            for maintainers and hosts
@@ -139,14 +130,14 @@ In `docs/`:
 
 | File | What it covers |
 |---|---|
-| `METHODOLOGY.md` | The loop at every stop, and the contract every building block follows |
+| `METHODOLOGY.md` | The method, and the contract every concept unit follows |
 | `CLIENTS.md` | What your agent needs, and how to connect it to Viam |
 | `EVALUATION.md` | The learner record, what each kind of evidence shows, learning notes, and how to read them |
 | `CREDENTIALS.md` | A design for credentials a host can verify. Not built |
 | `FACILITATING.md`, `LAB-CARD.md` | Running a group session, and the handout for it |
-| `TESTING.md` | How to test a workflow, and what has been tested |
+| `TESTING.md` | How to test a unit, and the record of what has been run |
 | `LAB-CHECKS.md` | What can only be settled on a live account, in the lab, or with real learners. `scripts/lab_check.py` runs and records the checks, and `skills/verify-in-the-lab` walks an agent through them |
 | `DESIGN.md` | Viam's visual style, for anything the project shows a person |
 | `ROADMAP.md`, `ADOPTING.md` | What's planned, and reusing the pieces elsewhere |
 
-To contribute a friction report, a fix, a fragment, or a workflow, see [`CONTRIBUTING.md`](../CONTRIBUTING.md). [`CHANGELOG.md`](../CHANGELOG.md) has what changed.
+To contribute a friction report, a fix, a fragment, or a concept unit, see [`CONTRIBUTING.md`](../CONTRIBUTING.md). [`CHANGELOG.md`](../CHANGELOG.md) has what changed.

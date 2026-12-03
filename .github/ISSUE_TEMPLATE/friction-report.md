@@ -1,13 +1,13 @@
 ---
 name: Friction report
-about: Tell us where a workflow got hard, or where the agent got it wrong
-title: "Friction: <workflow> step <N>"
+about: Tell us where a concept or a feature got hard, or where the agent got it wrong
+title: "Friction: <concept or feature>"
 labels: friction
 ---
 
 Before you post: remove any API keys, credentials, organization or machine IDs, and machine addresses.
 
-**Workflow and step**
+**Concept unit, and the feature you were building** (the unit's title or id, from `concepts/README.md`)
 
 **Agent client, its version, and the model**
 
@@ -21,7 +21,7 @@ Before you post: remove any API keys, credentials, organization or machine IDs, 
 
 **Was the problem in** (pick any)
 
-- [ ] The workflow's instructions
+- [ ] The concept unit's instructions
 - [ ] The agent's behavior
 - [ ] Viam's tools, app, or docs
 - [ ] My setup

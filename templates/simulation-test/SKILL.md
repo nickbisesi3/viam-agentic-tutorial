@@ -1,6 +1,6 @@
 ---
 name: run-this-sim
-description: Tutor workflow for this simulation. Walks a new developer through starting the scene, running the demo script to a PASS, breaking it on purpose to see a FAIL, and resetting. Use when someone asks to be walked through this repo.
+description: A tutor's walkthrough for this simulation. Walks a new developer through starting the scene, running the demo script to a PASS, breaking it on purpose to see a FAIL, and resetting. Use when someone asks to be walked through this repo.
 compatibility: Any coding agent that can read this repo. Needs shell commands, or the person runs them.
 metadata:
   track: build-and-move

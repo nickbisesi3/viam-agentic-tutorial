@@ -1,13 +1,13 @@
 # Connecting your agent
 
 This tutorial works with any coding agent that can read the files in this folder and call tools on Viam's MCP server.
-It isn't written for one product, and the workflows name none.
+It isn't written for one product, and the concept units name none.
 
 ## What your agent needs
 
 | Capability | Needed for | Without it |
 |---|---|---|
-| Reads files in the folder you open | Everything | Paste the workflow file into the chat |
+| Reads files in the folder you open | Everything | Paste the file into the chat |
 | Connects to a remote MCP server with sign-in | Everything on Viam | The tutorial can't run |
 | Writes files | Saving your progress between sessions | The agent keeps progress in the chat |
 | Runs shell commands | The Viam CLI, the simulation test script, training | You run the commands and paste the output |
@@ -50,7 +50,7 @@ After adding the server you sign in, then start a new session. An agent loads it
 ## Viam's agentic kit (optional)
 
 The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) bundles the same MCP connection with Viam's own skills for workcell design, obstacles, Isaac Sim, and episode capture.
-The workflows here use those skills when they're installed and work without them when they aren't.
+The tutor uses those skills when they're installed and works without them when they aren't. They aren't the same thing as the skills Viam's MCP server serves, which need no install.
 
 The kit's README has install steps for the clients Viam supports.
 On December 2, 2026 (kit v0.1.4) it listed Claude Code, Codex CLI, Cursor, and the ChatGPT and Claude web apps.
@@ -66,13 +66,15 @@ It follows the [AGENTS.md](https://agents.md) convention, which many coding agen
 
 If your agent doesn't pick it up, paste the prompt in `prompts/start.md`.
 
-## Workflows as named skills (optional)
+## This repo's skills (optional)
 
-Each workflow is an [Agent Skill](https://agentskills.io/specification) in `skills/<name>/SKILL.md`.
-The tutor finds them by path, so nothing needs installing.
-If your client has a skills folder and you'd like to call workflows by name, link or copy `skills/` into it.
+Three files here are [Agent Skills](https://agentskills.io/specification), in `skills/<name>/SKILL.md`: `start-here`, `host-a-group`, and `verify-in-the-lab`.
+The tutor reads them from the folder, so nothing needs installing.
+If your client has a skills folder and you'd like to call them by name, link or copy `skills/` into it.
+
+The curriculum isn't in skills. It's the concept units in `concepts/`, which are plain Markdown that any agent can read.
 
 ## Tell us what worked
 
-If you ran a workflow in a client, add a line to the log in `docs/TESTING.md`: the client, its version, the model, and the result.
+If you ran a unit's demonstration in a client, add a line to the log in `docs/TESTING.md`: the client, its version, the model, and the result.
 That log is how the next person knows what to expect.

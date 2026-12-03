@@ -43,9 +43,8 @@ These times are targets. Nobody has run them with a real group yet.
 |---|---|---|
 | 3 | You paste the join line. The tutor checks its own setup without asking you anything: files, the shell, `git`, `python3`, Viam, and that it can see the host's organization. It reports what works, and only what doesn't | Nothing, unless Viam isn't connected. Then: add the MCP server (the tutor offers to do it if your agent allows), sign in, start a new session, and paste one line. The tutor resumes from the saved file |
 | 5 | It asks for two things: a nickname, and the standing yes | Answer both |
-| 6 | It asks what you want to build, and offers a few places people start | Say your goal, in your own words |
-| 8 | It shows the whole path to your goal: four to seven stops, each a working thing you can show someone, each labeled built, new, or idea | Agree, or change the route |
-| 30 | The first stop. You give the brief and a prediction. The tutor builds, shows you a robot, and puts the evidence in front of you | Say what to build and how you'll know it works. Judge what comes back |
+| 8 | It asks what you want to build, offers a few places people start, and talks with you until the project is yours. Then it says what the first feature is and which concepts it needs, with the one or two features after it | Say your project, in your own words. Agree to the first feature, or change it |
+| 30 | The first feature. You give the brief and a prediction. The tutor builds, shows you a robot, and puts the evidence in front of you | Say what to build and how you'll know it works. Judge what comes back |
 
 The standing yes, in the tutor's words:
 
@@ -53,7 +52,7 @@ The standing yes, in the tutor's words:
 
 Say no and it asks before every write.
 
-At a fork, the tutor offers two or three ways to do it, and at least one is ambitious. Your pick, plus your check, is your brief.
+At a fork, the tutor offers two or three ways to do it, and one is ambitious. Your pick, plus your check, is your brief. When the fork is about how your project is put together, the two of you work it out from what the project needs. There's no right answer you're being tested on.
 
 Three things you can say at any time: "stuck", "skip predictions", and "stop my simulation".
 
@@ -71,16 +70,15 @@ To stop yours, tell your tutor "stop my simulation". It names the machine, asks 
 
 ## Your credentials
 
-A credential needs more than a right answer in the moment. First you show or explain a concept. Then there's later evidence: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. So your first card comes later in the session, not in the first ten minutes.
+There is one credential per concept. A credential needs more than a right answer in the moment. First you use a concept in your project, explain it, and say how you'd check it worked. Then there's later evidence: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. So your first card comes later in the session, not in the first ten minutes.
 
 The tutor then records it and prints a link to a card on your computer. The card has a button to download it as a PDF, and says which later evidence it rests on.
-There's a credential for directing the agent too: briefs that carry their own check, and a problem you caught in its evidence.
 A card says: claimed, checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam.
 `python3 scripts/learner_report.py` shows everything you've done.
 
 ## Your learning note
 
-At a milestone, such as a finished stop you're proud of or the end of the session, the tutor offers to write a short note: what you can do now, what surprised you, where you got stuck, and what you want to build next. It asks you two questions and drafts the rest.
+At a milestone, such as a feature you're proud of or the end of the session, the tutor offers to write a short note: what you can do now, what surprised you, where you got stuck, and what you want to build next. It asks you two questions and drafts the rest.
 
 If you say yes, it posts the note on the group's thread, or gives you the text to paste. A posted note is public and appears under your GitHub username. It holds your nickname and a few counts, and no names, keys, or IDs. Sharing is your choice.
 

@@ -2,9 +2,9 @@
 
 > **Draft.** This guide hasn't been used with a real group yet.
 
-Use this to run the workflows with a group: a hackathon warm-up, an open lab, a class, or a team onboarding.
+Use this to run the tutorial with a group: a hackathon warm-up, an open lab, a class, or a team onboarding.
 
-An open lab isn't a workshop. People arrive with their own projects and want light support. The tutor fits that: a learner says what they want to build, and the tutor lays out a path to it, four to seven stops, each a working thing they can show someone. Each stop is labeled built, new, or idea, so they know what's solid ground.
+An open lab isn't a workshop. People arrive with their own projects and want light support. The tutor fits that: a learner brings a project, and the tutor suggests the next feature for it, a working piece small enough to finish and show someone. Each feature pulls in the concepts it needs from the toolbox (`concepts/README.md`). Each concept unit says its status, `run`, `written`, or `named`, so they know what's solid ground.
 Everyone works with their own agent, as its engineering lead: they brief it, it builds, and they judge the evidence. You keep the room moving.
 
 ## Before the session
@@ -24,21 +24,23 @@ Do a full run yourself the day before, on the same network if you can.
 | Time | What happens |
 |---|---|
 | 0:00 | Why we're here. Show one finished result on a screen. |
-| 0:05 | Everyone pastes the join line. The tutor runs `start-here`: it checks its own setup, asks for a nickname and the standing yes, hears the goal, and shows the path to it. About eight minutes, if the targets hold. |
-| 0:15 | Everyone gives the brief for their first stop. Many paths start with a simulated arm on the learner's own computer, which isn't billed. Its first start downloads a module, and the tutor teaches during the wait. |
-| 0:40 | Most people have a first stop done. Ask two people to share a prediction, how sure they were, and what happened. |
+| 0:05 | Everyone pastes the join line. The tutor runs `start-here`: it checks its own setup, asks for a nickname and the standing yes, lands on the learner's project, and says what its first feature needs. About eight minutes, if the targets hold. |
+| 0:15 | Everyone gives the brief for their first feature. Many projects start with a simulated arm on the learner's own computer, which isn't billed. Its first start downloads a module, and the tutor teaches during the wait. |
+| 0:40 | Most people have a first feature done. Ask two people to share a prediction, how sure they were, and what happened. |
 | 0:50 | Ask two people to read out a brief: what they asked for, and how they said they'd know it worked. |
 | 0:55 | Recap: one thing you'd build with this. Remind everyone to stop their simulation. |
 
 ## A five-day cohort (25 minutes a day)
 
-| Day | Workflow |
+Each person builds their own project, so the days differ from one person to the next. This is where a first project usually gets to, not a syllabus.
+
+| Day | A feature, and the layers it draws on |
 |---|---|
-| 1 | `start-here`: setup, a goal, the path, and the first stop |
-| 2 | `first-build-in-simulation`, steps 1 to 4 |
-| 3 | `first-build-in-simulation`, steps 5 to 7 |
-| 4 | `see-with-vision` or `capture-and-review-data` |
-| 5 | `train-a-policy` fast path, then share what you'd build next |
+| 1 | `start-here`: setup, a project, and its first feature |
+| 2 | A first arm in simulation that you can look at: the machine and its config, frames, and the simulation (layers 1, 4, and 10) |
+| 3 | An obstacle the planner respects, and a planned move you can stop (layer 4) |
+| 4 | A camera and a detection (layers 3 and 5), or recorded data (layer 8) |
+| 5 | Running a trained policy (layer 9), then share what you'd build next |
 
 ## In the lab, before people arrive
 
@@ -67,7 +69,7 @@ Rehearsals so far had an expert playing the learner. Real learners are the first
 - At the end, ask each learner whether they'll share their record. It's theirs. Copy the ones who say yes from `.learner/log.jsonl` to `records/<group>/<nickname>.jsonl`, then run `python3 scripts/learner_report.py records/<group>/` and `python3 scripts/teaching_audit.py records/<group>/*.jsonl`.
 - Twenty minutes after someone first shows a thing, ask them one question about it, and note what they can still do or explain.
 - Read three of each person's briefs: the first, a middle one, the last. Did they carry their own check, and did they get better?
-- Afterwards, fix any step where two people stalled before you change anything else.
+- Afterwards, fix any unit where two people stalled before you change anything else.
 
 Checks S1 to S5 on the lab checks page hold these questions.
 
@@ -85,11 +87,11 @@ You can't watch every screen, and you don't need to.
 
 - **During the session:** each tutor keeps a learner record in `.learner/log.jsonl`. Ask people to run `python3 scripts/learner_report.py` at the break and look at their own report. The "Where you got stuck" section is what to ask them about.
 - **Checking end states yourself:** if the group works in a Viam organization you can read, your own agent can confirm each machine with read-only tools. Tell your agent you're hosting a group and it follows `skills/host-a-group`: one table for the room, one column per concept, and a list of simulations still running.
-- **After the session:** ask who is willing to share their record. Save each one as `<a nickname>.jsonl` in one folder and run `python3 scripts/learner_report.py folder/*.jsonl` for a group view: who finished, which outcomes weren't reached, and which steps stopped several people.
-- **Auditing the tutors:** `python3 scripts/teaching_audit.py folder/*.jsonl` lists where a record shows a tutor broke its own rules: a stop with no brief or no prediction, evidence that only says "done", no standing yes on record.
+- **After the session:** ask who is willing to share their record. Save each one as `<a nickname>.jsonl` in one folder and run `python3 scripts/learner_report.py folder/*.jsonl` for a group view: who finished, which outcomes weren't reached, and where several people got stuck.
+- **Auditing the tutors:** `python3 scripts/teaching_audit.py folder/*.jsonl` lists where a record shows a tutor broke its own rules: a feature with no brief or no prediction, evidence that only says "done", no standing yes on record.
 - **A week later:** ask each person to try one thing from their Ideas list on their own. Whether they can is the real result.
 
-The record is the learner's. Sharing is opt-in, it holds no names or IDs, and the script flags anything that looks like a credential. A step where several people got stuck is a problem with the workflow, the agent, or the platform. Fix it or report it; don't grade people on it.
+The record is the learner's. Sharing is opt-in, it holds no names or IDs, and the script flags anything that looks like a credential. A unit where several people got stuck is a problem with the unit, the agent, or the platform. Fix it or report it; don't grade people on it.
 
 ## In a shared Viam organization
 
@@ -108,7 +110,7 @@ Tell the group at the start:
 - That you can see the machines in the organization, including their config.
 - To stop their simulation before they leave.
 
-Tutors suggest Viam's own videos as learners go, at a wait or a recap (`guide/viam-videos.md`). Ask people to bring headphones.
+Tutors bring in Viam's own lessons and videos as learners go, when a concept comes up or during a wait (`guide/viam-courses.md`, `guide/viam-videos.md`). Ask people to bring headphones.
 
 Your agent's host mode writes a join line that carries the organization, the location, a group label, what the owner said about simulations, and the name of one demo machine you start so the whole room can look at a robot first. That is one simulation for the room, not one per learner. Each learner pastes it to start, so nobody has to type those in. It also carries the link to the group's notes thread, where learners post a learning note at a milestone; your agent turns those into a dashboard and can keep them in `records/`.
 
@@ -119,10 +121,10 @@ The tutor follows the matching rules in `AGENTS.md` ("In a shared organization")
 - One person per arm has the stop. Agree on it before anything moves. The tutor asks the learner who that is, and wants a name, not a yes. It also asks for the table's height measured from the arm's base, and what's within about a meter.
 - Keep hands and faces out of the arm's reach while an agent is connected.
 - Run the motion in simulation first, then on the arm.
-- Use `connect-a-real-machine`, and have someone who knows the hardware in the room.
-- Say what's on the tables when your agent writes the join line. At a lab with workstations that are already machines in Viam, each tutor reads its bench's config and offers what the bench is set up for: driving the arm with a leader arm (`drive-a-robot`), recording demonstrations (`capture-and-review-data`), or one small planned move (`connect-a-real-machine`). All three hardware routes are drafts. The learner starts teleop the way your staff show them.
+- The tutor makes the real arm a feature of its own (`AGENTS.md`, "On a real arm", and Look before you move in `concepts/12-agent-tooling.md`). Have someone who knows the hardware in the room.
+- Say what's on the tables when your agent writes the join line. At a lab with workstations that are already machines in Viam, each tutor reads its bench's config and offers what the bench is set up for: driving the arm with a leader arm (Teleoperation, layer 9), recording demonstrations (layer 8), or one small planned move (layer 4). Nobody has run any of the three on real hardware with this tutor. The learner starts teleop the way your staff show them.
 - Decide before the session whether learners' agents may command the lab's arms, and tell everyone where the physical stop is. If a tutor finds an obstacle missing from a bench's config, it reports it to the learner and doesn't add it. Adding one is your call: a fragment of the learner's that you review is the route the tutor suggests.
-- With SO-101 kits, the lab's or ones people bring, say so too. Tutors then offer the real-arm route of `drive-a-robot`. It's a draft that follows Viam's Teleop course, and nobody has run it with this tutor yet, so expect to help.
+- With SO-101 kits, the lab's or ones people bring, say so too. Tutors then offer teleoperation on the real arm. It follows Viam's Teleop course, and nobody has run it with this tutor yet, so expect to help.
 - Assemble and calibrate the kits before the session. That is first-time setup with LeRobot's tools, not something a learner starts in an hour. Label each kit's leader and follower, and its USB ports if you can.
 - When the mirror loop starts, the follower travels to meet the leader. Have learners put both arms in the same pose first.
 - Viam's videos for the course are in `guide/viam-videos.md`. Playing the course overview on a screen is a good opener.

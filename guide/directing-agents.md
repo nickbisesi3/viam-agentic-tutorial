@@ -1,8 +1,8 @@
 # Directing agents: how agentic development works
 
-This guide is for you, the person. You're the engineering lead and the agent is your crew: you say what to build and how you'll both know it works, it builds and brings back evidence, and you judge. The tutor teaches you Viam along the way. This page is about the directing, and it carries over to any agent and any platform.
+This guide is for you, the person. You're the engineering lead and the agent is your crew: you say what to build and how you'll both know it works, it builds and brings back evidence, and you judge. You bring a project, and the tutor teaches you Viam as the project needs it. This page is about the directing, and it carries over to any agent and any platform.
 
-The loop at every stop is **brief, delegate, verify, iterate**. Sections 4 and 7 are the two halves you do yourself.
+The loop at every feature of your project is **brief, delegate, verify, iterate**. Sections 4 and 7 are the two halves you do yourself.
 
 ## 1. What the agent actually is
 
@@ -17,7 +17,7 @@ On Viam there are three ways in, and they all reach the same APIs ([source](http
 ## 2. Tools, skills, and helpers
 
 - **Tools** are actions: `list_machines`, `read_machine_config`, `start_simulation`, `call_machine_api`. The Viam MCP server has about 50, sorted into seven risk categories.
-- **Skills** are instructions: Markdown files that tell the agent how to do a multi-step task well. They add no new powers. Viam ships skills in two places: on the MCP server itself (`deploy-ml-model`, `set-up-obstacles`, `resource-notes`) and in the agentic kit (`workcell-design`, `episode-capture`, `obstacle-setup`, `isaac-sim-module`). This repo's workflows are skills too, written for teaching.
+- **Skills** are instructions: Markdown files that tell the agent how to do a multi-step task well. They add no new powers. Viam ships skills in two places: on the MCP server itself (`deploy-ml-model`, `set-up-obstacles`, `resource-notes`) and in the agentic kit (`workcell-design`, `episode-capture`, `obstacle-setup`, `isaac-sim-module`). Those are two different sets with overlapping jobs, so say which you mean. This repo has three skills of its own, and `start-here` is the only one for learners. Its teaching isn't in skills: it's in the concept units in `concepts/`.
 - **Helpers** are separate agents the main one hands a sub-problem to, in clients that support it. The kit defines two: `visual-spatial` reviews images and geometry and is told never to change config or move hardware, and `obstacle-planner` plans obstacle layouts. A second opinion is useful, but it isn't evidence. The camera is.
 
 When the agent says "loading the X skill", it's reading instructions. When it calls a tool, something happens.
@@ -64,6 +64,8 @@ Vague briefs get confident guesses. On a robot, a confident guess about a dimens
 
 **At a fork, pick.** Where there's more than one sound way to build something, the tutor offers two or three with their trade-offs. Your pick, plus your check, is the brief. If every option looks safe, ask for a bolder one.
 
+**At a design decision, reason from the requirements.** Some forks are about how the project is put together: where the logic lives, config or code, one machine or a fragment, where to run this step, which interface drives it. There the tutor is a design partner, not an examiner. Say what the product has to do, hear its read, push back, and decide (`guide/design-decisions.md`).
+
 ## 5. Look before you move
 
 Software agents can retry freely. Physical ones can't: a wrong motion can't be undone. So the order is always:
@@ -107,4 +109,4 @@ Simulations bill per minute while running; training jobs bill per minute of comp
 
 It will be, especially about space and geometry. Signs: it reports success without evidence, it repeats a failing call, or its numbers don't match what you see on camera. Stop it, show it the evidence, and narrow the brief. For spatial problems, ask it to show one image, write out its numbers and the frame they're in, and check them with you against the **3D SCENE** tab.
 
-The workflow `debug-with-your-agent` practices this on a real failure.
+The Logs unit in `concepts/01-the-machine.md` practices this on a real failure: the error, the evidence, one hypothesis, and one change.

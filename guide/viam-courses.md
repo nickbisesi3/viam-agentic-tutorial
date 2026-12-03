@@ -1,62 +1,156 @@
-# Where to go deeper: Viam's courses
+# Viam's courses, by concept
 
-The paths here are an on-ramp.
-Each stop gets you to a real result with your agent, then points to the free Viam course that teaches the subject properly.
-Viam's courses are at [viam.com/education](https://www.viam.com/education).
+Viam's education team already teaches most of what's in the toolbox, in free courses at [viam.com/education](https://www.viam.com/education) and in its docs.
+The tutor doesn't explain a course again. When a concept comes up in your project, it names the lesson, links it, and says which part to use.
 
-| After a stop built on | Take this course | What it adds |
+A concept unit's **Viam teaches it:** line is the first place the tutor looks. This page is the index behind those lines, and what the tutor draws on when a unit has none. It's ordered the way the toolbox is: by layer, then by concept (`concepts/README.md`).
+
+Lesson numbers and names are Viam's.
+
+## The courses
+
+| Course | Size, and what it needs | What it adds |
 |---|---|---|
-| `connect-and-look` | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs page) | The full model of a machine, and what an agent can't learn from it |
-| `drive-a-robot` | [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) (14 lessons, 60 min, needs an SO-101 kit) | Driving a real follower arm by moving a leader arm with your hand, then recording and replaying motions |
-| `first-build-in-simulation`, `first-build-on-your-computer` | [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) (18 lessons, 90 min) | You write the control logic yourself in Python and build a whole palletizing cell: poses, pick, place, obstacles, and worldstate |
-| `see-with-vision` | [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) (16 lessons, 140 min) | Classification, fisheye undistortion, pixel-to-world conversion, point-cloud grasping, and error-cost thresholds |
-| `capture-and-review-data` | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) (13 lessons, needs an SO-101 kit and a second webcam), lessons 4 to 7 | Recording demonstrations with instructions on a real arm, and checking them before training |
-| `train-a-policy` | [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) (tutorial), then the [VLA course](https://www.viam.com/education/vla-training), lessons 8 to 13 | The full training run in simulation; then fine-tuning SmolVLA with a Viam custom training job, deploying it, and evaluating it on a real arm |
-| `connect-a-real-machine` | [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101), lessons 2 to 5 | Configuring a real arm, placing it in the 3D scene, and adding a webcam |
-| `build-a-simulation-test` | [Viam 101](https://www.viam.com/education/viam-101), then [Viam 103](https://www.viam.com/education/viam-103) | The pick-and-place logic your test exercises, written by hand, then with vision |
-| `publish-your-own-fragment` | [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) (docs page), then [Viam 102](https://www.viam.com/education/viam-102) | Tags, overrides, and nesting; then packaging your code as a module |
-| `debug-with-your-agent` | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs page) | Everything a machine won't tell an agent, and how to move, wait, grasp, and look safely |
-| `write-your-own-workflow` | [Viam Education](https://www.viam.com/education) | How full courses are structured, to model yours on |
-| "Write a module" (planned) | [Viam 102: Module Development](https://www.viam.com/education/viam-102) (12 lessons, 120 min) | Turning a script into a released module that runs unattended on a scheduled job |
-
-## How the two fit together
-
-Viam's courses teach robotics on Viam, and you do the work yourself.
-The paths here teach you to direct an agent that does the work, and to judge the evidence it brings back.
-Both matter: an agent is only as good as the person reviewing it, and you can't review what you don't understand.
-
-A good order for a newcomer:
-
-1. `start-here`, a goal of your own, and the first stops of its path, such as driving a simulated arm with `drive-a-robot`.
-2. Viam 101, to understand frames, obstacles, and motion, which is what the agent handled for you.
-3. Back here for the later stops: recording data, a policy, vision, or a test.
-4. The matching Viam course from the table. The two SO-101 courses are where a path leads once you have a kit.
-
-## Concepts, and the lesson that teaches each one
-
-The tutor keeps track of concepts you've shown you can use (`credentials/README.md`).
-Each one points at the lesson in Viam's own material that teaches it properly. Lesson names are Viam's.
-
-| Concept | Go deeper in | Lessons |
-|---|---|---|
-| Use Viam from an AI agent | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs page) | "The model in one screen", "Ways in" |
-| Direct an agent: brief it, and judge its evidence | The same docs page, and `guide/directing-agents.md` here | "What the machine will not tell you". None of the courses read has a lesson on briefing an agent |
-| Machines, parts, and resources | The same docs page, then [Viam 101](https://www.viam.com/education/viam-101) | "The model in one screen"; 2. Create your machine; 5. Add the Arm and Gripper |
-| A machine in simulation | [Viam 101](https://www.viam.com/education/viam-101) | 2. Create your machine; 3. Run viam-server |
-| Build with a fragment | [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) (docs page) | None of the courses read has a lesson on fragments |
-| The frame system and obstacles | [Viam 101](https://www.viam.com/education/viam-101) | 6. The Frame System and Geometry; 15. Obstacles and Worldstate |
-| Look before you move, and stop | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), then [Viam 101](https://www.viam.com/education/viam-101) | "Look before you move", "Moving with the motion service"; 11. Move |
-| Drive a robot with teleoperation | [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) | 6. What teleoperation is; 7. Teleoperate the follower |
-| A vision service | [Viam 103](https://www.viam.com/education/viam-103), or [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) on a real arm | 9. Your first detection; 7. From a pixel to a point. SO-101: 11. What a vision service does |
-| Data capture and datasets | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 4. Demonstrations as data; 7. Check your demonstrations and build a dataset |
-| Publish your own fragment | [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) (docs page) | None of the courses read has a lesson on fragments |
-| A test that proves the task | [Viam 101](https://www.viam.com/education/viam-101) | 12. Pick; 13. Place; 14. Run. These teach the task a test exercises, not testing itself |
-| Train and run a policy | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 2. What a VLA learns; 8. How training works; 12. Evaluate the policy |
-| Read errors and gather evidence | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs page) | "Reading errors", "What the machine will not tell you" |
+| [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) | 18 lessons, 90 min. Runs in simulation | You write the control logic yourself in Python and build a whole palletizing cell: poses, pick, place, obstacles, and worldstate |
+| [Viam 102: Module Development](https://www.viam.com/education/viam-102) | 12 lessons, 120 min. Runs in simulation | Turning a script into a released module that runs unattended on a scheduled job |
+| [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) | 16 lessons, 140 min. Runs in simulation | Classification, fisheye undistortion, pixel-to-world conversion, point-cloud grasping, and error-cost thresholds |
+| [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) | 14 lessons, 60 min. Needs an SO-101 kit | Driving a real follower arm by moving a leader arm with your hand, then recording and replaying motions |
+| [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 13 lessons. Needs an SO-101 kit and a second webcam | Recording demonstrations with instructions on a real arm, and checking them before training (lessons 4 to 7). Then fine-tuning SmolVLA with a Viam custom training job, deploying it, and evaluating it on a real arm (lessons 8 to 13) |
+| [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) | A tutorial. Runs in Viam's cloud simulation, which is billed | The full training run in simulation |
+| [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) | A docs page | The full model of a machine, and what an agent can't learn from it. Everything a machine won't tell an agent, and how to move, wait, grasp, and look safely |
+| [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) | A docs page | Tags, overrides, and nesting |
+| [Viam Education](https://www.viam.com/education) | The catalog | How full courses are structured, to model your own teaching on |
 
 Two things to know before you pick a course:
 
 - Viam 101, 102, and 103 run in simulation. The two SO-101 courses need a real SO-101 arm and don't run in simulation.
-- Viam 102 (modules) has no concept here yet, because no workflow teaches writing a module.
+- Viam 102 is the course for layer 6, modules and the registry.
+
+## By layer, then concept
+
+A concept that isn't listed has no course lesson matched to it here. Its unit may still name a docs page.
+
+### Layer 1: The machine
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Machine | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), then [Viam 101](https://www.viam.com/education/viam-101) | "The model in one screen"; 2. Create your machine |
+| viam-server | [Viam 101](https://www.viam.com/education/viam-101) | 3. Run viam-server |
+| Resource | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), then [Viam 101](https://www.viam.com/education/viam-101) | "The model in one screen"; 5. Add the Arm and Gripper |
+| Machine configuration | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) | "What the machine will not tell you" |
+| Logs | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) | "Reading errors", "What the machine will not tell you" |
+
+### Layer 2: Components
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Arm, Gripper | [Viam 101](https://www.viam.com/education/viam-101) | 5. Add the Arm and Gripper |
+| Arm and Camera, on real hardware | [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) | Lessons 2 to 5: configuring a real arm, placing it in the 3D scene, and adding a webcam |
+
+### Layer 3: Services
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| The motion service | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), then [Viam 101](https://www.viam.com/education/viam-101) | "Moving with the motion service"; 11. Move |
+| The frame system | [Viam 101](https://www.viam.com/education/viam-101) | 6. The Frame System and Geometry |
+| The vision service | [Viam 103](https://www.viam.com/education/viam-103), or [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) on a real arm | 9. Your first detection. SO-101: 11. What a vision service does |
+| The data management service | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training), and the docs page [Capture and sync](https://docs.viam.com/data/capture-sync/) | Lesson 5 |
+
+### Layer 4: Space and motion
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Reference frames, Pose and PoseInFrame | [Viam 101](https://www.viam.com/education/viam-101) | 6. The Frame System and Geometry; lesson 10 |
+| Obstacles and colliders, World state | [Viam 101](https://www.viam.com/education/viam-101) | 15. Obstacles and Worldstate. For the doing, the MCP server's `set-up-obstacles` skill |
+| Motion planning, Kinematics | [Viam 101](https://www.viam.com/education/viam-101) | 11. Move |
+
+### Layer 5: Perception
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Object detection | [Viam 103](https://www.viam.com/education/viam-103) | 9. Your first detection |
+| Pixel and depth to a world point | [Viam 103](https://www.viam.com/education/viam-103) | 7. From a pixel to a point |
+| The rest of the layer | [Viam 103](https://www.viam.com/education/viam-103) | Classification, fisheye undistortion, point-cloud grasping, and error-cost thresholds are all in the course. Each unit names its lesson |
+
+### Layer 6: Modules and the registry
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Every unit in the layer | [Viam 102: Module Development](https://www.viam.com/education/viam-102) | Each unit names its lesson |
+
+### Layer 7: Interfaces and apps
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| SDKs | [Viam 101](https://www.viam.com/education/viam-101) | The whole course: you write the control logic yourself in Python |
+| CLI | The docs page [Drive a machine from the CLI](https://docs.viam.com/cli/drive-a-machine/) | `StopAll` |
+
+### Layer 8: Data
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Data capture | The docs page [Capture and sync](https://docs.viam.com/data/capture-sync/), then [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | The page says what stored data costs. Lesson 5 |
+| Datasets | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 7. Check your demonstrations and build a dataset |
+| Episodes | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | Lessons 4 to 7; lesson 6 for the recording itself |
+
+### Layer 9: Training and learned behavior
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Teleoperation | [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) | 6. What teleoperation is; 7. Teleoperate the follower. On hardware, lessons 2 to 7 |
+| Demonstrations as data | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 4. Demonstrations as data |
+| VLA policies | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 2. What a VLA learns |
+| Cosmos world action models | [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) | "Fast path" to run a trained policy; "Design your robot and tasks" and "Create training episodes" to record your own. For the doing, the agentic kit's `episode-capture` skill |
+| Custom training jobs | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 8. How training works; lessons 8 and 9 |
+| Policy evaluation | [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 12. Evaluate the policy; lessons 10 to 12 |
+
+On a real SO-101, lessons 8 to 13 of the VLA course are the way. Nothing here covers that yet.
+
+### Layer 10: Simulation
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Cloud simulation, MuJoCo module | [Viam 101](https://www.viam.com/education/viam-101) | 2. Create your machine; 3. Run viam-server |
+| simjam-test service | [Viam 101](https://www.viam.com/education/viam-101), then [Viam 103](https://www.viam.com/education/viam-103) | 12. Pick; 13. Place; 14. Run. These teach the task a test exercises, not testing itself: the pick-and-place logic written by hand, then with vision |
+
+### Layer 11: Fleet and config operations
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| Fragments | The docs page [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) | None of the courses read has a lesson on fragments |
+
+### Layer 12: Agent tooling
+
+| Concept | Go deeper in | Lessons or sections |
+|---|---|---|
+| MCP server | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), and the [MCP reference](https://docs.viam.com/reference/mcp/) | "The model in one screen", "Ways in". The reference lists the tools and their categories |
+| Look before you move | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), then [Viam 101](https://www.viam.com/education/viam-101) | "Look before you move", "Moving with the motion service"; 11. Move. To stop: [Drive a machine from the CLI](https://docs.viam.com/cli/drive-a-machine/), `StopAll` |
+
+Directing an agent isn't a Viam concept, so it has no unit. `guide/directing-agents.md` here covers it, with "What the machine will not tell you" on the agent docs page. None of the courses read has a lesson on briefing an agent.
+
+## Viam's repositories, by concept
+
+Code from Viam's teams that a feature can build on. `sources/sources.json` says what was read in each, and when.
+
+| Concept | Repository | What it is |
+|---|---|---|
+| MuJoCo module (layer 10) | [viam-mujoco-sim](https://github.com/viam-labs/viam-mujoco-sim) | Simulated cells on your own computer. The `pick` example is the smallest. The `conveyor-pick` example compares teleoperation with a planned move on a moving belt. The world component's commands reset and place objects |
+| Teleoperation (layer 9), on hardware | [teleop module](https://github.com/viam-modules/teleop), [SO-101 module](https://github.com/viam-devrel/so-101) | A follower arm that mirrors a leader arm |
+| Episodes (layer 8), on hardware | [capture control web app](https://github.com/viam-labs/capture-control-webapp), [capture control sensor](https://github.com/viam-labs/capture-control-sensor) | Recording demonstrations on a lab workstation, and keeping or discarding each one |
+| Cosmos world action models (layer 9) | [arm policy module](https://github.com/viam-labs/arm-policy) | Runs the trained policy in the Cosmos tutorial |
+| VLA policies and Custom training jobs (layer 9), on hardware | [SmolVLA training script](https://github.com/viam-labs/smolvla-so101-training), [VLA inference service](https://github.com/viam-labs/vla-inference-service) | Training and running a policy on a real SO-101. Nothing here covers that yet |
+
+## How the two fit together
+
+Viam's courses teach robotics on Viam, and you do the work yourself.
+Here you build your own project by directing an agent that does the work, and you judge the evidence it brings back.
+Both matter: an agent is only as good as the person reviewing it, and you can't review what you don't understand.
+
+A good order for a newcomer:
+
+1. `start-here`, a project of your own, and its first features, such as driving a simulated arm.
+2. Viam 101, to understand frames, obstacles, and motion, which is what the agent handled for you.
+3. Back here for the next features: recording data, a policy, vision, or a test.
+4. The matching Viam course from the tables. The two SO-101 courses are where a project leads once you have a kit.
 
 Lesson lists for Viam 101 and both SO-101 courses were re-read on 2026-12-02 and match what's here. Course pages and the agent docs page may have changed since. The fragments docs page was not re-read that day.

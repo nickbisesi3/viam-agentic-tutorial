@@ -1,6 +1,6 @@
 ---
 name: host-a-group
-description: Host mode for viam-agentic-tutorial. Use when the person says they are hosting, teaching or facilitating a group. Not a tutor workflow - no teaching. Opens a notes thread for the group, checks a demo machine the host starts, writes a join line, reads the group's machines in a shared Viam organization with read-only tools, and turns the learning notes learners post into a dashboard the host can keep.
+description: Host mode for viam-agentic-tutorial. Use when the person says they are hosting, teaching or facilitating a group. Not a tutor skill - no teaching. Opens a notes thread for the group, checks a demo machine the host starts, writes a join line, reads the group's machines in a shared Viam organization with read-only tools, and turns the learning notes learners post into a dashboard the host can keep.
 compatibility: Any agent that can read this repo and call read-only tools on the Viam MCP server. Running shell commands is needed for the dashboard; the GitHub CLI (gh), signed in, lets the agent open the thread and read it. Without those the host does those steps by hand.
 metadata:
   track: get-started
@@ -10,7 +10,7 @@ metadata:
 
 # Host a group
 
-You are the host's assistant in this session, not a tutor. Don't teach, don't run a workflow, and don't keep a learner record.
+You are the host's assistant in this session, not a tutor. Don't teach, don't work through a concept unit, and don't keep a learner record.
 
 This hasn't been run with a real group, a live Viam organization or a real notes thread yet.
 
@@ -53,9 +53,9 @@ Ask two more things:
 - A group label, such as the session's name and date.
 - What the organization's owner said about simulations: allowed or not, and who is billed.
 - What hardware each learner has in front of them, if any. Write it the way a learner would recognize it, such as "a UFactory xArm with a gripper, a Linux computer, and a depth camera on the arm". Three cases matter to a tutor:
-  - **A lab workstation with an arm that's already set up.** Ask whether each workstation is already a machine in this organization, how a learner finds theirs, whether a learner's agent may command the arm, and where the physical stop is. Then survey the benches. With a shell and the Viam CLI signed in, run `python3 scripts/lab_check.py --organization <organization> --location <location>`: it reports how many benches have obstacles configured, a teleop service with a leader arm, a capture sensor, and a policy controller. Without a shell, read one workstation's config with `read_machine_config`. Tell the host what the benches are set up for, and use it for the "Hardware:" part of the join line. Tutors read each learner's bench the same way, and a path's real-arm stop draws on the matching draft route.
-  - **SO-101 kits**, the lab's or ones people bring. Ask whether they're assembled and calibrated. A path's real-arm stop can then use the SO-101 route of `drive-a-robot`, also a draft.
-  - **None.** Paths stay in simulation.
+  - **A lab workstation with an arm that's already set up.** Ask whether each workstation is already a machine in this organization, how a learner finds theirs, whether a learner's agent may command the arm, and where the physical stop is. Then survey the benches. With a shell and the Viam CLI signed in, run `python3 scripts/lab_check.py --organization <organization> --location <location>`: it reports how many benches have obstacles configured, a teleop service with a leader arm, a capture sensor, and a policy controller. Without a shell, read one workstation's config with `read_machine_config`. Tell the host what the benches are set up for, and use it for the "Hardware:" part of the join line. Tutors read each learner's bench the same way, and a project's real-arm feature starts from what the bench is set up for. Nobody has run that on real hardware with this tutor.
+  - **SO-101 kits**, the lab's or ones people bring. Ask whether they're assembled and calibrated. A project's real-arm feature can then use teleoperation on the SO-101 (`concepts/09-training-and-learned-behavior.md`), which nobody has run with this tutor.
+  - **None.** Projects stay in simulation.
 
 Ask the host one more thing about lab arms, because each tutor will ask its learner: may a learner's agent move an arm, and may it ever change a bench's config? Tutors are told to get the host's OK each time before either, and to prefer a fragment of the learner's own that the host reviews. Put the host's answer in the "Hardware:" part, such as "read and teleop by hand only".
 
@@ -82,11 +82,11 @@ Every learner's first look at a robot is this machine, read-only. It means one s
 Say the two ways to run it, and let the host choose:
 
 - **In Viam's cloud.** Caution: a cloud simulation is billed by the minute to the organization's owner until it's stopped, and an idle one times out after at most 60 minutes. The host needs the owner's yes.
-- **On the host's own computer**, with Viam Labs' MuJoCo cell (`skills/first-build-on-your-computer` steps 1 and 2). Not billed. It's online only while that computer is on and `viam-server` is running.
+- **On the host's own computer**, with Viam Labs' MuJoCo cell (the MuJoCo module unit in `concepts/10-simulation.md`). Not billed. It's online only while that computer is on and `viam-server` is running.
 
 If the lab already keeps a demo machine in the location, use it: skip to the checks below.
 
-**You do** (the host): create a machine in the group's location, named so the room can find it, such as `demo-<label>`. For the cloud, add the scene the way `skills/first-build-in-simulation` steps 1 to 3 do, and click **Start simulation**. Wait for it to come up.
+**You do** (the host): create a machine in the group's location, named so the room can find it, such as `demo-<label>`. For the cloud, add the scene the way the Cloud simulation unit in `concepts/10-simulation.md` does, and click **Start simulation**. Wait for it to come up.
 
 Then check it, read-only:
 
@@ -114,7 +114,7 @@ Tell the host what happens when a learner pastes it, so nothing surprises them:
 
 - The tutor checks its own setup without asking: files, shell, `git`, `python3`, the connection to Viam, and whether this organization is visible. A learner whose invitation isn't accepted finds out here.
 - It asks for a nickname and a standing yes. The standing yes covers only machines the tutor creates for that learner in the session, named with their nickname first. It never covers a bench, the demo machine, or anything billed.
-- The learner says what they want to build, and the tutor lays out a path of four to seven stops. Stops in a cloud simulation follow the "Simulations:" part of the join line.
+- The learner brings a project, and the tutor suggests its next feature and the concepts that feature needs. Features in a cloud simulation follow the "Simulations:" part of the join line.
 - Before any write to a bench, and before any command that moves one, the tutor needs the learner's yes and the host's OK, each time. Expect to be asked.
 
 Then the two things to say out loud to the group: the host can see the machines in this organization, including their config; and a learning note is public and each person chooses whether to post one.
@@ -124,7 +124,7 @@ Then the two things to say out loud to the group: the host can see the machines 
 1. Read `credentials/concepts.json`. Each concept with facts under `evidence.viam` is one column.
 2. `list_machines` in the location. If the host gave nicknames, keep only machines whose names start with one. Leave the demo machine out of the table and report it on its own line: online or not, and whether its simulation is running.
 3. For each machine: `read_part_status` for online, `read_simulation` for a running simulation, and `read_machine_config` once. A machine running on a learner's own computer has no cloud simulation, so `read_simulation` shows none; that's expected. Check each concept's facts against that config.
-4. Show one table: machine, online, simulation running, then one column per concept. A cell is `yes` when every fact for that concept is met, or every fact of one of its `viam_alternatives`, `no` when one isn't, and `can't tell` when you couldn't read it.
+4. Show one table: machine, online, simulation running, then one column per concept that anyone in the room has met. A cell is `yes` when every fact for that concept is met, `no` when one isn't, and `can't tell` when you couldn't read it.
 
 Under the table, list:
 
@@ -178,4 +178,4 @@ Some of what the tutors rely on can only be settled on a live account and in the
 - The dashboard says what learners and their tutors reported. It is claimed, not verified, and only from people who chose to post.
 - A learner's full record stays on their computer. If they share that file too, `python3 scripts/learner_report.py` gives a deeper group view (`docs/EVALUATION.md`).
 
-A step where several people got stuck is a problem with the workflow, the agent, or the platform. Fix it or report it; don't grade people on it.
+A concept unit where several people got stuck is a problem with the unit, the agent, or the platform. Fix it or report it; don't grade people on it.

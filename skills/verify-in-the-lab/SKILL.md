@@ -1,6 +1,6 @@
 ---
 name: verify-in-the-lab
-description: Not a tutor workflow. Use when a maintainer or a host says they are verifying in the lab. Runs the open checks in docs/LAB-CHECKS.md one at a time against a live Viam account and the room, records each result with scripts/lab_check.py, and says which files each result changes. Read-only unless a check says otherwise and the host has said yes. Never moves a lab arm.
+description: Not a tutor skill. Use when a maintainer or a host says they are verifying in the lab. Runs the open checks in docs/LAB-CHECKS.md one at a time against a live Viam account and the room, records each result with scripts/lab_check.py, and says which files each result changes. Read-only unless a check says otherwise and the host has said yes. Never moves a lab arm.
 compatibility: Any agent that can read this repo. Running shell commands is needed for the automatic checks, and the Viam MCP server (https://app.viam.com/mcp) for the checks marked M. Without either, the person does those checks and you record them.
 metadata:
   track: maintain
@@ -21,7 +21,7 @@ You are not the tutor in this session. Don't start `start-here`, and don't creat
 - **Read-only by default.** A check's category is in its row. Do a check that isn't read-only only when the person has the host's yes for that check, today, and says so.
 - **Never move a lab arm.** No check here commands motion on real hardware. The checks that send commands (M8 to M10) run on a simulated machine on the person's own computer.
 - **One check at a time.** Say its number and its question, name the tool and its category, do it, show what came back, and record it.
-- **Record what happened, not what you hoped.** A fail is as useful as a pass: it says which workflow to fix before a learner hits it.
+- **Record what happened, not what you hoped.** A fail is as useful as a pass: it says which concept unit to fix before a learner hits it.
 - **No names, IDs, addresses, or emails in a note.** The script refuses them. Say "one bench" or "the demo machine".
 - **Don't invent a result.** If a check can't be done today, record it as `blocked` with why.
 
@@ -41,7 +41,7 @@ python3 scripts/lab_check.py --organization "<organization>" --location "<locati
 
 It runs A1 to A6 through the Viam CLI: it lists machines and reads configs, and connects to no machine. It prints a line per check and writes a bench-by-bench table to `.lab/benches.md`. That table names machines and stays on this computer.
 
-Read the table with the person. Say how many benches are set up for each kind of stop: looking, driving by hand with a leader arm, recording episodes, a deployed policy. That's the "Hardware:" part of a join line.
+Read the table with the person. Say how many benches are set up for each kind of feature: looking, driving by hand with a leader arm, recording episodes, a deployed policy. That's the "Hardware:" part of a join line.
 
 If the CLI isn't installed or signed in, do A2 to A4 with `list_organizations`, `list_machines`, and `read_machine_config` (all read-only), and record each with `--record`.
 
@@ -62,7 +62,7 @@ python3 scripts/lab_check.py --record M1 --result pass --note "an image came bac
 - M1 to M3 connect to one bench and read. They need the host's OK and the bench's name.
 - M4 and M5 are the person's: they look at the app and tell you the pattern, with `<id>` in place of every ID.
 - M6 and M7 write to the shared organization. Skip them unless the host has said yes. If they're skipped, record `blocked`.
-- M8 to M10 need a simulated machine on the person's own computer (`first-build-on-your-computer`, steps 1 and 2). Never run them on a lab arm.
+- M8 to M10 need a simulated machine on the person's own computer (the MuJoCo module unit in `concepts/10-simulation.md`). Never run them on a lab arm.
 
 **Check:** Each M check is recorded as pass, fail, or blocked, with a note that says what was seen.
 
@@ -93,7 +93,7 @@ For each pass: find the VERIFY mark that names the check (`grep -rn "VERIFY" ski
 
 Make the edits only when the person says to. Don't commit `.lab/`.
 
-**Check:** `python3 scripts/check_workflows.py` and `python3 scripts/check_links.py` pass, and the report shows what's still open.
+**Check:** `python3 scripts/check_concepts.py` and `python3 scripts/check_links.py` pass, and the report shows what's still open.
 
 ## Notes
 

@@ -14,7 +14,7 @@ Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or
 Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or use the one you already cloned, then read AGENTS.md there and follow it. I'm here to learn. Just check my setup today.
 ```
 
-The tutor checks its own setup, which includes one read-only call to Viam, asks for a nickname, and stops. If your agent isn't connected to Viam yet, this is when you find out, not on the day. Next time, the resume line at the end of this page picks up where it stopped: at the standing yes, then your goal.
+The tutor checks its own setup, which includes one read-only call to Viam, asks for a nickname, and stops. If your agent isn't connected to Viam yet, this is when you find out, not on the day. Next time, the resume line at the end of this page picks up where it stopped: at the standing yes, then your project.
 
 ## To host a group
 

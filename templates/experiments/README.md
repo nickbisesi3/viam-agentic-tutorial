@@ -1,8 +1,8 @@
 # Experiments: stress a build and measure it
 
-Five scripts for the stops on a path where "it worked once" isn't enough. Each runs on your computer against a machine running the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim)'s pick cell, and each prints a table you can paste into a chat or a note.
+Five scripts for the features where "it worked once" isn't enough. Each runs on your computer against a machine running the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim)'s pick cell, and each prints a table you can paste into a chat or a note.
 
-`skills/stress-and-measure` in viam-agentic-tutorial teaches with them.
+In viam-agentic-tutorial, the Teleoperation, Sense-think-act, and Policy evaluation units in `concepts/09-training-and-learned-behavior.md` draw on them.
 
 Each script has run once for real, by the author, against the module's Lite6 pick cell on a local `viam-server` (v1.16.0, Python SDK 0.85.2), 2026-12-02. `docs/TESTING.md`, "First real run of the experiment scripts", has the numbers and what the run changed. Not yet run: reading live key presses from a terminal (the run played keys with `--keys`), a machine reached through its cloud address, and any of it with a learner. The stand-in mode (`--dry-run`) checks each script's logic and measures nothing real.
 

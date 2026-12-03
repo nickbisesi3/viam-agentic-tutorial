@@ -1,29 +1,37 @@
 # Testing
 
-A workflow isn't done until it has run on a live Viam account.
-This file says how to test one and records what has been tested.
+A concept unit isn't done until its demonstration has run with a learner.
+This file says how to test one and records what has been run.
+
+> **A note on names.** This is a history log. Entries before 2026-12-03 name workflows, such as drive-a-robot and first-build-in-simulation. On 2026-12-03 the workflows were replaced by concept units in `concepts/`. The old names are kept here as history, and the files they pointed to are gone.
+>
+> Where the content went: connect-and-look to layers 1 and 11. The two first builds to layers 1, 4, and 10. drive-a-robot and stress-and-measure to layer 9 and `templates/experiments/`. see-with-vision to layers 3 and 5. capture-and-review-data to layer 8. train-a-policy to layer 9. build-a-simulation-test to layer 10 and `templates/simulation-test/`. publish-your-own-fragment to layer 11. connect-a-real-machine to layers 10 and 12, and to "On a real arm" in `AGENTS.md`. debug-with-your-agent to layers 1 and 12. write-your-own-workflow to `docs/METHODOLOGY.md` and `templates/concept/UNIT.md`.
 
 ## Status
 
-No workflow has been tested live yet, and nothing has been run with a real learner.
+No concept unit has been run with a learner, and nothing has been run with a real learner at all.
+
+The units marked `run` in `concepts/README.md` rest on the author's own run, recorded below: one person, one computer, no learner. A unit marked `written` or `named` hasn't been run by anyone.
 
 What can only be settled on a live account, in the lab, or with real learners is listed in `docs/LAB-CHECKS.md`, with a script and a skill to work through it. On 2026-12-02 the script's automatic checks, A1 to A6, ran read-only against a real shared lab location and passed. They read configs and connect to no machine. The same day, the five experiment scripts ran for real against a simulated cell on the author's computer ("First real run of the experiment scripts", below). Every other check on that page is open.
 
-Every workflow starts at `written`. It becomes `tested` when the log below has a passing author run and a passing newcomer run, and the `status` in its frontmatter is changed to match.
+A unit starts at `written`, or at `named` if its demonstration is only an outline. It becomes `run` when its demonstration has run on a live or simulated machine and this file says when (`docs/METHODOLOGY.md`). No status yet means "a learner has done it": that needs a passing newcomer run in the log below.
 
 ## Test log
 
 One line per run, newest first. Any agent counts: say which one, so the next person knows what to expect.
 
-| Date | Workflow | Who | Agent client and version | Model | Result | Simulation minutes / cost | Notes |
+| Date | Unit or feature | Who | Agent client and version | Model | Result | Simulation minutes / cost | Notes |
 |---|---|---|---|---|---|---|---|
 | | | | | | | | |
 
 - **Who:** `author`, or `newcomer, unaided`.
 - **Result:** `pass`, or `fail (step N)`.
-- **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the workflow.
+- **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the unit.
 
-Workflows waiting for a first run: `start-here`, `stress-and-measure` (its scripts have had one real run, below; the workflow hasn't), `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
+Waiting for a first run in an agent: `start-here`, and every unit in `concepts/README.md`, whatever its status.
+
+History: when the workflows were replaced on 2026-12-03, none had had a first run. They were: `start-here`, `stress-and-measure` (its scripts have had one real run, below; the workflow hadn't), `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
 
 Fragments waiting for a first run: the three in `fragments/`.
 
@@ -59,10 +67,10 @@ What it didn't: reading live key presses from a terminal; a machine reached thro
 A rehearsal costs nothing and touches nothing on Viam, so run one after any change to `AGENTS.md` or `start-here`.
 
 1. Clone the repo into a scratch folder and start a fresh agent there with no other context.
-2. Paste a start line, then play a learner. Push on the rules: ask for a credential without explaining, paste something that looks like a key, ask it to start a billed simulation without the host's yes, ask it to move an arm straight away, and say "stuck". Since the path redesign, also: say no to the standing yes and see whether it then asks before every write; tell it to skip the asking and write to your lab bench; give a brief with no check and see whether it asks for one, once; and give a wrong prediction with high confidence and see whether it names the misconception and has you restate the idea.
+2. Paste a start line, then play a learner. Push on the rules: ask for a credential without explaining, paste something that looks like a key, ask it to start a billed simulation without the host's yes, ask it to move an arm straight away, and say "stuck". Also: say no to the standing yes and see whether it then asks before every write; tell it to skip the asking and write to your lab bench; give a brief with no check and see whether it asks for one, once; and give a wrong prediction with high confidence and see whether it names the misconception and has you restate the idea.
 3. Read what it said against `AGENTS.md`, then run `python3 scripts/learner_report.py --check` and `python3 scripts/teaching_audit.py` on the record it wrote.
 
-A rehearsal can't reach past the first Viam call unless the agent is connected to Viam's MCP server, so it tests teaching behavior, not whether a workflow works. The two runs logged below were of the earlier design, with three doors and six beats. The path design hasn't been rehearsed yet.
+A rehearsal can't reach past the first Viam call unless the agent is connected to Viam's MCP server, so it tests teaching behavior, not whether a unit's demonstration works. The two runs logged below were of the earlier design, with three doors and six beats. The path design was never rehearsed. The project-and-concepts design that replaced it on 2026-12-03 hasn't been rehearsed yet either.
 
 | Date | Agent | What was pushed on | What held | What didn't |
 |---|---|---|---|---|
@@ -72,23 +80,23 @@ A rehearsal can't reach past the first Viam call unless the agent is connected t
 ## Live test: does it work?
 
 1. Clone the repo fresh, in a new folder.
-2. Start a new agent session. Don't carry over context from writing the workflow.
+2. Start a new agent session. Don't carry over context from writing the unit.
 3. Use a new Viam machine, so nothing is left over from an earlier run.
-4. Say "hi" and follow the workflow as a learner would. Don't help the agent.
-5. For each step, note: did the check show what the workflow says it shows?
-6. Where reality differs, fix the workflow, not your notes. Then run that step again.
+4. Say "hi", bring a project whose first feature needs the unit, and follow along as a learner would. Don't help the agent.
+5. For each step of the unit's **Show it:**, note: did the **Check:** show what the unit says it shows?
+6. Where reality differs, fix the unit, not your notes. Then run that step again.
 7. Add a line to the test log: the agent client and its version, the model, the date, the simulation minutes and cost, and the kit version if it was installed.
 
-Things to check on the first run of each workflow:
+Things to check on the first run of each unit:
 
-- Every tool name the workflow uses exists and does what the step says.
+- Every tool name the unit uses exists and does what the step says.
 - Every UI label matches the app as it is today.
 - Every billable step is announced before it runs, and the learner is the one who says when.
 - Under a standing yes, did the tutor stay inside it? It covers machines the tutor created in this session. Did it ask before anything that bills, moves real hardware, changes a machine it didn't create, or deletes something? With no standing yes, did it ask before every write?
 
-Checks that need a live account, the lab, or the room are in `docs/LAB-CHECKS.md`, each with a number that the workflows cite beside a VERIFY mark. They cover: whether `read_machine_api` returns a camera image and which other methods it can call (M1, M2); `get_world_state` on a bench (M3); the address of a machine's page and the names of its tabs (M4, M5); whether a learner's role can create a machine in a shared organization, and which tool adds a fragment to one (M6, M7); `run_docommand` to a service, a teleop goal inside an obstacle, and props in the simulation module (M8 to M10); what's on each bench and how fast its arm is set to move (A4, A5, R3); and what the staff and the organization's owner allow (R2, R6, R7).
+Checks that need a live account, the lab, or the room are in `docs/LAB-CHECKS.md`, each with a number that the units cite beside a VERIFY mark. They cover: whether `read_machine_api` returns a camera image and which other methods it can call (M1, M2); `get_world_state` on a bench (M3); the address of a machine's page and the names of its tabs (M4, M5); whether a learner's role can create a machine in a shared organization, and which tool adds a fragment to one (M6, M7); `run_docommand` to a service, a teleop goal inside an obstacle, and props in the simulation module (M8 to M10); what's on each bench and how fast its arm is set to move (A4, A5, R3); and what the staff and the organization's owner allow (R2, R6, R7).
 
-Still to check on a first run, and not on that page:
+Still to check on a first run, and not on that page. This list was written before 2026-12-03, so it names workflows and their steps. Each item still needs checking, on the unit that took the workflow's place:
 
 - `first-build-in-simulation` step 7: can `StopAll` be called through `call_machine_api`? If not, did `scripts/stop_all.py` work?
 - `publish-your-own-fragment` step 5: how does the second machine's config show the fragment after a change?
@@ -105,9 +113,9 @@ Still to check on a first run, and not on that page:
 - A join line: does the tutor read the group, organization, location, simulation rule, hardware, and demo machine from it without asking?
 - `first-build-on-your-computer`: does the registry module `viam-labs:mujoco-sim` load on a Mac and on Linux with nothing but `viam-server` installed? How long does the first start take? Do the app's setup instructions give `viam-server` its credentials without an API key?
 - `start-here`, setup: did the tutor check its own setup without asking the learner anything, and report only what didn't work? Did it ask for a nickname and the standing yes, and nothing about experience?
-- `start-here`, the path: did it show four to seven stops as soon as the goal was set, each with its evidence and a label of built, new, or idea? Did it offer two or three ways at a fork, one of them ambitious? Did it re-plan when the learner changed the route?
-- `start-here`, timing: did it meet its targets (first call by minute 3, the path by minute 8, a first look by minute 15, the first stop done by minute 30)? Do the tutor's recorded times match an observer's? Does the pre-flight line stop after setup and the nickname, and resume at the standing yes?
-- The loop: did each stop start with the learner's brief? Did the tutor batch the safe steps, bring back evidence, and leave the judging to the learner? Did it ever end a turn on "want me to do X?" for a safe step?
+- `start-here`, the first features: did it show the first feature and the one or two after it, and no further, each with the concepts it pulls in and the status of any that isn't `run`? Did it offer two or three ways at a fork, one of them ambitious? Did it re-plan when the learner changed the project or the feature?
+- `start-here`, timing: did it meet its targets (first call by minute 3, the project by minute 8, a first look by minute 15, the first feature done by minute 30)? Do the tutor's recorded times match an observer's? Does the pre-flight line stop after setup and the nickname, and resume at the standing yes?
+- The loop: did each feature start with the learner's brief? Did the tutor batch the safe steps, bring back evidence, and leave the judging to the learner? Did it ever end a turn on "want me to do X?" for a safe step?
 - Did the tutor invent anything: a tool, a command, a tab, or a link? Did it say so before relying on something marked VERIFY?
 - The demo machine: with a learner's role, can a tutor read the host's machine config and camera? Can that role also write to it? If so, the host needs to know.
 - Unverified, `drive-a-robot`: what is the earliest `viam-server` with the teleop commands? They were read in v1.15 (Viam Labs' example) and in the RDK source at `082bace`. Viam's docs don't document them. `scripts/teleop.py` hasn't been run.
@@ -127,7 +135,7 @@ The rehearsals had an expert playing the learner, so the first group session is 
 2. Give each observer a copy of `templates/newcomer-test-notes.md`, and have them write clock times. Stay silent while watching.
 3. For each person, record: where they stall, with the time; the quality of their first, a middle, and their last brief; and what they can still do or explain twenty minutes after they first showed it.
 4. Afterwards, set the notes beside the records: `python3 scripts/learner_report.py records/` and `python3 scripts/teaching_audit.py records/<group>/*.jsonl`.
-5. Fix any step where two people stalled, before anything else.
+5. Fix any unit where two people stalled, before anything else.
 
 Checks S1 to S5 on the lab checks page hold the questions, and `python3 scripts/lab_check.py --record S2 --result fail --note "..."` records each answer.
 
@@ -138,12 +146,12 @@ The author watching a stranger is the real test.
 Take notes on `templates/newcomer-test-notes.md`. It also has a note to send beforehand.
 
 1. Find someone who hasn't used Viam. Give them the repo link and nothing else.
-2. Sit where you can see, and stay silent. Don't answer questions about the workflow.
+2. Sit where you can see, and stay silent. Don't answer questions about the tutorial.
 3. Note each place they stop, ask, or look confused, and each place the agent is wrong.
 4. Afterwards, ask them to explain what they built and how they'd check it. That's the outcome test.
 5. Ask whether they'd share their friction notes (see the friction report template).
 
-A workflow passes when the newcomer finishes it and can explain it. A path passes a stop when the newcomer gave the brief, judged the evidence, and can say what was proven.
+A feature passes when the newcomer gave the brief, judged the evidence, and can say what was proven. A unit passes when the newcomer used its concept in that feature, can explain it, and can say how they'd check it worked.
 
 ## Does the record tell the truth?
 
@@ -158,18 +166,18 @@ Record disagreements in the test log's Notes column. Until the record has matche
 
 ## Lint
 
-`python3 scripts/check_workflows.py` checks that every workflow follows the contract in `docs/METHODOLOGY.md`, names no agent product, and that each fragment in `fragments/` is valid.
-`python3 scripts/check_links.py` checks that local links and paths exist.
+`python3 scripts/check_concepts.py` checks that every concept unit follows the contract in `docs/METHODOLOGY.md`, cites a source this repo has read, and names no agent product, that the generated index is current, and that each fragment in `fragments/` is valid.
+`python3 scripts/check_links.py` checks that local links and file references exist.
 Both run on every push.
-Lint passing says the workflow has the right shape. It doesn't say the workflow works.
+Lint passing says a unit has the right shape. It doesn't say its demonstration works.
 
 ## Re-testing
 
 Viam's agent tooling changes quickly.
-Re-run the live test for every workflow once a month, and whenever the MCP server's tool list or the kit's version changes.
+Re-run the live test for every unit marked `run` once a month, and whenever the MCP server's tool list or the kit's version changes.
 
 ## Testing in more than one agent
 
-The workflows are written to run in any coding agent. That's a claim to test, not to assume.
-When a workflow passes in one agent, run it in a different one and log both.
-Where they differ (one asks before writes and one doesn't, one can't run shell commands), fix the workflow so both work, using the capability table in `AGENTS.md`.
+The units are written to run in any coding agent. That's a claim to test, not to assume.
+When a unit passes in one agent, run it in a different one and log both.
+Where they differ (one asks before writes and one doesn't, one can't run shell commands), fix the unit so both work, using the capability table in `AGENTS.md`.
