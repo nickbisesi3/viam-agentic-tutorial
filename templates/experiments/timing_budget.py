@@ -18,8 +18,8 @@ and sets the total beside --budget-ms.
 --via teleop sends one teleop goal. --via move makes one planned move through
 the motion service. The pose is polled about every 5 ms plus one call's round
 trip, so "decide" can't be read finer than that: the script prints the
-polling interval it got. Not run on a live machine yet (docs/LAB-CHECKS.md,
-M8 and M12).
+polling interval it got. A teleop goal is a short step, so the script keeps
+sending it until the gripper arrives (docs/TESTING.md has the first real run).
 """
 import argparse
 import asyncio
@@ -41,8 +41,11 @@ async def one_run(robot, target, args):
     else:
         mover = asyncio.ensure_future(robot.move(target, timeout_s=args.give_up_s))
     first = arrived = None
-    polls = 0
+    polls, sent = 0, time.monotonic()
     while time.monotonic() - saw < args.give_up_s:
+        if args.via == "teleop" and time.monotonic() - sent >= cell.TELEOP_RESEND_S:
+            await robot.teleop_move(target)  # one teleop goal is a short step: keep it coming
+            sent = time.monotonic()
         pose = await robot.pose()
         now = time.monotonic()
         polls += 1
@@ -78,15 +81,13 @@ async def main(args):
                 runs.append(result)
             else:
                 missed += 1
-            if teleop:
-                await robot.teleop_move(home)
-            else:
+            if not teleop:
                 try:
                     await robot.move(home, timeout_s=args.give_up_s)
                 except Exception as error:
                     print(f"Couldn't return to the start: {type(error).__name__}. Stopping here.")
                     break
-            if not await cell.wait_until_near(robot, home, args.tolerance_mm, args.give_up_s):
+            if not await cell.wait_until_near(robot, home, args.tolerance_mm, args.give_up_s, resend=teleop):
                 print("The gripper didn't get back to the start. Stopping here.")
                 break
             await asyncio.sleep(args.settle_s)
@@ -115,7 +116,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Time seeing, deciding and moving for one move, against a budget.")
     cell.add_arguments(parser)
     parser.add_argument("--via", choices=["teleop", "move"], default="teleop")
-    parser.add_argument("--move-mm", type=float, default=300)
+    parser.add_argument("--move-mm", type=float, default=100)
     parser.add_argument("--runs", type=int, default=10)
     parser.add_argument("--budget-ms", type=float, default=500)
     parser.add_argument("--tolerance-mm", type=cell.positive, default=10)

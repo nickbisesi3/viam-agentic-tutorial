@@ -52,8 +52,7 @@ async def main(args):
         center = list(await robot.pose())
         await robot.teleop_start(center)
         for delay in args.delays_ms:
-            await robot.teleop_move(square(center, args.side_mm, args.lap_s, 0))
-            await asyncio.sleep(args.settle_s)
+            await cell.wait_until_near(robot, square(center, args.side_mm, args.lap_s, 0), 2, args.settle_s, resend=True)
             errors = await lap(robot, center, args, delay, noise)
             typical, worst = cell.median(errors), max(errors)
             held = typical <= args.limit_mm

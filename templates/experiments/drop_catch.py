@@ -19,15 +19,16 @@ anything. For each trial the script reports:
            and didn't go on down to the floor
   margin   how many milliseconds before the ball (+) or after it (-) the gripper got under the drop point
 
-"Caught" is judged from where the ball ends up. Whether a ball can rest on
-this gripper at all is something only a real run will show: if every trial
-says "under it in time, ball went past", the gripper is the wrong shape for
-catching, and that's a finding.
+"Caught" is judged from where the ball ends up. On the first real run (a
+Lite6 with its tool pointing down) no ball ended at the gripper: when the arm
+got under a drop in time, the ball landed on top of the arm and stayed there.
+The table says so, "landed on the arm above the gripper", and counts those
+apart. That's a finding: this gripper is the wrong shape for catching.
 
 The cell needs a ball: add a prop to the world component's `props`, such as
 {"name": "ball", "type": "sphere", "size": 0.04, "mass": 0.02, "position": [2.5, 0, 0.02]}.
-Nobody on this project has run this, or confirmed that a prop placed in the
-air falls (docs/LAB-CHECKS.md, M10 and M15). Run --check-fall first.
+Run --check-fall first. On the first real run a ball placed 1000 mm up fell
+that far in 0.46 s (docs/TESTING.md).
 """
 import argparse
 import asyncio
@@ -61,36 +62,45 @@ async def one_drop(robot, args, standby, picker):
     angle, radius = picker.uniform(0, 2 * math.pi), picker.uniform(args.reach_mm, args.spread_mm)
     drop = [standby[0] + radius * math.cos(angle), standby[1] + radius * math.sin(angle), standby[2] + args.height_mm]
     under = [drop[0], drop[1], standby[2]]
-    await robot.teleop_move(standby)
-    if not await cell.wait_until_near(robot, standby, 5, 20) or not await cell.wait_until_still(robot):
-        return [round(radius), "no", "gripper didn't return to standby", "", "", ""]
+    if not await cell.wait_until_near(robot, standby, 5, 20, resend=True) or not await cell.wait_until_still(robot):
+        return [round(radius), "no", "gripper didn't return to standby", "", "", "", ""]
     await robot.set_prop(args.prop, drop)
     released = time.monotonic()
     await robot.teleop_move(under)  # react: go under the ball the moment it's released
     there = passed = None
-    ball = drop
+    ball, sent, last_z, quiet = drop, time.monotonic(), drop[2], 0
     while time.monotonic() - released < args.watch_s:
+        if time.monotonic() - sent >= cell.TELEOP_RESEND_S:
+            await robot.teleop_move(under)  # one teleop goal is a short step: keep it coming
+            sent = time.monotonic()
         pose, ball = await robot.pose(), await robot.prop(args.prop)
         now = time.monotonic() - released
         if there is None and cell.distance(pose[:2], under[:2]) <= args.reach_mm:
             there = now
-        if passed is None and ball[2] <= standby[2] + args.near_mm:
-            passed = now  # the ball has come down to the gripper's height
+        # The ball has arrived when it's down at the gripper's height, or when it has fallen and stopped
+        # higher up: on a real run two balls landed on top of the arm and never reached the gripper.
+        quiet = quiet + 1 if drop[2] - ball[2] > 50 and abs(ball[2] - last_z) < 0.2 else 0
+        last_z = ball[2]
+        if passed is None and (ball[2] <= standby[2] + args.near_mm or quiet >= 5):
+            passed = now
         await asyncio.sleep(0.002)
     pose = await robot.pose()
     sideways = cell.distance(pose[:2], ball[:2])
-    resting = abs(ball[2] - pose[2]) <= args.near_mm
-    caught = resting and sideways <= args.reach_mm
+    height = ball[2] - pose[2]
+    on_arm = height > args.near_mm and sideways <= args.reach_mm * 3  # stopped above the gripper, on the arm
+    caught = abs(height) <= args.near_mm and sideways <= args.reach_mm
     if passed is None:
         why = "ball never came down"
     elif caught:
         why = "resting at the gripper"
+    elif on_arm:
+        why = "landed on the arm above the gripper"
     elif there is not None and there <= passed:
         why = "under it in time, ball went past"
     else:
         why = "not under it in time"
     margin = round((passed - there) * 1000) if there is not None and passed is not None else "never got there"
-    return [round(radius), "yes" if caught else "no", why, round(sideways),
+    return [round(radius), "yes" if caught else "no", why, round(sideways), round(height),
             round(passed * 1000) if passed is not None else "", margin]
 
 
@@ -104,6 +114,8 @@ async def main(args):
         standby = list(await robot.pose())
         if args.check_fall:
             return await check_fall(robot, args, standby)
+        print("Standby, where the gripper waits for each drop (mm): " + ", ".join(f"{value:.0f}" for value in standby)
+              + ". Drops land around it, so start with the gripper somewhere it can move in every direction.")
         await robot.teleop_start(standby)
         started = True
         for number in range(1, args.trials + 1):
@@ -112,8 +124,12 @@ async def main(args):
         await cell.finish(robot, teleop=started)
     caught = sum(1 for row in rows if row[2] == "yes")
     print(cell.table(["Drop", "Offset from the gripper (mm)", "Caught", "What happened", "Sideways gap at the end (mm)",
-                      "Ball reached the gripper's height (ms)", "Margin: gripper early (+) or late (-), ms"], rows))
+                      "Ball's end height above the gripper (mm)", "Ball arrived (ms)", "Margin: gripper early (+) or late (-), ms"], rows))
     flight = math.sqrt(2 * args.height_mm / cell.G_MM_S2) * 1000
+    on_arm = sum(1 for row in rows if row[3].startswith("landed on the arm"))
+    if on_arm:
+        print(f"\n{on_arm} landed on the arm and stayed there: the arm was under the ball in time, and it wasn't the "
+              "gripper that stopped it.")
     print(f"\n{caught} of {len(rows)} caught. Drop height {args.height_mm:g} mm, so about {flight:.0f} ms in the air. "
           f"Drops between {args.reach_mm:g} and {args.spread_mm:g} mm from the gripper. Seed {args.seed}.")
     print("To change the result, change one thing and run the same seed: --spread-mm, --height-mm, "

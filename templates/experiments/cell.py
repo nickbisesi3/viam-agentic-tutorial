@@ -9,8 +9,9 @@ mean nothing.
 
 The request shapes for the teleop commands follow the Teleop class in Viam
 Labs' conveyor-pick example, and the world commands follow the module's
-docs (github.com/viam-labs/viam-mujoco-sim, commit 05fea90). `Cell` has not
-been run on a live machine yet: see docs/LAB-CHECKS.md, checks M8 to M13.
+docs (github.com/viam-labs/viam-mujoco-sim, commit 05fea90). `Cell` was run
+on 2026-12-02 against that module's Lite6 pick cell on a local viam-server
+(v1.16.0, Python SDK 0.85.2): docs/TESTING.md has what ran and what it found.
 
 Units: the motion service works in millimeters. The simulation's world
 component works in meters. This file converts, and every method here takes
@@ -24,10 +25,9 @@ Needs the Viam Python SDK for a real machine: pip install viam-sdk. Use a
 recent one: these calls pass a component's name as plain text, which older
 versions of the SDK don't accept.
 
-Two assumptions nobody has checked on a live machine (docs/LAB-CHECKS.md,
-M15): that the simulation's world origin is Viam's world frame, so a prop's
-position in meters times 1000 is its position in the frame system; and the
-shape of the world component's replies.
+Checked on that run: the simulation's world origin is Viam's world frame (a
+ball dropped over the gripper comes down at the gripper's x and y), and the
+world component's replies have the shape `prop` reads.
 """
 import argparse
 import asyncio
@@ -39,6 +39,7 @@ import sys
 import time
 
 CALL_TIMEOUT_S = 10
+TELEOP_RESEND_S = 0.1  # a teleop goal is a short step, not a trip: it has to keep coming (see wait_until_near)
 DOWN = {"o_x": 0, "o_y": 0, "o_z": -1, "theta": 0}  # the tool pointing straight down
 G_MM_S2 = 9810
 
@@ -65,7 +66,12 @@ async def open_cell(args):
     if not key_id or not key:
         sys.exit("Set VIAM_API_KEY_ID and VIAM_API_KEY first. Don't paste the key into a chat.")
     try:
+        # Import every API the cell uses before connecting: the SDK only builds a client for an API it
+        # already knows when it connects, and a later import finds "resource not found".
+        from viam.components.camera import Camera  # noqa: F401
+        from viam.components.generic import Generic  # noqa: F401
         from viam.robot.client import RobotClient
+        from viam.services.motion import MotionClient  # noqa: F401
     except ImportError:
         sys.exit("This needs the Viam Python SDK: pip install viam-sdk")
     options = RobotClient.Options.with_api_key(api_key=key, api_key_id=key_id)
@@ -98,17 +104,30 @@ async def finish(robot, teleop=True):
         await robot.close()
     if status is not None:
         print(f"The motion service's last teleop status: {status}")
+        inner = status.get("teleop_status", status)
+        if isinstance(inner, dict) and inner.get("error"):
+            print(f"Important: the motion service reported an error during the session: {inner['error']}")
     return status
 
 
-async def wait_until_near(robot, xyz, tolerance_mm, give_up_s):
-    """Wait for the gripper to be near a point. Returns False if it never gets there."""
-    began = time.monotonic()
-    while distance(await robot.pose(), xyz) > tolerance_mm:
-        if time.monotonic() - began > give_up_s:
+async def wait_until_near(robot, xyz, tolerance_mm, give_up_s, resend=False):
+    """Wait for the gripper to be near a point. Returns False if it never gets there.
+
+    With resend, keep sending the point as a teleop goal while waiting. On the simulated cell one teleop
+    goal moved the arm part of the way, or not at all, and then it waited for the next: a teleop
+    session is driven by a stream of goals, and stops when the stream does.
+    """
+    began, sent = time.monotonic(), 0.0
+    while True:
+        now = time.monotonic()
+        if resend and now - sent >= TELEOP_RESEND_S:
+            await robot.teleop_move(xyz)
+            sent = now
+        if distance(await robot.pose(), xyz) <= tolerance_mm:
+            return True
+        if now - began > give_up_s:
             return False
         await asyncio.sleep(0.02)
-    return True
 
 
 async def wait_until_still(robot, give_up_s=10):
@@ -258,7 +277,9 @@ class DryCell:
 
     def _set_goal(self, xyz):
         self._advance()
-        self.goal, self.goal_from = [float(value) for value in xyz], time.monotonic()
+        goal = [float(value) for value in xyz]
+        if goal != self.goal:  # the same goal sent again doesn't start a new plan
+            self.goal, self.goal_from = goal, time.monotonic()
 
     async def pose(self):
         await asyncio.sleep(0.002)
