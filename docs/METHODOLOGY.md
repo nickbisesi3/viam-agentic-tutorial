@@ -1,118 +1,99 @@
-# The method, and the workflow contract
+# The method, and the concept-unit contract
 
 ## The method
 
-The learner is the engineering lead and the agent is the crew. A learner says what they want to build, and the tutor lays out a **path** to it: four to seven **stops**, each a working thing they can show someone (`guide/paths.md`). At every stop the same loop runs:
+The learner is the engineering lead and the agent is the crew. A session starts with a **project**: something the learner wants to build, in their own words. The project is the spine of everything after.
+
+The curriculum is the **toolbox** in `concepts/`: small units, one per Viam concept, in Viam's own terms and grouped in twelve layers. A learner doesn't walk the toolbox in order. The tutor suggests the next **feature** for their project, and that feature pulls in the concepts it needs, in build order (`guide/features.md`). The learner is always building their thing. The concepts arrive because the project needed them.
+
+At every feature the same loop runs:
 
 - **Brief.** The learner says what to build and how they'll both know it works.
 - **Delegate.** The tutor builds it, batching the steps that are safe.
 - **Verify.** The tutor brings back evidence, and the learner judges it.
 - **Iterate.** The learner changes the brief, tries to break what was built, or moves on.
 
-Concepts are taught as the build needs them, as findings from the evidence. `AGENTS.md` has the rules.
+When a feature forces an architecture decision, the tutor is a design partner, not an examiner. The two of them start from what the product needs and reason to a decision together (`guide/design-decisions.md`). The decision and the requirement that drove it go in the learner's record.
 
-A workflow in `skills/` is a **building block** a path draws on. When a stop is labeled built, the workflow's steps are the how and its checks are the evidence. The tutor doesn't walk a learner through a workflow from top to bottom for its own sake: a stop may use two steps of one and three of another. A stop with no workflow is labeled new, or idea, and the tutor says so.
+A credential is earned per concept: the learner used it in their project, can explain it, can say how they'd check it worked, and showed it again later (`credentials/README.md`).
 
-So a workflow has to hold up when it's used in pieces. Each step needs its own check, and a step shouldn't depend on something a learner was only told in an earlier one.
+`AGENTS.md` has the rules the tutor follows.
+
+## What a concept unit is
+
+A unit is small: what the concept is, the problem that makes you reach for it, one live demonstration on the learner's own project or machine, and where Viam teaches it properly. It tells an agent how to show one concept to a **person** who leads, so they can use it, explain it, and check it.
+
+A unit is not a lesson to read out. Where Viam's education team already has a course lesson, a video, a docs page or a tutorial for the concept, the unit names it and says which part to use. The tutor's job is sequencing and applying, not explaining again what a course already covers.
+
+Units live in one file per layer, `concepts/NN-<layer>.md`. `scripts/build_toolbox.py` reads them and writes the index (`concepts/README.md`) and the credential list (`credentials/concepts.json`), so a unit is written once.
 
 ## The contract
 
-Every workflow in `skills/` is an [Agent Skill](https://agentskills.io/specification) written for a tutor, not a worker. Viam's agentic kit skills tell an agent how to do a task. A workflow here tells an agent how to build that task with a **person** who leads, so they learn it.
+Each unit is a `## ` section in its layer's file. The title is the concept, in Viam's wording. Under it, the fields below, each on its own line starting with the bold label. Copy `templates/concept/UNIT.md` to start.
 
-Each workflow teaches three things at once:
+| Field | Required | Meaning |
+|---|---|---|
+| **Id:** | yes | A short name in backticks: lowercase words joined by hyphens. Used in the learner's record and on the credential |
+| **What it is:** | yes | One to three sentences, in Viam's terms. Define it; don't sell it |
+| **The problem:** | yes | When you'd reach for it, in the learner's terms: what's hard or unknown in a project without it |
+| **Show it:** | yes | The live demonstration: one to four numbered steps on the learner's own project or machine. Each step says what the agent does and names the tool's risk category the first time. Small enough to finish in about five minutes |
+| **Check:** | yes | What the learner looks at to judge it. Must be something they can see, not something the agent asserts |
+| **End state:** | yes | One sentence starting "You can": what the learner can now do. It goes on the credential |
+| **Source:** | yes | Where the facts came from: a link to Viam's docs, a course, or a repo, and the date it was read. A docs link must be in `sources/viam-docs-pages.txt`. Anything else must be in `sources/sources.json` |
+| **Status:** | yes | `run`, `written`, or `named` (see below) |
+| **Viam teaches it:** | where one exists | The course lesson, video, docs page or tutorial repo to bring into the conversation, with which part to use |
+| **Needs:** | optional | Ids of units this one builds on, so features pull concepts in build order |
+| **Decision:** | optional | The architecture decision this concept usually comes with: one id from `guide/design-decisions.md` |
+| **Principle:** | optional | The principle to make visible while showing it: one or two ids from the list below |
+| **Trap:** | optional | A name that means two things, or a mistake people make. Required on the units the three naming traps touch |
+| **Cost:** | where it bills | What bills, and that it's the learner's call |
+| **Viam can show:** | optional | Facts someone else can confirm with read-only tools, one per line starting with `- `. They become the credential's facts |
 
-- **The task:** how to do it on Viam.
-- **The process:** how to direct an agent while doing it (`guide/directing-agents.md`).
-- **The possibilities:** what this capability lets you build next (`guide/possibilities.md`).
+### Status
 
-A learner who finishes a workflow should be able to do the task, explain how they directed the agent, and name something they could build with it.
+- **`run`**: what the demonstration shows has been seen at least once on a live or simulated machine, by the author, and `docs/TESTING.md` says when. That run used a script and the SDK. The same steps through an agent's tools may still be open, and the unit marks those VERIFY.
+- **`written`**: the demonstration is written from the source and hasn't been run. The tutor says so, and records what happened as friction.
+- **`named`**: the concept is in the toolbox with a source, and its demonstration is only an outline. The tutor reads the source first and says the two of them are working it out together.
 
-A workflow is written when it has all seven parts below and passes `python3 scripts/check_workflows.py`. It is done when it also passes the live test in `docs/TESTING.md`. Copy `templates/workflow/SKILL.md` to start.
+No status means a learner has done it. Nothing here does yet.
 
-Three skills aren't teaching workflows, and the lint checks only their frontmatter: `start-here` (setup, the goal, and the path), `host-a-group` (a host's assistant), and `verify-in-the-lab` (the lab checks).
+### The three naming traps
 
-## 1. The problem
+Units handle these every time they come up, with a **Trap:** line:
 
-One or two sentences, in the learner's terms: what's hard or unknown, and why this workflow is worth their time. No platform jargon the learner hasn't met yet.
+1. **Two things are called "skills".** Viam's MCP server serves skills (`retrieve_skill`). Viam's agentic kit has its own skills, installed with the kit. They are different things with overlapping jobs.
+2. **"Obstacles" exists in three layers.** It's a motion concept (geometry the planner avoids), a skill the MCP server serves (`set-up-obstacles`), and a kit skill (`obstacle-setup`).
+3. **"Training" splits in two.** One is the flow from demonstrations to a policy that needs no code of yours. The other is a custom training job that runs your own script. Read on 2026-12-03, Viam's docs say built-in training makes vision models only, so the no-code policy flow is itself a custom training job running a script someone else published in the registry. Say which one you mean.
 
-## 2. End state
+### Principles
 
-What will exist, and how they'll see it, once the workflow is done. Write it so a stranger could check it:
+A unit can name one. The tutor makes it visible in the work, at the moment it applies, and doesn't lecture it.
 
-> A machine named `my-first-sim` is online in your Viam organization, its scene camera shows the arm above the table, and asking the planner to move into the box you added returns an error instead of a motion.
-
-## 3. You will learn
-
-Three or four outcomes, each starting with a verb: what the learner can do afterwards that they couldn't before.
-Viam's courses list outcomes the same way.
-The recap checks them.
-
-Optionally, end the section with a **Credentials:** line naming the concepts from `credentials/concepts.json` that this workflow's evidence can earn, each id in backticks. Name one only if the steps really produce its evidence. The concept must list this workflow too; the lint checks both directions.
-
-## 4. Before you start
-
-- Accounts, tools, and connections needed, each with a one-line check
-- Time, honestly estimated
-- **Cost**: which steps bill and roughly how. Be specific, or say "no billable steps".
-- What can't be undone (MCP write tools save immediately with no undo)
-
-## 5. Steps
-
-Each step has:
-
-| Field | Meaning |
+| Id | Principle |
 |---|---|
-| **Goal** | One sentence |
-| **Agent does** | The tool calls or skill it uses, with each tool's risk category |
-| **You do** | What only a person can do: sign in, accept an invitation, put a hand on a leader arm, answer a question from the room, run a command the agent can't. Don't make a learner click through the app to do what the agent can do |
-| **Check** | What the learner looks at to confirm the step worked. Must be observable by them, not asserted by the agent |
-| **If it fails** | The most likely cause and the first thing to try |
-| **Checkpoint** | A fragment in `fragments/` that reaches this step's state, for a learner who is stuck (optional) |
-| **Opens up** | One sentence on what this capability lets people build, with a real example from `guide/possibilities.md` (optional per step) |
-
-Steps should be small enough to check, roughly 2–5 minutes each. A workflow with more than 8 steps should be split.
-
-At least one step should ask the learner to **predict** before the check, and at least two should have an **Opens up** line. On a path, the tutor asks for one prediction per stop, with a mechanism and a confidence.
-
-Mark anything that hasn't been verified against a primary source or a live run with VERIFY and the number of its check in `docs/LAB-CHECKS.md`. The tutor says so before it relies on it.
-
-## 6. Recap
-
-- What you did: what they built, in three lines
-- The outcome check: the learner shows or explains each outcome on the "You will learn" list. Write outcomes that can be shown or explained in a minute. A credential also needs later evidence (`credentials/README.md`), so the recap is where the tutor notes what to come back to
-- One **agentic-development lesson** this workflow taught, linked to a section of `guide/directing-agents.md`
-- **What you can build now:** two or three real examples that use this capability, plus one "Try it in your simulation" stretch. The stretch is also the workflow's challenge: the tutor gives the goal and the check with no steps, and counts the help it took. Write it so it uses this workflow's capability in a way the steps didn't. Add the capability to `guide/possibilities.md` if it isn't there.
-- Clean-up: anything still billing, and how to stop it
-- **Go deeper:** the Viam course or docs page that teaches this subject properly (`guide/viam-courses.md`). A workflow is an on-ramp, not the whole road.
-- Next: one or two workflows that build on this one
-
-## Verify from outside (optional)
-
-A short list of facts about the end state that someone else can confirm with read-only tools, without talking to the learner: "the config has a component of model X with a frame". A teacher uses it to check a room of machines, and it's what an automated run would score. Only list what can really be read back.
-
-## 7. Tutor notes
-
-Guidance for the agent only: common learner confusions, which of Viam's skills to use for the doing, and where to slow down.
+| `brief-first` | Brief the agent with context and constraints before asking for code |
+| `small-steps` | Small steps, reviewed before the next step |
+| `self-check` | Give the agent a way to check its own work: tests, simulations, measurements |
+| `human-judges` | The human designs and judges; the agent drafts and executes |
+| `frames-before-motion` | Know where things are before moving anything |
+| `observe-before-actuate` | Observe before you actuate |
+| `simulation-first` | Simulation first; the gap between simulation and real hardware is a fact to measure, not a surprise |
+| `config-is-data` | Config is data: read it, don't assume it |
+| `stop-first` | A stop that always works, taught before the first move |
 
 ## Style
 
-- Plain words. Define a term the first time it appears (frame, fragment, part, resource).
+- Plain words, and Viam's words. Define a term once.
 - Prefer showing over telling: a camera image beats a paragraph.
-- Possibilities are real or labeled. A shipped example has a link; a docs-supported one cites the page; anything else is called an idea.
-- Verify every tool name, command, tab name and number against the Viam docs or the source repo before merging. Link the source in the skill, and record it in `sources/sources.json` with the date you read it. Never invent one.
-- Name capabilities, not products. A workflow says "if you can run shell commands", never the name of an agent client or a model. `docs/CLIENTS.md` is the one place for client names.
-- Read names from the machine. Say "the scene camera (`scene-cam` in the tutorial scene)", so the workflow still works when the scene changes.
+- Never invent a Viam capability, a tool name, a command, a tab name or a number. The toolbox is the parts list. Every unit names its source, and a fact with no source is marked VERIFY with the number of its check in `docs/LAB-CHECKS.md`.
+- Name capabilities, not products. A unit says "if you can run shell commands", never the name of an agent client or a model. `docs/CLIENTS.md` is the one place for client names.
+- Read names from the machine. Say "the scene camera", not a name that only one scene has.
+- Safety is ordinary hygiene inside the concept it belongs to: the stop is part of the first move, and reading the config is part of the first look.
 
-## Frontmatter
+## The three skills
 
-Each `SKILL.md` starts with [Agent Skills](https://agentskills.io/specification) frontmatter:
+Three files in `skills/` aren't concept units, and the lint checks only their frontmatter: `start-here` (setup, the project, and the first feature), `host-a-group` (a host's assistant), and `verify-in-the-lab` (the lab checks).
 
-```yaml
-name: the-folder-name
-description: Tutor workflow. What the learner builds, the goal it serves, and whether it bills.
-compatibility: What the agent must be able to do, as capabilities.
-metadata:
-  track: one of the tracks in docs/ROADMAP.md
-  status: draft, written, or tested
-  runs-on: no machine needed, cloud simulation, or real hardware
-```
+## Checking
+
+A unit is written when it passes `python3 scripts/check_concepts.py`. That checks shape, not truth. A unit is done when its demonstration has run with a learner (`docs/TESTING.md`).

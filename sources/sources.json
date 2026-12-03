@@ -9,18 +9,9 @@
       "kind": "docs",
       "what": "Exposes the Viam platform as tools an agent can call, each with a risk category, and serves Viam's own skills (`deploy-ml-model`, `set-up-obstacles`, `resource-notes`). Read 2026-12-02: `create_machine`, `add_machine_config_item` and `start_simulation` are Write; `update_machine_config_item`, `delete_machine_config_item`, `set_machine_config` and `stop_simulation` are Write (destructive); `read_machine_api` and `get_world_state` are Live machine (read-only); `call_machine_api` and `run_docommand` are Live machine (destructive). The page names no tool for adding a fragment to a machine, and doesn't list which methods `read_machine_api` or `call_machine_api` can call.",
       "read": "2026-12-02",
-      "workflows": [
-        "capture-and-review-data",
-        "connect-and-look",
-        "debug-with-your-agent",
-        "drive-a-robot",
-        "first-build-in-simulation",
-        "first-build-on-your-computer",
-        "publish-your-own-fragment",
-        "train-a-policy"
-      ],
       "files": [
-        "AGENTS.md"
+        "AGENTS.md",
+        "guide/viam-courses.md"
       ]
     },
     {
@@ -31,19 +22,9 @@
       "kind": "docs",
       "what": "What an agent needs to operate a machine safely: look before you move, timeouts, stopping, and what a machine won't tell you. It says MCP tools don't expose every method the CLI and SDK do, that motion-service moves continue after the client disappears, and to plan through the motion service. It says nothing about asking a person before a write: that rule is this project's.",
       "read": "2026-12-02",
-      "workflows": [
-        "build-a-simulation-test",
-        "connect-a-real-machine",
-        "connect-and-look",
-        "debug-with-your-agent",
-        "drive-a-robot",
-        "first-build-in-simulation",
-        "first-build-on-your-computer",
-        "stress-and-measure",
-        "write-your-own-workflow"
-      ],
       "files": [
-        "AGENTS.md"
+        "guide/directing-agents.md",
+        "guide/viam-courses.md"
       ]
     },
     {
@@ -54,10 +35,9 @@
       "kind": "docs",
       "what": "CLI commands for calling a machine: `viam machines part run` with `--method=GetImages` for a camera image, and `StopAll` to stop everything. Also `--method=GetEndPosition`, and `viam machines part motion get-pose`. `scripts/lab_check.py` uses the read-only ones.",
       "read": "2026-12-02",
-      "workflows": [
-        "connect-a-real-machine"
-      ],
-      "files": []
+      "files": [
+        "guide/viam-courses.md"
+      ]
     },
     {
       "id": "viam-agentic-kit",
@@ -70,14 +50,6 @@
       "version": "0.1.4",
       "mentions": [
         "agentic kit"
-      ],
-      "workflows": [
-        "build-a-simulation-test",
-        "connect-a-real-machine",
-        "connect-and-look",
-        "first-build-in-simulation",
-        "start-here",
-        "train-a-policy"
       ],
       "files": [
         "AGENTS.md"
@@ -92,15 +64,11 @@
       "what": "A module that simulates arms, grippers, bases, cameras, and whole cells in MuJoCo on the learner's own computer, with eleven example cells. Its conveyor-pick example drives an arm with the motion service's teleop commands. It ships no SO-101 model: its robots are the Lite 6, UR5e, ALOHA, Husky, TIAGo, and Viam rover. Read at 05fea90 for stress-testing: the world component takes `reset`, `play`, `pause`, `set_prop_pose`, `get_prop_pose`; the IMU, force-torque sensor and lidar have noise attributes with a `seed`; simulated depth has no noise; nothing applies a force to a body, adds latency, or reads a keyboard or gamepad. Platforms: linux/amd64 and darwin/arm64. A prop can be a sphere (`type`), so a ball is a config change. `templates/experiments/` builds on the world commands and the teleop request shapes.",
       "read": "2026-12-02",
       "version": "commit 05fea90",
-      "workflows": [
-        "drive-a-robot",
-        "first-build-on-your-computer",
-        "stress-and-measure"
-      ],
       "files": [
-        "guide/paths.md",
+        "guide/features.md",
         "guide/possibilities.md",
-        "templates/experiments/README.md"
+        "templates/experiments/README.md",
+        "guide/viam-courses.md"
       ]
     },
     {
@@ -112,10 +80,9 @@
       "what": "Module `devrel:so101-arm` for the SO-101 arm. Seven models: the arm, the gripper, a calibration sensor, a discovery service, a leader/follower teleop service (`devrel:so101:teleop`, with `start`, `stop`, and `status` commands), and a hardware-free simulated arm and gripper that animate the kinematics without physics.",
       "read": "2026-12-02",
       "version": "1c284e3",
-      "workflows": [
-        "drive-a-robot"
-      ],
-      "files": []
+      "files": [
+        "guide/viam-courses.md"
+      ]
     },
     {
       "id": "viam-teleop-module",
@@ -126,11 +93,9 @@
       "what": "Module `viam:teleop`. Its `leader-follower` service mirrors a hand-guided leader arm onto a follower arm of different kinematics through the motion service's teleop pipeline, with speed caps that can't be turned off. Commands: `start`, `stop`, `status`, `set_rotation_mode`. A second model, `clutch`, drags the follower between a start and a stop. Its `leader-follower` model caps a session at `max_speed_mm_per_s` (default 250) and `max_rotation_deg_per_s` (default 180).",
       "read": "2026-12-02",
       "version": "4d1da95",
-      "workflows": [
-        "connect-a-real-machine",
-        "drive-a-robot"
-      ],
-      "files": []
+      "files": [
+        "guide/viam-courses.md"
+      ]
     },
     {
       "id": "capture-control-webapp",
@@ -141,10 +106,9 @@
       "what": "A Viam app served from the machine for recording demonstrations: sessions, episodes tagged with a task, teleop toggle, home reset, and a review screen to keep or discard each episode. Each episode becomes one Viam sequence.",
       "read": "2026-12-02",
       "version": "2a07d5d",
-      "workflows": [
-        "capture-and-review-data"
-      ],
-      "files": []
+      "files": [
+        "guide/viam-courses.md"
+      ]
     },
     {
       "id": "capture-control-sensor",
@@ -155,9 +119,10 @@
       "what": "Module `viam:capture-control`: a sensor that turns the data manager's capture on and off at runtime and opens and closes sequences, through `start_capture`, `stop_capture`, and `start_sequence` commands.",
       "read": "2026-12-02",
       "version": "212adee",
-      "workflows": [],
-      "files": [],
-      "idea": "`capture-and-review-data` could teach gating capture on an event in simulation, using this sensor instead of a fixed capture rate."
+      "files": [
+        "guide/viam-courses.md"
+      ],
+      "idea": "A unit in the data layer could show gating capture on an event in simulation, using this sensor instead of a fixed capture rate."
     },
     {
       "id": "simulate-a-machine",
@@ -167,9 +132,6 @@
       "kind": "docs",
       "what": "How to start, stop, and pay for Viam's cloud simulation.",
       "read": "2026-12-02",
-      "workflows": [
-        "first-build-in-simulation"
-      ],
       "files": []
     },
     {
@@ -178,20 +140,14 @@
       "owner": "Viam Labs",
       "url": "https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim",
       "kind": "tutorial",
-      "what": "The tutorial and scene fragment behind the cloud simulation workflows: an arm, a table, cameras, and blocks. The arm is a UFACTORY Lite 6 in Viam's cloud simulation. Episodes are scripted, not teleoperated, and the model is NVIDIA Cosmos 3 Edge.",
+      "what": "The tutorial and scene fragment behind the cloud simulation units: an arm, a table, cameras, and blocks. The arm is a UFACTORY Lite 6 in Viam's cloud simulation. Episodes are scripted, not teleoperated, and the model is NVIDIA Cosmos 3 Edge.",
       "read": "2026-12-02",
       "mentions": [
         "cosmos-tutorial"
       ],
-      "workflows": [
-        "build-a-simulation-test",
-        "capture-and-review-data",
-        "first-build-in-simulation",
-        "publish-your-own-fragment",
-        "see-with-vision",
-        "train-a-policy"
-      ],
-      "files": []
+      "files": [
+        "guide/viam-courses.md"
+      ]
     },
     {
       "id": "vla-inference-service",
@@ -202,10 +158,9 @@
       "what": "Module `viam-labs:vla`, marked public in its `meta.json`. Two services: `viam-labs:vla:policy` runs a LeRobot checkpoint such as SmolVLA, and `viam-labs:vla:controller` runs the loop from cameras to the arm. The MuJoCo module's gripper speaks the command shape its controller uses. README read 2026-12-02: both models are generic services. The controller takes `start` (with an optional `task`), `stop`, `status` and `trace` through DoCommand, and clamps each action with its `safety` settings (`max_joint_delta_degs` 8, `max_start_delta_degs` 15, optional velocity and joint limits). The README says there is no driver-side ceiling on the joints path and that the `ee-pose` path's teleop doesn't check collisions. It says nothing about what happens when a client disconnects. Also from the README: `start` returns at once without waiting for the policy or the arm; `stop` \"halts the loop. The arm stays where it is\"; `start` refuses if the first action exceeds `max_start_delta_degs`; status states are idle, waiting_for_policy, running, stopped and error; config includes `task`, `fps` and `action_space`.",
       "read": "2026-12-02",
       "version": "c11e6a7",
-      "workflows": [
-        "train-a-policy"
+      "files": [
+        "guide/viam-courses.md"
       ],
-      "files": [],
       "idea": "A VLA route in simulation: the controller driving a MuJoCo cell. Not built or verified here. A lab machine read on 2026-12-02 loads the module from the Viam Registry and runs its controller on a real arm, so the module is published and in use."
     },
     {
@@ -217,9 +172,10 @@
       "what": "A Viam custom training script that fine-tunes SmolVLA on sequence datasets recorded from an SO-101, and produces a model the `viam-labs:vla:policy` service runs.",
       "read": "2026-12-02",
       "version": "dee67ad",
-      "workflows": [],
-      "files": [],
-      "idea": "The real-arm route of door 3: train on the learner's own demonstrations, following the VLA course's lessons 8 to 13."
+      "files": [
+        "guide/viam-courses.md"
+      ],
+      "idea": "A real-arm feature for the training layer: train on the learner's own demonstrations, following the VLA course's lessons 8 to 13."
     },
     {
       "id": "arm-policy",
@@ -230,9 +186,10 @@
       "what": "Module `viam-labs:arm-policy`: serves a Cosmos policy export over the ML model API and runs it on an arm with bounded, safety-conditioned execution. It provides the `arm-policy-workflow` command the Cosmos tutorial runs.",
       "read": "2026-12-02",
       "version": "195f28a",
-      "workflows": [],
-      "files": [],
-      "idea": "`train-a-policy` could explain what the controller checks before it lets a policy move the arm."
+      "files": [
+        "guide/viam-courses.md"
+      ],
+      "idea": "A unit in the training layer could explain what the controller checks before it lets a policy move the arm."
     },
     {
       "id": "fragments-docs",
@@ -242,11 +199,10 @@
       "kind": "docs",
       "what": "Creating a fragment, adding it to a machine from Blocks, variables, versions, and visibility.",
       "read": "2026-12-02",
-      "workflows": [
-        "first-build-in-simulation",
-        "publish-your-own-fragment"
-      ],
-      "files": []
+      "files": [
+        "fragments/README.md",
+        "guide/viam-courses.md"
+      ]
     },
     {
       "id": "vision-docs",
@@ -256,9 +212,6 @@
       "kind": "docs",
       "what": "How a camera, an ML model service, and a vision service fit together.",
       "read": "2026-12-02",
-      "workflows": [
-        "see-with-vision"
-      ],
       "files": []
     },
     {
@@ -269,10 +222,10 @@
       "kind": "docs",
       "what": "Data capture, sync, and datasets.",
       "read": "2026-12-02",
-      "workflows": [
-        "capture-and-review-data"
-      ],
-      "files": []
+      "files": [
+        "fragments/README.md",
+        "guide/viam-courses.md"
+      ]
     },
     {
       "id": "viam-agent",
@@ -282,10 +235,8 @@
       "kind": "repo",
       "what": "Installs viam-server on a device, keeps it updated, and restarts it.",
       "read": "2026-12-02",
-      "workflows": [
-        "connect-a-real-machine"
-      ],
-      "files": []
+      "files": [],
+      "idea": "The `viam-server` unit in layer 1 could cite it for how `viam-server` is installed, kept updated, and restarted on a device."
     },
     {
       "id": "sim-jam",
@@ -293,11 +244,10 @@
       "owner": "Viam",
       "url": "https://github.com/viamrobotics/sim-jam",
       "kind": "repo",
-      "what": "A simulation hackathon whose entries are a test with reset and run, the shape build-a-simulation-test teaches.",
+      "what": "A simulation hackathon whose entries are a test with reset and run, the shape of the skeleton in `templates/simulation-test/`.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "An entry is a test with `reset` and `run` that reports pass or fail, the shape `build-a-simulation-test` teaches. A group working toward it names it in the host's join line."
+      "idea": "An entry is a test with `reset` and `run` that reports pass or fail, the shape of the skeleton in `templates/simulation-test/`. A group working toward it names it in the host's join line."
     },
     {
       "id": "beanjamin",
@@ -307,7 +257,6 @@
       "kind": "repo",
       "what": "The module behind a robot barista: a brew cycle run by moving an arm through named poses.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [
         "guide/possibilities.md"
       ]
@@ -320,7 +269,6 @@
       "kind": "repo",
       "what": "A sensor module that reports the health of the computer viam-server runs on.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [
         "guide/possibilities.md"
       ]
@@ -333,9 +281,6 @@
       "kind": "course",
       "what": "Viam's free courses. Every concept here points at the lesson that teaches it properly.",
       "read": "2026-12-02",
-      "workflows": [
-        "write-your-own-workflow"
-      ],
       "files": [
         "guide/viam-courses.md"
       ]
@@ -348,13 +293,6 @@
       "kind": "course",
       "what": "Machines, the frame system, motion planning, pick and place, obstacles and worldstate. 18 lessons, and all of it runs in Viam's cloud simulation.",
       "read": "2026-12-02",
-      "workflows": [
-        "build-a-simulation-test",
-        "debug-with-your-agent",
-        "first-build-in-simulation",
-        "first-build-on-your-computer",
-        "stress-and-measure"
-      ],
       "files": [
         "guide/viam-courses.md"
       ]
@@ -367,9 +305,6 @@
       "kind": "course",
       "what": "Turning a script into a released module.",
       "read": "2026-12-02",
-      "workflows": [
-        "publish-your-own-fragment"
-      ],
       "files": [
         "guide/viam-courses.md"
       ]
@@ -382,11 +317,6 @@
       "kind": "course",
       "what": "Classification, detection, pixel to world, and point-cloud grasping.",
       "read": "2026-12-02",
-      "workflows": [
-        "build-a-simulation-test",
-        "first-build-in-simulation",
-        "see-with-vision"
-      ],
       "files": [
         "guide/viam-courses.md"
       ]
@@ -399,11 +329,6 @@
       "kind": "course",
       "what": "Free course, 14 lessons, 60 minutes, real hardware only: an SO-ARM101 kit with a leader arm, a follower arm, and a webcam. Configure both arms, teleoperate the follower, record and replay motions, react to gestures.",
       "read": "2026-12-02",
-      "workflows": [
-        "connect-a-real-machine",
-        "drive-a-robot",
-        "stress-and-measure"
-      ],
       "files": [
         "guide/viam-courses.md"
       ]
@@ -416,14 +341,8 @@
       "kind": "course",
       "what": "Free course, 13 lessons, real hardware only: an SO-ARM101 kit and a second webcam. Record demonstrations (lessons 4 to 7), fine-tune SmolVLA with a Viam custom training job, deploy, and evaluate (lessons 8 to 13).",
       "read": "2026-12-02",
-      "workflows": [
-        "capture-and-review-data",
-        "stress-and-measure",
-        "train-a-policy"
-      ],
       "files": [
-        "guide/viam-courses.md",
-        "guide/paths.md"
+        "guide/viam-courses.md"
       ]
     },
     {
@@ -432,11 +351,9 @@
       "owner": "Viam",
       "url": "https://www.youtube.com/@viamrobotics",
       "kind": "video",
-      "what": "Short videos for each course (Viam 101, 102, 103, and both SO-101 courses), the Cosmos tutorial, platform walkthroughs, and builds from Viam's lab and hackathons. `guide/viam-videos.md` maps them to workflow steps by title; nobody here has checked each video against its step.",
+      "what": "Short videos for each course (Viam 101, 102, 103, and both SO-101 courses), the Cosmos tutorial, platform walkthroughs, and builds from Viam's lab and hackathons. `guide/viam-videos.md` indexes them by concept, matched by title; nobody here has checked each video against the concept beside it.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [
-        "guide/learning-paths.md",
         "guide/viam-videos.md"
       ]
     },
@@ -448,7 +365,6 @@
       "kind": "repo",
       "what": "The Vale styles and glossary this repo's wording follows.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [
         "CONTRIBUTING.md"
       ],
@@ -464,7 +380,6 @@
       "kind": "repo",
       "what": "Viam's UI component library. Between versions, so the design tokens here come from Viam's site instead.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [
         "docs/DESIGN.md"
       ]
@@ -477,9 +392,6 @@
       "kind": "repo",
       "what": "viam-server and the Viam CLI. Its motion service has four undocumented teleop commands (`teleop_start`, `teleop_move`, `teleop_status`, `teleop_stop`); the teleop planner leaves out `world_state` obstacles and constraints on purpose.",
       "read": "2026-12-02",
-      "workflows": [
-        "drive-a-robot"
-      ],
       "files": [],
       "version": "082bace"
     },
@@ -491,9 +403,8 @@
       "kind": "repo",
       "what": "The SDK the two scripts here use to reach a machine.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "A workflow where the learner writes their first control script, as Viam 101 does."
+      "idea": "A unit in the interfaces layer where the learner writes their first control script, as Viam 101 does."
     },
     {
       "id": "viam-typescript-sdk",
@@ -503,9 +414,8 @@
       "kind": "repo",
       "what": "The SDK for web apps that talk to a machine.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "A workflow that builds a small web page showing a camera and a button."
+      "idea": "A feature that builds a small web page showing a camera and a button."
     },
     {
       "id": "api",
@@ -515,9 +425,8 @@
       "kind": "repo",
       "what": "The protocol definitions every SDK and component implements.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "A reference for the debugging workflow, when an error names a method."
+      "idea": "A reference for the Logs unit, when an error names a method."
     },
     {
       "id": "visualization",
@@ -527,9 +436,8 @@
       "kind": "repo",
       "what": "A 3D viewer for frame systems, geometries, and point clouds.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "A step in the obstacle workflows that shows the planner's view of the scene."
+      "idea": "A step in the Obstacles and colliders unit that shows the planner's view of the scene."
     },
     {
       "id": "test-widgets",
@@ -539,7 +447,6 @@
       "kind": "repo",
       "what": "Components for testing and controlling each kind of resource.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
       "idea": "The base for a learner's own control page."
     },
@@ -551,9 +458,8 @@
       "kind": "repo",
       "what": "Starter code for Viam's Your First Project tutorial.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "The planned write-a-module workflow."
+      "idea": "A starting point for a learner's first module, in the modules layer."
     },
     {
       "id": "build-action",
@@ -563,9 +469,8 @@
       "kind": "repo",
       "what": "Builds a module for several architectures in CI.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "The planned write-a-module workflow, for releasing."
+      "idea": "The modules layer, for building a release in CI."
     },
     {
       "id": "samples",
@@ -575,7 +480,6 @@
       "kind": "repo",
       "what": "Sample apps and templates.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
       "idea": "Starting points for a learner's own project."
     },
@@ -587,9 +491,8 @@
       "kind": "repo",
       "what": "viam-server for microcontrollers.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "A real-hardware workflow for a microcontroller."
+      "idea": "A real-hardware feature on a microcontroller."
     },
     {
       "id": "motion-testing",
@@ -599,7 +502,6 @@
       "kind": "repo",
       "what": "Scenes that test Viam's motion planner.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
       "idea": "Harder planning challenges once a learner holds the obstacle concept."
     },
@@ -611,9 +513,8 @@
       "kind": "repo",
       "what": "Homebrew formulae for Viam's tools.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "A one-command install step in first-build-on-your-computer, once the formula names are checked."
+      "idea": "A one-command install step in the `viam-server` unit, once the formula names are checked."
     },
     {
       "id": "ufactory-xarm-module",
@@ -624,10 +525,8 @@
       "what": "The arm module on most lab benches. `speed_degs_per_sec` defaults to 60 and `acceleration_degs_per_sec_per_sec` to 381.67; a `set_speed` DoCommand changes speed at run time; `collision_sensitivity` defaults to 3.",
       "read": "2026-12-02",
       "version": "commit 13d195c",
-      "workflows": [
-        "connect-a-real-machine"
-      ],
-      "files": []
+      "files": [],
+      "idea": "A real-arm feature on a lab bench could cite it for the speed settings to read from the arm's config before the first move."
     },
     {
       "id": "add-an-arm",
@@ -637,9 +536,6 @@
       "kind": "docs",
       "what": "How to configure an arm. On speed: range 3 to 180, default 60, and start low (15 to 30) when testing a new setup. The range differs from the xArm module's README (0.25 to 180).",
       "read": "2026-12-02",
-      "workflows": [
-        "connect-a-real-machine"
-      ],
       "files": []
     },
     {
@@ -650,9 +546,58 @@
       "kind": "docs",
       "what": "The **3D SCENE** tab on a machine's page: four modes (Monitor, Build, Move, Replay) and a World panel. Viam's docs also name the **CONFIGURE**, **CONTROL**, **CONNECT**, **LOGS** and **DATA** tabs, and a **MOTION** tab in one tutorial. The docs give no URL format for a machine's page or its tabs.",
       "read": "2026-12-02",
-      "workflows": [],
       "files": [],
-      "idea": "Link the 3D SCENE tab's Move mode from the obstacle and teleoperation stops once the machine page's URL format is verified (lab check M4)."
+      "idea": "Link the 3D SCENE tab's Move mode from the obstacle and teleoperation units once the machine page's URL format is verified (lab check M4)."
+    },
+    {
+      "id": "hand-gesture-recognition",
+      "title": "hand-gesture-recognition",
+      "owner": "viam-labs",
+      "url": "https://github.com/viam-labs/hand-gesture-recognition",
+      "kind": "repo",
+      "what": "Module with one vision service, `viam:hand-gesture-recognition:gestures`, that recognizes seven hand gestures (`Closed_Fist`, `Open_Palm`, `Pointing_Up`, `Thumb_Down`, `Thumb_Up`, `Victory`, `ILoveYou`) from any Viam camera and reports them as detections. `camera_name` is the only required attribute. A gesture fires once after it is held for `hold_ms` (default 400); hands that are visible and not triggering are reported with a `?` suffix. The README does not say whether the SO-101 course uses it.",
+      "read": "2026-12-03",
+      "files": []
+    },
+    {
+      "id": "viam-docs-llms-txt",
+      "title": "llms.txt",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/llms.txt",
+      "kind": "docs",
+      "what": "An index of Viam's docs for agents: a 'Start here for agents' section (the agent guide, the CLI pages, the MCP server), the API and configuration references, guides, a link to llms-full.txt, a tutorials catalog, and 'Markdown availability': every page is also served as Markdown by dropping the trailing slash and adding .md, or with an Accept: text/markdown header. It says the MCP server doesn't expose every CLI command, for example config history and deleting a machine.",
+      "read": "2026-12-03",
+      "files": []
+    },
+    {
+      "id": "viam-docs-llms-full-txt",
+      "title": "llms-full.txt",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/llms-full.txt",
+      "kind": "docs",
+      "what": "The full text of the pages llms.txt flags for full inclusion, in one file, starting with 'Use Viam from an AI agent'. Only its opening was read.",
+      "read": "2026-12-03",
+      "files": []
+    },
+    {
+      "id": "viam-isaac-sim",
+      "title": "viam-isaac-sim",
+      "owner": "Viam (viam-modules)",
+      "url": "https://github.com/viam-modules/viam-isaac-sim",
+      "kind": "repo",
+      "what": "Module viam-labs:isaac-sim for controlling and simulating robots in NVIDIA Isaac Sim: one world model that boots Isaac Sim, plus arm, gripper, camera, lidar, base, motor and movement_sensor models that name it. Props are set in the world's props attribute, in meters, and aren't in the frame system unless a world state store service is configured. Running it yourself needs Ubuntu 22.04 or 24.04 on x86_64 with an RTX-capable NVIDIA GPU, 32 GB or more of RAM and about 60 GB of disk. README read; not run.",
+      "read": "2026-12-03",
+      "files": []
+    },
+    {
+      "id": "pick-and-place-static-positions",
+      "title": "Pick-and-place workshop, phase 3: Static positions and obstacles",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/tutorials/pick-and-place/static-positions/",
+      "kind": "tutorial",
+      "what": "Saves five named arm poses (home, approach, grasp, travel, place) with the `arm-position-saver` switch from the `erh:vmodutils` module. Position 1 (update config) writes the arm's current joint positions, in radians, into the switch's own config; position 2 (go to) moves the arm to the saved pose. Then adds a table and two walls as `vmodutils/obstacle` components. Tutorials are hidden from the docs navigation, so this page isn't in viam-docs-pages.txt.",
+      "read": "2026-12-03",
+      "files": []
     }
   ]
 }

@@ -8,7 +8,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python3 scripts/check_workflows.py
+      - run: python3 scripts/check_concepts.py
+      - name: The toolbox index and the credential list match the concept units
+        run: python3 scripts/build_toolbox.py --check
       - run: python3 scripts/check_links.py
       - run: python3 -m py_compile scripts/*.py templates/simulation-test/demo.py templates/experiments/*.py
       - name: The experiment scripts run against the stand-in cell

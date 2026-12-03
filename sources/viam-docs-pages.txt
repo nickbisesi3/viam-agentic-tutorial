@@ -1,0 +1,430 @@
+# Every page in the navigation of docs.viam.com, read from https://docs.viam.com/sitetree.json on 2026-12-03.
+# A concept unit may cite a docs page only if it is listed here. Refresh: see sources/README.md.
+Overview | https://docs.viam.com/overview/
+  What is Viam? | (redirect)
+  How to use Viam | https://docs.viam.com/overview/interfaces/
+  Control code | https://docs.viam.com/overview/control-code/
+Try | (redirect)
+  Overview | https://docs.viam.com/try/overview/
+  Courses | https://docs.viam.com/try/courses/
+  Quality Inspection | https://docs.viam.com/try/quality-inspection/
+    Overview | https://docs.viam.com/try/quality-inspection/overview/
+    Gazebo Simulation Setup | https://docs.viam.com/try/quality-inspection/gazebo-setup/
+    Part 1: Vision Pipeline | https://docs.viam.com/try/quality-inspection/part-1/
+    Part 2: Data Capture | https://docs.viam.com/try/quality-inspection/part-2/
+    Part 3: Control Logic | https://docs.viam.com/try/quality-inspection/part-3/
+    Part 4: Deploy a Module | https://docs.viam.com/try/quality-inspection/part-4/
+    Part 5: Productize | https://docs.viam.com/try/quality-inspection/part-5/
+Set up a machine | (redirect)
+  Set up your first machine | https://docs.viam.com/set-up-a-machine/first-machine/
+  Set up machines with the CLI | https://docs.viam.com/set-up-a-machine/with-cli/
+  Simulate a machine | https://docs.viam.com/set-up-a-machine/simulate-a-machine/
+  viam-agent and viam-server | https://docs.viam.com/set-up-a-machine/viam-agent-and-server/
+Configure hardware | (redirect)
+  Overview | https://docs.viam.com/hardware/configure-hardware/
+  Machine configuration | https://docs.viam.com/hardware/machine-configuration/
+  AI assistant | https://docs.viam.com/hardware/ai-assistant/
+  Fragments | https://docs.viam.com/hardware/fragments/
+  Multi-machine setups | (redirect)
+    Overview | https://docs.viam.com/hardware/multi-machine/overview/
+    Add a sub-part | https://docs.viam.com/hardware/multi-machine/add-a-sub-part/
+    Add a remote part | https://docs.viam.com/hardware/multi-machine/add-a-remote-part/
+    Frames across machines | https://docs.viam.com/hardware/multi-machine/cross-machine-frames/
+  Add a component | https://docs.viam.com/hardware/common-components/
+    Arm | https://docs.viam.com/hardware/common-components/add-an-arm/
+    Base | https://docs.viam.com/hardware/common-components/add-a-base/
+    Board | https://docs.viam.com/hardware/common-components/add-a-board/
+    Button | https://docs.viam.com/hardware/common-components/add-a-button/
+    Camera | https://docs.viam.com/hardware/common-components/add-a-camera/
+    Encoder | https://docs.viam.com/hardware/common-components/add-an-encoder/
+    Gantry | https://docs.viam.com/hardware/common-components/add-a-gantry/
+    Generic | https://docs.viam.com/hardware/common-components/add-a-generic/
+    Gripper | https://docs.viam.com/hardware/common-components/add-a-gripper/
+    Input controller | https://docs.viam.com/hardware/common-components/add-an-input-controller/
+    Motor | https://docs.viam.com/hardware/common-components/add-a-motor/
+    Movement sensor | https://docs.viam.com/hardware/common-components/add-a-movement-sensor/
+    Power sensor | https://docs.viam.com/hardware/common-components/add-a-power-sensor/
+    Sensor | https://docs.viam.com/hardware/common-components/add-a-sensor/
+    Servo | https://docs.viam.com/hardware/common-components/add-a-servo/
+    Switch | https://docs.viam.com/hardware/common-components/add-a-switch/
+Viam CLI | (redirect)
+  Overview | https://docs.viam.com/cli/overview/
+  Configure machines | https://docs.viam.com/cli/configure-machines/
+  Drive a machine | https://docs.viam.com/cli/drive-a-machine/
+  Manage data | https://docs.viam.com/cli/manage-data/
+  Datasets and training | https://docs.viam.com/cli/datasets-and-training/
+  Data pipelines | https://docs.viam.com/cli/data-pipelines/
+  Build and deploy modules | https://docs.viam.com/cli/build-and-deploy-modules/
+  Manage your fleet | https://docs.viam.com/cli/manage-your-fleet/
+  Administer your organization | https://docs.viam.com/cli/administer-your-organization/
+  Automate with scripts | https://docs.viam.com/cli/automate-with-scripts/
+  CLI reference | https://docs.viam.com/cli/reference/
+Manage data | (redirect)
+  Overview | https://docs.viam.com/data/overview/
+  Capture and query tutorial | https://docs.viam.com/data/data-management-tutorial/
+  Sequences tutorial | https://docs.viam.com/data/sequences-tutorial/
+  Capture and sync | (redirect)
+    Overview | https://docs.viam.com/data/capture-sync/overview/
+    Start data capture | https://docs.viam.com/data/capture-sync/capture-and-sync-data/
+    Stop data capture | https://docs.viam.com/data/capture-sync/stop-data-capture/
+    Capture on demand | https://docs.viam.com/data/capture-sync/capture-on-demand/
+    Filtered camera | https://docs.viam.com/data/capture-sync/filtered-camera/
+    Conditional sync | https://docs.viam.com/data/capture-sync/conditional-sync/
+    Multi-part capture | https://docs.viam.com/data/capture-sync/remote-parts-capture/
+    Upload external data | https://docs.viam.com/data/capture-sync/upload-other-data/
+  Sequences | https://docs.viam.com/data/sequences/
+  Query in the app | https://docs.viam.com/data/query-data/
+  Query from code | https://docs.viam.com/data/query-data-from-code/
+  Hot data store | https://docs.viam.com/data/hot-data-store/
+  Tag data | https://docs.viam.com/data/tag-data/
+  Delete data | https://docs.viam.com/data/delete-data/
+  Data pipelines | (redirect)
+    Overview | https://docs.viam.com/data/pipelines/overview/
+    Create a pipeline | https://docs.viam.com/data/pipelines/create-a-pipeline/
+    Query results | https://docs.viam.com/data/pipelines/query-results/
+    Manage pipelines | https://docs.viam.com/data/pipelines/manage-pipelines/
+    Examples and tips | https://docs.viam.com/data/pipelines/examples/
+    Pipeline reference | https://docs.viam.com/data/pipelines/reference/
+  Export data | https://docs.viam.com/data/export-data/
+  Sync to your database | https://docs.viam.com/data/sync-data-to-your-database/
+  Visualize data | https://docs.viam.com/data/visualize-data/
+  Trigger on events | https://docs.viam.com/data/trigger-on-data/
+  Captured data schema | https://docs.viam.com/data/schema/
+  Data reference | https://docs.viam.com/data/reference/
+Train and deploy ML models | (redirect)
+  Overview | https://docs.viam.com/train/overview/
+  Create a dataset | https://docs.viam.com/train/create-a-dataset/
+  Annotate data | https://docs.viam.com/train/annotate-data/
+  Built-in training | https://docs.viam.com/train/train-a-model/
+  Custom training | https://docs.viam.com/train/custom-training-scripts/
+  Evaluate a model | https://docs.viam.com/train/evaluate-a-model/
+  Upload a model | https://docs.viam.com/train/upload-a-model/
+  Deploy a model | https://docs.viam.com/train/deploy-a-model/
+  Retrain a model | https://docs.viam.com/train/retrain-a-model/
+  Run batch inference | https://docs.viam.com/train/batch-inference/
+  Automate annotation | https://docs.viam.com/train/automate-annotation/
+  Custom training containers | https://docs.viam.com/train/custom-containers/
+  Dataset formats | https://docs.viam.com/train/dataset-formats/
+Computer vision | (redirect)
+  Overview | https://docs.viam.com/vision/overview/
+  How a vision service works | https://docs.viam.com/vision/how-it-works/
+  Configure a vision pipeline | https://docs.viam.com/vision/configure/
+  Classify images | https://docs.viam.com/vision/classify/
+  Object detection | https://docs.viam.com/vision/object-detection/
+    Detect objects | https://docs.viam.com/vision/object-detection/detect/
+    Detect by color | https://docs.viam.com/vision/object-detection/detect-by-color/
+    Tune detection quality | https://docs.viam.com/vision/object-detection/tune/
+    Track objects | https://docs.viam.com/vision/object-detection/track/
+    Act on detections | https://docs.viam.com/vision/object-detection/act-on-detections/
+    Alert on detections | https://docs.viam.com/vision/object-detection/alert-on-detections/
+  3D vision | https://docs.viam.com/vision/3d-vision/
+    Segment 3D objects | https://docs.viam.com/vision/3d-vision/segment-3d/
+    Measure depth | https://docs.viam.com/vision/3d-vision/measure-depth/
+Build and deploy modules | (redirect)
+  Overview | https://docs.viam.com/build-modules/overview/
+  Check the registry first | https://docs.viam.com/build-modules/use-registry-modules/
+  Anatomy of a module | https://docs.viam.com/build-modules/module-anatomy/
+  Write an inline module | https://docs.viam.com/build-modules/write-an-inline-module/
+  Write a driver module | https://docs.viam.com/build-modules/write-a-driver-module/
+  Write a logic module | https://docs.viam.com/build-modules/write-a-logic-module/
+  Deploy a module | https://docs.viam.com/build-modules/deploy-a-module/
+  Update and manage modules | https://docs.viam.com/build-modules/manage-modules/
+  Use platform APIs | https://docs.viam.com/build-modules/platform-apis/
+  Module dependencies | https://docs.viam.com/build-modules/dependencies/
+  Advanced patterns | https://docs.viam.com/build-modules/advanced-patterns/
+  Module reference | https://docs.viam.com/build-modules/module-reference/
+Build apps | (redirect)
+  Overview | https://docs.viam.com/build-apps/overview/
+  Use Viam from an AI agent | https://docs.viam.com/build-apps/use-viam-from-an-agent/
+  Concepts | (redirect)
+    Connection model | https://docs.viam.com/build-apps/concepts/how-apps-connect/
+    Authentication | https://docs.viam.com/build-apps/concepts/authentication/
+  App scaffolding | (redirect)
+    Overview | https://docs.viam.com/build-apps/setup/overview/
+    Web app setup | https://docs.viam.com/build-apps/setup/typescript/
+    Node.js setup | https://docs.viam.com/build-apps/setup/node/
+    Flutter setup | https://docs.viam.com/build-apps/setup/flutter/
+    React Native setup | https://docs.viam.com/build-apps/setup/react-native/
+    Python setup | https://docs.viam.com/build-apps/setup/python/
+    Go setup | https://docs.viam.com/build-apps/setup/go/
+    C++ setup | https://docs.viam.com/build-apps/setup/cpp/
+  Common tasks | (redirect)
+    Connect to a machine | https://docs.viam.com/build-apps/tasks/connect-to-machine/
+    Connect to the Viam cloud | https://docs.viam.com/build-apps/tasks/connect-to-cloud/
+    Handle disconnection and reconnection | https://docs.viam.com/build-apps/tasks/handle-connection-state/
+    Control components | https://docs.viam.com/build-apps/tasks/control-components/
+    Stream video | https://docs.viam.com/build-apps/tasks/stream-video/
+    Query captured data | https://docs.viam.com/build-apps/tasks/query-data/
+    Test against a local machine | https://docs.viam.com/build-apps/tasks/test-locally/
+  App tutorials | (redirect)
+    Overview | https://docs.viam.com/build-apps/app-tutorials/overview/
+    Tutorial: single-machine dashboard | https://docs.viam.com/build-apps/app-tutorials/tutorial-dashboard/
+    Tutorial: Flutter app with widgets | https://docs.viam.com/build-apps/app-tutorials/tutorial-flutter-app/
+    Tutorial: Python monitoring service | https://docs.viam.com/build-apps/app-tutorials/tutorial-monitoring-service/
+    Tutorial: multi-machine fleet dashboard | https://docs.viam.com/build-apps/app-tutorials/tutorial-fleet/
+  Viam hosting | (redirect)
+    Overview | https://docs.viam.com/build-apps/hosting/overview/
+    Deploy a Viam application | https://docs.viam.com/build-apps/hosting/deploy/
+    meta.json schema | https://docs.viam.com/build-apps/hosting/meta-json-reference/
+    Hosting reference | https://docs.viam.com/build-apps/hosting/hosting-reference/
+Motion planning | https://docs.viam.com/motion-planning/
+  Quickstarts | https://docs.viam.com/motion-planning/quickstarts/
+    Move your first arm | https://docs.viam.com/motion-planning/quickstarts/first-arm/
+    Configure a frame system | https://docs.viam.com/motion-planning/quickstarts/frame-system/
+  Frame system | (redirect)
+    Overview | https://docs.viam.com/motion-planning/frame-system/overview/
+    Arm and end effector frames | https://docs.viam.com/motion-planning/frame-system/end-effector-frames/
+    Arm with gripper and wrist camera | https://docs.viam.com/motion-planning/frame-system/arm-gripper-camera/
+    Arm with a fixed external camera | https://docs.viam.com/motion-planning/frame-system/arm-fixed-camera/
+    Mobile base with sensors | https://docs.viam.com/motion-planning/frame-system/mobile-base-sensors/
+    Mobile base with arm | https://docs.viam.com/motion-planning/frame-system/mobile-base-arm/
+    Camera calibration | https://docs.viam.com/motion-planning/frame-system/camera-calibration/
+  Obstacles | (redirect)
+    Overview | https://docs.viam.com/motion-planning/obstacles/overview/
+    Configure workspace obstacles | https://docs.viam.com/motion-planning/obstacles/configure-workspace-obstacles/
+    Avoid obstacles | https://docs.viam.com/motion-planning/obstacles/avoid-obstacles/
+    Verify obstacles | https://docs.viam.com/motion-planning/obstacles/verify-obstacles/
+    Attach and detach geometries | https://docs.viam.com/motion-planning/obstacles/attach-detach-geometries/
+    Allow frame collisions | https://docs.viam.com/motion-planning/obstacles/allow-frame-collisions/
+  Move an arm | (redirect)
+    Overview | https://docs.viam.com/motion-planning/move-an-arm/overview/
+    Move an arm to a pose | https://docs.viam.com/motion-planning/move-an-arm/move-to-pose/
+    Move with constraints | https://docs.viam.com/motion-planning/move-an-arm/move-with-constraints/
+    Configure constraints | https://docs.viam.com/motion-planning/move-an-arm/constraints/
+    Move by joint positions | https://docs.viam.com/motion-planning/move-an-arm/move-by-joint-positions/
+    Stream joint positions | https://docs.viam.com/motion-planning/move-an-arm/stream-joint-positions/
+    Move through waypoints | https://docs.viam.com/motion-planning/move-an-arm/multiple-waypoints/
+    Pose clouds | https://docs.viam.com/motion-planning/move-an-arm/pose-clouds/
+    Pick an object | https://docs.viam.com/motion-planning/move-an-arm/pick-an-object/
+    Place an object | https://docs.viam.com/motion-planning/move-an-arm/place-an-object/
+  Move a gantry | https://docs.viam.com/motion-planning/move-gantry/
+  How planning works | https://docs.viam.com/motion-planning/how-planning-works/
+  Verify a plan before running it | https://docs.viam.com/motion-planning/verify-a-plan/
+  Debug a motion plan | https://docs.viam.com/motion-planning/debug-motion-plan/
+  Visualize a motion plan | https://docs.viam.com/motion-planning/visualize-a-motion-plan/
+  Reference | https://docs.viam.com/motion-planning/reference/
+    Motion service | https://docs.viam.com/motion-planning/reference/motion-service/
+    API | https://docs.viam.com/motion-planning/reference/api/
+    Kinematics | https://docs.viam.com/motion-planning/reference/kinematics/
+    Frame system API | https://docs.viam.com/motion-planning/reference/frame-system-api/
+    Orientation vectors | https://docs.viam.com/motion-planning/reference/orientation-vectors/
+    CLI commands | https://docs.viam.com/motion-planning/reference/cli-commands/
+    Motion planning algorithms | https://docs.viam.com/motion-planning/reference/algorithms/
+Visualization | (redirect)
+  Overview | https://docs.viam.com/visualization/overview/
+  3D scene | https://docs.viam.com/visualization/3d-scene/
+    Monitor mode | https://docs.viam.com/visualization/3d-scene/monitor-mode/
+    Build mode | https://docs.viam.com/visualization/3d-scene/build-mode/
+    Move mode | https://docs.viam.com/visualization/3d-scene/move-mode/
+    Replay mode | https://docs.viam.com/visualization/3d-scene/replay-mode/
+    3D scene widgets | https://docs.viam.com/visualization/3d-scene/3d-scene-widgets/
+    Editing frames visually | https://docs.viam.com/visualization/3d-scene/editing-frames-visually/
+    Measuring between frames | https://docs.viam.com/visualization/3d-scene/measuring-between-frames/
+    Controls and settings | https://docs.viam.com/visualization/3d-scene/controls-and-settings/
+  Visuals and collisions | https://docs.viam.com/visualization/visuals-and-collisions/
+  Publish visuals from a module | https://docs.viam.com/visualization/publish-visuals-from-a-module/
+  Viam Visualization | https://docs.viam.com/visualization/viam-visualization/
+  Perception | https://docs.viam.com/visualization/perception/
+    Point clouds | https://docs.viam.com/visualization/perception/point-clouds/
+    Verify point cloud alignment | https://docs.viam.com/visualization/perception/verify-point-cloud-alignment/
+    Vision services | https://docs.viam.com/visualization/perception/vision-services/
+  Troubleshoot the 3D scene | https://docs.viam.com/visualization/troubleshoot-the-3d-scene/
+  Reference | https://docs.viam.com/visualization/reference/
+    WorldState | https://docs.viam.com/visualization/reference/world-state/
+    Transform metadata | https://docs.viam.com/visualization/reference/transform-metadata/
+    draw library | https://docs.viam.com/visualization/reference/draw-library/
+    Geometry constructors | https://docs.viam.com/visualization/reference/geometry-constructors/
+Fleet deployment | (redirect)
+  Overview | https://docs.viam.com/fleet/overview/
+  Reuse configuration | https://docs.viam.com/fleet/reuse-configuration/
+  Provision devices | https://docs.viam.com/fleet/provision-devices/
+  End-user device setup | https://docs.viam.com/fleet/end-user-setup/
+  Deploy software | https://docs.viam.com/fleet/deploy-software/
+  Deploy ML models | https://docs.viam.com/fleet/deploy-ml-models/
+  Manage versions and rollouts | https://docs.viam.com/fleet/manage-versions/
+  Schedule jobs | https://docs.viam.com/fleet/schedule-jobs/
+  Add custom metadata | https://docs.viam.com/fleet/metadata/
+  System settings | https://docs.viam.com/fleet/system-settings/
+  Change network | https://docs.viam.com/fleet/change-network/
+Monitor and operate | (redirect)
+  Overview | https://docs.viam.com/monitor/overview/
+  Monitor machine status | https://docs.viam.com/monitor/monitor/
+  Data dashboards | https://docs.viam.com/monitor/dashboards/
+    Overview | https://docs.viam.com/monitor/dashboards/overview/
+    Create dashboards | https://docs.viam.com/monitor/dashboards/create-dashboards/
+    Custom queries | https://docs.viam.com/monitor/dashboards/custom-queries/
+  Set up alerts | https://docs.viam.com/monitor/alert/
+  Set up custom push notifications | https://docs.viam.com/monitor/custom-push-notifications/
+  Default control interface | https://docs.viam.com/monitor/default-interface/
+  Teleop workspaces | https://docs.viam.com/monitor/teleop-workspaces/
+  Troubleshoot problems | https://docs.viam.com/monitor/troubleshoot/
+  Trace requests | https://docs.viam.com/monitor/tracing/
+  Common errors | https://docs.viam.com/monitor/common-errors/
+Admin and access | (redirect)
+  Overview | https://docs.viam.com/organization/overview/
+  Control access | https://docs.viam.com/organization/access/
+  Permissions | https://docs.viam.com/organization/rbac/
+  Manage API keys | https://docs.viam.com/organization/api-keys/
+  OAuth | https://docs.viam.com/organization/oauth/
+  Choose data region | https://docs.viam.com/organization/data-regions/
+  Billing | https://docs.viam.com/organization/billing/
+  White-labeled billing | https://docs.viam.com/organization/white-labeled-billing/
+Reference | (redirect)
+  Overview | https://docs.viam.com/reference/overview/
+  viam-agent | https://docs.viam.com/reference/viam-agent/
+  viam-server | https://docs.viam.com/reference/viam-server/
+  APIs | https://docs.viam.com/reference/apis/
+    Component APIs | https://docs.viam.com/reference/apis/components/
+      Overview | https://docs.viam.com/reference/apis/components/overview/
+      Arm | https://docs.viam.com/reference/apis/components/arm/
+      Audio in | https://docs.viam.com/reference/apis/components/audio-in/
+      Audio out | https://docs.viam.com/reference/apis/components/audio-out/
+      Base | https://docs.viam.com/reference/apis/components/base/
+      Board | https://docs.viam.com/reference/apis/components/board/
+      Button | https://docs.viam.com/reference/apis/components/button/
+      Camera | https://docs.viam.com/reference/apis/components/camera/
+      Encoder | https://docs.viam.com/reference/apis/components/encoder/
+      Gantry | https://docs.viam.com/reference/apis/components/gantry/
+      Generic | https://docs.viam.com/reference/apis/components/generic/
+      Gripper | https://docs.viam.com/reference/apis/components/gripper/
+      Input controller | https://docs.viam.com/reference/apis/components/input-controller/
+      Motor | https://docs.viam.com/reference/apis/components/motor/
+      Movement sensor | https://docs.viam.com/reference/apis/components/movement-sensor/
+      Pose tracker | https://docs.viam.com/reference/apis/components/pose-tracker/
+      Power sensor | https://docs.viam.com/reference/apis/components/power-sensor/
+      Sensor | https://docs.viam.com/reference/apis/components/sensor/
+      Servo | https://docs.viam.com/reference/apis/components/servo/
+      Switch | https://docs.viam.com/reference/apis/components/switch/
+    Service APIs | https://docs.viam.com/reference/apis/services/
+      Overview | https://docs.viam.com/reference/apis/services/overview/
+      Base remote control | https://docs.viam.com/reference/apis/services/base-rc/
+      Data management | https://docs.viam.com/reference/apis/services/data/
+      Discovery | https://docs.viam.com/reference/apis/services/discovery/
+      Generic | https://docs.viam.com/reference/apis/services/generic/
+      ML model | https://docs.viam.com/reference/apis/services/ml/
+      Motion | https://docs.viam.com/reference/apis/services/motion/
+      Vision | https://docs.viam.com/reference/apis/services/vision/
+      World state store | https://docs.viam.com/reference/apis/services/world-state-store/
+    Fleet management | https://docs.viam.com/reference/apis/fleet/
+    Machine management | https://docs.viam.com/reference/apis/robot/
+    Data client | https://docs.viam.com/reference/apis/data-client/
+    ML training client | https://docs.viam.com/reference/apis/ml-training-client/
+    Session management | https://docs.viam.com/reference/apis/sessions/
+    Billing client | https://docs.viam.com/reference/apis/billing-client/
+  SDKs | https://docs.viam.com/reference/sdks/
+    Python | https://docs.viam.com/reference/sdks/python/
+      Install the Python SDK | https://docs.viam.com/reference/sdks/python/python-venv/
+    Go | https://docs.viam.com/reference/sdks/go/
+    TypeScript | https://docs.viam.com/reference/sdks/typescript/
+    C++ | https://docs.viam.com/reference/sdks/cpp/
+    Flutter | https://docs.viam.com/reference/sdks/flutter/
+    DoCommand | https://docs.viam.com/reference/sdks/docommand/
+    Extra params | https://docs.viam.com/reference/sdks/use-extra-params/
+    Network connectivity | https://docs.viam.com/reference/sdks/connectivity/
+  Built-in components | https://docs.viam.com/reference/components/
+    Arm | https://docs.viam.com/reference/components/arm/
+      fake | https://docs.viam.com/reference/components/arm/fake/
+    Base | https://docs.viam.com/reference/components/base/
+      fake | https://docs.viam.com/reference/components/base/fake/
+      wheeled | https://docs.viam.com/reference/components/base/wheeled/
+      sensor-controlled | https://docs.viam.com/reference/components/base/sensor-controlled/
+      Micro-RDK | https://docs.viam.com/reference/components/base/micro-rdk/
+        two_wheeled_base | https://docs.viam.com/reference/components/base/micro-rdk/two_wheeled_base/
+    Board | https://docs.viam.com/reference/components/board/
+      fake | https://docs.viam.com/reference/components/board/fake/
+      Micro-RDK | https://docs.viam.com/reference/components/board/micro-rdk/
+        esp32 | https://docs.viam.com/reference/components/board/micro-rdk/esp32/
+    Button | https://docs.viam.com/reference/components/button/
+    Camera | https://docs.viam.com/reference/components/camera/
+      fake | https://docs.viam.com/reference/components/camera/fake/
+      ffmpeg | https://docs.viam.com/reference/components/camera/ffmpeg/
+      image_file | https://docs.viam.com/reference/components/camera/image-file/
+      webcam | https://docs.viam.com/reference/components/camera/webcam/
+      transform | https://docs.viam.com/reference/components/camera/transform/
+      Micro-RDK | https://docs.viam.com/reference/components/camera/micro-rdk/
+        fake | https://docs.viam.com/reference/components/camera/micro-rdk/fake/
+        esp32-camera | https://docs.viam.com/reference/components/camera/micro-rdk/esp32-camera/
+    Encoder | https://docs.viam.com/reference/components/encoder/
+      fake | https://docs.viam.com/reference/components/encoder/fake/
+      Micro-RDK | https://docs.viam.com/reference/components/encoder/micro-rdk/
+        incremental | https://docs.viam.com/reference/components/encoder/micro-rdk/incremental/
+        single | https://docs.viam.com/reference/components/encoder/micro-rdk/single/
+      incremental | https://docs.viam.com/reference/components/encoder/incremental/
+      single | https://docs.viam.com/reference/components/encoder/single/
+    Gantry | https://docs.viam.com/reference/components/gantry/
+      fake | https://docs.viam.com/reference/components/gantry/fake/
+      single-axis | https://docs.viam.com/reference/components/gantry/single-axis/
+      multi-axis | https://docs.viam.com/reference/components/gantry/multi-axis/
+    Generic | https://docs.viam.com/reference/components/generic/
+      fake | https://docs.viam.com/reference/components/generic/fake/
+    Gripper | https://docs.viam.com/reference/components/gripper/
+      fake | https://docs.viam.com/reference/components/gripper/fake/
+    Input controller | https://docs.viam.com/reference/components/input-controller/
+      fake | https://docs.viam.com/reference/components/input-controller/fake/
+      gamepad | https://docs.viam.com/reference/components/input-controller/gamepad/
+      gpio | https://docs.viam.com/reference/components/input-controller/gpio/
+      mux | https://docs.viam.com/reference/components/input-controller/mux/
+      webgamepad | https://docs.viam.com/reference/components/input-controller/webgamepad/
+    Motor | https://docs.viam.com/reference/components/motor/
+      fake | https://docs.viam.com/reference/components/motor/fake/
+      gpio | https://docs.viam.com/reference/components/motor/gpio/
+      gpiostepper | https://docs.viam.com/reference/components/motor/gpiostepper/
+      DMC4000 | https://docs.viam.com/reference/components/motor/dmc4000/
+      Encoded Motors | https://docs.viam.com/reference/components/motor/encoded-motor/
+      Micro-RDK | https://docs.viam.com/reference/components/motor/micro-rdk/
+        gpio | https://docs.viam.com/reference/components/motor/micro-rdk/gpio/
+    Movement sensor | https://docs.viam.com/reference/components/movement-sensor/
+      fake | https://docs.viam.com/reference/components/movement-sensor/fake/
+      merged | https://docs.viam.com/reference/components/movement-sensor/merged/
+      Micro-RDK | https://docs.viam.com/reference/components/movement-sensor/micro-rdk/
+        accel-adxl345 | https://docs.viam.com/reference/components/movement-sensor/micro-rdk/accel-adxl345/
+        gyro-mpu6050 | https://docs.viam.com/reference/components/movement-sensor/micro-rdk/gyro-mpu6050/
+      wheeled-odometry | https://docs.viam.com/reference/components/movement-sensor/wheeled-odometry/
+    Power sensor | https://docs.viam.com/reference/components/power-sensor/
+      fake | https://docs.viam.com/reference/components/power-sensor/fake/
+    Sensor | https://docs.viam.com/reference/components/sensor/
+      fake | https://docs.viam.com/reference/components/sensor/fake/
+      Micro-RDK | https://docs.viam.com/reference/components/sensor/micro-rdk/
+        ultrasonic | https://docs.viam.com/reference/components/sensor/micro-rdk/ultrasonic/
+    Servo | https://docs.viam.com/reference/components/servo/
+      fake | https://docs.viam.com/reference/components/servo/fake/
+      gpio | https://docs.viam.com/reference/components/servo/gpio/
+      Micro-RDK | https://docs.viam.com/reference/components/servo/micro-rdk/
+        gpio | https://docs.viam.com/reference/components/servo/micro-rdk/gpio/
+    Switch | https://docs.viam.com/reference/components/switch/
+      fake | https://docs.viam.com/reference/components/switch/fake/
+  Services | https://docs.viam.com/reference/services/
+    Vision | https://docs.viam.com/reference/services/vision/
+      mlmodel | https://docs.viam.com/reference/services/vision/mlmodel/
+      color_detector | https://docs.viam.com/reference/services/vision/color_detector/
+      detections-to-segments | https://docs.viam.com/reference/services/vision/detections-to-segments/
+    Motion | https://docs.viam.com/reference/services/motion/
+      Constraints | https://docs.viam.com/reference/services/motion/constraints/
+    Discovery | https://docs.viam.com/reference/services/discovery/
+    Frame system | https://docs.viam.com/reference/services/frame-system/
+    Base remote control | https://docs.viam.com/reference/services/base-rc/
+    World state store | https://docs.viam.com/reference/services/world-state-store/
+    Generic | https://docs.viam.com/reference/services/generic/
+  MCP server | https://docs.viam.com/reference/mcp/
+  Machine-to-machine communication | https://docs.viam.com/reference/machine-to-machine-comms/
+  Device setup | https://docs.viam.com/reference/device-setup/
+    Raspberry Pi Setup | https://docs.viam.com/reference/device-setup/rpi-setup/
+    Odroid-C4 Setup | https://docs.viam.com/reference/device-setup/odroid-c4-setup/
+    Orange Pi 3 LTS Setup | https://docs.viam.com/reference/device-setup/orange-pi-3-lts/
+    Orange Pi Zero2 Setup | https://docs.viam.com/reference/device-setup/orange-pi-zero2/
+    BeagleBone Setup | https://docs.viam.com/reference/device-setup/beaglebone-setup/
+    Jetson AGX Orin Setup | https://docs.viam.com/reference/device-setup/jetson-agx-orin-setup/
+    Jetson Nano and Orin Nano Setup | https://docs.viam.com/reference/device-setup/jetson-nano-setup/
+    Pumpkin Board Setup | https://docs.viam.com/reference/device-setup/pumpkin/
+    SK-TDA4VM Setup | https://docs.viam.com/reference/device-setup/sk-tda4vm/
+    Set up an ESP32 | https://docs.viam.com/reference/device-setup/setup-micro/
+      Modules for ESP32 | https://docs.viam.com/reference/device-setup/setup-micro/micro-module/
+      Micro-RDK Troubleshooting | https://docs.viam.com/reference/device-setup/setup-micro/micro-troubleshooting/
+    Viam Rover | https://docs.viam.com/reference/device-setup/viam-rover/
+      Unbox and set up your Viam Rover 2 | https://docs.viam.com/reference/device-setup/viam-rover/setup/
+      Set up your Rover 2 with a Jetson | https://docs.viam.com/reference/device-setup/viam-rover/jetson-setup/
+      Configure your Viam Rover | https://docs.viam.com/reference/device-setup/viam-rover/fragments/
+      Unbox and set up your Viam Rover 1 | https://docs.viam.com/reference/device-setup/viam-rover/rover-1-setup/
+  Trigger configuration | https://docs.viam.com/reference/triggers/
+  Control package | https://docs.viam.com/reference/controls-package/
+  Glossary | https://docs.viam.com/reference/glossary/
