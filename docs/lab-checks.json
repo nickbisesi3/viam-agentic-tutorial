@@ -134,7 +134,7 @@
       "method": "On a simulated machine on your own computer, never on a lab arm: send `{\"teleop_status\": true}` to the motion service.",
       "risk": "live machine (destructive)",
       "needs": "A machine running the MuJoCo simulation module on your own computer.",
-      "decides": "`drive-a-robot` steps 3 to 6. If no: `scripts/teleop.py` is the route, and it needs its own first run. Also every script in `templates/experiments/`, which send the same commands through the SDK: run `drive_keys.py` once for real."
+      "decides": "`drive-a-robot` steps 3 to 6. If no: `scripts/teleop.py` is the route, and it needs its own first run. The scripts in `templates/experiments/` send the same commands through the SDK, and that half is settled: they ran on a simulated cell on 2026-12-02 (`docs/TESTING.md`)."
     },
     {
       "id": "M9",
@@ -148,11 +148,11 @@
     {
       "id": "M10",
       "how": "agent",
-      "question": "In the simulation module, does a prop placed in the air with `set_prop_pose` fall, and does `reset` put it back?",
-      "method": "Same simulated machine: send both to the world component, and read `get_prop_pose` before and after.",
+      "question": "Through `run_docommand`, can the tutor send the simulation world's `set_prop_pose` and `reset`, and read `get_prop_pose`?",
+      "method": "Same simulated machine: send all three to the world component. Through the SDK this is settled (`docs/TESTING.md`): a prop placed in the air falls, and `reset` puts the props back and sends the arm to its home pose.",
       "risk": "live machine (destructive)",
       "needs": "M8 done.",
-      "decides": "`guide/paths.md`: the ball-catch path's stop 5, and the table of what the simulation can do. Also `templates/experiments/drop_catch.py --check-fall` and `trials.py`."
+      "decides": "Whether the tutor can set up a trial from the chat, or only a script can. `guide/paths.md`, the table of what the simulation can do."
     },
     {
       "id": "M11",
@@ -170,7 +170,7 @@
       "method": "Same simulated machine as M8: `first-build-on-your-computer`, step 5.",
       "risk": "live machine (destructive)",
       "needs": "M8 done.",
-      "decides": "Every refused-move step: `first-build-in-simulation` step 6 and `first-build-on-your-computer` step 5. If no: the learner makes the move on the **3D SCENE** tab, or with a script. Also `templates/experiments/timing_budget.py --via move` and `trials.py`."
+      "decides": "Every refused-move step: `first-build-in-simulation` step 6 and `first-build-on-your-computer` step 5. If no: the learner makes the move on the **3D SCENE** tab, or with a script. Through the SDK a planned move is settled: `timing_budget.py --via move` and `trials.py` ran on 2026-12-02 (`docs/TESTING.md`)."
     },
     {
       "id": "M13",
@@ -189,15 +189,6 @@
       "risk": "live machine (destructive)",
       "needs": "The host's OK and the bench's name. The tool's category is live machine (destructive) even though this command only reads.",
       "decides": "`train-a-policy`, 'On a lab bench with a policy already deployed', steps 4 to 6."
-    },
-    {
-      "id": "M15",
-      "how": "agent",
-      "question": "Is the simulation's world origin the same as Viam's world frame, and does `get_prop_pose` reply with `pose.position` in meters?",
-      "method": "Same simulated machine as M8: put the block at a known point with `set_prop_pose`, read it back with `get_prop_pose`, then move the gripper over that point in millimeters and look at the **3D SCENE** tab and the camera.",
-      "risk": "live machine (destructive)",
-      "needs": "M8 done.",
-      "decides": "Every number in `templates/experiments/trials.py` and `drop_catch.py`, and the true-pose comparison in `see-with-vision`, 'On your own computer'."
     },
     {
       "id": "R1",

@@ -7,7 +7,7 @@ This file says how to test one and records what has been tested.
 
 No workflow has been tested live yet, and nothing has been run with a real learner.
 
-What can only be settled on a live account, in the lab, or with real learners is listed in `docs/LAB-CHECKS.md`, with a script and a skill to work through it. On 2026-12-02 the script's automatic checks, A1 to A6, ran read-only against a real shared lab location and passed. They read configs and connect to no machine. Every other check on that page is open.
+What can only be settled on a live account, in the lab, or with real learners is listed in `docs/LAB-CHECKS.md`, with a script and a skill to work through it. On 2026-12-02 the script's automatic checks, A1 to A6, ran read-only against a real shared lab location and passed. They read configs and connect to no machine. The same day, the five experiment scripts ran for real against a simulated cell on the author's computer ("First real run of the experiment scripts", below). Every other check on that page is open.
 
 Every workflow starts at `written`. It becomes `tested` when the log below has a passing author run and a passing newcomer run, and the `status` in its frontmatter is changed to match.
 
@@ -23,9 +23,36 @@ One line per run, newest first. Any agent counts: say which one, so the next per
 - **Result:** `pass`, or `fail (step N)`.
 - **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the workflow.
 
-Workflows waiting for a first run: `start-here`, `stress-and-measure` (and each script in `templates/experiments/`, which have only run against their stand-in cell), `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
+Workflows waiting for a first run: `start-here`, `stress-and-measure` (its scripts have had one real run, below; the workflow hasn't), `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
 
 Fragments waiting for a first run: the three in `fragments/`.
+
+## First real run of the experiment scripts
+
+On 2026-12-02 the author ran each script in `templates/experiments/` against the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim)'s Lite6 pick cell (commit `05fea90`), with a sphere prop added for the ball. The machine was a local `viam-server` v1.16.0 with a local config file and no cloud machine behind it, and the scripts used the Python SDK 0.85.2. Nothing billed. The arm's speed limit was the example's 30 degrees a second.
+
+One run, one computer, no learner. The numbers say the scripts work and roughly what to expect. They aren't benchmarks.
+
+| Script | What ran | What came back |
+|---|---|---|
+| `drive_keys.py` | Twelve played key presses (`--keys`) | 9.8 Hz held; median gap between goal and pose 68 mm |
+| `stress_teleop.py` | An 80 mm square in 4 s, at 0, 200 and 800 ms of added delay | Median gap 22, 36 and 66 mm. Past the 50 mm limit at 800 ms |
+| `timing_budget.py` | Five 100 mm moves through teleop | See 39 ms, decide 81 ms, travel 795 ms: 915 ms against a 450 ms budget |
+| `timing_budget.py --via move` | Five 100 mm planned moves | See 35 ms, decide 93 ms, travel 614 ms: 741 ms |
+| `trials.py` | Six randomized block positions | 6 of 6: the gripper ended 0.2 to 0.4 mm from 100 mm above the block |
+| `drop_catch.py --check-fall` | A ball placed 1000 mm up | Fell that far in 0.46 s. Physics says 0.45 s |
+| `drop_catch.py` | Eight drops from 1000 mm, 40 to 150 mm from the gripper | 0 of 8 ended at the gripper. 3, all within 70 mm, landed on top of the arm and stayed. The rest reached the floor first |
+
+What the run changed:
+
+- **The scripts couldn't find the motion service.** They imported it after connecting, and the SDK only builds a client for an API it knows when it connects. Fixed in `cell.py`.
+- **One teleop goal doesn't make a trip.** A single `teleop_move` moved the arm part of the way, or not at all, and then the arm waited. The timing and catch scripts sent one goal and waited for it. They now keep sending the goal about ten times a second. `drive-a-robot` step 4 says so too.
+- **The default move was out of reach.** 300 mm sideways from the Lite6's home pose has no solution. The timing script's default is now 100 mm, and every script prints the motion service's error when a teleop session reports one.
+- **A ball on the arm was reported as "never came down".** The catch script now says "landed on the arm above the gripper" and counts those apart.
+
+What it settled: the teleop commands' request shapes, the world component's `status`, `reset`, `set_prop_pose` and `get_prop_pose` replies, that a prop placed in the air falls, that `reset` puts the props back and sends the arm home, that the simulation's origin is Viam's world frame, and that a planned move ends within half a millimeter of its goal.
+
+What it didn't: reading live key presses from a terminal; a machine reached through its cloud address with a real API key (the local server needed a test-only way in, which the scripts don't have); the same commands sent through an agent's tools (`docs/LAB-CHECKS.md`, M8, M10, M12, M13); a teleop goal inside an obstacle (M9); and anything with a learner.
 
 ## Rehearsal: does the tutor follow its own rules?
 

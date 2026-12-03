@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-The tutor now teaches how to direct an agent to build robots on Viam: the learner is the engineering lead and the agent is the crew. None of it has been run with a learner yet. One script has run read-only against a live Viam account.
+The tutor now teaches how to direct an agent to build robots on Viam: the learner is the engineering lead and the agent is the crew. None of it has been run with a learner yet. One script has run read-only against a live Viam account, and the experiment scripts have run once against a simulated cell on the author's computer.
 
 ### The redesign (0.5.0-dev)
 
@@ -18,9 +18,10 @@ The tutor now teaches how to direct an agent to build robots on Viam: the learne
 - **New record events:** `path`, `brief`, `option_picked`, `stop_done`, `transfer`, `caught`, `told`; a prediction's `why` and `confidence`; a credential's `basis`. `scripts/learner_report.py` reports the path, briefs with a check, stops done unaided, and minutes to the first call, path, look, and stop. `scripts/teaching_audit.py` checks each stop for a brief with a check, a prediction, and real evidence.
 - **Lab checks.** `docs/LAB-CHECKS.md` lists the 34 things only a live account, the lab, or real learners can settle, each with the files it decides. `scripts/lab_check.py` runs the automatic ones read-only through the Viam CLI and records the rest. `skills/verify-in-the-lab` walks an agent through them. Workflows mark what depends on an open check with VERIFY and its number.
 - **Verified from Viam's own sources on 2026-12-02** and recorded in `sources/sources.json`: the MCP server's tool names and categories, the app's tab names (**3D SCENE**, not "3D Scene"), arm speed settings, the teleop module's speed cap, and CLI commands. Not found, and marked as such: a tool that adds a fragment to a machine, which methods `read_machine_api` can call, and the URL of a machine's page.
-- `stress-and-measure`, a workflow for the stops where "it worked once" isn't enough, with five scripts in `templates/experiments/`: keyboard control with a tracking log, tracking error against added delay and noise, a timing budget for one move, a success rate over randomized trials, and an experiment that tries to catch a dropped ball. Each has a `--dry-run` against a stand-in cell, and CI runs them all that way. None has run on a live machine.
+- `stress-and-measure`, a workflow for the stops where "it worked once" isn't enough, with five scripts in `templates/experiments/`: keyboard control with a tracking log, tracking error against added delay and noise, a timing budget for one move, a success rate over randomized trials, and an experiment that tries to catch a dropped ball. Each has a `--dry-run` against a stand-in cell, and CI runs them all that way.
 - New routes in three workflows: vision and data capture on your own computer (not billed), and a draft for watching and judging a policy already deployed on a lab bench, written from the controller module's README.
 - The audit also checks that a high-confidence miss was restated, that parked questions came back, that each new session confirmed the standing yes, and that a billed workflow has a yes of its own. Learning notes and the host's dashboard show the path, stops done, and briefs with a check.
+- **The experiment scripts have had a first real run,** against a simulated Lite6 pick cell on a local `viam-server`. It found four faults, all fixed: the scripts couldn't find the motion service, a single teleop goal doesn't carry the arm to its target (the scripts now keep the goal coming, and `drive-a-robot` says so), the timing script's default move was out of reach, and a ball that landed on the arm was reported as never having come down. `docs/TESTING.md` has the numbers. One lab check is settled and removed, leaving 36.
 - `examples/rehearsal-teleop.md` and `examples/rehearsal-ball-catch.md`: reference transcripts in the new voice and pace. Every tool result in them is illustrative.
 
 Earlier in this release:
