@@ -39,7 +39,7 @@ You have five tables from your own machine: live-control tracking, tracking erro
 
 Sources: the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim) at commit `05fea90` (the world component's commands, the `pick` and `conveyor-pick` examples), and [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) for timeouts and verifying by observation. The scripts are in `templates/experiments/`.
 
-Important: nobody has run these scripts on a live machine. Each has a `--dry-run` that checks its logic and measures nothing real. VERIFY (`docs/LAB-CHECKS.md`, M8, M10, M12): the teleop commands through a script, a prop falling, and a planned move. Say so before the first run, and record what happens as friction.
+Important: each script has run once for real, by the author, against the module's Lite6 pick cell on a local `viam-server` (v1.16.0, Python SDK 0.85.2), 2026-12-02, and never with a learner (`docs/TESTING.md`, "First real run of the experiment scripts"). Reading live key presses from a terminal hasn't been run. VERIFY (`docs/LAB-CHECKS.md`, M8, M12): the same commands sent through your tools, not a script. Each script has a `--dry-run` that checks its logic and measures nothing real. Record what differs from that first run as friction.
 
 Caution: these scripts use the motion service's teleop commands, which plan without `world_state` obstacles and without constraints. They are for simulation. Never point one at a real arm.
 
@@ -78,7 +78,7 @@ Caution: these scripts use the motion service's teleop commands, which plan with
 ### 4. Where the time goes
 
 **Goal:** A budget for one move, in three parts.
-**Predict:** "One 300 mm move, timed in three parts: seeing (one camera frame), deciding (from sending the goal to the first motion), and traveling. Which part is the biggest, why, and how sure are you?"
+**Predict:** "One 100 mm move, timed in three parts: seeing (one camera frame), deciding (from sending the goal to the first motion), and traveling. Which part is the biggest, why, and how sure are you?"
 **Agent does:** Run `python timing_budget.py <machine-address> --runs 10`, and again with `--via move` to compare one teleop goal with one planned move. Show both tables.
 **Teach, from the tables:** A **budget** is a deadline split into parts. The part with the biggest share is the only one worth working on first. Medians, not single runs: one run can be unlucky.
 **Check:** The learner names the biggest part and says one change that would shrink it: a shorter move, a faster arm setting, a goal sent sooner.
@@ -99,7 +99,7 @@ Caution: these scripts use the motion service's teleop commands, which plan with
 **Goal:** An honest answer, with the number that explains it.
 **Teach:** A ball dropped from one meter lands in about 0.45 seconds. Step 4 said how long a move takes. Put the two numbers side by side before anything runs.
 **Predict:** "From your budget: with drops up to 150 mm from the gripper, how many of twenty will it catch, why, and how sure are you?"
-**Agent does:** Add a ball to the cell: a sphere prop in the world component's `props` (`update_machine_config_item`, write, destructive: it changes existing config; the standing yes covers a machine on the "Created by the tutor" line). Then run `python drop_catch.py <machine-address> --check-fall`. If the ball doesn't fall, stop here and record it: that's lab check M10, and the result matters to this project. If it falls, run `python drop_catch.py <machine-address> --trials 20`.
+**Agent does:** Add a ball to the cell: a sphere prop in the world component's `props` (`update_machine_config_item`, write, destructive: it changes existing config; the standing yes covers a machine on the "Created by the tutor" line). Then run `python drop_catch.py <machine-address> --check-fall`. If the ball doesn't fall, stop here and record it as friction: on the author's run it fell 1000 mm in 0.46 s. If it falls, run `python drop_catch.py <machine-address> --trials 20`.
 **At a fork:** after the first result, the learner picks what to change, one thing at a time, on the same seed. Drop closer (`--spread-mm`). Drop from higher (`--height-mm`). Raise the simulated arm's speed limit in its config (the pick example sets `max_joint_deg_s` on the arm). Each has a cost: say it.
 **Teach:** "Caught" here means the ball ended up resting at the gripper. If the table says "under it in time, ball went past", the arm was fast enough and the gripper is the wrong shape to hold a ball. That's two different problems, and the table tells them apart.
 **Check:** The learner states the result as a sentence with numbers in it: "It catches N of 20 when drops are within X mm, because the gripper needs Y ms and the ball takes Z."

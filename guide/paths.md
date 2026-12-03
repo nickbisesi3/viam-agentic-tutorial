@@ -47,21 +47,21 @@ Your pick, plus your check, is your brief.
 
 ## What a simulation on your own computer can and can't do to stress a build
 
-Read from the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim) at commit `05fea90` on 2026-12-02. None of it has been run by this project.
+Read from the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim) at commit `05fea90` on 2026-12-02. The rows marked "run once" ran against the module's Lite6 pick cell on a local `viam-server` (v1.16.0, Python SDK 0.85.2), 2026-12-02, by the author, with no learner (`docs/TESTING.md`).
 
 | You want to | The module offers | Label |
 |---|---|---|
 | Put an object somewhere, or somewhere random | The world's `set_prop_pose` command (`prop`, `position`, `orientation_wxyz`). Randomizing is a loop in your own script | New |
-| Start every trial from the same state | The world's `reset` command. `templates/experiments/trials.py` uses it | Built, not yet run |
+| Start every trial from the same state | The world's `reset` command. It also sends the arm to its home pose. `templates/experiments/trials.py` uses it | Built, run once |
 | Freeze and resume time | The world's `play` and `pause` commands | New |
 | Add noise to a sensor | Config attributes on the IMU, the force-torque sensor, and the lidar, each with a `seed` | New |
 | Add noise to a camera | Nothing. Its README says simulated depth has no noise. Add it in your own code, after the image arrives | Idea |
-| Push or bump an object | Nothing found. A falling object needs no push: a prop can be a sphere, and `templates/experiments/drop_catch.py` places one in the air | Built as an experiment, not yet run |
-| Add latency | Nothing found. `templates/experiments/stress_teleop.py` holds each goal back before sending it | Built, not yet run |
-| Drive from a keyboard | Nothing found in the module. `templates/experiments/drive_keys.py` reads keys and streams goals | Built, not yet run |
+| Push or bump an object | Nothing found. A falling object needs no push: a prop can be a sphere, and `templates/experiments/drop_catch.py` places one in the air, and it falls: 1000 mm in 0.46 s | Built as an experiment, run once |
+| Add latency | Nothing found. `templates/experiments/stress_teleop.py` holds each goal back before sending it | Built, run once |
+| Drive from a keyboard | Nothing found in the module. `templates/experiments/drive_keys.py` reads keys and streams goals | Built, run once with played keys, not live ones |
 | Moving objects to chase | The `conveyor-pick` example: a belt, a spawner, and a script that compares teleoperation with a planned move | New |
 
-One thing to know before any "live" stop: each call the tutor makes through Viam's MCP server takes seconds. Anything that has to react faster than that runs as a script on your computer or on the machine. The tutor writes it, you run it, and the evidence is what it measured.
+One thing to know before any "live" stop: each call the tutor makes through Viam's MCP server takes seconds. Anything that has to react faster than that runs as a script on your computer or on the machine. The tutor writes it, you run it, and the evidence is what it measured. A teleop session is one of those things: on the first real run, one teleop goal sent on its own moved the arm part of the way and then the arm waited, so a script has to keep the goals coming.
 
 ## Worked path 1: teleoperation, from a simulation to a policy
 
@@ -92,13 +92,13 @@ This one is hard on purpose. The tutor doesn't refuse it and doesn't promise it.
 | 2 | The ball's position in the world, in millimeters | The frame system: from a pixel to a point the arm can reach | The point agrees with the ball's true pose from the simulation, and you say by how much it's off | `frame-system-and-obstacles` | Built in part, for the cloud simulation: `see-with-vision`, the step from a box to a point. New on your own computer, where `get_prop_pose` gives the true pose to compare with |
 | 3 | Intercept a ball that rolls | Prediction: where it will be, not where it is | The gripper is at the meeting point before the ball, in N of 10 trials | `simulation-test` | New. The `conveyor-pick` example in the simulation module is the nearest verified starting point |
 | 4 | The timing budget | Planning time, execution time, and the gap to half a second | A table: for one move, milliseconds to see, to plan, and to arrive, against the time the ball is in the air | `simulation-test` | Built: `stress-and-measure`, step 4. This is the stop that says whether stop 5 is possible |
-| 5 | Catch a dropped ball in simulation, then with the drop point randomized | Closing the gap: a pre-planned move, a shorter move, a faster loop, or a wider gripper | A success rate over 20 randomized drops, before and after each change | `simulation-test` | Built as an experiment: `stress-and-measure`, step 6. Its first check is whether a ball placed in the air falls at all, which nobody here has confirmed |
+| 5 | Catch a dropped ball in simulation, then with the drop point randomized | Closing the gap: a pre-planned move, a shorter move, a faster loop, or a wider gripper | A success rate over 20 randomized drops, before and after each change | `simulation-test` | Built as an experiment: `stress-and-measure`, step 6. On the author's run the ball fell as physics says, the arm got under drops up to about 70 mm away in time, and none ended at the gripper: they landed on top of the arm |
 | 6 | The real arm | Same API, different world, and a real safety budget | The questions from the room answered first. Then a soft ball rolled on the table, at reduced speed, before anything is thrown | `look-before-you-move` | Idea. Needs the host's OK. A real arm moving fast enough to catch a toss isn't a first move |
 | 7 | Learn from the attempts | Whether data from failures helps; a learned policy against a planned motion | The same 20 drops with the policy and with the planner, compared | `data-capture`, `policy-training` | Idea |
 
 **A fork worth offering at stop 4:** time one move ten times and take the median; or time each part (see, plan, move) separately; or predict each part first and see which you got most wrong.
 
-**What's honest to say at the start:** stops 1 and 2 have a written workflow, not yet run by anyone, for Viam's cloud simulation, which bills by the minute. On your own computer, where nothing bills, stops 1 to 3 are new, and stops 4 and 5 have scripts in `templates/experiments/` that nobody has run on a real machine yet. Whether stop 5 works is the experiment, and a clear "no, and here's the number that says why" is a good result.
+**What's honest to say at the start:** stops 1 and 2 have a written workflow, not yet run by anyone, for Viam's cloud simulation, which bills by the minute. On your own computer, where nothing bills, stops 1 to 3 are new, and stops 4 and 5 have scripts in `templates/experiments/` that the author has run once on a simulated Lite6, and no learner has. Whether stop 5 works is the experiment, and a clear "no, and here's the number that says why" is a good result.
 
 ## Your own goal
 
