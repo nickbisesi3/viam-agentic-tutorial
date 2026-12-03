@@ -2,7 +2,8 @@
 """Make a card for each credential in a learner record.
 
 The tutor writes a `credential` event to .learner/log.jsonl when a learner
-has met a concept's evidence (credentials/README.md). This script turns each
+has used a concept in their project, explained it, said how they'd check it,
+and shown it again later (credentials/README.md). This script turns each
 one into a single HTML file with no external assets, plus a PDF of the same
 card to download, and prints a link to it.
 It runs on the learner's own computer and sends nothing anywhere. Standard
@@ -61,7 +62,7 @@ main { max-width: 44rem; margin: 0 auto; border: 1px solid var(--grey); backgrou
 section { padding: 1.5rem 2rem; border-bottom: 1px solid var(--grey);
   animation: rise .5s ease-out both; }
 section:nth-of-type(1) { animation-delay: .5s; } section:nth-of-type(2) { animation-delay: .6s; }
-section:nth-of-type(3) { animation-delay: .7s; } section:nth-of-type(4) { animation-delay: .8s; }
+section:nth-of-type(3) { animation-delay: .7s; } section:nth-of-type(n+4) { animation-delay: .8s; }
 h1 { margin: .6rem 0 1rem; padding-left: .9rem; border-left: 4px solid var(--lime);
   font: 400 2rem/1.2 var(--sans); letter-spacing: -.3px; text-wrap: balance; }
 .can { margin: 0; font-size: 1.25rem; line-height: 1.4; letter-spacing: -.25px; }
@@ -72,7 +73,8 @@ li::marker { color: var(--lime); }
 code { font: .875em var(--mono); color: var(--lime); overflow-wrap: anywhere; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; }
 .pair > div { padding: 1.5rem 2rem; }
-.pair > div + div { border-left: 1px solid var(--grey); }
+.pair > div:nth-child(even) { border-left: 1px solid var(--grey); }
+.pair > div:nth-child(n+3) { border-top: 1px solid var(--grey); }
 .deeper a { display: block; margin-top: .75rem; padding: .8rem 1rem; background: var(--lime);
   color: var(--black); font-weight: 500; text-decoration: none; }
 .deeper a:hover, .deeper a:focus-visible { background: var(--white); outline: none; }
@@ -112,6 +114,7 @@ def rich(text, sentence=False):
 LATER = {"recall": "Later, they recalled it without help.",
          "transfer": "Later, they used it on a changed problem.",
          "told": "Later, they explained it to another person."}
+BASIS = {"recall": "Recalled later", "transfer": "Used on a changed problem", "told": "Explained to another person"}
 
 
 def shown(event):
@@ -123,7 +126,31 @@ def shown(event):
     return f"{text}{'' if text.endswith('.') else '.'} {later}"
 
 
-def card(nickname, event, concept, setup):
+def backing(events, credential):
+    """What the record holds behind one credential: where the concept was met, the check, and the decision.
+
+    Returns {"met": text, "check": text, "decision": text}. Any of them can be empty.
+    """
+    concept = credential.get("concept")
+    earlier = events[:events.index(credential)]
+    met = next((e for e in earlier if e.get("event") == "concept_met" and e.get("concept") == concept), {})
+    outcome = next((e for e in reversed(earlier) if e.get("event") == "outcome" and e.get("concept") == concept), {})
+    wanted = learner_report.load_concepts().get(concept, {}).get("decision")
+    decision = next((e for e in reversed(earlier) if e.get("event") == "decision" and e.get("decision") == wanted), {}) if wanted else {}
+    talked = ""
+    if decision:
+        why = str(decision.get("requirement", "")).strip()
+        talked = f"{learner_report.DECISIONS[wanted]}: {str(decision.get('chose', '')).strip()}" + (f", because {why}" if why else "")
+    return {"met": f"Feature {met['feature']} of their project" if met.get("feature") else "",
+            "check": str(outcome.get("check", "")).strip(), "decision": talked}
+
+
+def layer_label(concept, layers):
+    name = layers.get(concept.get("layer"))
+    return f"{concept.get('layer')}. {name}" if name else str(concept.get("layer", ""))
+
+
+def card(nickname, event, concept, setup, behind, layer):
     can = concept["you_can"]
     can = can[len("You can "):] if can.startswith("You can ") else can
     facts = event.get("facts") or []
@@ -131,11 +158,15 @@ def card(nickname, event, concept, setup):
         read = "<ul>" + "".join(f"<li>{rich(fact, True)}</li>" for fact in facts) + "</ul>"
     else:
         read = "<p>Nothing about this concept can be read back from Viam. The learner's evidence stands alone.</p>"
-    deeper = []
-    for pointer in concept.get("go_deeper", []):
-        lessons = "; ".join(html.escape(lesson) for lesson in pointer.get("lessons", []))
-        link = f'<a href="{html.escape(pointer["url"], quote=True)}">{html.escape(pointer["title"])} &rarr;</a>'
-        deeper.append(link + (f"<small>Lessons: {lessons}</small>" if lessons else ""))
+    showed = f"<p>{rich(shown(event), True)}</p>"
+    if behind["check"]:
+        showed += f"<p><b>How they'd check it worked:</b> {rich(behind['check'], True)}</p>"
+    if behind["decision"]:
+        showed += f"<p><b>The decision it came with:</b> {rich(behind['decision'])}</p>"
+    deeper = "".join(f'<a href="{html.escape(pointer["url"], quote=True)}">{html.escape(pointer["title"])} &rarr;</a>'
+                     for pointer in concept.get("go_deeper", []))
+    if deeper:
+        deeper = f'<section class="deeper">\n<p class="tag">Go deeper with Viam\'s own material</p>\n{deeper}\n</section>\n'
     date = html.escape(str(event.get("t", ""))[:10]) or "no date"
     title = html.escape(concept["title"])
     return f"""<!doctype html>
@@ -163,21 +194,19 @@ def card(nickname, event, concept, setup):
 </section>
 <section>
 <p class="tag">What they showed</p>
-<p>{rich(shown(event), True)}</p>
+{showed}
 </section>
 <section>
 <p class="tag">Read from Viam when it was claimed</p>
 {read}
 </section>
 <section class="pair">
-<div><p class="tag">Date</p><p>{date}</p></div>
+<div><p class="tag">Basis</p><p>{html.escape(BASIS.get(event.get("basis"), "Not recorded"))}</p></div>
+<div><p class="tag">Layer</p><p>{html.escape(layer)}</p></div>
+<div><p class="tag">Date</p><p>{date}{' · used in ' + html.escape(behind["met"][0].lower() + behind["met"][1:]) if behind["met"] else ''}</p></div>
 <div><p class="tag">Level</p><p>Claimed{' · ' + html.escape(setup) if setup else ''}</p></div>
 </section>
-<section class="deeper">
-<p class="tag">Go deeper with Viam's own material</p>
-{"".join(deeper)}
-</section>
-<p class="claim">{html.escape(ISSUER_LINE)}</p>
+{deeper}<p class="claim">{html.escape(ISSUER_LINE)}</p>
 </main>
 </body>
 </html>
@@ -189,12 +218,14 @@ class Pdf:
 
     It uses the fonts every PDF reader has built in (Helvetica and Courier),
     so nothing is embedded and nothing is fetched. Coordinates are in points
-    from the top-left corner; the page is US Letter.
+    from the top-left corner; the page is US Letter, or taller when a card
+    holds more than a Letter page does.
     """
     WIDTH, HEIGHT = 612, 792
     FONTS = {"sans": ("F1", 0.52), "bold": ("F2", 0.54), "mono": ("F3", 0.6)}  # name, width per point
 
-    def __init__(self):
+    def __init__(self, height=HEIGHT):
+        self.HEIGHT = height
         self.ops, self.links = [], []
 
     @staticmethod
@@ -273,7 +304,7 @@ class Pdf:
         pathlib.Path(path).write_bytes(bytes(out))
 
 
-def pdf_card(path, nickname, event, concept, setup):
+def pdf_card(path, nickname, event, concept, setup, behind, layer, height=Pdf.HEIGHT):
     """The same card as the HTML one, in the same style, as a one-page PDF."""
     black, raised, line, white, muted, lime = "#151316", "#211f22", "#3a3a3a", "#ffffff", "#a1a0a2", "#c4f400"
     plain = lambda text: str(text).replace("`", "")
@@ -282,8 +313,8 @@ def pdf_card(path, nickname, event, concept, setup):
     can = can[len("You can "):] if can.startswith("You can ") else can
     left, right, inner = 56, 556, 80
     width = right - inner - 24
-    pdf = Pdf()
-    pdf.rect(0, 0, Pdf.WIDTH, Pdf.HEIGHT, fill=black)
+    pdf = Pdf(height)
+    pdf.rect(0, 0, pdf.WIDTH, pdf.HEIGHT, fill=black)
     pdf.rect(left, 56, right - left, 96, fill=raised)
     pdf.rect(inner, 76, 56, 56, fill=lime)
     pdf.path([(inner + 14, 106), (inner + 24, 116), (inner + 43, 94)], black, 4.5)
@@ -307,7 +338,12 @@ def pdf_card(path, nickname, event, concept, setup):
     y = pdf.paragraph(inner, y + 4, f"{nickname} can {plain(can)}", "sans", 13, white, width) + 8
     rule(y)
     label("What they showed", y + 26)
-    y = pdf.paragraph(inner, y + 46, sentence(shown(event)), "sans", 11, white, width) + 8
+    y = pdf.paragraph(inner, y + 46, sentence(shown(event)), "sans", 11, white, width)
+    for heading, text in (("How they'd check it worked", behind["check"]), ("The decision it came with", behind["decision"])):
+        if text:
+            pdf.text(inner, y + 6, f"{heading}:", "bold", 9.5, white)
+            y = pdf.paragraph(inner, y + 20, sentence(text), "sans", 10, white, width, 1.35)
+    y += 8
     rule(y)
     label("Read from Viam when it was claimed", y + 26)
     y += 46
@@ -319,29 +355,33 @@ def pdf_card(path, nickname, event, concept, setup):
         y = pdf.paragraph(inner, y, "Nothing about this concept can be read back from Viam. "
                           "The learner's evidence stands alone.", "sans", 11, white, width)
     y += 8
+    when = (str(event.get("t", ""))[:10] or "no date") + (f" - used in {behind['met'][0].lower() + behind['met'][1:]}" if behind["met"] else "")
+    for (left_label, left_text), (right_label, right_text) in (
+            (("Basis", BASIS.get(event.get("basis"), "Not recorded")), ("Layer", layer)),
+            (("Date", when), ("Level", "Claimed" + (f" - {setup}" if setup else "")))):
+        rule(y)
+        label(left_label, y + 22)
+        pdf.text(306, y + 22, right_label.upper(), "mono", 8.5, muted, 1.5)
+        below = max(pdf.paragraph(inner, y + 40, left_text, "sans", 10.5, white, 290 - inner - 12),
+                    pdf.paragraph(306, y + 40, right_text, "sans", 10.5, white, right - 306 - 24))
+        pdf.rect(290, y, 0.75, below - y + 2, fill=line)
+        y = below + 2
     rule(y)
-    label("Date", y + 26)
-    pdf.text(inner, y + 46, str(event.get("t", ""))[:10] or "no date", "sans", 11, white)
-    pdf.text(306, y + 26, "LEVEL", "mono", 8.5, muted, 1.5)
-    below = pdf.paragraph(306, y + 46, "Claimed" + (f" - {setup}" if setup else ""), "sans", 11, white, right - 306 - 24)
-    pdf.rect(290, y, 0.75, below - y + 8, fill=line)
-    y = below + 8
-    rule(y)
-    label("Go deeper with Viam's own material", y + 26)
-    y += 40
-    for pointer in concept.get("go_deeper", []):
-        pdf.rect(inner, y, right - inner - 24, 26, fill=lime)
-        pdf.text(inner + 10, y + 17, f"{pointer['title']}  ->", "bold", 10.5, black)
-        pdf.link(inner, y, right - inner - 24, 26, pointer["url"])
-        y += 40
-        lessons = "; ".join(pointer.get("lessons", []))
-        if lessons:
-            y = pdf.paragraph(inner, y, f"Lessons: {lessons}", "sans", 9.5, muted, width, 1.35)
-        pdf.text(inner, y, pointer["url"], "mono", 8, muted)
-        y += 18
-    rule(y)
+    pointers = concept.get("go_deeper", [])
+    if pointers:
+        label("Go deeper with Viam's own material", y + 22)
+        y += 32
+        for pointer in pointers:
+            pdf.rect(inner, y, right - inner - 24, 22, fill=lime)
+            pdf.text(inner + 10, y + 15, f"{pointer['title']}  ->", "bold", 10, black)
+            pdf.link(inner, y, right - inner - 24, 22, pointer["url"])
+            pdf.text(inner, y + 34, pointer["url"], "mono", 7.5, muted)
+            y += 44
+        rule(y)
     y = pdf.paragraph(inner, y + 22, ISSUER_LINE, "sans", 9.5, muted, width, 1.35)
     pdf.rect(left, 56, right - left, y - 56 + 6, stroke=line)
+    if y + 62 > height:  # the card ran past the page: draw it again on a page that fits it
+        return pdf_card(path, nickname, event, concept, setup, behind, layer, height=y + 62)
     pdf.save(path, f"{concept['title']}: completed by {nickname}")
 
 
@@ -354,7 +394,7 @@ def main():
 
     record = pathlib.Path(args.file)
     if not record.exists():
-        sys.exit(f"{record} doesn't exist. The tutor creates .learner/log.jsonl during your first workflow.")
+        sys.exit(f"{record} doesn't exist. The tutor creates .learner/log.jsonl in your first session.")
     events, problems = learner_report.load(record)
     if problems:
         print(f"FAIL {record}: fix the record before making cards", file=sys.stderr)
@@ -364,10 +404,10 @@ def main():
     concepts = learner_report.load_concepts()
     summary = learner_report.summarize(events)
     if not summary["credentials"]:
-        print("No credentials in this record yet. The tutor awards one when a concept's evidence is met.")
+        print("No credentials in this record yet. The tutor awards one when a concept's evidence is met (credentials/README.md).")
         return 0
 
-    starts = [event for event in events if event["event"] == "session_start"]
+    layers = learner_report.load_layers()
     recorded = next((event["nickname"] for event in reversed(events) if event.get("nickname")), None)
     nickname = args.nickname or recorded or ("a learner" if record.stem == "log" else record.stem)
     out_dir = pathlib.Path(args.out_dir) if args.out_dir else record.parent / "credentials"
@@ -379,8 +419,9 @@ def main():
             continue
         path = out_dir / f"{concept['id']}.html"
         setup = "; ".join(summary["setups"])
-        path.write_text(card(nickname, event, concept, setup))
-        pdf_card(path.with_suffix(".pdf"), nickname, event, concept, setup)
+        behind, layer = backing(events, event), layer_label(concept, layers)
+        path.write_text(card(nickname, event, concept, setup, behind, layer))
+        pdf_card(path.with_suffix(".pdf"), nickname, event, concept, setup, behind, layer)
         print(f"{concept['title']}: {path.resolve().as_uri()}")
         print(f"    PDF to keep or send: {path.with_suffix('.pdf').resolve().as_uri()}")
     return 0

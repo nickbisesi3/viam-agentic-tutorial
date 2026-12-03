@@ -1,6 +1,6 @@
 # Does it help? The learner record
 
-A learner reaching the end of a path doesn't show that they learned anything. An agent can carry a person through every stop.
+A learner finishing every feature of a project doesn't show that they learned anything. An agent can carry a person through all of them.
 This page says what the tutor records to tell the difference, how to read it, and what it can't tell you.
 
 Nothing here has been run with a real learner yet. Treat the measures as a first design.
@@ -12,15 +12,18 @@ Here the learner is the engineering lead and the tutor is the crew, so the recor
 
 | Question | What the tutor records | Event |
 |---|---|---|
-| Where are they going, and how much of it is solid ground? | The path to their goal: each stop, its evidence, and its label (built, new, or idea) | `path` |
+| What are they building, and what comes next? | The project in their words, and the next two or three features: each with the concepts it pulls in and the evidence that will show it works | `project` |
 | Can they say what to build and how they'll know it works? | Each brief, and whether it carried its own check before the tutor asked | `brief` |
-| Did they make the design choices? | The options offered at a fork, and which one they picked | `option_picked` |
-| Did they see the evidence and judge it? | What they saw at the end of each stop, and each workflow step's check | `stop_done`, `step_done` |
+| Did they choose between ways to build it? | The options offered at a fork, and which one they picked | `option_picked` |
+| Did they decide how the project is put together, and from what? | Each design decision, what they chose, the requirement that drove it, and who raised that requirement | `decision` |
+| Did they see the evidence and judge it? | What they saw at the end of each feature | `feature_done` |
+| Which Viam concepts have they used? | Each concept, the feature that pulled it in, and what they saw | `concept_met` |
 | Is their picture of the robot getting better? | What they predicted, why, how sure they were, and what happened | `prediction` |
 | Do they check the agent's work? | Each problem they spotted in the tutor's evidence | `caught` |
-| Can they use the concept? | Shown, explained, or not yet, at the end of a stop | `outcome` |
+| Can they explain the concept, and say how they'd check it? | Shown, explained, or not yet, with their own check, at the end of a feature | `outcome` |
 | How much did the tutor carry them? | Every hint, by how much it gave away, and any checkpoint fragment used | `hint`, `checkpoint` |
 | Did it last, and does it carry over? | A recall question at least fifteen minutes later, the same idea on a changed problem, or an explanation to another person | `recall`, `transfer`, `told` |
+| Did the tutor use what Viam already teaches? | Each course, video or docs page of Viam's that it brought in, and for which concept | `resource` |
 
 `friction` records where they got stuck and why, `idea` what they say they want to build, and `session_start` marks time.
 
@@ -28,41 +31,41 @@ The strongest evidence isn't in the record at all: a week later, the learner bui
 
 ## The record
 
-One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and time) and `event`.
+One JSON object per line in `.learner/log.jsonl`. Every event has `t` (date and time) and `event`. `AGENTS.md`, "The learner record", is the source for the list below.
 
-Most events happen at a stop on the learner's path, inside a workflow step, or about a concept. So a `prediction`, a `hint`, and a `friction` carry a `stop` or a `workflow` (and may carry both), and an `outcome` and a `recall` carry a `concept` or a `workflow`. `--check` fails one that has neither.
+Most events happen in a feature of the learner's project, and a feature is named by its number in the latest `project` event: `"feature": 2`. Events about a concept carry its id from the toolbox (`concepts/README.md`): `"concept": "obstacles"`. One event names one concept. Two concepts are two events.
 
 | Event | Fields |
 |---|---|
 | `session_start` | `version`, `agent`, `model`, `group` (all optional, and worth filling in) |
 | `nickname` | `nickname` |
-| `consent` | `tool`, `category`, `answer`; `stop`, `workflow`, `step` (optional). One with `tool` "standing yes" records the answer to the standing yes. The rest record a fresh yes before a call that bills, moves real hardware, changes a machine the tutor didn't create, or deletes something |
+| `consent` | `tool`, `category`, `answer`; `feature` (optional). One with `tool` "standing yes" records the answer to the standing yes. The rest record a fresh yes before a call that bills, moves real hardware, changes a machine the tutor didn't create, or deletes something |
 | `goal_set` | `goal` (optional): their words |
-| `path` | `goal`, `stops`: a list, each with `name`, `evidence`, `label` (`built`, `new`, or `idea`), and optionally `concept` and `block` (the workflow and steps it draws on). A re-route is a new `path` event with `reroute`: why |
-| `brief` | `text`: their words, `had_check`: `true` if it said how they'd know it worked; `stop` (optional) |
-| `option_picked` | `options`: a list of what was offered, `picked`; `stop` (optional) |
-| `prediction` | `predicted`, `saw`, `result`: `hit`, `partial`, or `miss`; `why` (the mechanism) and `confidence`: `low`, `medium`, or `high` (both optional, and the audit flags a stop's prediction without them); `restated`: true once the learner has said the corrected idea after a high-confidence miss |
-| `stop_done` | `stop`, `evidence`: what they saw and judged; `hints` (optional): how many it took |
-| `step_done` | `workflow`, `step`, `check` |
-| `caught` | `what`: a problem the learner spotted in the tutor's evidence; `stop` (optional) |
-| `parked` | `question`: one the learner left to follow something else; `stop` (optional). A second `parked` event with the same question and `returned` true says it was brought back |
-| `hint` | `level`: 1 a question, 2 where to look, 3 the answer |
-| `checkpoint` | `workflow`, `step`, `fragment` |
-| `friction` | `what`, `fixed_by` (optional) |
-| `outcome` | `outcome`, `result`: `shown`, `explained`, or `not_yet`, `evidence` (optional) |
-| `recall` | `question`, `result`: `yes`, `partly`, or `no` |
+| `project` | `goal`: their words, and `features`: a list, each with `name`, `concepts` (a list of concept ids) and `evidence` (what will show it works). The list holds the features done so far and the next two or three, so it can start with one feature and it grows. A changed project is a new `project` event with `changed`: why. Adding the next features needs no reason. A finished feature keeps its place and its name |
+| `brief` | `feature`, `text`: their words, `had_check`: `true` if it said how they'd know it worked |
+| `option_picked` | `feature`, `options`: a list of what was offered, `picked` |
+| `prediction` | `feature`, `predicted`, `saw`, `result`: `hit`, `partial`, or `miss`; `why` (the mechanism) and `confidence`: `low`, `medium`, or `high` (both optional, and the audit flags a prediction without them); `restated`: true once the learner has said the corrected idea after a high-confidence miss |
+| `concept_met` | `concept`, `feature`, `evidence`: what they saw when the feature used the concept |
+| `decision` | `feature`, `decision`: one of `where-logic-lives`, `config-or-code`, `one-machine-or-fragment`, `where-to-run`, `which-interface` (`guide/design-decisions.md`), `chose`, `requirement`: the requirement that drove it, in their words, `raised_by`: `learner` or `tutor` |
+| `feature_done` | `feature`, `evidence`: what they saw and judged; `hints` (optional): how many it took |
+| `caught` | `what`: a problem the learner spotted in the tutor's evidence; `feature` (optional) |
+| `parked` | `question`: one the learner left to follow something else; `feature` (optional). A second `parked` event with the same question and `returned` true says it was brought back |
+| `hint` | `level`: 1 a question, 2 where to look, 3 the answer; and a `feature` or a `concept` |
+| `checkpoint` | `concept`, `fragment`: a fragment that put the machine in the state the concept's unit should have reached |
+| `friction` | `what`, `fixed_by` (optional); `feature` and `concept` where it has them. Friction in setup has neither |
+| `outcome` | `concept`, `result`: `shown`, `explained`, or `not_yet`; `check`: how the learner said they'd check it worked; `evidence` (optional) |
+| `recall` | `concept`, `question`, `result`: `yes`, `partly`, or `no` |
 | `transfer` | `concept`, `what`: the changed problem, `result`: `done`, `done_with_help`, or `not_done`, `hints` |
-| `told` | `concept`, `to`: who they explained it to, such as a peer or the host. The learner reports this; the tutor didn't hear it |
-| `challenge` | `workflow`, `name`, `result`: `done`, `done_with_help`, or `not_done`, `hints`, `evidence` (optional) |
-| `workflow_done` | `workflow` |
+| `told` | `concept`, `to`: `peer` or `host`, never a person's name. The learner reports this; the tutor didn't hear it |
 | `credential` | `concept`, `level`: `claimed`, `basis`: `recall`, `transfer`, or `told`, `evidence`, `facts`: a list of what was re-read from Viam |
+| `resource` | `title`, `concept`. One of Viam's courses, videos or docs pages the tutor brought in. It doesn't say whether the learner used it. `video` (`title`) is an older name for the same thing and is still read |
 | `idea` | `text` |
 | `note` | `milestone`, `shared`: `true` or `false` |
-| `video` | `title`. A video from Viam the tutor suggested. It doesn't say whether the learner watched it |
 | `first_call` | `tool` (optional). The first Viam call of the session, made in setup |
 | `left_chat` | `left`: `true` if they had to leave the chat to connect Viam's MCP server, `false` if not |
 | `first_look` | `what` (optional): `own machine`, `demo machine`, or `lab bench` |
-| `workflow_start` | `workflow`. Optional, when a stop runs a whole workflow |
+
+Records written before the project design used `path`, `stop_done`, `step_done`, `workflow_done`, `workflow_start` and `challenge`, and the fields `stop`, `workflow`, `step` and `reroute`. `--check` fails those and names the replacement.
 
 ### Getting started
 
@@ -71,15 +74,16 @@ The report shows minutes from the first `session_start` to the first of each of 
 | Milestone | Event | Target, in minutes |
 |---|---|---|
 | First call to Viam | `first_call` | 3 or less |
-| Said a goal | `goal_set` | none set |
-| Saw the path to it | `path` | 8 or less |
+| Said what they want to build | `goal_set` | none set |
+| Saw the first features | `project` | 8 or less |
 | First look at a robot | `first_look` | 15 or less |
-| First stop done | `stop_done` | 30 or less |
+| First feature done | `feature_done` | 30 or less |
+| First concept met | `concept_met` | none set |
 | First credential | `credential` | none set |
 
-Nobody has met these with a real learner yet. They are targets for the tutor and the workflow to meet. A learner who takes longer hasn't failed anything. There is no target for the first credential, because a credential needs evidence from later in the session.
+Nobody has met these with a real learner yet. They are targets for the tutor to meet. A learner who takes longer hasn't failed anything. There is no target for the first credential, because a credential needs evidence from later in the session.
 
-`examples/logs/` has two records, and `examples/report.md` is the report made from the first.
+`examples/logs/` has two records, and `examples/report.md` is the report made from the first. Everything in them is made up.
 
 ## What each kind of evidence shows, and doesn't
 
@@ -88,12 +92,15 @@ Nobody has met these with a real learner yet. They are targets for the tutor and
 | A same-moment explanation (`outcome`: explained) | They can say it back while it's in front of them | That it will still be there in an hour. On its own it earns no credential |
 | Showing it (`outcome`: shown) | It happened once, with the tutor there | That they could do it without the tutor, or on a different problem |
 | A recall, fifteen minutes or more later (`recall`: yes) | The idea outlasted the moment | That they can use it. Fifteen minutes is a first guess at the gap, not a tested one |
-| A transfer with at most one hint (`transfer`) | They can use the idea on a problem the steps didn't cover | How far it carries. One changed problem is one data point |
+| A transfer with at most one hint (`transfer`) | They can use the idea on a problem the feature didn't cover | How far it carries. One changed problem is one data point |
 | Telling someone (`told`) | The learner says they explained it to another person | Whether the explanation was right. The tutor didn't hear it. The card says they explained it to another person, and nothing about how well |
 | Facts read from Viam | The machine is in the state the concept describes, at that moment | Who put it there, or whether they understand it |
 | A brief with its own check (`brief`, `had_check`) | They said how they'd know before being asked | Whether the check was a good one |
 | A caught problem (`caught`) | They read the evidence, not only the summary | How many problems they missed |
-| A stop done with no hints (`stop_done`, `hints`: 0) | The tutor recorded no help at that stop | That no help was given. A tutor can forget to record a hint |
+| A feature done with no hints (`feature_done`, `hints`: 0) | The tutor recorded no help in that feature | That no help was given. A tutor can forget to record a hint |
+| A concept met (`concept_met`) | A feature of their project used the concept, and they saw the result | That they could explain it. The tutor did the building |
+| Their own check (`outcome`, `check`) | They can say what they'd look at to know it worked | That the check is a good one, or that they'd run it unprompted |
+| A design decision with its requirement (`decision`) | Which requirement the decision was hung on, and who raised it | Whether the decision was right. There is no right answer to these, and a tutor can put words in a learner's mouth |
 | A high-confidence miss (`prediction`) | Where their picture of the robot was wrong and they were sure of it | Whether the corrected idea stuck. A later recall shows that |
 | An observer's notes | What happened, seen by a person | Anything the observer wasn't watching |
 
@@ -101,14 +108,16 @@ Every row but the last is written by the tutor, which is a language model. Until
 
 ## Credentials
 
-A `credential` event says the learner can use one concept from `credentials/concepts.json`. `credentials/README.md` has the evidence rule. It has three parts: the learner showed or explained it; later evidence, named in the credential's `basis`; and the concept's facts, re-read from Viam with read-only tools at that moment.
+A `credential` event says the learner can use one concept from the toolbox. There is one credential per concept unit, and `credentials/concepts.json` is built from the units. `credentials/README.md` has the rule.
 
 The `--check` mode holds the tutor to that rule. It fails a credential that:
 
-- has no earlier `outcome` the learner showed or explained, tagged with the concept or in one of the concept's workflows;
+- has no earlier `concept_met` for the concept: the learner used it in their project;
+- has no earlier `outcome` for the concept that the learner showed or explained, or whose latest outcome has no `check`;
 - has no `basis`, or a basis the record doesn't back: for `recall`, a recall answered "yes" at least fifteen minutes after the outcome; for `transfer`, a transfer done with at most one hint; for `told`, a `told` event;
 - lists no facts when the concept has facts to read from Viam;
-- names a concept that doesn't exist, or a level other than `claimed`.
+- is for a concept that comes with a design decision, when no earlier `decision` event has that decision's id;
+- names a concept that isn't in the toolbox, or a level other than `claimed`.
 
 To make a card for each credential:
 
@@ -116,42 +125,50 @@ To make a card for each credential:
 python3 scripts/credential.py
 ```
 
-It writes one HTML file per concept to `.learner/credentials/`, with a PDF of the same card beside it, and prints a link to each. The card has a **Download PDF** button, so a learner can keep the credential or send it to someone. The card says what they showed and which later evidence the credential rests on. The files hold everything they need and load nothing from the network. Each opens with a short success animation and names the concept completed, in Viam's visual style (`docs/DESIGN.md`). `examples/credentials/` has three made from the first example record.
+It writes one HTML file per concept to `.learner/credentials/`, with a PDF of the same card beside it, and prints a link to each. The card has a **Download PDF** button, so a learner can keep the credential or send it to someone. The card shows the concept's title and its "You can" line, what the learner showed, how they said they'd check it, the decision it came with, the basis, the concept's layer in the toolbox, and links to where Viam teaches it. The files hold everything they need and load nothing from the network. Each opens with a short success animation, in Viam's visual style (`docs/DESIGN.md`). `examples/credentials/` has three made from the first example record.
 
 A card is a claim. The learner's own tutor agent checked it, no host verified it, and the file can be edited by hand. Every card says so, and says it was issued by this community project, not by Viam.
+
+Briefing is still recorded and reported: every `brief`, and whether it carried its own check. It isn't a credential. The toolbox is the parts list, and directing an agent isn't a part.
 
 ## Auditing the tutor
 
 The report says what the learner did. `python3 scripts/teaching_audit.py` says whether the tutor taught the way `AGENTS.md` tells it to, as far as a record can show ([`examples/audit.md`](../examples/audit.md)).
 
-For the path and its stops, it checks:
+For the project and its features, it checks:
 
-- a `path` is recorded if there are stops or briefs, with four to seven stops, and it says how many are labeled new or idea;
-- a changed path carries its `reroute` reason;
-- each finished stop has evidence that says what the learner saw, not "done";
-- each high-confidence miss carries `restated` true, meaning the learner said the corrected idea back;
-- each parked question was brought back once a stop had finished after it;
-- each later session that did work on a stop confirmed the standing yes again;
-- a workflow that bills has a yes of its own on record, because the standing yes never covers money;
-- each finished stop has a brief, and at least one brief for it carried a check;
-- each finished stop has a prediction, with its mechanism (`why`) and its `confidence`;
-- once two stops are done, a design choice was offered (`option_picked`), with at least two options;
-- the standing yes is on record.
+- a `project` is recorded before any brief, concept met, or finished feature;
+- a project that changed, other than by adding features, carries its `changed` reason;
+- the project lists no more than three features ahead of the ones done;
+- every concept the record names is a unit in the toolbox;
+- no feature pulls in more than four new concepts;
+- each finished feature has evidence that says what the learner saw, not "done";
+- each finished feature has a brief, and at least one brief for it carried a check;
+- each finished feature has a prediction, with its mechanism (`why`) and its `confidence`;
+- each finished feature has at least one `concept_met`, with evidence someone else could look for;
+- once two features are done, a choice was offered (`option_picked`, with at least two options) or a design decision was worked out;
+- once two features are done, one of Viam's own resources was brought in (`resource`);
+- the standing yes is on record;
+- a concept whose unit has a **Cost:** line that bills has a yes of its own on record before it was used, because the standing yes never covers money.
 
-For each workflow a stop drew on, it reads the workflow file and checks:
+For concepts and decisions:
 
-- every step in a finished workflow has a check, and each check says what the learner saw;
-- at least one prediction was asked;
-- every outcome under "You will learn" was shown, explained, or marked not yet;
-- a yes is on record where the workflow writes, moves a machine, or bills: the standing yes, or a `consent` in that workflow.
+- each `decision` records the requirement that drove it;
+- each `outcome` marked shown or explained has a `check`;
+- five or more outcomes with no "not yet" among them get a second look;
+- once features are done and concepts met, at least one `outcome` is recorded.
 
 And across the record:
 
+- each high-confidence miss carries `restated` true, meaning the learner said the corrected idea back;
+- each parked question was brought back once a feature had finished after it;
+- each later session that did work on a feature confirmed the standing yes again;
 - no answer was given before a question or a pointer in the same place;
-- every credential follows an outcome and later evidence, with facts re-read from Viam;
+- a checkpoint fragment was used only after two hints or friction notes for that concept;
+- every credential follows the rule above;
 - `first_call` is recorded, and `left_chat` with it.
 
-A flag is a question for the tutor or the workflow, never a mark against the learner. The audit can't tell whether a recorded check really happened, whether the options offered were good ones, whether a brief was the learner's own words, or whether a cost was stated before a billed step. An observer's notes are the test of those.
+A flag is a question for the tutor or a concept unit, never a mark against the learner. The audit can't tell whether a recorded check really happened, whether the options offered were good ones, whether a brief or a requirement was the learner's own words, whether a decision was worked out together or handed over, or whether a cost was stated before a billed step. An observer's notes are the test of those.
 
 ## Reading it
 
@@ -161,7 +178,7 @@ For yourself:
 python3 scripts/learner_report.py
 ```
 
-It prints your path and how far along it you are, how you directed the agent, what you can do, how you did on your own, your predictions, where you got stuck, and what to do next. Each suggestion comes from a plain rule in the script, so you can see why it was made.
+It prints your project and its features, how you directed the agent, the design decisions you made, the concepts you've met and what you can do with each, how you did on your own, your predictions, where you got stuck, and what to do next. Each suggestion comes from a plain rule in the script, so you can see why it was made.
 
 For a group, with records people chose to share, each saved as `<a nickname>.jsonl`:
 
@@ -169,7 +186,7 @@ For a group, with records people chose to share, each saved as `<a nickname>.jso
 python3 scripts/learner_report.py shared/*.jsonl
 ```
 
-It prints one row per learner, with stops done, stops done unaided, and briefs that carried a check. Below that it lists the places where people got stuck, marking any place where two or more did, and the outcomes not reached.
+It prints one row per learner, with features done, features done unaided, concepts met, decisions made, and briefs that carried a check. Below that it lists the concepts where people got stuck, marking any where two or more did, and the concepts not explained yet.
 
 To check that records are well formed and hold nothing that looks like a credential:
 
@@ -182,14 +199,14 @@ python3 scripts/learner_report.py --check shared/*.jsonl
 | View | Written by | Says | Weakness |
 |---|---|---|---|
 | The learner record | The tutor | What the learner predicted, explained, and needed help with | A model wrote it, and it can be generous |
-| The check from outside | Read from Viam by a host's agent (`skills/host-a-group`) | Whether each machine reached the state a stop was meant to reach | Says nothing about understanding |
+| The check from outside | Read from Viam by a host's agent (`skills/host-a-group`) | Whether each machine is in the state a concept's **Viam can show:** facts describe | Says nothing about understanding |
 
 Where they agree, trust them. Where the record says "shown" and the machine doesn't have it, look closer.
 
 ## Comparing over time
 
 Each `session_start` carries the repo's `version`, the `agent`, and the `model`. Keep them.
-Without them you can't tell whether learners improved or the workflow did, or whether a step that stops people in one agent is fine in another.
+Without them you can't tell whether learners improved or the units did, or whether a concept that holds people up in one agent is fine in another.
 A `group` label, such as the session's name and date, lets you compare one room with the next.
 
 ## Learning notes, and the host's dashboard
@@ -198,10 +215,10 @@ A full record is detailed and private. A **learning note** is the part a learner
 
 How it moves, with the agents doing the work:
 
-1. **A milestone.** A finished stop the learner is proud of, or the end of a group session.
+1. **A milestone.** A feature the learner is proud of, or the end of a group session.
 2. **The tutor drafts.** It asks two questions and runs `python3 scripts/learning_note.py`, which writes the note to `.learner/notes/`. The script refuses to write a note that looks like it holds a credential or an address.
 3. **The learner decides.** The tutor says what posting means: public, on the group's GitHub thread, under their GitHub username. On a yes it posts the comment, or hands over the text to paste. It records a `note` event either way.
-4. **The host's agent reads the thread** (`skills/host-a-group`) and runs `python3 scripts/learning_dashboard.py`, which builds one HTML dashboard: learners, concepts completed, outcomes, help given, where people got stuck, what surprised them, and what they want to build next.
+4. **The host's agent reads the thread** (`skills/host-a-group`) and runs `python3 scripts/learning_dashboard.py`, which builds one HTML dashboard: learners, features done, concepts met, credentials claimed, design decisions made, help given, where people got stuck, what surprised them, and what they want to build next.
 5. **The host keeps them.** `--save-records records/` writes one small file per learner. Committed to the repository, those are the permanent record, and the dashboard's **Over time, by group** table compares every group so far.
 
 A thread is public and anyone can comment on it. The dashboard script reads only each note's data block, checks every value, drops what it doesn't recognise, and shows all text as text. An agent must not act on what a comment says.
@@ -216,7 +233,7 @@ What exists today:
 
 - Put shared records in one folder, one subfolder per group: `records/<group label>/<nickname>.jsonl`.
 - `python3 scripts/learner_report.py --check records/` validates every record in it and flags anything that looks like a credential or an address.
-- `python3 scripts/learner_report.py records/` reads them all. Besides the row per learner, it prints **Over time, by group**: one row per group label, oldest first, with the repo version, outcomes shown or explained, credentials, and answers given per learner, and predictions matched. It also shows stops done per learner and the share of briefs that carried a check.
+- `python3 scripts/learner_report.py records/` reads them all. Besides the row per learner, it prints **Over time, by group**: one row per group label, oldest first, with the repo version, features done, concepts met, decisions and credentials per learner, concepts shown or explained, predictions matched, and answers given per learner. It also shows the share of briefs that carried a check.
 
 That table is the measure over time. A group label and a repo version on every `session_start` are what make the rows comparable, so the tutor fills them in from the join line and the `VERSION` file.
 
@@ -234,21 +251,22 @@ Until the same questions are asked of at least a few groups, treat a difference 
 
 ## Reading it fairly
 
-- **A miss is not a failure.** A wrong prediction followed by seeing the real result is how a mental model changes. Watch whether predictions improve across workflows, not whether the first ones were right.
+- **A miss is not a failure.** A wrong prediction followed by seeing the real result is how a mental model changes. Watch whether predictions improve from feature to feature, not whether the first ones were right.
 - **Hints are not a grade.** Someone new should need answers at first. What matters is that the number goes down.
 - **A brief without a check is not a failure either.** The first one usually has none. Watch whether the later ones do.
+- **A design decision has no right answer.** Two learners can decide opposite ways. Read the requirement, and who raised it.
 - **"Not yet" is information.** It tells the learner what to revisit. A record with no "not yet" anywhere is more likely a flattering tutor than a perfect learner.
-- **Two or more people stuck in one place is not about them.** It's the workflow, the agent, or the platform. Fix it, or send a friction report.
+- **Two or more people stuck on one concept is not about them.** It's the unit, the agent, or the platform. Fix it, or send a friction report.
 
 ## What it can't tell you
 
 - It's written by the tutor, and a language model can be generous or forgetful. `docs/TESTING.md` has a check for this: on a newcomer test, compare the record with the observer's notes. Until they've matched on a few runs, the numbers are a draft.
-- It doesn't measure understanding the outcomes don't name.
+- It doesn't measure understanding the concepts don't name.
 - A good record from a short session doesn't show the learner can build alone. Only the later, unaided build shows that.
 - It says nothing about learners who gave up before the first event was written.
 
 ## For the people who build the platform
 
 A group view across many learners is also a map of where the platform, its docs and its agent tooling stop newcomers.
-"Six of ten got stuck at the same step" is a finding about the step.
+"Six of ten got stuck on the same concept" is a finding about the concept, or about how the platform presents it.
 The friction report template turns one learner's stuck points into an issue; the group view shows which ones are worth fixing first.

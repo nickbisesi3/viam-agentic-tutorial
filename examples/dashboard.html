@@ -49,46 +49,53 @@ ul { margin: 0; padding-left: 1.1rem; } li { margin: .4rem 0; } li::marker { col
 <header><p class="tag">Learning dashboard</p><h1>open-lab-example</h1></header>
 <section class="stats">
 <div><p class="tag">Learners</p><b>2</b><small>shared a note</small></div>
+<div><p class="tag">Features done</p><b>5</b><small>across everyone's projects</small></div>
+<div><p class="tag">Concepts met</p><b>9</b><small>of 111 in the toolbox, by at least one learner</small></div>
 <div><p class="tag">Credentials</p><b>3</b><small>claimed across 3 concepts</small></div>
-<div><p class="tag">Outcomes</p><b>71%</b><small>5 of 7 shown or explained</small></div>
+<div><p class="tag">Decisions made</p><b>4</b><small>worked out from what the project needs</small></div>
 <div><p class="tag">Answers given</p><b>1.0</b><small>per learner, by their tutor</small></div>
 </section>
-<section><h2>Concepts completed</h2><div class="scroll"><table><tr><th>Concept</th><th>Learners who claimed it</th></tr>
-<tr><td>A machine in simulation</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td></tr>
-<tr><td>The frame system and obstacles</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td></tr>
-<tr><td>Look before you move, and stop</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td></tr>
-<tr><td>Use Viam from an AI agent</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Direct an agent: brief it, and judge its evidence</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Machines, parts, and resources</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Build with a fragment</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Drive a robot with teleoperation</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>A vision service</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Data capture and datasets</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Publish your own fragment</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>A test that proves the task</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Train and run a policy</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-<tr><td>Read errors and gather evidence</td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
-</table></div></section>
-<section><h2>Learners</h2><div class="scroll"><table><tr><th>Learner</th><th>Group</th><th>Milestone</th><th>Building</th><th>Stops done (no hints)</th><th>Briefs with a check</th><th>Concepts completed</th><th>Outcomes</th><th>Predictions matched</th><th>Help: nudges, pointers, answers</th></tr>
-<tr><td>learner-b<br><span class="who">2026-12-04</span></td><td>open-lab-example</td><td>end of the session</td><td>Make an arm go around things</td><td class="n">2 of 3 (0)</td><td class="n">1 of 2</td><td><span class="empty">none yet</span></td><td class="n">1 of 3</td><td class="n">0 of 2</td><td class="n">0, 1, 2</td></tr>
-<tr><td>learner-a<br><span class="who">2026-12-11</span></td><td>open-lab-example</td><td>finished first-build-in-simulation</td><td>An arm that sorts blocks by color into two bins</td><td class="n">3 of 5 (2)</td><td class="n">3 of 4</td><td><span class="chip">The frame system and obstacles</span><span class="chip">Look before you move, and stop</span><span class="chip">A machine in simulation</span></td><td class="n">4 of 4</td><td class="n">1 of 3</td><td class="n">0, 1, 0</td></tr>
+<section><h2>Concepts</h2>
+<div class="scroll"><table><tr><th>Concept</th><th>Layer</th><th>Met it in their project</th><th>Claimed a credential</th></tr>
+<tr><td>Machine</td><td>The machine</td><td><div class="bar"><i style="width:100%"></i><span>2 of 2</span></div></td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
+<tr><td>Machine configuration</td><td>The machine</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
+<tr><td>Arm</td><td>Components</td><td><div class="bar"><i style="width:100%"></i><span>2 of 2</span></div></td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
+<tr><td>Reference frames</td><td>Space and motion</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td></tr>
+<tr><td>Pose and PoseInFrame</td><td>Space and motion</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
+<tr><td>Obstacles and colliders</td><td>Space and motion</td><td><div class="bar"><i style="width:100%"></i><span>2 of 2</span></div></td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td></tr>
+<tr><td>Motion planning</td><td>Space and motion</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td></tr>
+<tr><td>Cloud simulation (Viam Sim)</td><td>Simulation</td><td><div class="bar"><i style="width:100%"></i><span>2 of 2</span></div></td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
+<tr><td>Look before you move</td><td>Agent tooling</td><td><div class="bar"><i style="width:50%"></i><span>1 of 2</span></div></td><td><div class="bar"><i style="width:0%"></i><span>0 of 2</span></div></td></tr>
+</table></div>
+</section>
+<section><h2>Design decisions</h2>
+<div class="scroll"><table><tr><th>Decision</th><th>Times it came up</th></tr>
+<tr><td>Simulation, a practice machine, or real hardware</td><td class="n">2</td></tr>
+<tr><td>Config or code</td><td class="n">1</td></tr>
+<tr><td>Which interface drives it</td><td class="n">1</td></tr>
+</table></div>
+</section>
+<section><h2>Learners</h2><div class="scroll"><table><tr><th>Learner</th><th>Group</th><th>Milestone</th><th>Building</th><th>Features done (no hints)</th><th>Briefs with a check</th><th>Concepts met</th><th>Credentials</th><th>Decisions made</th><th>Shown or explained</th><th>Predictions matched</th><th>Help: nudges, pointers, answers</th></tr>
+<tr><td>learner-b<br><span class="who">2026-12-04</span></td><td>open-lab-example</td><td>end of the session</td><td>Make an arm go around things</td><td class="n">2 (0)</td><td class="n">1 of 2</td><td class="n">4</td><td><span class="empty">none yet</span></td><td class="n">1</td><td class="n">1 of 3</td><td class="n">0 of 2</td><td class="n">0, 1, 2</td></tr>
+<tr><td>learner-a<br><span class="who">2026-12-11</span></td><td>open-lab-example</td><td>finished the feature: stop a move on purpose</td><td>An arm that sorts blocks by color into two bins</td><td class="n">3 (2)</td><td class="n">3 of 4</td><td class="n">9</td><td><span class="chip">Obstacles and colliders</span><span class="chip">Motion planning</span><span class="chip">Reference frames</span></td><td class="n">3</td><td class="n">5 of 6</td><td class="n">1 of 3</td><td class="n">0, 1, 0</td></tr>
 </table></div></section>
 <section><h2>Where people got stuck</h2>
 <ul>
-<li><b>first-build-in-simulation step 5</b>: 2 of 2. the obstacle module didn&#x27;t load <span class="who">(learner-b)</span>; the first obstacle had no frame and the planner went through it <span class="who">(learner-a)</span></li>
-<li><b>first-build-in-simulation step 3</b>: 1 of 2. the tutor asked the learner to add the fragment by hand, and they couldn&#x27;t find where; the app calls them Blocks <span class="who">(learner-b)</span></li>
+<li><b>Obstacles and colliders</b>: 2 of 2. the obstacle module didn&#x27;t load <span class="who">(learner-b)</span>; the first obstacle had no frame and the planner went through it <span class="who">(learner-a)</span></li>
+<li><b>Setup, or a feature of their own project</b>: 1 of 2. Viam&#x27;s MCP server wasn&#x27;t connected, and the learner had to leave the chat to add it <span class="who">(learner-b)</span></li>
+<li><b>Fragments</b>: 1 of 2. the tutor asked the learner to add the fragment by hand, and they couldn&#x27;t find where; the app calls them Blocks <span class="who">(learner-b)</span></li>
 </ul>
 </section>
 <section><h2>What surprised them</h2>
 <ul><li>I thought the arm would go around the box. It refused to move at all. <span class="who">(learner-b)</span></li><li>I predicted &quot;it will stop at the edge of the box&quot; and saw &quot;it refused to move at all&quot;. <span class="who">(learner-a)</span></li></ul>
 </section>
 <section><h2>What they want to build next</h2>
-<ul><li>An arm that sorts blocks by color into two bins <span class="who">(learner-a)</span></li></ul>
+<ul><li>The same arm, finding a block by its color <span class="who">(learner-a)</span></li></ul>
 </section>
-<section><h2>Over time, by group</h2><div class="scroll"><table><tr><th>Group</th><th>First day</th><th>Repo version</th><th>Learners</th><th>Credentials each</th><th>Outcomes shown or explained</th><th>Predictions matched</th><th>Answers given each</th></tr>
-<tr><td>open-lab-example</td><td class="n">2026-12-04</td><td>0.5.0-dev</td><td class="n">2</td><td class="n">1.5</td><td class="n">71% (5 of 7)</td><td class="n">20%</td><td class="n">1.0</td></tr>
+<section><h2>Over time, by group</h2><div class="scroll"><table><tr><th>Group</th><th>First day</th><th>Repo version</th><th>Learners</th><th>Features done each</th><th>Concepts met each</th><th>Decisions each</th><th>Credentials each</th><th>Concepts shown or explained</th><th>Predictions matched</th><th>Answers given each</th></tr>
+<tr><td>open-lab-example</td><td class="n">2026-12-04</td><td>0.5.0-dev</td><td class="n">2</td><td class="n">2.5</td><td class="n">6.5</td><td class="n">2.0</td><td class="n">1.5</td><td class="n">67% (6 of 9)</td><td class="n">20%</td><td class="n">1.0</td></tr>
 </table></div></section>
-<footer>Built from notes learners chose to share. Each one was written by the learner's own tutor agent from their record: claimed, not verified by a host. A step where several people got stuck is a problem with the workflow, the agent, or the platform, not with the learners. 1 comment or file held no valid note and were left out. viam-agentic-tutorial is a community project, not Viam's.</footer>
+<footer>Built from notes learners chose to share. Each one was written by the learner's own tutor agent from their record: claimed, not verified by a host. A concept where several people got stuck is a problem with the unit, the agent, or the platform, not with the learners. 1 comment or file held no valid note and were left out. viam-agentic-tutorial is a community project, not Viam's.</footer>
 </main>
 </body>
 </html>

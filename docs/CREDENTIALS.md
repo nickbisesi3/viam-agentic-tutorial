@@ -1,10 +1,10 @@
 # Credentials that can be checked: a design
 
-This is a design, not a feature. Nothing on this page is built or deployed, and nothing will be until the maintainer says so.
+This is a design, not a feature, and it is on hold. Nothing on this page is built or deployed, and nothing will be until the maintainer says so. It was written before the tutorial was rebuilt around a project, features and concepts. The options below haven't been revisited since.
 
 ## What exists today
 
-A learner's own tutor agent awards a credential when the evidence is met (`credentials/README.md`), and `scripts/credential.py` writes a card to the learner's computer.
+There is one credential per concept unit in the toolbox (`concepts/README.md`). A learner's own tutor agent awards one when the record holds the evidence (`credentials/README.md`): the learner used the concept in their project, explained it and said how they'd check it worked, showed it again later, and talked through the design decision it came with, if it has one. Where the unit lists facts, the tutor re-reads them from Viam. `scripts/credential.py` writes a card to the learner's computer.
 
 That gives the moment of reward and an honest record. It has two limits:
 
@@ -69,7 +69,7 @@ Viam runs the verification and the pages, inside the platform it already operate
 
 | | |
 |---|---|
-| Needs | Viam to decide to build it. From this project: the concept map and the evidence rule, offered as a starting point |
+| Needs | Viam to decide to build it. From this project: the toolbox and the evidence rule, offered as a starting point |
 | Data that leaves the learner's computer | Nothing new: the machine facts are already in Viam. Only the learner's own evidence would be added, if Viam wanted it |
 | Who runs it | Viam |
 | If it fails on the day | Same as option 2, with Viam's support behind it |

@@ -1,5 +1,5 @@
 {
-  "schema": "viam-agentic-tutorial/learning-note/1",
+  "schema": "viam-agentic-tutorial/learning-note/2",
   "nickname": "learner-b",
   "group": "open-lab-example",
   "date": "2026-12-04",
@@ -7,8 +7,16 @@
   "agent": "another-agent 0.9",
   "model": "example-model",
   "milestone": "end of the session",
-  "workflows_done": [],
+  "concepts_met": [
+    "machine",
+    "cloud-simulation",
+    "arm",
+    "obstacles"
+  ],
   "credentials": [],
+  "decisions": [
+    "where-to-run"
+  ],
   "outcomes": {
     "shown": 1,
     "explained": 0,
@@ -24,7 +32,7 @@
     "pointer": 1,
     "answer": 2
   },
-  "challenges": {
+  "transfers": {
     "done": 0,
     "done_with_help": 0,
     "not_done": 0
@@ -34,8 +42,8 @@
     "partly": 0,
     "no": 0
   },
-  "path": {
-    "stops": 3,
+  "features": {
+    "listed": 3,
     "done": 2,
     "unaided": 0
   },
@@ -47,14 +55,20 @@
   "checkpoints": 1,
   "stuck": [
     {
-      "workflow": "first-build-in-simulation",
-      "step": "3",
+      "concept": "",
+      "feature": 0,
+      "what": "Viam's MCP server wasn't connected, and the learner had to leave the chat to add it",
+      "fixed_by": "following the steps for their client"
+    },
+    {
+      "concept": "fragments",
+      "feature": 1,
       "what": "the tutor asked the learner to add the fragment by hand, and they couldn't find where; the app calls them Blocks",
       "fixed_by": "the tutor said where to look"
     },
     {
-      "workflow": "first-build-in-simulation",
-      "step": "5",
+      "concept": "obstacles",
+      "feature": 2,
       "what": "the obstacle module didn't load",
       "fixed_by": "not fixed"
     }

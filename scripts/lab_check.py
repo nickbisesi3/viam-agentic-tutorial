@@ -81,7 +81,7 @@ def write_doc():
            "a note: the script refuses what looks like an ID, an address, a link, or an email, and it can't "
            "recognize a name. The bench survey in `.lab/benches.md` does name machines, so keep it "
            "out of the repo.", "",
-           "Until a check passes, the workflows mark what depends on it with VERIFY and its number, "
+           "Until a check passes, the concept units mark what depends on it with VERIFY and its number, "
            "and the tutor says so before relying on it.", ""]
     checks = load_checks()
     for prefix, title, about in GROUPS:
@@ -138,8 +138,8 @@ def report():
             if label != "pass":
                 out.append(f"  - Decides: {check['decides']}")
         out.append("")
-    out.append("A pass means the VERIFY mark that names the check can come out of the workflow. "
-               "A fail means the workflow changes first. Either way, add a line to `docs/TESTING.md`.")
+    out.append("A pass means the VERIFY mark that names the check can come out of the unit. "
+               "A fail means the unit changes first. Either way, add a line to `docs/TESTING.md`.")
     return "\n".join(out) + "\n"
 
 
@@ -174,7 +174,7 @@ def kind_of(item):
 
 
 def survey_bench(items):
-    """Reduce one bench's resources to what a path needs to know about it."""
+    """Reduce one bench's resources to what a feature needs to know about it."""
     bench = {"arms": [], "leader": False, "simulated": False, "grippers": 0, "cameras": 0, "obstacles": 0, "teleop": False,
              "capture": False, "webapp": False, "policy": False, "data": False, "speeds": []}
     for kind, item in items:
@@ -208,18 +208,18 @@ def survey_bench(items):
     return bench
 
 
-def stops_for(bench):
-    """Which kinds of stop a bench's config is set up for."""
-    stops = []
+def features_for(bench):
+    """Which kinds of feature a bench's config is set up for."""
+    kinds = []
     if bench["arms"] and bench["cameras"]:
-        stops.append("look")
+        kinds.append("look")
     if bench["teleop"] and bench["leader"]:
-        stops.append("drive by hand")
+        kinds.append("drive by hand")
     if bench["capture"]:
-        stops.append("record episodes")
+        kinds.append("record episodes")
     if bench["policy"]:
-        stops.append("a policy is deployed")
-    return ", ".join(stops) or "none found"
+        kinds.append("a policy is deployed")
+    return ", ".join(kinds) or "none found"
 
 
 def automatic(organization, location, bench_name, live):
@@ -302,7 +302,7 @@ def automatic(organization, location, bench_name, live):
             "| Machine | Online | Arm | Cameras | Obstacles | Set up for |", "|---|---|---|---|---|---|"]
     for name, bench in sorted(benches.items()):
         rows.append(f"| {name} | {'yes' if online[name] else 'no'} | {', '.join(bench['arms']) or 'none'} | "
-                    f"{bench['cameras']} | {bench['obstacles']} | {stops_for(bench)} |")
+                    f"{bench['cameras']} | {bench['obstacles']} | {features_for(bench)} |")
     rows += [f"| {name} | config couldn't be read | | | | |" for name in unread]
     rows += ["", "Obstacles counts items with a geometry that aren't the arm, a gripper, or a camera. "
              "It doesn't say the table is the right height: measure one (check R9)."]

@@ -1,24 +1,37 @@
 {
-  "schema": "viam-agentic-tutorial/learning-note/1",
+  "schema": "viam-agentic-tutorial/learning-note/2",
   "nickname": "learner-a",
   "group": "open-lab-example",
   "date": "2026-12-11",
   "version": "0.5.0-dev",
   "agent": "example-agent 2.1",
   "model": "example-model",
-  "milestone": "finished first-build-in-simulation",
-  "workflows_done": [
-    "first-build-in-simulation"
+  "milestone": "finished the feature: stop a move on purpose",
+  "concepts_met": [
+    "machine",
+    "cloud-simulation",
+    "config",
+    "arm",
+    "reference-frames",
+    "pose",
+    "obstacles",
+    "look-before-you-move",
+    "motion-planning"
   ],
   "credentials": [
-    "frame-system-and-obstacles",
-    "look-before-you-move",
-    "machine-in-simulation"
+    "obstacles",
+    "motion-planning",
+    "reference-frames"
+  ],
+  "decisions": [
+    "where-to-run",
+    "config-or-code",
+    "which-interface"
   ],
   "outcomes": {
     "shown": 3,
-    "explained": 1,
-    "not_yet": 0
+    "explained": 2,
+    "not_yet": 1
   },
   "predictions": {
     "hit": 1,
@@ -30,9 +43,9 @@
     "pointer": 1,
     "answer": 0
   },
-  "challenges": {
+  "transfers": {
     "done": 0,
-    "done_with_help": 0,
+    "done_with_help": 1,
     "not_done": 0
   },
   "recall": {
@@ -40,8 +53,8 @@
     "partly": 0,
     "no": 0
   },
-  "path": {
-    "stops": 5,
+  "features": {
+    "listed": 5,
     "done": 3,
     "unaided": 2
   },
@@ -53,12 +66,12 @@
   "checkpoints": 0,
   "stuck": [
     {
-      "workflow": "first-build-in-simulation",
-      "step": "5",
+      "concept": "obstacles",
+      "feature": 2,
       "what": "the first obstacle had no frame and the planner went through it",
       "fixed_by": "adding the frame and reading the config back"
     }
   ],
   "surprised": "I predicted \"it will stop at the edge of the box\" and saw \"it refused to move at all\".",
-  "next": "An arm that sorts blocks by color into two bins"
+  "next": "The same arm, finding a block by its color"
 }

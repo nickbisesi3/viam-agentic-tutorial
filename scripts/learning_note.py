@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Draft a learning note from a learner record.
 
-At a milestone (a finished workflow, a piece of their own project, or the end
-of a group session) the tutor runs this to write a short note the learner can
+At a milestone (a feature of their project they're proud of, or the end of a
+group session) the tutor runs this to write a short note the learner can
 share with their host: what they can do now, what surprised them, where they
 got stuck, and what they want to build next. The learner reads it, edits it,
 and decides whether to post it.
@@ -11,7 +11,7 @@ The note is Markdown for people, with one small block of JSON at the end for
 the host's dashboard (scripts/learning_dashboard.py). It holds a nickname and
 counts. It never holds a real name, a key, a machine name or an ID.
 
-    python3 scripts/learning_note.py --milestone "finished first-build-in-simulation"
+    python3 scripts/learning_note.py --milestone "finished the feature: stop a move on purpose"
     python3 scripts/learning_note.py FILE --surprised "..." --next "..." --out-dir DIR
 
 This script writes a file and prints where it is. It sends nothing anywhere.
@@ -26,7 +26,7 @@ import urllib.parse
 
 import learner_report
 
-SCHEMA = "viam-agentic-tutorial/learning-note/1"
+SCHEMA = "viam-agentic-tutorial/learning-note/2"
 REPO = "https://github.com/nickbisesi3/viam-agentic-tutorial"
 FOOTER = ("Written with my tutor agent from my own learner record. Claimed, not verified by a host. "
           "viam-agentic-tutorial is a community project, not Viam's.")
@@ -34,7 +34,7 @@ COUNTS = {
     "outcomes": ("shown", "explained", "not_yet"),
     "predictions": ("hit", "partial", "miss"),
     "hints": ("question", "pointer", "answer"),
-    "challenges": ("done", "done_with_help", "not_done"),
+    "transfers": ("done", "done_with_help", "not_done"),
     "recall": ("yes", "partly", "no"),
 }
 
@@ -66,15 +66,16 @@ def clean(data, concepts=None):
     if not note["nickname"] or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", note["date"]):
         return None
     note["group"] = note["group"] or "no group"
-    listed = data.get("workflows_done")
-    note["workflows_done"] = [short(w, 60) for w in listed[:20]] if isinstance(listed, list) else []
-    claimed = data.get("credentials")
-    note["credentials"] = [c for c in claimed if c in concepts][:50] if isinstance(claimed, list) else []
+    for key in ("concepts_met", "credentials"):  # ids the toolbox knows, each once, in the order given
+        listed = data.get(key) if isinstance(data.get(key), list) else []
+        note[key] = list(dict.fromkeys(c for c in listed if isinstance(c, str) and c in concepts))[:200]
+    made = data.get("decisions") if isinstance(data.get("decisions"), list) else []
+    note["decisions"] = [d for d in made if isinstance(d, str) and d in learner_report.DECISIONS][:50]
     for key, names in COUNTS.items():
         given = data.get(key) if isinstance(data.get(key), dict) else {}
         note[key] = {name: min(999, given[name]) if isinstance(given.get(name), int) and given[name] > 0 else 0
                      for name in names}
-    for key, names in (("path", ("stops", "done", "unaided")), ("briefs", ("given", "with_check"))):
+    for key, names in (("features", ("listed", "done", "unaided")), ("briefs", ("given", "with_check"))):
         given = data.get(key) if isinstance(data.get(key), dict) else {}
         note[key] = {name: min(99, given[name]) if isinstance(given.get(name), int) and given[name] > 0 else 0
                      for name in names}
@@ -83,7 +84,9 @@ def clean(data, concepts=None):
     note["stuck"] = []
     for item in (data.get("stuck") if isinstance(data.get("stuck"), list) else [])[:5]:
         if isinstance(item, dict) and item.get("what"):
-            note["stuck"].append({"workflow": short(item.get("workflow"), 60), "step": short(item.get("step"), 6),
+            concept = item.get("concept") if item.get("concept") in concepts else ""
+            feature = item["feature"] if isinstance(item.get("feature"), int) and 0 < item["feature"] < 100 else 0
+            note["stuck"].append({"concept": concept, "feature": feature,
                                   "what": short(item.get("what"), 200), "fixed_by": short(item.get("fixed_by"), 200)})
     for key in ("surprised", "next"):
         note[key] = short(data.get(key), 300)
@@ -122,49 +125,68 @@ def collect(events, nickname, milestone, surprised, next_step):
         "agent": latest.get("agent", ""),
         "model": latest.get("model", ""),
         "milestone": milestone,
-        "workflows_done": s["workflows_done"],
+        "concepts_met": list(s["concepts_met"]),
+        "decisions": [event.get("decision") for event in s["decisions"]],
         "credentials": [event.get("concept") for event in s["credentials"]],
         "outcomes": {name: sum(1 for event in s["outcomes"] if event.get("result") == name) for name in COUNTS["outcomes"]},
         "predictions": {name: sum(1 for event in s["predictions"] if event.get("result") == name) for name in COUNTS["predictions"]},
         "hints": {"question": s["hints"].get(1, 0), "pointer": s["hints"].get(2, 0), "answer": s["hints"].get(3, 0)},
         "goal": s["goal"] or "",
-        "path": {"stops": len(s["stops"]), "done": len(s["stops_done"]), "unaided": s["stops_unaided"]},
+        "features": {"listed": len(s["features"]), "done": len(s["features_done"]), "unaided": s["features_unaided"]},
         "briefs": {"given": len(s["briefs"]), "with_check": s["briefs_with_check"]},
         "checkpoints": len(s["checkpoints"]),
-        "challenges": {name: sum(1 for event in s["challenges"] if event.get("result") == name) for name in COUNTS["challenges"]},
+        "transfers": {name: sum(1 for event in s["transfers"] if event.get("result") == name) for name in COUNTS["transfers"]},
         "recall": {name: sum(1 for event in s["recalls"] if event.get("result") == name) for name in COUNTS["recall"]},
-        "stuck": [{"workflow": event.get("workflow") or f"stop {event.get('stop', '?')}", "step": event.get("step", ""), "what": event.get("what"),
+        "stuck": [{"concept": event.get("concept", ""), "feature": event.get("feature", 0), "what": event.get("what"),
                    "fixed_by": event.get("fixed_by", "")} for event in s["friction"]],
         "surprised": surprised,
         "next": next_step or (s["ideas"][0] if s["ideas"] else ""),
     }), s
 
 
+def stuck_place(item):
+    """Where a stuck point happened, in words: the concept, the feature, or setup."""
+    if item["concept"]:
+        return f"`{item['concept']}`" + (f" (feature {item['feature']})" if item["feature"] else "")
+    return f"Feature {item['feature']}" if item["feature"] else "Setup"
+
+
 def markdown(note, summary, concepts):
     out = [f"## Learning note: {note['nickname']}", "",
-           f"**Milestone:** {note['milestone'] or 'a session'} · **Group:** {note['group']} · **Date:** {note['date']}", "",
-           "### What I can do now", ""]
-    if note["path"]["stops"]:
-        out[2:2] = [f"**Building:** {note['goal']}. {note['path']['done']} of {note['path']['stops']} stops done, "
-                    f"{note['path']['unaided']} with no hints. {note['briefs']['with_check']} of {note['briefs']['given']} "
-                    "briefs said how I'd know it worked.", ""]
+           f"**Milestone:** {note['milestone'] or 'a session'} · **Group:** {note['group']} · **Date:** {note['date']}", ""]
+    if note["features"]["listed"]:
+        out += [f"**Building:** {note['goal']}. {note['features']['done']} features done, "
+                f"{note['features']['unaided']} with no hints. {note['briefs']['with_check']} of {note['briefs']['given']} "
+                "briefs said how I'd know it worked.", ""]
+    out += [f"**Concepts:** {len(note['concepts_met'])} met in my project, {len(note['credentials'])} with a credential claimed. "
+            f"**Design decisions made:** {len(note['decisions'])}.", "", "### What I can do now", ""]
     for concept in note["credentials"]:
         can = concepts[concept]["you_can"].replace("You can ", "I can ", 1)
         out.append(f"- **{concepts[concept]['title']}**: {can} *(credential claimed)*")
-    shown = [event for event in summary["outcomes"] if event.get("result") in ("shown", "explained")]
+    shown = [event for event in summary["outcomes"] if event.get("result") in ("shown", "explained")
+             and event.get("concept") in concepts and event.get("concept") not in note["credentials"]]
     for event in shown:
-        out.append(f"- {event.get('outcome')} ({'showed it' if event.get('result') == 'shown' else 'explained it'})")
-    if not note["credentials"] and not shown:
+        how = "showed it" if event.get("result") == "shown" else "explained it"
+        check = f", and I'd check it like this: {short(event.get('check'), 200)}" if event.get("check") else ""
+        out.append(f"- **{concepts[event['concept']]['title']}**: {how}{check}")
+    used = [c for c in note["concepts_met"] if c not in note["credentials"] and c not in {e.get("concept") for e in summary["outcomes"]}]
+    if used:
+        out.append("- Used in my project, not explained yet: " + ", ".join(concepts[c]["title"] for c in used))
+    if not note["credentials"] and not shown and not used:
         out.append("- Nothing checked yet.")
-    not_yet = [event for event in summary["outcomes"] if event.get("result") == "not_yet"]
+    not_yet = [event for event in summary["outcomes"] if event.get("result") == "not_yet" and event.get("concept") in concepts]
     if not_yet:
-        out += ["", "### Not yet", ""] + [f"- {event.get('outcome')}" for event in not_yet]
+        out += ["", "### Not yet", ""] + [f"- {concepts[event['concept']]['title']}" for event in not_yet]
+    if summary["decisions"]:
+        out += ["", "### Decisions I made, and why", ""]
+        for event in summary["decisions"]:
+            why = f", because {short(event.get('requirement'), 200)}" if learner_report.said(event.get("requirement")) else ""
+            out.append(f"- {learner_report.DECISIONS.get(event.get('decision'), 'A decision')}: {short(event.get('chose'), 200)}{why}")
     out += ["", "### What surprised me", "", note["surprised"] or "_(nothing written yet)_", "",
             "### Where I got stuck", ""]
     for item in note["stuck"]:
-        step = f" step {item['step']}" if item["step"] else ""
         fixed = f" What fixed it: {item['fixed_by']}." if item["fixed_by"] else ""
-        out.append(f"- `{item['workflow']}`{step}: {item['what']}.{fixed}")
+        out.append(f"- {stuck_place(item)}: {item['what']}.{fixed}")
     if not note["stuck"]:
         out.append("- Nowhere worth noting.")
     out += ["", "### What I want to build next", "", note["next"] or "_(nothing written yet)_", "",
@@ -188,14 +210,13 @@ def main():
 
     record = pathlib.Path(args.file)
     if not record.exists():
-        sys.exit(f"{record} doesn't exist. The tutor creates .learner/log.jsonl during your first workflow.")
+        sys.exit(f"{record} doesn't exist. The tutor creates .learner/log.jsonl in your first session.")
     events, problems = learner_report.load(record)
     if problems:
         print(f"FAIL {record}: fix the record before writing a note", file=sys.stderr)
         for problem in problems:
             print(f"       - {problem}", file=sys.stderr)
         return 1
-    starts = [event for event in events if event["event"] == "session_start"]
     recorded = next((event["nickname"] for event in reversed(events) if event.get("nickname")), None)
     nickname = args.nickname or recorded or ("a learner" if record.stem == "log" else record.stem)
     concepts = learner_report.load_concepts()

@@ -29,10 +29,13 @@ def main():
     run("learner_report.py", "--check", logs)
     run("learner_report.py", logs / "learner-a.jsonl", "--out", EXAMPLES / "report.md")
     run("teaching_audit.py", logs / "learner-a.jsonl", logs / "learner-b.jsonl", "--out", EXAMPLES / "audit.md")
-    run("credential.py", logs / "learner-a.jsonl", "--out-dir", EXAMPLES / "credentials")
+    cards = EXAMPLES / "credentials"
+    for stale in list(cards.glob("*.html")) + list(cards.glob("*.pdf")):  # a card for a concept the record no longer claims
+        stale.unlink()
+    run("credential.py", logs / "learner-a.jsonl", "--out-dir", cards)
     run("learning_note.py", logs / "learner-a.jsonl", "--out-dir", notes,
-        "--milestone", "finished first-build-in-simulation",
-        "--next", "An arm that sorts blocks by color into two bins")
+        "--milestone", "finished the feature: stop a move on purpose",
+        "--next", "The same arm, finding a block by its color")
     run("learning_note.py", logs / "learner-b.jsonl", "--out-dir", notes,
         "--milestone", "end of the session",
         "--surprised", "I thought the arm would go around the box. It refused to move at all.")

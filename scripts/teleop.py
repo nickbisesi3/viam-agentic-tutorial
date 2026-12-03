@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Send the motion service's teleop commands to a machine, one at a time.
 
-For `skills/drive-a-robot`, when the agent's own tools can't send a DoCommand
-to a service. The request shapes follow the Teleop class in Viam Labs'
+For the Teleoperation unit in concepts/09-training-and-learned-behavior.md,
+when the agent's own tools can't send a DoCommand to a service. The request shapes follow the Teleop class in Viam Labs'
 conveyor-pick example (github.com/viam-labs/viam-mujoco-sim). This script has
 not been run on a live machine yet.
 
