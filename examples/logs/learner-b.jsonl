@@ -4,26 +4,26 @@
 {"t": "2026-12-04T15:11", "event": "left_chat", "left": true}
 {"t": "2026-12-04T15:12", "event": "nickname", "nickname": "learner-b"}
 {"t": "2026-12-04T15:13", "event": "goal_set", "goal": "Make an arm go around things"}
-{"t": "2026-12-04T15:15", "event": "project", "goal": "Make an arm go around things", "features": [{"name": "An arm in simulation", "concepts": ["machine", "cloud-simulation", "arm"], "evidence": "the machine is online"}, {"name": "An obstacle", "concepts": ["reference-frames", "obstacles"], "evidence": "a refused move"}, {"name": "Go around it", "concepts": ["pose", "motion-planning"], "evidence": "the arm reaches a target behind the box"}]}
-{"t": "2026-12-04T15:16", "event": "brief", "feature": 1, "text": "Set up the arm.", "had_check": false}
-{"t": "2026-12-04T15:17", "event": "decision", "feature": 1, "decision": "where-to-run", "chose": "Viam's cloud simulation", "requirement": "", "raised_by": "tutor"}
-{"t": "2026-12-04T15:17", "event": "concept_met", "concept": "machine", "feature": 1, "evidence": "list_machines showed the new machine"}
-{"t": "2026-12-04T15:24", "event": "concept_met", "concept": "cloud-simulation", "feature": 1, "evidence": "simulation status running"}
-{"t": "2026-12-04T15:31", "event": "friction", "feature": 1, "concept": "fragments", "what": "the tutor asked the learner to add the fragment by hand, and they couldn't find where; the app calls them Blocks", "fixed_by": "the tutor said where to look"}
-{"t": "2026-12-04T15:31", "event": "hint", "feature": 1, "concept": "fragments", "level": 2}
-{"t": "2026-12-04T15:36", "event": "prediction", "feature": 1, "predicted": "a robot arm", "saw": "an arm, a gripper, three cameras and a simulation world", "result": "partial"}
+{"t": "2026-12-04T15:15", "event": "project", "goal": "Make an arm go around things", "stops": [{"name": "An arm in simulation", "concepts": ["machine", "cloud-simulation", "arm"], "evidence": "the machine is online"}, {"name": "An obstacle", "concepts": ["reference-frames", "obstacles"], "evidence": "a refused move"}, {"name": "Go around it", "concepts": ["pose", "motion-planning"], "evidence": "the arm reaches a target behind the box"}]}
+{"t": "2026-12-04T15:16", "event": "brief", "stop": 1, "text": "Set up the arm.", "had_check": false}
+{"t": "2026-12-04T15:17", "event": "decision", "stop": 1, "decision": "where-to-run", "chose": "Viam's cloud simulation", "requirement": "", "raised_by": "tutor"}
+{"t": "2026-12-04T15:17", "event": "concept_met", "concept": "machine", "stop": 1, "evidence": "list_machines showed the new machine"}
+{"t": "2026-12-04T15:24", "event": "concept_met", "concept": "cloud-simulation", "stop": 1, "evidence": "simulation status running"}
+{"t": "2026-12-04T15:31", "event": "friction", "stop": 1, "concept": "fragments", "what": "the tutor asked the learner to add the fragment by hand, and they couldn't find where; the app calls them Blocks", "fixed_by": "the tutor said where to look"}
+{"t": "2026-12-04T15:31", "event": "hint", "stop": 1, "concept": "fragments", "level": 2}
+{"t": "2026-12-04T15:36", "event": "prediction", "stop": 1, "predicted": "a robot arm", "saw": "an arm, a gripper, three cameras and a simulation world", "result": "partial"}
 {"t": "2026-12-04T15:38", "event": "first_look", "what": "own machine"}
-{"t": "2026-12-04T15:39", "event": "parked", "feature": 1, "question": "Can two arms share one machine?"}
-{"t": "2026-12-04T15:44", "event": "concept_met", "concept": "arm", "feature": 1, "evidence": "pointed to the arm and the table in the camera image"}
-{"t": "2026-12-04T15:45", "event": "feature_done", "feature": 1, "evidence": "done", "hints": 1}
-{"t": "2026-12-04T15:46", "event": "brief", "feature": 2, "text": "Put a box in the way. It works if the arm won't go through it.", "had_check": true}
-{"t": "2026-12-04T15:50", "event": "friction", "feature": 2, "concept": "obstacles", "what": "the obstacle module didn't load", "fixed_by": "not fixed"}
-{"t": "2026-12-04T15:52", "event": "hint", "feature": 2, "concept": "obstacles", "level": 3}
-{"t": "2026-12-04T15:55", "event": "hint", "feature": 2, "concept": "obstacles", "level": 3}
+{"t": "2026-12-04T15:39", "event": "parked", "stop": 1, "question": "Can two arms share one machine?"}
+{"t": "2026-12-04T15:44", "event": "concept_met", "concept": "arm", "stop": 1, "evidence": "pointed to the arm and the table in the camera image"}
+{"t": "2026-12-04T15:45", "event": "stop_done", "stop": 1, "evidence": "done", "hints": 1}
+{"t": "2026-12-04T15:46", "event": "brief", "stop": 2, "text": "Put a box in the way. It works if the arm won't go through it.", "had_check": true}
+{"t": "2026-12-04T15:50", "event": "friction", "stop": 2, "concept": "obstacles", "what": "the obstacle module didn't load", "fixed_by": "not fixed"}
+{"t": "2026-12-04T15:52", "event": "hint", "stop": 2, "concept": "obstacles", "level": 3}
+{"t": "2026-12-04T15:55", "event": "hint", "stop": 2, "concept": "obstacles", "level": 3}
 {"t": "2026-12-04T15:57", "event": "checkpoint", "concept": "obstacles", "fragment": "obstacle-box"}
-{"t": "2026-12-04T15:58", "event": "concept_met", "concept": "obstacles", "feature": 2, "evidence": "config shows the box with a frame, from the checkpoint fragment"}
-{"t": "2026-12-04T16:02", "event": "prediction", "feature": 2, "predicted": "the arm will go around", "why": "planners find a way around", "confidence": "high", "saw": "it refused to move", "result": "miss"}
-{"t": "2026-12-04T16:04", "event": "feature_done", "feature": 2, "evidence": "planning error for a target inside the box; the arm didn't move on camera", "hints": 2}
+{"t": "2026-12-04T15:58", "event": "concept_met", "concept": "obstacles", "stop": 2, "evidence": "config shows the box with a frame, from the checkpoint fragment"}
+{"t": "2026-12-04T16:02", "event": "prediction", "stop": 2, "predicted": "the arm will go around", "why": "planners find a way around", "confidence": "high", "saw": "it refused to move", "result": "miss"}
+{"t": "2026-12-04T16:04", "event": "stop_done", "stop": 2, "evidence": "planning error for a target inside the box; the arm didn't move on camera", "hints": 2}
 {"t": "2026-12-04T16:05", "event": "outcome", "concept": "machine", "result": "shown", "evidence": "found the machine and its simulation in the app"}
 {"t": "2026-12-04T16:06", "event": "outcome", "concept": "obstacles", "result": "not_yet", "check": "", "evidence": "used the fragment; couldn't say why the frame matters"}
 {"t": "2026-12-04T16:06", "event": "outcome", "concept": "reference-frames", "result": "not_yet", "check": "", "evidence": "ran out of time before reading the frame back"}

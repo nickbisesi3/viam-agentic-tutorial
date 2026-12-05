@@ -22,15 +22,15 @@ import sys
 
 EVENTS = {
     "session_start": [],
-    # The project, the features it grows by, and the loop at each feature.
-    "project": ["goal", "features"],
-    "brief": ["feature", "text", "had_check"],
-    "option_picked": ["feature", "options", "picked"],
-    "prediction": ["feature", "predicted", "saw", "result"],
-    "concept_met": ["concept", "feature", "evidence"],
-    "decision": ["feature", "decision", "chose", "requirement", "raised_by"],
-    "feature_done": ["feature", "evidence"],
-    # A hint and a friction note belong to a feature or to a concept. Friction in setup has neither.
+    # The project, the stops it grows by, and the loop at each stop.
+    "project": ["goal", "stops"],
+    "brief": ["stop", "text", "had_check"],
+    "option_picked": ["stop", "options", "picked"],
+    "prediction": ["stop", "predicted", "saw", "result"],
+    "concept_met": ["concept", "stop", "evidence"],
+    "decision": ["stop", "decision", "chose", "requirement", "raised_by"],
+    "stop_done": ["stop", "evidence"],
+    # A hint and a friction note belong to a stop or to a concept. Friction in setup has neither.
     "hint": ["level"],
     "friction": ["what"],
     "checkpoint": ["concept", "fragment"],
@@ -60,22 +60,22 @@ EVENTS = {
 # Events and fields from before the record was built around a project. --check names the replacement.
 RETIRED_EVENTS = {
     "path": "use `project`",
-    "stop_done": "use `feature_done`",
+    "feature_done": "use `stop_done`",
     "step_done": "use `concept_met`",
     "workflow_start": "it has no replacement",
     "workflow_done": "it has no replacement",
     "challenge": "use `transfer`",
 }
-RETIRED_FIELDS = {"stop": "use 'feature'", "workflow": "name the 'concept' or the 'feature'",
-                  "step": "name the 'concept' or the 'feature'", "reroute": "use 'changed'"}
+RETIRED_FIELDS = {"feature": "use 'stop'", "features": "use 'stops'", "workflow": "name the 'concept' or the 'stop'",
+                  "step": "name the 'concept' or the 'stop'", "reroute": "use 'changed'"}
 # Onboarding targets: minutes from the first session_start. They are targets
 # to test, and nobody has met them with a real learner yet.
 MILESTONES = [
     ("first_call", "First call to Viam", 3),
     ("goal_set", "Said what they want to build", None),
-    ("project", "Saw the first features", 8),
+    ("project", "Saw the path", 8),
     ("first_look", "First look at a robot", 15),
-    ("feature_done", "First feature done", 30),
+    ("stop_done", "First stop done", 30),
     ("concept_met", "First concept met", None),
     ("credential", "First credential", None),
 ]
@@ -209,23 +209,23 @@ def basis_problems(event, concept, outcome, later):
     return []
 
 
-def feature_list(event):
-    """The features a `project` event lists, leaving out anything that isn't one."""
-    features = event.get("features")
-    return [feature for feature in features if isinstance(feature, dict)] if isinstance(features, list) else []
+def stop_list(event):
+    """The stops a `project` event lists, leaving out anything that isn't one."""
+    stops = event.get("stops")
+    return [stop for stop in stops if isinstance(stop, dict)] if isinstance(stops, list) else []
 
 
 def project_problems(event):
-    """A project lists at least one feature, each with a name, its concepts, and the evidence that will show it works."""
-    features = event.get("features")
-    if not isinstance(features, list) or not features:
-        return ["project 'features' must be a list with at least one feature"]
+    """A project lists at least one stop, each with a name, its concepts, and the evidence that will show it works."""
+    stops = event.get("stops")
+    if not isinstance(stops, list) or not stops:
+        return ["project 'stops' must be a list with at least one stop"]
     problems = []
-    for index, feature in enumerate(features, 1):
-        if not isinstance(feature, dict) or not feature.get("name") or not feature.get("evidence"):
-            problems.append(f"feature {index} needs a 'name' and the 'evidence' that will show it works")
-        elif not isinstance(feature.get("concepts"), list) or not all(isinstance(c, str) for c in feature["concepts"]):
-            problems.append(f"feature {index} 'concepts' must be a list of concept ids")
+    for index, stop in enumerate(stops, 1):
+        if not isinstance(stop, dict) or not stop.get("name") or not stop.get("evidence"):
+            problems.append(f"stop {index} needs a 'name' and the 'evidence' that will show it works")
+        elif not isinstance(stop.get("concepts"), list) or not all(isinstance(c, str) for c in stop["concepts"]):
+            problems.append(f"stop {index} 'concepts' must be a list of concept ids")
     return problems
 
 
@@ -262,8 +262,8 @@ def load(path):
             problems.append(f"line {number}: {kind} result must be one of: {allowed}")
         if kind == "hint" and event.get("level") not in (1, 2, 3):
             problems.append(f"line {number}: hint level must be 1, 2 or 3")
-        if kind == "hint" and event.get("feature") is None and not event.get("concept"):
-            problems.append(f"line {number}: hint needs a 'feature' or a 'concept'")
+        if kind == "hint" and event.get("stop") is None and not event.get("concept"):
+            problems.append(f"line {number}: hint needs a 'stop' or a 'concept'")
         if kind == "prediction" and event.get("confidence") not in CONFIDENCE | {None}:
             problems.append(f"line {number}: prediction confidence must be low, medium or high")
         if kind == "project":
@@ -277,26 +277,26 @@ def load(path):
             problems.append(f"line {number}: option_picked 'options' must be a list")
         if kind == "credential":
             problems += [f"line {number}: {problem}" for problem in credential_problems(event, events, concepts)]
-        if "feature" in event and not (isinstance(event["feature"], int) and not isinstance(event["feature"], bool)
-                                       and event["feature"] > 0):
-            problems.append(f"line {number}: 'feature' must be the feature's number, such as 2")
+        if "stop" in event and not (isinstance(event["stop"], int) and not isinstance(event["stop"], bool)
+                                       and event["stop"] > 0):
+            problems.append(f"line {number}: 'stop' must be the stop's number, such as 2")
         if "hints" in event and not isinstance(event["hints"], int):
             problems.append(f"line {number}: 'hints' must be a whole number")
         if "concept" in event and not isinstance(event["concept"], str):
             problems.append(f"line {number}: 'concept' must be one id; record two concepts as two events")
         if kind == "told" and event.get("to") not in TOLD_TO:
             problems.append(f"line {number}: told 'to' must be peer or host, never a person's name")
-        if kind == "feature_done":
-            if names and event.get("feature") not in names:
-                problems.append(f"line {number}: feature {event.get('feature')} isn't in the project yet; "
+        if kind == "stop_done":
+            if names and event.get("stop") not in names:
+                problems.append(f"line {number}: stop {event.get('stop')} isn't in the project yet; "
                                 "add it with a new `project` event first")
-            finished[event.get("feature")] = names.get(event.get("feature"))
+            finished[event.get("stop")] = names.get(event.get("stop"))
         if kind == "project":
-            listed = {index: feature.get("name") for index, feature in enumerate(feature_list(event), 1)}
+            listed = {index: stop.get("name") for index, stop in enumerate(stop_list(event), 1)}
             for index, name in finished.items():
                 if name and listed.get(index) != name:
-                    problems.append(f"line {number}: a changed project must keep finished features where they are; "
-                                    f"feature {index} was \"{name}\"")
+                    problems.append(f"line {number}: a changed project must keep finished stops where they are; "
+                                    f"stop {index} was \"{name}\"")
             names = listed
         lowered = line.lower()
         for mark in SECRET_MARKS:
@@ -309,9 +309,9 @@ def load(path):
 
 
 def where(event):
-    """'feature 2', the concept, or setup: wherever an event happened."""
-    if event.get("feature") is not None:
-        return f"feature {event['feature']}"
+    """'stop 2', the concept, or setup: wherever an event happened."""
+    if event.get("stop") is not None:
+        return f"stop {event['stop']}"
     return f"`{event['concept']}`" if event.get("concept") else "setup"
 
 
@@ -355,9 +355,9 @@ def summarize(events):
     for event in by["outcome"]:  # the latest result for a concept wins
         outcomes[event.get("concept")] = event
     projects = by["project"]
-    features_done = {}
-    for event in by["feature_done"]:  # the latest evidence for a feature wins
-        features_done[event.get("feature")] = event
+    stops_done = {}
+    for event in by["stop_done"]:  # the latest evidence for a stop wins
+        stops_done[event.get("stop")] = event
     met = {}
     for event in by["concept_met"]:  # the first time a concept was used is where it was met
         met.setdefault(event.get("concept"), event)
@@ -375,9 +375,9 @@ def summarize(events):
         "setups": sorted({setup_label(event) for event in by["session_start"]} - {""}),
         "sessions": len(by["session_start"]),
         "goal": projects[-1].get("goal") if projects else None,
-        "features": feature_list(projects[-1]) if projects else [],
-        "features_done": features_done,
-        "features_unaided": sum(1 for event in features_done.values() if not count(event.get("hints"))),
+        "stops": stop_list(projects[-1]) if projects else [],
+        "stops_done": stops_done,
+        "stops_unaided": sum(1 for event in stops_done.values() if not count(event.get("hints"))),
         "changes": [event.get("changed") for event in projects[1:] if event.get("changed")],
         "concepts_met": met,
         "decisions": by["decision"],
@@ -413,15 +413,15 @@ def suggestions(summary):
             lines.append(f"Revisit {where(event)}: the recall question didn't come back ({event.get('question')}).")
     told = summary["hints"].get(3, 0)
     if told >= 3:
-        lines.append(f"The tutor gave the answer {told} times. Next feature, try each part yourself before asking.")
+        lines.append(f"The tutor gave the answer {told} times. Next stop, try each part yourself before asking.")
     for event in summary["checkpoints"]:
         lines.append(f"A checkpoint fragment was used for `{event.get('concept')}` (`{event.get('fragment')}`). "
                      "Redo that part without it when you have time.")
-    if summary["features_done"] and not summary["transfers"]:
+    if summary["stops_done"] and not summary["transfers"]:
         lines.append("No transfer tried yet. Ask the tutor for a concept you've met, on a changed problem.")
     briefs = summary["briefs"]
     if len(briefs) >= 2 and summary["briefs_with_check"] * 2 < len(briefs):
-        lines.append("Most of your briefs left out how you'd know it worked. Next feature, say the check before the tutor asks.")
+        lines.append("Most of your briefs left out how you'd know it worked. Next stop, say the check before the tutor asks.")
     held = {event.get("concept") for event in summary["credentials"]}
     close = [event.get("concept") for event in summary["outcomes"]
              if event.get("result") in ("shown", "explained") and said(event.get("check"))
@@ -429,18 +429,18 @@ def suggestions(summary):
     if close:
         lines.append("One later check away from a credential (a recall, a transfer, or telling someone): "
                      + ", ".join(f"`{concept}`" for concept in close) + ".")
-    left = [feature.get("name") for number, feature in enumerate(summary["features"], 1)
-            if number not in summary["features_done"]]
+    left = [stop.get("name") for number, stop in enumerate(summary["stops"], 1)
+            if number not in summary["stops_done"]]
     if left:
-        lines.append(f"Next feature for your project: {left[0]}.")
+        lines.append(f"Next stop for your project: {left[0]}.")
     for event in summary["transfers"]:
         if event.get("result") == "not_done":
             lines.append(f"Try the transfer again: {event.get('what')}.")
-    if not lines and summary["features_done"]:
+    if not lines and summary["stops_done"]:
         if summary["ideas"]:
             lines.append(f"You're ready to build something of your own. Start with: {summary['ideas'][0]}.")
         else:
-            lines.append("You're ready for the next feature, or to pick something of your own to build.")
+            lines.append("You're ready for the next stop, or to pick something of your own to build.")
     return lines
 
 
@@ -464,7 +464,7 @@ def learner_report(name, events):
         return concepts.get(concept, {}).get("title", concept)
 
     span = s["days"][0] if len(s["days"]) == 1 else f"{s['days'][0]} to {s['days'][-1]}" if s["days"] else "no dates"
-    out += [f"{span}. Sessions: {s['sessions']}. Features done: {len(s['features_done'])}. "
+    out += [f"{span}. Sessions: {s['sessions']}. Stops done: {len(s['stops_done'])}. "
             f"Concepts met: {len(s['concepts_met'])}. Credentials: {len(s['credentials'])}. "
             f"Decisions made: {len(s['decisions'])}.", ""]
     if s["setups"]:
@@ -481,17 +481,17 @@ def learner_report(name, events):
             out += ["", f"{left}. The targets are for the tutor to meet, not for you."]
         out.append("")
 
-    if s["features"]:
-        done, total = len(s["features_done"]), len(s["features"])
+    if s["stops"]:
+        done, total = len(s["stops_done"]), len(s["stops"])
         out += [f"## Your project: {s['goal']}", "",
-                f"{done} of the {total} features listed so far are done, {s['features_unaided']} of them with no hints. "
-                "The list holds the next two or three features and grows as you build.", "",
-                "| Feature | What it is | Concepts | Evidence |", "|---|---|---|---|"]
-        for number, feature in enumerate(s["features"], 1):
-            event = s["features_done"].get(number)
-            pulled = ", ".join(f"`{concept}`" for concept in feature.get("concepts") or []) or "none listed"
-            out.append(f"| {number}{' (done)' if event else ''} | {feature.get('name')} | {pulled} | "
-                       f"{event.get('evidence') if event else 'Planned: ' + str(feature.get('evidence'))} |")
+                f"{done} of the {total} stops listed so far are done, {s['stops_unaided']} of them with no hints. "
+                "The list holds the next two or three stops and grows as you build.", "",
+                "| Stop | What it is | Concepts | Evidence |", "|---|---|---|---|"]
+        for number, stop in enumerate(s["stops"], 1):
+            event = s["stops_done"].get(number)
+            pulled = ", ".join(f"`{concept}`" for concept in stop.get("concepts") or []) or "none listed"
+            out.append(f"| {number}{' (done)' if event else ''} | {stop.get('name')} | {pulled} | "
+                       f"{event.get('evidence') if event else 'Planned: ' + str(stop.get('evidence'))} |")
         if s["changes"]:
             out += ["", "You changed the project: " + "; ".join(str(why) for why in s["changes"]) + "."]
         out.append("")
@@ -502,8 +502,8 @@ def learner_report(name, events):
             out.append(f"- Briefs: {len(s['briefs'])}. {s['briefs_with_check']} said how you'd know it worked "
                        "before the tutor had to ask.")
         if s["options"]:
-            out.append(f"- Choices you made between ways to build a feature: {len(s['options'])}.")
-            out += [f"  - Feature {event.get('feature', '?')}: picked \"{event.get('picked')}\" from {len(event.get('options') or [])} options"
+            out.append(f"- Choices you made between ways to build a stop: {len(s['options'])}.")
+            out += [f"  - Stop {event.get('stop', '?')}: picked \"{event.get('picked')}\" from {len(event.get('options') or [])} options"
                     for event in s["options"]]
         if s["caught"]:
             out.append(f"- Problems you caught in the agent's evidence: {len(s['caught'])}.")
@@ -514,10 +514,10 @@ def learner_report(name, events):
         out += ["## Design decisions", "",
                 "Worked out with the tutor from what the project needs. There's no right answer to these: "
                 "what matters is the requirement that drove each one.", "",
-                "| Feature | Decision | You chose | Because | Requirement raised by |", "|---|---|---|---|---|"]
+                "| Stop | Decision | You chose | Because | Requirement raised by |", "|---|---|---|---|---|"]
         for event in s["decisions"]:
             who = {"learner": "you", "tutor": "the tutor"}.get(event.get("raised_by"), "?")
-            out.append(f"| {event.get('feature', '?')} | {DECISIONS.get(event.get('decision'), event.get('decision'))} | "
+            out.append(f"| {event.get('stop', '?')} | {DECISIONS.get(event.get('decision'), event.get('decision'))} | "
                        f"{event.get('chose')} | {event.get('requirement')} | {who} |")
         out.append("")
 
@@ -536,7 +536,7 @@ def learner_report(name, events):
         out += ["", "A concept is met when you used it in your project. A credential also needs your explanation, "
                 "your check, and something later: a recall, a transfer, or telling someone."]
     else:
-        out.append("No concepts met yet. A concept is met when a feature of your project uses it.")
+        out.append("No concepts met yet. A concept is met when a stop of your project uses it.")
     out.append("")
 
     if s["credentials"]:
@@ -607,7 +607,7 @@ def learner_report(name, events):
 
 def group_report(records):
     out = ["# Group report", "", f"{len(records)} learners. Names come from the file names.", "",
-           "| Learner | Tutor setup | Features done (unaided) | Concepts met | Briefs with a check | Concepts shown or explained | "
+           "| Learner | Tutor setup | Stops done (unaided) | Concepts met | Briefs with a check | Concepts shown or explained | "
            "Decisions made | Credentials claimed | Predictions matched | Answers given | Stuck points |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     stuck = collections.Counter()
@@ -617,11 +617,11 @@ def group_report(records):
         s = summarize(events)
         groups[s["group"]].append(s)
         good = sum(1 for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
-        out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['features_done'])} ({s['features_unaided']}) | "
+        out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['stops_done'])} ({s['stops_unaided']}) | "
                    f"{len(s['concepts_met'])} | {s['briefs_with_check']} of {len(s['briefs'])} | {good} of {len(s['outcomes'])} | "
                    f"{len(s['decisions'])} | {len(s['credentials'])} | {s['prediction_hits']} of {len(s['predictions'])} | "
                    f"{s['hints'].get(3, 0)} | {len(s['friction'])} |")
-        # A concept is the place to compare across learners: two people's feature 2 are different things.
+        # A concept is the place to compare across learners: two people's stop 2 are different things.
         for place in {f"`{event['concept']}`" if event.get("concept") else where(event) for event in s["friction"]}:
             stuck[place] += 1
         for event in s["outcomes"]:
@@ -631,8 +631,8 @@ def group_report(records):
     if stuck:
         for place, count in stuck.most_common():
             out.append(f"- {place}: {count} of {len(records)} learners" + (" (fix this one first)" if count >= 2 else ""))
-        out += ["", "A friction note with a concept is counted under the concept. One with only a feature number is "
-                "counted under that number, and each learner's features are their own, so read those lines with the records."]
+        out += ["", "A friction note with a concept is counted under the concept. One with only a stop number is "
+                "counted under that number, and each learner's stops are their own, so read those lines with the records."]
     else:
         out.append("- Nothing recorded.")
     out += ["", "## Concepts not explained yet", ""]
@@ -659,7 +659,7 @@ def group_report(records):
     out += ["", "## Over time, by group", "",
             "One row per group label, oldest first. Compare rows to see whether a change to a concept unit, "
             "the tutor's rules or the agent helped.", "",
-            "| Group | First day | Repo version | Learners | Features done each | Concepts met each | Briefs with a check | "
+            "| Group | First day | Repo version | Learners | Stops done each | Concepts met each | Briefs with a check | "
             "Concepts shown or explained | Decisions each | Credentials each | Predictions matched | Answers given each |",
             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 
@@ -676,7 +676,7 @@ def group_report(records):
         predictions = sum(len(s["predictions"]) for s in members)
         versions = ", ".join(sorted({v for s in members for v in s["versions"]})) or "not recorded"
         out.append(f"| {label} | {first_day(members)} | {versions} | {count} | "
-                   f"{sum(len(s['features_done']) for s in members) / count:.1f} | "
+                   f"{sum(len(s['stops_done']) for s in members) / count:.1f} | "
                    f"{sum(len(s['concepts_met']) for s in members) / count:.1f} | "
                    f"{share(sum(s['briefs_with_check'] for s in members), sum(len(s['briefs']) for s in members))} | "
                    f"{share(good, outcomes)} | "

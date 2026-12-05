@@ -10,13 +10,13 @@ Nothing here has been run with a real learner yet. Treat it as a first design.
 
 ## Earned in the learner's own project
 
-Nobody walks the toolbox in order. A learner brings a project, each feature of it pulls in the concepts it needs (`guide/features.md`), and a credential can be earned for any concept the project has used. Two learners with different projects end up with different sets, and each can see what they've covered.
+Nobody walks the toolbox in order. A learner brings a project, each stop of it pulls in the concepts it needs (`guide/paths.md`), and a credential can be earned for any concept the project has used. Two learners with different projects end up with different sets, and each can see what they've covered.
 
 ## The rule
 
 A credential is never awarded on the tutor's say-so, and never on a right answer in the moment alone. The record (`docs/EVALUATION.md`) has to hold all of these before the `credential` event:
 
-1. **Used.** A `concept_met` for the concept: a feature of the learner's project used it, and they saw the result.
+1. **Used.** A `concept_met` for the concept: a stop of the learner's project used it, and they saw the result.
 2. **Explained, and checkable.** An `outcome` for the concept with the result `shown` or `explained`, and a `check`: how the learner said they'd check it worked, in their own words.
 3. **Later evidence.** Something after that outcome, named in the credential's `basis`:
    - `recall`: a question about it, answered without help, at least fifteen minutes after the outcome.
@@ -63,7 +63,7 @@ A card links to Viam's material and doesn't copy it. `guide/viam-courses.md` has
 
 An earlier design had a credential for directing an agent: briefs that carry their own check, and judging the evidence that comes back. It's gone. The toolbox is the parts list, and every credential is for a part.
 
-Briefing is still the skill the whole project is built around, and it's still recorded: every `brief` event says whether it carried its own check, the report shows how many did, and the teaching audit flags a finished feature with no brief or no check.
+Briefing is still the skill the whole project is built around, and it's still recorded: every `brief` event says whether it carried its own check, the report shows how many did, and the teaching audit flags a finished stop with no brief or no check.
 
 ## Levels
 

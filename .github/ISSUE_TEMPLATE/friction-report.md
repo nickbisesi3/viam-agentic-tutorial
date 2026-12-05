@@ -1,13 +1,13 @@
 ---
 name: Friction report
-about: Tell us where a concept or a feature got hard, or where the agent got it wrong
-title: "Friction: <concept or feature>"
+about: Tell us where a concept or a stop got hard, or where the agent got it wrong
+title: "Friction: <concept or stop>"
 labels: friction
 ---
 
 Before you post: remove any API keys, credentials, organization or machine IDs, and machine addresses.
 
-**Concept unit, and the feature you were building** (the unit's title or id, from `concepts/README.md`)
+**Concept unit, and the stop you were building** (the unit's title or id, from `concepts/README.md`)
 
 **Agent client, its version, and the model**
 

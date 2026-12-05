@@ -41,7 +41,7 @@ python3 scripts/lab_check.py --organization "<organization>" --location "<locati
 
 It runs A1 to A6 through the Viam CLI: it lists machines and reads configs, and connects to no machine. It prints a line per check and writes a bench-by-bench table to `.lab/benches.md`. That table names machines and stays on this computer.
 
-Read the table with the person. Say how many benches are set up for each kind of feature: looking, driving by hand with a leader arm, recording episodes, a deployed policy. That's the "Hardware:" part of a join line.
+Read the table with the person. Say how many benches are set up for each kind of stop: looking, driving by hand with a leader arm, recording episodes, a deployed policy. That's the "Hardware:" part of a join line.
 
 If the CLI isn't installed or signed in, do A2 to A4 with `list_organizations`, `list_machines`, and `read_machine_config` (all read-only), and record each with `--record`.
 

@@ -1,6 +1,6 @@
 # What's possible
 
-Every concept you meet gives your project one capability. This page maps capabilities to what people build with them, so you can see where a feature could take you, and find a project of your own.
+Every concept you meet gives your project one capability. This page maps capabilities to what people build with them, so you can see where a stop could take you, and find a project of your own.
 
 Each capability has three parts:
 
@@ -14,7 +14,7 @@ The tutor draws from this page. If you think of something that isn't here, tell 
 
 ## Places people start
 
-`start-here` asks what you want to build, and the tutor suggests the first feature for it (`guide/features.md`). These three projects follow the order of Viam's own courses, and they're examples, not a menu. Your own idea is treated the same way.
+`start-here` asks what you want to build, and the tutor suggests the first stop for it (`guide/paths.md`). These three projects follow the order of Viam's own courses, and they're examples, not a menu. Your own idea is treated the same way.
 
 | Project | In simulation | On a real arm (nobody has run these with this tutor) |
 |---|---|---|

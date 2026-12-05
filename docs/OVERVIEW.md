@@ -29,15 +29,15 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 You are the engineering lead, and your agent is the crew.
 
 1. **You bring a project.** Drive a robot arm live, teach an arm by showing it, sort things by color, catch a ball, or something of your own. It's the spine of every session.
-2. **The tutor suggests the next feature.** A feature is the next working piece of your project, small enough to finish and show someone. The tutor says what it needs: "Your picker needs to know where the block is. That means a camera and the frame system."
-3. **Each feature pulls in concepts.** The curriculum is the toolbox: small concept units, one per Viam concept, in twelve layers. A feature pulls in two to four, in build order. Nobody walks the toolbox from top to bottom.
-4. **At every feature: brief, delegate, verify, iterate.** You say what to build and how you'll both know it works. The tutor builds it, in one move where the steps are safe. It brings back evidence: numbers, an image, a config read back, a success rate over a number of trials. You judge it.
-5. **At a fork, you choose.** Where a feature has a real choice, the tutor offers two or three ways with their trade-offs, and one is ambitious: a stress test that tries to break the build, randomized trials, a measured budget.
-6. **Design decisions are worked out together.** When a feature forces a choice about how the project is put together, the tutor is a design partner, not an examiner. The two of you start from what the product needs, and the decision comes out of the requirements.
+2. **The tutor lays out a path.** Four to seven stops that cover your whole project, shown up front as "Stop N of M". A stop is one working piece of your project, small enough to finish and show someone. The tutor says what it needs: "Your picker needs to know where the block is. That means a camera and the frame system."
+3. **Each stop pulls in concepts.** The curriculum is the toolbox: small concept units, one per Viam concept, in twelve layers. A stop pulls in two to four, in the order they depend on each other. Nobody walks the toolbox from top to bottom.
+4. **At every stop: brief, delegate, verify, iterate.** You say what to build and how you'll both know it works. The tutor builds it, in one move where the steps are safe. It brings back evidence: numbers, an image, a config read back, a success rate over a number of trials. You judge it.
+5. **At a fork, you choose.** Where a stop has a real choice, the tutor offers two or three ways with their trade-offs, and one is ambitious: a stress test that tries to break the build, randomized trials, a measured budget.
+6. **Design decisions are worked out together.** When a stop forces a choice about how the project is put together, the tutor is a design partner, not an examiner. The two of you start from what the product needs, and the decision comes out of the requirements.
 
-The concepts arrive because your project needs them, as findings from the evidence in front of you. You can change the project or the next feature at any time.
+The concepts arrive because your project needs them, as findings from the evidence in front of you. You can change the project or the path at any time.
 
-[`guide/features.md`](../guide/features.md) has the method and two worked projects: teleoperation from a simulation to a policy, and catching a ball. [`guide/design-decisions.md`](../guide/design-decisions.md) has the five decisions that keep coming back.
+[`guide/paths.md`](../guide/paths.md) has the method and two worked projects: teleoperation from a simulation to a policy, and catching a ball. [`guide/design-decisions.md`](../guide/design-decisions.md) has the five decisions that keep coming back.
 
 What's honest to say: nothing here has been run with a real learner. Every unit says its status, and [`concepts/README.md`](../concepts/README.md) shows which demonstrations the author has run and which nobody has. Nothing on a real arm has been run with this tutor. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
 
@@ -68,11 +68,11 @@ Each unit has a status, and the tutor says it:
 - **`written`**: written from the source, and not run yet.
 - **`named`**: in the toolbox with a source, and the demonstration is an outline. The tutor reads the source first.
 
-Three skills in `skills/` aren't concept units. `start-here` always runs first: the tutor checks its own setup, asks for a nickname and a standing yes, lands on your project, and starts its first feature. Two aren't for learners: `host-a-group` (a host's assistant, which only reads) and `verify-in-the-lab` (the lab checks, for a maintainer or a host).
+Three skills in `skills/` aren't concept units. `start-here` always runs first: the tutor checks its own setup, asks for a nickname and a standing yes, lands on your project, and starts its first stop. Two aren't for learners: `host-a-group` (a host's assistant, which only reads) and `verify-in-the-lab` (the lab checks, for a maintainer or a host).
 
 ## What you can learn
 
-There is one credential per concept unit. You can earn one at any feature that uses the concept.
+There is one credential per concept unit. You can earn one at any stop that uses the concept.
 
 A right answer in the moment doesn't earn a credential. You use the concept in your project, explain it, and say how you'd check it worked. Then it takes later evidence too: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. Where a concept came with a design decision, you can talk through the decision: the logic, not the answer.
 

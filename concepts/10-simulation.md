@@ -1,6 +1,6 @@
 # Layer 10: Simulation
 
-A machine with no hardware behind it: the same config, the same APIs and the same motion planning, in a world where being wrong costs little. A feature pulls these in when the learner has no robot yet, when a step needs the same starting state many times, or before anything is tried on real hardware.
+A machine with no hardware behind it: the same config, the same APIs and the same motion planning, in a world where being wrong costs little. A stop pulls these in when the learner has no robot yet, when a step needs the same starting state many times, or before anything is tried on real hardware.
 
 The order that works: pick where to run, get one machine online with a scene, look at it, then build a test that says pass or fail. Same API, different world: in simulation the world model is given, and on real hardware it has to be measured. Say what you expect to differ before you move across.
 

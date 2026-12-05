@@ -26,7 +26,7 @@
       "method": "`viam machines list --organization --location`",
       "risk": "read-only",
       "needs": "",
-      "decides": "Whether a learner's role can find their bench for a feature on a real arm (`AGENTS.md`, 'On a real arm')."
+      "decides": "Whether a learner's role can find their bench for a stop on a real arm (`AGENTS.md`, 'On a real arm')."
     },
     {
       "id": "A4",
@@ -35,7 +35,7 @@
       "method": "`viam machines part config` for each machine and `viam fragment get` for each fragment it uses. Config only; nothing connects to a machine.",
       "risk": "read-only",
       "needs": "",
-      "decides": "Which features each bench supports, and the 'Hardware:' part of the join line. Also which benches have no obstacle-like item at all. It can't say an obstacle is the right size or in the right place: that's R9."
+      "decides": "Which stops each bench supports, and the 'Hardware:' part of the join line. Also which benches have no obstacle-like item at all. It can't say an obstacle is the right size or in the right place: that's R9."
     },
     {
       "id": "A5",
@@ -71,7 +71,7 @@
       "method": "Call it on one bench's camera, with a timeout. Note what comes back: an image, bytes, or an error.",
       "risk": "live machine (read-only)",
       "needs": "The host's OK and the bench's name.",
-      "decides": "`start-here`, the first feature's first look; `host-a-group`, the demo machine step. If no: the CLI or the **CONTROL** tab becomes the main route. It also decides whether learners' tutors may do live reads on benches at all: until this passes and the host allows it, a first look at a bench is its config only."
+      "decides": "`start-here`, the first stop's first look; `host-a-group`, the demo machine step. If no: the CLI or the **CONTROL** tab becomes the main route. It also decides whether learners' tutors may do live reads on benches at all: until this passes and the host allows it, a first look at a bench is its config only."
     },
     {
       "id": "M2",
@@ -125,7 +125,7 @@
       "method": "On the machine from M6: add a small fragment (`fragments/obstacle-box.json` after it's been made into a fragment, or one of the lab's), then read the config back.",
       "risk": "write",
       "needs": "M6 done, and the host's yes.",
-      "decides": "The `fragments` unit (`concepts/11-fleet-and-config-operations.md`), and any feature that builds a scene from a fragment."
+      "decides": "The `fragments` unit (`concepts/11-fleet-and-config-operations.md`), and any stop that builds a scene from a fragment."
     },
     {
       "id": "M8",
@@ -152,7 +152,7 @@
       "method": "Same simulated machine: send all three to the world component. Through the SDK this is settled (`docs/TESTING.md`): a prop placed in the air falls, and `reset` puts the props back and sends the arm to its home pose.",
       "risk": "live machine (destructive)",
       "needs": "M8 done.",
-      "decides": "Whether the tutor can set up a trial from the chat, or only a script can. `guide/features.md`, the table of what the simulation can do."
+      "decides": "Whether the tutor can set up a trial from the chat, or only a script can. `guide/paths.md`, the table of what the simulation can do."
     },
     {
       "id": "M11",
@@ -188,7 +188,7 @@
       "method": "Send only `status`. Never `start` as part of a check.",
       "risk": "live machine (destructive)",
       "needs": "The host's OK and the bench's name. The tool's category is live machine (destructive) even though this command only reads.",
-      "decides": "Any feature that watches a policy already deployed on a lab bench (`concepts/09-training-and-learned-behavior.md`)."
+      "decides": "Any stop that watches a policy already deployed on a lab bench (`concepts/09-training-and-learned-behavior.md`)."
     },
     {
       "id": "R1",
@@ -206,7 +206,7 @@
       "method": "Ask the staff. Record their words.",
       "risk": "read-only",
       "needs": "",
-      "decides": "Whether a feature on a real arm can include a planned move, or ends at looking and teleoperation by hand."
+      "decides": "Whether a stop on a real arm can include a planned move, or ends at looking and teleoperation by hand."
     },
     {
       "id": "R3",
@@ -278,12 +278,12 @@
       "method": "Ask the staff. Record their words.",
       "risk": "read-only",
       "needs": "",
-      "decides": "Whether a feature may run a policy already deployed on a lab bench (`concepts/09-training-and-learned-behavior.md`)."
+      "decides": "Whether a stop may run a policy already deployed on a lab bench (`concepts/09-training-and-learned-behavior.md`)."
     },
     {
       "id": "S1",
       "how": "observer",
-      "question": "How many minutes to the first call, the first features, the first look, and the first feature done, for each learner?",
+      "question": "How many minutes to the first call, the first stops, the first look, and the first stop done, for each learner?",
       "method": "`templates/newcomer-test-notes.md`, with timestamps. Compare with `python3 scripts/learner_report.py`.",
       "risk": "read-only",
       "needs": "",

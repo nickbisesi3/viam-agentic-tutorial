@@ -1,6 +1,6 @@
 # Experiments: stress a build and measure it
 
-Five scripts for the features where "it worked once" isn't enough. Each runs on your computer against a machine running the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim)'s pick cell, and each prints a table you can paste into a chat or a note.
+Five scripts for the stops where "it worked once" isn't enough. Each runs on your computer against a machine running the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim)'s pick cell, and each prints a table you can paste into a chat or a note.
 
 In viam-agentic-tutorial, the Teleoperation, Sense-think-act, and Policy evaluation units in `concepts/09-training-and-learned-behavior.md` draw on them.
 

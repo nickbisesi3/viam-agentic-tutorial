@@ -130,7 +130,7 @@ Directing an agent isn't a Viam concept, so it has no unit. `guide/directing-age
 
 ## Viam's repositories, by concept
 
-Code from Viam's teams that a feature can build on. `sources/sources.json` says what was read in each, and when.
+Code from Viam's teams that a stop can build on. `sources/sources.json` says what was read in each, and when.
 
 | Concept | Repository | What it is |
 |---|---|---|
@@ -148,9 +148,9 @@ Both matter: an agent is only as good as the person reviewing it, and you can't 
 
 A good order for a newcomer:
 
-1. `start-here`, a project of your own, and its first features, such as driving a simulated arm.
+1. `start-here`, a project of your own, and its first stops, such as driving a simulated arm.
 2. Viam 101, to understand frames, obstacles, and motion, which is what the agent handled for you.
-3. Back here for the next features: recording data, a policy, vision, or a test.
+3. Back here for the next stops: recording data, a policy, vision, or a test.
 4. The matching Viam course from the tables. The two SO-101 courses are where a project leads once you have a kit.
 
 Lesson lists for Viam 101 and both SO-101 courses were re-read on 2026-12-02 and match what's here. Course pages and the agent docs page may have changed since. The fragments docs page was not re-read that day.

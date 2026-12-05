@@ -1,6 +1,6 @@
 # Layer 9: Training and learned behavior
 
-How a robot gets a behavior from examples instead of from code: someone drives it, the driving is recorded, a model learns from the recordings, and the model is measured on the machine. A feature pulls these in when the learner wants the robot to do something they can show more readily than they can program.
+How a robot gets a behavior from examples instead of from code: someone drives it, the driving is recorded, a model learns from the recordings, and the model is measured on the machine. A stop pulls these in when the learner wants the robot to do something they can show more readily than they can program.
 
 The order that works: drive it (teleoperation), record what was driven, learn from it, then measure. Simulation first. Two different things are called "training" here, and every unit that touches one says which.
 

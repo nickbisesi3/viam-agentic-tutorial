@@ -1,6 +1,6 @@
 # Design decisions: worked out together, from what the product needs
 
-Sooner or later a feature forces a choice about how your project is put together. Where does this logic live? Is this one machine, or the first of many?
+Sooner or later a stop forces a choice about how your project is put together. Where does this logic live? Is this one machine, or the first of many?
 
 These aren't lessons and they aren't quizzes. There's no right answer you're being tested on. When one comes up, the tutor is your design partner: you both start from what the product has to do, reason out loud, and the decision comes out of the requirements.
 
@@ -8,7 +8,7 @@ Nothing here has been run with a learner yet (`docs/TESTING.md`).
 
 ## How the conversation runs
 
-1. **The feature names the decision.** "Your picker has to know where the block is. Something has to turn a detection into a point. Where should that live?"
+1. **The stop names the decision.** "Your picker has to know where the block is. Something has to turn a detection into a point. Where should that live?"
 2. **Requirements first.** Before anyone proposes an answer, the two of you say what the product needs. The four questions below do most of the work.
 3. **The tutor gives its read, with its reasons.** One option, and the requirement that tips it. It says what would change its mind.
 4. **You push back, or add a requirement the tutor didn't weigh.** "It also has to run when my laptop's closed." That's the part only you can do.
@@ -19,7 +19,7 @@ Nothing here has been run with a learner yet (`docs/TESTING.md`).
 
 | Question | Why it matters |
 |---|---|
-| What does the product have to do? | The feature in front of you, and the two after it |
+| What does the product have to do? | The stop in front of you, and the two after it |
 | What will change later? | Things that change often want to be easy to change: config before code, a variable before a constant |
 | Who else has to run it? | Something only you run can live in a script. Something a fleet runs can't |
 | What does it cost to be wrong? | A refused plan in simulation costs a minute. The same mistake on a real arm costs more |
@@ -79,7 +79,7 @@ What usually tips it: how fast it has to react, and whether it's part of the pro
 
 One line per decision, under Decisions in your progress file:
 
-> Feature 3, where the logic lives: app code for now, because we're still changing the pick order every run. Would move to a module once it has to run unattended.
+> Stop 3, where the logic lives: app code for now, because we're still changing the pick order every run. Would move to a module once it has to run unattended.
 
 The tutor also writes a `decision` event with the decision's id, what you chose, the requirement that drove it, and who raised that requirement.
 

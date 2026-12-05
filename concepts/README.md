@@ -2,7 +2,7 @@
 
 Built by `scripts/build_toolbox.py` from the unit files in this folder. Don't edit it by hand.
 
-The curriculum is 111 concept units in 12 layers, in Viam's own terms. Nobody walks it in order. A learner brings a project, the tutor suggests the next feature, and the feature pulls in the units it needs (`guide/features.md`).
+The curriculum is 111 concept units in 12 layers, in Viam's own terms. Nobody walks it in order. A learner brings a project, the tutor lays out a path of stops to it, and each stop pulls in the units it needs (`guide/paths.md`).
 
 Each unit is small: what the concept is, the problem that makes you reach for it, one live demonstration on the learner's own project or machine, and where Viam teaches it properly. `docs/METHODOLOGY.md` has the contract.
 

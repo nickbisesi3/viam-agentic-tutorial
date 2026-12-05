@@ -1,6 +1,6 @@
 # Layer 6: Modules and the registry
 
-Code that runs on the machine, inside `viam-server`'s care: how it's generated, configured, started, released and kept at a known version. A feature pulls these in when the project needs hardware Viam doesn't support yet, or logic that has to keep running with nobody connected.
+Code that runs on the machine, inside `viam-server`'s care: how it's generated, configured, started, released and kept at a known version. A stop pulls these in when the project needs hardware Viam doesn't support yet, or logic that has to keep running with nobody connected.
 
 The order that works: look in the registry first, then generate, then one command through DoCommand, then attributes and dependencies, then release. One small step at a time, each one checked on the machine before the next.
 
@@ -11,7 +11,7 @@ The order that works: look in the registry first, then generate, then one comman
 **The problem:** Your script works while your computer is open. Close the lid and the robot stops deciding. Or your hardware has no model yet, so nothing in Viam can talk to it.
 **Show it:**
 1. Read the learner's machine config with `read_machine_config` (read-only). List each entry under `modules`, and for each resource say whether its model is built in or comes from a module.
-2. Before proposing new code, look for one that exists: search the Viam Registry for the capability the feature needs, and show the candidates with their owner and version.
+2. Before proposing new code, look for one that exists: search the Viam Registry for the capability the stop needs, and show the candidates with their owner and version.
 3. Talk the decision through from what the product has to do: a built-in service, a module, or app code outside `viam-server`.
 **Check:** The learner can point at one resource in their config and say which module provides it, and can say in one line where the new logic will live and what requirement decided it.
 **End state:** You can say what a module is, tell which resources on a machine come from one, and decide whether a piece of logic belongs in a module.

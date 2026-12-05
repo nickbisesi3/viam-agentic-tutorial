@@ -65,7 +65,7 @@
       "read": "2026-12-02",
       "version": "commit 05fea90",
       "files": [
-        "guide/features.md",
+        "guide/paths.md",
         "guide/possibilities.md",
         "templates/experiments/README.md",
         "guide/viam-courses.md"
@@ -175,7 +175,7 @@
       "files": [
         "guide/viam-courses.md"
       ],
-      "idea": "A real-arm feature for the training layer: train on the learner's own demonstrations, following the VLA course's lessons 8 to 13."
+      "idea": "A real-arm stop for the training layer: train on the learner's own demonstrations, following the VLA course's lessons 8 to 13."
     },
     {
       "id": "arm-policy",
@@ -415,7 +415,7 @@
       "what": "The SDK for web apps that talk to a machine.",
       "read": "2026-12-02",
       "files": [],
-      "idea": "A feature that builds a small web page showing a camera and a button."
+      "idea": "A stop that builds a small web page showing a camera and a button."
     },
     {
       "id": "api",
@@ -492,7 +492,7 @@
       "what": "viam-server for microcontrollers.",
       "read": "2026-12-02",
       "files": [],
-      "idea": "A real-hardware feature on a microcontroller."
+      "idea": "A real-hardware stop on a microcontroller."
     },
     {
       "id": "motion-testing",
@@ -526,7 +526,7 @@
       "read": "2026-12-02",
       "version": "commit 13d195c",
       "files": [],
-      "idea": "A real-arm feature on a lab bench could cite it for the speed settings to read from the arm's config before the first move."
+      "idea": "A real-arm stop on a lab bench could cite it for the speed settings to read from the arm's config before the first move."
     },
     {
       "id": "add-an-arm",

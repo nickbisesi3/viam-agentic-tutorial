@@ -2,7 +2,7 @@
 
 This guide is for you, the person. You're the engineering lead and the agent is your crew: you say what to build and how you'll both know it works, it builds and brings back evidence, and you judge. You bring a project, and the tutor teaches you Viam as the project needs it. This page is about the directing, and it carries over to any agent and any platform.
 
-The loop at every feature of your project is **brief, delegate, verify, iterate**. Sections 4 and 7 are the two halves you do yourself.
+The loop at every stop of your project is **brief, delegate, verify, iterate**. Sections 4 and 7 are the two halves you do yourself.
 
 ## 1. What the agent actually is
 

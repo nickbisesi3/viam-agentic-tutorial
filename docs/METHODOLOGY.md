@@ -4,16 +4,16 @@
 
 The learner is the engineering lead and the agent is the crew. A session starts with a **project**: something the learner wants to build, in their own words. The project is the spine of everything after.
 
-The curriculum is the **toolbox** in `concepts/`: small units, one per Viam concept, in Viam's own terms and grouped in twelve layers. A learner doesn't walk the toolbox in order. The tutor suggests the next **feature** for their project, and that feature pulls in the concepts it needs, in build order (`guide/features.md`). The learner is always building their thing. The concepts arrive because the project needed them.
+The curriculum is the **toolbox** in `concepts/`: small units, one per Viam concept, in Viam's own terms and grouped in twelve layers. A learner doesn't walk the toolbox in order. The tutor lays out a **path** of four to seven **stops** to their project, and each stop pulls in the concepts it needs, in the order they depend on each other (`guide/paths.md`). The learner is always building their thing. The concepts arrive because the project needed them.
 
-At every feature the same loop runs:
+At every stop the same loop runs:
 
 - **Brief.** The learner says what to build and how they'll both know it works.
 - **Delegate.** The tutor builds it, batching the steps that are safe.
 - **Verify.** The tutor brings back evidence, and the learner judges it.
 - **Iterate.** The learner changes the brief, tries to break what was built, or moves on.
 
-When a feature forces an architecture decision, the tutor is a design partner, not an examiner. The two of them start from what the product needs and reason to a decision together (`guide/design-decisions.md`). The decision and the requirement that drove it go in the learner's record.
+When a stop forces an architecture decision, the tutor is a design partner, not an examiner. The two of them start from what the product needs and reason to a decision together (`guide/design-decisions.md`). The decision and the requirement that drove it go in the learner's record.
 
 A credential is earned per concept: the learner used it in their project, can explain it, can say how they'd check it worked, and showed it again later (`credentials/README.md`).
 
@@ -42,7 +42,7 @@ Each unit is a `## ` section in its layer's file. The title is the concept, in V
 | **Source:** | yes | Where the facts came from: a link to Viam's docs, a course, or a repo, and the date it was read. A docs link must be in `sources/viam-docs-pages.txt`. Anything else must be in `sources/sources.json` |
 | **Status:** | yes | `run`, `written`, or `named` (see below) |
 | **Viam teaches it:** | where one exists | The course lesson, video, docs page or tutorial repo to bring into the conversation, with which part to use |
-| **Needs:** | optional | Ids of units this one builds on, so features pull concepts in build order |
+| **Needs:** | optional | Ids of units this one builds on, so stops pull concepts in the order they depend on each other |
 | **Decision:** | optional | The architecture decision this concept usually comes with: one id from `guide/design-decisions.md` |
 | **Principle:** | optional | The principle to make visible while showing it: one or two ids from the list below |
 | **Trap:** | optional | A name that means two things, or a mistake people make. Required on the units the three naming traps touch |
@@ -92,7 +92,7 @@ A unit can name one. The tutor makes it visible in the work, at the moment it ap
 
 ## The three skills
 
-Three files in `skills/` aren't concept units, and the lint checks only their frontmatter: `start-here` (setup, the project, and the first feature), `host-a-group` (a host's assistant), and `verify-in-the-lab` (the lab checks).
+Three files in `skills/` aren't concept units, and the lint checks only their frontmatter: `start-here` (setup, the project, and the first stop), `host-a-group` (a host's assistant), and `verify-in-the-lab` (the lab checks).
 
 ## Checking
 

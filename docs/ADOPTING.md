@@ -10,7 +10,7 @@ This is a community project and isn't affiliated with or endorsed by Viam.
 | The concept-unit contract | `docs/METHODOLOGY.md` | A standard for teaching one concept at a time with an agent: what it is, the problem that makes you reach for it, one live demonstration, a check a person can see, a source, and a status |
 | The tutor rules | `AGENTS.md` | Making any coding agent teach instead of just do. The rules don't depend on one agent product |
 | The lint | `scripts/check_concepts.py`, with `scripts/build_toolbox.py` | Checking in CI that every unit states its cost, source, check and status, and building the index from the units |
-| The method | `guide/features.md`, `guide/design-decisions.md` | Letting a learner's own project pull in the concepts, and working out architecture choices from requirements |
+| The method | `guide/paths.md`, `guide/design-decisions.md` | Letting a learner's own project pull in the concepts, and working out architecture choices from requirements |
 | The test protocols | `docs/TESTING.md`, `templates/newcomer-test-notes.md` | Watching a newcomer in silence, and recording where they got stuck |
 | The friction report | `.github/ISSUE_TEMPLATE/friction-report.md` | Turning a learner's stuck points into feedback on the product and its docs |
 | The learner record | `docs/EVALUATION.md`, `scripts/learner_report.py` | Seeing whether learners can do the thing afterwards, and which steps stop a group |
@@ -39,7 +39,7 @@ To pair a unit with a course of your own, change that line.
 
 ## What a friction report gives you
 
-When a learner agrees to share one, it says which concept unit and which feature, what the agent tried, what went wrong, and what fixed it, with IDs and credentials removed.
+When a learner agrees to share one, it says which concept unit and which stop, what the agent tried, what went wrong, and what fixed it, with IDs and credentials removed.
 A set of them shows where newcomers struggle and where an agent misreads the docs.
 
 ## What isn't proven yet

@@ -1,6 +1,6 @@
 # Layer 7: Interfaces and apps
 
-The ways in to a machine and to Viam's cloud: a terminal, code, a browser, a phone, an assistant, and apps of your own. A feature pulls these in when something other than your agent has to drive the machine, or when a person has to watch it.
+The ways in to a machine and to Viam's cloud: a terminal, code, a browser, a phone, an assistant, and apps of your own. A stop pulls these in when something other than your agent has to drive the machine, or when a person has to watch it.
 
 The order that works: the Viam app to watch, then the CLI for what you'll repeat, then an SDK for what has to react fast or ship with the product. Apps and dashboards come once there's something worth showing.
 

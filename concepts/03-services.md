@@ -1,6 +1,6 @@
 # Layer 3: Services
 
-A service is software running on the machine: a capability that often works across several components, such as planning a move or finding an object in an image. A feature pulls one in when the hardware alone can't do what's asked.
+A service is software running on the machine: a capability that often works across several components, such as planning a move or finding an object in an image. A stop pulls one in when the hardware alone can't do what's asked.
 
 The order that works: read what's already there first. Some services are built into `viam-server` and need no config entry, and others have to be added. Then read one result from the service before relying on it. Space and motion are covered in depth in layer 4, and perception in layer 5: the units here say what each service is.
 

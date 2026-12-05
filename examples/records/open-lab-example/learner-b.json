@@ -42,7 +42,7 @@
     "partly": 0,
     "no": 0
   },
-  "features": {
+  "stops": {
     "listed": 3,
     "done": 2,
     "unaided": 0
@@ -56,19 +56,19 @@
   "stuck": [
     {
       "concept": "",
-      "feature": 0,
+      "stop": 0,
       "what": "Viam's MCP server wasn't connected, and the learner had to leave the chat to add it",
       "fixed_by": "following the steps for their client"
     },
     {
       "concept": "fragments",
-      "feature": 1,
+      "stop": 1,
       "what": "the tutor asked the learner to add the fragment by hand, and they couldn't find where; the app calls them Blocks",
       "fixed_by": "the tutor said where to look"
     },
     {
       "concept": "obstacles",
-      "feature": 2,
+      "stop": 2,
       "what": "the obstacle module didn't load",
       "fixed_by": "not fixed"
     }

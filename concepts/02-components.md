@@ -1,6 +1,6 @@
 # Layer 2: Components
 
-A component represents one piece of hardware. Its type sets its API, and every model of that type answers the same methods. A feature pulls in the unit for each piece of hardware it touches, and no more.
+A component represents one piece of hardware. Its type sets its API, and every model of that type answers the same methods. A stop pulls in the unit for each piece of hardware it touches, and no more.
 
 The order that works for every one of them: find it in the config, read one value from it, and only then command it. Most units here are outlines: the tutor reads the component's API page first, and the two of you work it out on the learner's machine.
 

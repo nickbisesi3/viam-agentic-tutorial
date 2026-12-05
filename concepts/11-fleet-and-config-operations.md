@@ -1,6 +1,6 @@
 # Layer 11: Fleet and config operations
 
-What changes when one working machine becomes several: where machines live, how they share config, what changed and when, how updates arrive, and what runs on a schedule. A feature pulls these in when a second machine needs the same setup, or when the first has to run without anyone watching.
+What changes when one working machine becomes several: where machines live, how they share config, what changed and when, how updates arrive, and what runs on a schedule. A stop pulls these in when a second machine needs the same setup, or when the first has to run without anyone watching.
 
 The order that works: organizations and locations first, because they decide who a change can reach. Then fragments, then history and updates. Ask what a change will reach before making it.
 
