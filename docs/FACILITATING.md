@@ -26,7 +26,7 @@ Do a full run yourself the day before, on the same network if you can.
 | 0:00 | Why we're here. Show one finished result on a screen. |
 | 0:05 | Everyone pastes the join line. The tutor runs `start-here`: it checks its own setup, asks for a nickname and the standing yes, lands on the learner's project, and says what its first stop needs. About eight minutes, if the targets hold. |
 | 0:15 | Everyone gives the brief for their first stop. Many projects start with a simulated arm on the learner's own computer, which isn't billed. Its first start downloads a module, and the tutor teaches during the wait. |
-| 0:40 | Most people have a first stop done. Ask two people to share a prediction, how sure they were, and what happened. |
+| 0:40 | Most people have a first stop done. Ask two people to share what surprised them, and what they looked at to know it worked. |
 | 0:50 | Ask two people to read out a brief: what they asked for, and how they said they'd know it worked. |
 | 0:55 | Recap: one thing you'd build with this. Remind everyone to stop their simulation. |
 

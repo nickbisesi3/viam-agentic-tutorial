@@ -11,7 +11,9 @@ The first run with a learner, on 2026-12-04, ended after 11 learner turns with n
 - **The first look is the number that matters.** The learner sees a robot within five of their turns from the project being set. The slow work for stop 1 starts in the background in that turn, and the tutor teaches during the wait. `first_look` records `turns`.
 - **Fewer asks.** The nickname and the standing yes are one message. After the path is shown, stop 1 starts by default. No turn has yes as its only possible answer. At stop 1 the check is the tutor's; from stop 2 the brief is the learner's.
 - **Paths and stops, again.** A path is four to seven stops that cover the whole project, shown up front as "Stop N of M" and saved in the progress file. "Feature" is gone from the tutor's words and from the record: `stop_done` and `stop` replace `feature_done` and `feature`, and `project` holds `stops`. The features guide is now `guide/paths.md`, with a third worked project.
-- **The voice.** Short texts, one idea per line, one question per message, a one-line prediction, and no report headers in a normal turn.
+- **The voice.** Short texts, one idea per line, one question per message, and no report headers in a normal turn.
+- **Fewer predictions.** Asked at every stop they were tiring. The tutor now asks for one only when the result could go either way, never at stop 1, and never more than one in a stop. The audit flags too many, not too few.
+- **The app in a browser you both can see.** Optional: the learner signs in to the Viam app in the agent's browser, and the tutor opens the machine's **3D SCENE** tab for the first look. It navigates and looks only.
 - **Setup checks two things that failed late.** Viam's tools loaded in this session, not only configured, and Python's root certificates on macOS. The pre-flight line runs both.
 - **Which organization.** The join line's first. With no join line and a group's organization in reach, the tutor asks once.
 - **Links.** A link is cited only if it was opened in the session or is in the repo's lists.

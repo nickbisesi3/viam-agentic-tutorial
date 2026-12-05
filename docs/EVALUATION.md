@@ -44,7 +44,7 @@ Most events happen in a stop of the learner's project, and a stop is named by it
 | `project` | `goal`: their words, and `stops`: a list, each with `name`, `concepts` (a list of concept ids) and `evidence` (what will show it works). The list holds the whole path, four to seven stops, in order. |
 | `brief` | `stop`, `text`: their words, `had_check`: `true` if it said how they'd know it worked |
 | `option_picked` | `stop`, `options`: a list of what was offered, `picked` |
-| `prediction` | `stop`, `predicted`, `saw`, `result`: `hit`, `partial`, or `miss`; `why` (the mechanism) and `confidence`: `low`, `medium`, or `high` (both optional, and the audit flags a prediction without them); `restated`: true once the learner has said the corrected idea after a high-confidence miss |
+| `prediction` | `stop`, `predicted`, `saw`, `result`: `hit`, `partial`, or `miss`; `why` (the mechanism) and `confidence`: `low`, `medium`, or `high` (both optional); `restated`: true once the learner has said the corrected idea after a high-confidence miss |
 | `concept_met` | `concept`, `stop`, `evidence`: what they saw when the stop used the concept |
 | `decision` | `stop`, `decision`: one of `where-logic-lives`, `config-or-code`, `one-machine-or-fragment`, `where-to-run`, `which-interface` (`guide/design-decisions.md`), `chose`, `requirement`: the requirement that drove it, in their words, `raised_by`: `learner` or `tutor` |
 | `stop_done` | `stop`, `evidence`: what they saw and judged; `hints` (optional): how many it took |
@@ -143,8 +143,8 @@ For the project and its stops, it checks:
 - every concept the record names is a unit in the toolbox;
 - no stop pulls in more than four new concepts;
 - each finished stop has evidence that says what the learner saw, not "done";
-- each finished stop has a brief, and at least one brief for it carried a check;
-- each finished stop has a prediction, with its mechanism (`why`) and its `confidence`;
+- each finished stop from stop 2 on has a brief, and at least one brief for it carried a check (at stop 1 the check is the tutor's);
+- no stop has more than one prediction, and stop 1 has none: the tutor asks only when the result could surprise;
 - each finished stop has at least one `concept_met`, with evidence someone else could look for;
 - once two stops are done, a choice was offered (`option_picked`, with at least two options) or a design decision was worked out;
 - once two stops are done, one of Viam's own resources was brought in (`resource`);

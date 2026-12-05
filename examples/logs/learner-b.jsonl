@@ -11,7 +11,6 @@
 {"t": "2026-12-04T15:24", "event": "concept_met", "concept": "cloud-simulation", "stop": 1, "evidence": "simulation status running"}
 {"t": "2026-12-04T15:31", "event": "friction", "stop": 1, "concept": "fragments", "what": "the tutor asked the learner to add the fragment by hand, and they couldn't find where; the app calls them Blocks", "fixed_by": "the tutor said where to look"}
 {"t": "2026-12-04T15:31", "event": "hint", "stop": 1, "concept": "fragments", "level": 2}
-{"t": "2026-12-04T15:36", "event": "prediction", "stop": 1, "predicted": "a robot arm", "saw": "an arm, a gripper, three cameras and a simulation world", "result": "partial"}
 {"t": "2026-12-04T15:38", "event": "first_look", "what": "own machine"}
 {"t": "2026-12-04T15:39", "event": "parked", "stop": 1, "question": "Can two arms share one machine?"}
 {"t": "2026-12-04T15:44", "event": "concept_met", "concept": "arm", "stop": 1, "evidence": "pointed to the arm and the table in the camera image"}

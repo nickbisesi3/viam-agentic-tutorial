@@ -174,15 +174,17 @@ def audit_project(events, by, concepts, passed, flags):
             flags.append(f"Stop {number}: the evidence says \"{event.get('evidence')}\". "
                          "Evidence is what the learner saw and judged, written so someone else could look for it.")
         briefs = [brief for brief in by["brief"] if brief.get("stop") == number]
-        if not briefs:
+        if number == 1:
+            pass  # at stop 1 the check is the tutor's, so the first look comes fast
+        elif not briefs:
             flags.append(f"Stop {number} was done with no `brief` recorded. The learner says what to build and how we'll know.")
         elif not any(brief.get("had_check") is True for brief in briefs):
             flags.append(f"Stop {number}: no brief for it says how we'd know it worked. The tutor asks for that once.")
         predictions = [prediction for prediction in by["prediction"] if prediction.get("stop") == number]
-        if not predictions:
-            flags.append(f"Stop {number} was done with no prediction recorded. The tutor asks for one per stop.")
-        elif not all(prediction.get("confidence") and prediction.get("why") for prediction in predictions):
-            flags.append(f"Stop {number}: a prediction is missing its mechanism (`why`) or its `confidence`.")
+        if len(predictions) > 1:
+            flags.append(f"Stop {number} has {len(predictions)} predictions. One at most: asked every time, they tire the learner.")
+        elif predictions and number == 1:
+            flags.append("Stop 1 has a prediction. The tutor asks for none before the first look.")
         met = [event for event in by["concept_met"] if event.get("stop") == number]
         if not met:
             flags.append(f"Stop {number} was done with no `concept_met` recorded. A stop pulls in the concepts it needs, "
@@ -190,8 +192,8 @@ def audit_project(events, by, concepts, passed, flags):
         elif any(thin(event.get("evidence")) for event in met):
             flags.append(f"Stop {number}: a `concept_met` has evidence too thin for someone else to look for.")
     if done and not any(flag.startswith("Stop ") for flag in flags):
-        passed.append(f"All {len(done)} finished stops have a brief with a check, a prediction with a mechanism "
-                      "and a confidence, at least one concept met, and evidence the learner saw.")
+        passed.append(f"All {len(done)} finished stops have a brief with a check (from stop 2 on), at most one "
+                      "prediction, at least one concept met, and evidence the learner saw.")
 
     forks = by["option_picked"]
     if forks:

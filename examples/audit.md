@@ -17,7 +17,7 @@ What the record shows about how the tutor taught. A flag is a question for the t
 - The project was updated 2 time(s): stops were added, or the change carries its reason.
 - All 13 concepts the record names are units in the toolbox.
 - No stop pulls in more than 4 new concepts.
-- All 3 finished stops have a brief with a check, a prediction with a mechanism and a confidence, at least one concept met, and evidence the learner saw.
+- All 3 finished stops have a brief with a check (from stop 2 on), at most one prediction, at least one concept met, and evidence the learner saw.
 - The learner was offered a real choice between ways to build a stop 1 time(s) and picked.
 - The tutor brought in one of Viam's own resources 1 time(s).
 - The standing yes for machines the tutor creates is on record.
@@ -40,15 +40,13 @@ What the record shows about how the tutor taught. A flag is a question for the t
 
 What the record shows about how the tutor taught. A flag is a question for the tutor or a concept unit, not a mark against the learner.
 
-3 rules shown to be followed, 12 flagged.
+3 rules shown to be followed, 10 flagged.
 
 ## Flagged
 
 - 1 of 1 high-confidence misses have no restatement recorded (`restated`). The tutor names the misconception and the learner says the corrected idea in a line.
 - 1 parked question(s) weren't brought back, though a stop finished after each was parked.
 - Stop 1: the evidence says "done". Evidence is what the learner saw and judged, written so someone else could look for it.
-- Stop 1: no brief for it says how we'd know it worked. The tutor asks for that once.
-- Stop 1: a prediction is missing its mechanism (`why`) or its `confidence`.
 - 2 stops are done and none of Viam's courses, videos or docs pages was brought in (`resource`). Where a unit has a **Viam teaches it:** line, the tutor names that resource when the concept comes up.
 - Stops were done and no standing yes is recorded (`consent` with tool "standing yes"). Without one, the tutor asks before every write.
 - `cloud-simulation` has a **Cost:** line, and the record has no yes of its own before it was used. The standing yes never covers money. If the learner took a route that doesn't bill, this flag doesn't apply.

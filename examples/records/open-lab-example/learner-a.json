@@ -35,7 +35,7 @@
   },
   "predictions": {
     "hit": 1,
-    "partial": 1,
+    "partial": 0,
     "miss": 1
   },
   "hints": {

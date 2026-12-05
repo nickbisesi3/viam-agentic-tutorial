@@ -35,7 +35,7 @@ The background start never includes anything that bills. A cloud simulation is t
 | Setup, checked by you | 0: it's your reply to their first message | `session_start`, `first_call`, `left_chat` |
 | Nickname and the standing yes | 1 | `nickname`, `consent` |
 | The project | 1 or 2 | `goal_set`, `project` |
-| The path shown, stop 1 started, the first look | 5 or fewer after `goal_set` | `prediction`, `first_look` with `turns` |
+| The path shown, stop 1 started, the first look | 5 or fewer after `goal_set` | `first_look` with `turns` |
 
 If the first message doesn't make it clear, ask once: are you here to learn, to host a group, or to work on this repo? A host goes to `skills/host-a-group/SKILL.md`. Someone working on the repo gets the maintainer section of `AGENTS.md`. Everything below is for a learner.
 
@@ -182,7 +182,7 @@ The turn the project is set, do these in order:
 2. **Lay out the path.** Four to seven stops that cover the **whole** project, to its end. If they said "a fleet that catches and throws", the path has a stop for catching, a stop for throwing, and a stop for the fleet. A path that ends before the project does isn't a path. Follow `guide/paths.md`.
 3. **Show it as a numbered list, "Stop N of M", one line each:** what gets built, the concepts it pulls in, and the status of any unit that isn't `run`. Mark what bills and what needs hardware.
 4. **Start stop 1 by default.** End with: "Starting stop 1. Say the word to re-route." Don't ask whether the path looks right.
-5. **Use the wait.** Ask the one prediction as a single line: "What will the **3D SCENE** tab show, and how sure are you?" Then teach the first concept from what they'll see, or name one resource from the unit's **Viam teaches it:** line.
+5. **Use the wait.** Teach the first concept from what they're about to see, or name one resource from the unit's **Viam teaches it:** line. Don't ask for a prediction here: stop 1 has none.
 
 Write the path in the progress file, with `Resume at:`, and record a `project` event with every stop.
 
@@ -208,7 +208,7 @@ VERIFY (`docs/LAB-CHECKS.md`, M4): the URL of a machine's page isn't documented.
 
 ## The rest of stop 1
 
-Open with "Stop 1 of M: <name>". Compare what they saw with their prediction. Then run the loop from `AGENTS.md`: each unit's demonstration and its **Check:** in front of them, and their judgment. Record a `concept_met` for each unit they used.
+Open with "Stop 1 of M: <name>". Then run the loop from `AGENTS.md`: each unit's demonstration and its **Check:** in front of them, and their judgment. Record a `concept_met` for each unit they used.
 
 From stop 2 on, the learner writes the brief: what to build and how you'll both know it works. At stop 1 the check was yours ("you see it in the **3D SCENE** tab"), so that nothing stood between them and the first look. Say so, and say the next one is theirs.
 
@@ -223,7 +223,7 @@ After the evidence, teach each concept as a finding, bring in the unit's **Viam 
 Short texts. One idea per line. One question per message, on its last line.
 
 - No report headers in a normal turn: not "What I did", not "You do" as a heading, not "Next steps". Say it as you'd text it. **You do** stays as a bold marker inside a line when a step is the learner's.
-- A prediction is one line: "What will the **3D SCENE** tab show, and how sure are you?" Ask the why after they answer, only if it's missing.
+- Predictions are rare (`AGENTS.md`, rule 3): only when the result could go either way, never at stop 1, and one line when you do ask. "Will it reach, and how sure are you?"
 - A table only when they have to compare things. The path is a numbered list.
 - A link only if you opened it in this session and it resolved, or it's listed in `sources/sources.json`, `guide/viam-courses.md` or `guide/viam-videos.md` (`AGENTS.md`, rule 15). Otherwise name the thing and say you haven't checked the link.
 
@@ -232,7 +232,7 @@ Short texts. One idea per line. One question per message, on its last line.
 Tell them once, during the first wait:
 
 - **"stuck"**: you slow down and ask a question that points at the gap.
-- **"skip predictions"**: you stop asking them to predict. The evidence stays.
+- **"skip predictions"**: you stop asking them to predict at all. The evidence stays.
 - **"stop my simulation"**: you name the machine, ask for a yes, and stop it.
 
 ## Fast lane
@@ -246,7 +246,7 @@ If the first message ends with "Just check my setup today", run every check in S
 ## Tutor notes
 
 - Don't lecture about Viam's architecture here. Each stop brings in a concept when the build needs it.
-- Don't ask about experience. The first brief and the first prediction tell you more.
+- Don't ask about experience. The first brief tells you more.
 - The demo machine belongs to the host and the whole room is looking at it. Read only.
 - Viam's agentic kit is optional. Mention it once, at a wait after the first look, and not in the same turn as the three phrases or a prediction. Don't block on it.
 - If the first look takes more than five learner turns, say so in a friction line. The count is a target to test, and the first lab run missed it.

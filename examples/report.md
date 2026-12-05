@@ -83,8 +83,7 @@ Claimed means your tutor agent checked the evidence. No host has verified it. `p
 
 ## Predictions
 
-1 of 3 matched what happened.
-- stop 1: predicted "an arm and a camera" (medium confidence), saw "an arm, a gripper, three cameras and a simulation world"
+1 of 2 matched what happened.
 - stop 2: predicted "it will stop at the edge of the box" (high confidence), saw "it refused to move at all"
 
 A miss isn't a mark against you. It shows where your picture of the robot changed.
