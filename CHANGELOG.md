@@ -4,13 +4,25 @@
 
 The tutor now teaches how to direct an agent to build robots on Viam: the learner is the engineering lead and the agent is the crew. None of it has been run with a learner yet. One script has run read-only against a live Viam account, and the experiment scripts have run once against a simulated cell on the author's computer.
 
+### After the first learner run (0.6.0-dev)
+
+The first run with a learner, on 2026-12-04, ended after 11 learner turns with nothing to look at (`docs/TESTING.md`, "First learner run"). These changes come from it. None has been run with a learner.
+
+- **The first look is the number that matters.** The learner sees a robot within five of their turns from the project being set. The slow work for stop 1 starts in the background in that turn, and the tutor teaches during the wait. `first_look` records `turns`.
+- **Fewer asks.** The nickname and the standing yes are one message. After the path is shown, stop 1 starts by default. No turn has yes as its only possible answer. At stop 1 the check is the tutor's; from stop 2 the brief is the learner's.
+- **Paths and stops, again.** A path is four to seven stops that cover the whole project, shown up front as "Stop N of M" and saved in the progress file. "Feature" is gone from the tutor's words and from the record: `stop_done` and `stop` replace `feature_done` and `feature`, and `project` holds `stops`. The features guide is now `guide/paths.md`, with a third worked project.
+- **The voice.** Short texts, one idea per line, one question per message, a one-line prediction, and no report headers in a normal turn.
+- **Setup checks two things that failed late.** Viam's tools loaded in this session, not only configured, and Python's root certificates on macOS. The pre-flight line runs both.
+- **Which organization.** The join line's first. With no join line and a group's organization in reach, the tutor asks once.
+- **Links.** A link is cited only if it was opened in the session or is in the repo's lists.
+
 ### Concepts, not workflows (0.6.0-dev)
 
 The structure changed. The thirteen workflow skills are gone, and the tutor teaches to concepts. The tutor's machinery (setup, the standing yes, the learner's record, progress and resume, the friction log) and the teaching method (brief, delegate, verify, iterate; predictions; least help; later evidence) are kept. None of this has been run with a learner.
 
 - **A project first.** `start-here` now ends with a project the learner wants to build, in their words, and its first feature. There is no syllabus.
 - **The toolbox.** `concepts/` holds 111 concept units in twelve layers, in Viam's terms. Each is small: what it is, the problem that makes you reach for it, one live demonstration on the learner's own project or machine, where Viam teaches it, and its source. `concepts/README.md` is the index, built by `scripts/build_toolbox.py`. Nine units are `run`, 65 `written`, 37 `named`.
-- **Features drive progression.** The tutor suggests the next feature, and the feature pulls in the units it needs in build order (`guide/features.md`). "Path" and "stop" are gone: the words are project, feature, concept.
+- **Features drive progression.** The tutor suggests the next feature, and the feature pulls in the units it needs in build order (the features guide, now `guide/paths.md`). "Path" and "stop" are gone: the words are project, feature, concept.
 - **Design decisions, worked out together.** Five recurring decisions (where the logic lives; config or code; one machine or a fragment; simulation, a practice machine or real hardware; which interface) are reasoned from the product's requirements, with the tutor as a design partner. The decision and the requirement that drove it are recorded (`guide/design-decisions.md`).
 - **Principles in the work.** Nine principles, four about directing an agent and five about building robots, sit on the units where they apply. The tutor shows one in a line when it applies and doesn't lecture it.
 - **Viam's own courses, videos and docs come into the conversation.** 108 units name the lesson, video, page or repository to use and which part. `guide/viam-courses.md` and `guide/viam-videos.md` are re-indexed by concept.
@@ -25,7 +37,7 @@ The structure changed. The thirteen workflow skills are gone, and the tutor teac
 ### The redesign (0.5.0-dev)
 
 - **What's taught.** How to brief an agent, delegate, and judge its evidence, with Viam and robotics concepts arriving as the build needs them. `AGENTS.md` is rewritten around that.
-- **Paths, not menus.** The learner says a goal and the tutor lays out four to seven stops, each a working thing with its concept, its evidence, and the credential it can earn. Every stop is labeled built, new, or idea. the paths guide (now `guide/features.md`) has the method, two worked paths (teleoperation, and catching a ball), and a table of what the simulation module can and can't do to stress a build, read from its source.
+- **Paths, not menus.** The learner says a goal and the tutor lays out four to seven stops, each a working thing with its concept, its evidence, and the credential it can earn. Every stop is labeled built, new, or idea. the paths guide (now the features guide) has the method, two worked paths (teleoperation, and catching a ball), and a table of what the simulation module can and can't do to stress a build, read from its source.
 - **The loop at every stop:** brief, delegate, verify, iterate. One prediction per stop, with a mechanism and a confidence. A high-confidence miss gets an extra beat. Questions the learner leaves behind are parked and brought back.
 - **Ambitious options at forks.** Where a stop has a real design choice the tutor offers two or three ways, at least one bold.
 - **A standing yes.** Asked once, and scoped to machines the tutor creates in the session. Money, a real arm, a machine it didn't create (a lab bench included), and deleting always get a fresh yes. The tutor creates and configures the learner's machines and says where to look in the app.
