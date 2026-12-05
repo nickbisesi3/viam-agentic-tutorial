@@ -12,6 +12,7 @@ It isn't written for one product, and the concept units name none.
 | Writes files | Saving your progress between sessions | The agent keeps progress in the chat |
 | Runs shell commands | The Viam CLI, the simulation test script, training | You run the commands and paste the output |
 | Shows or reads images | Camera checks | You look at the camera in the Viam app |
+| Opens web pages in a browser you can watch (optional) | The tutor showing you the Viam app: your machine's **3D SCENE** tab, a camera | You open the app in your own browser, and the tutor says where to look |
 
 ## Connect to Viam
 
@@ -46,6 +47,18 @@ VERIFY: this project hasn't run that command. Check it against your client's own
 After adding the server you sign in, then start a new session. An agent loads its tools when a session starts, so the new server shows up in the next one. The tutor saves your place first and gives you one line to paste.
 
 **Check:** ask your agent to call `list_organizations`. It should name your organization.
+
+## A browser you both can see (optional)
+
+Some clients give the agent a browser that you can watch: a pane beside the chat, or a window it drives. If yours does, sign in to [app.viam.com](https://app.viam.com) there once. The tutor then opens your machine's page for you and shows you the **3D SCENE** tab, so your first look at a robot doesn't depend on finding the right tab.
+
+You sign in yourself. The tutor never types your password, and it only navigates and looks: every change to a machine still goes through a named Viam tool.
+
+| Client | Browser the agent can open | Seen working |
+|---|---|---|
+| Claude Code desktop | The built-in browser pane | 2026-12-05, by the author: a simulated machine's **3D SCENE** tab loaded and showed the arm |
+
+If you've tried another client, add a row.
 
 ## Viam's agentic kit (optional)
 

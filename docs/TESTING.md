@@ -48,6 +48,8 @@ What went wrong, in the order it was fixed on 2026-12-05:
 
 None of these fixes has been run with a learner. The next run tests them.
 
+**The app in the agent's browser.** On 2026-12-05 the author's agent (Claude Code desktop, its built-in browser, already signed in to Viam) opened the simulated machine left from the run above. The machine's page loaded, the tabs read **CONFIGURE**, **CONTROL**, **LOGS**, **CONNECT**, **3D SCENE** and **MOTION**, and the **3D SCENE** tab showed the arm, the camera's point cloud and the frame tree. The agent navigated and looked, and pressed no control. `start-here` now offers this as an optional setup step ("A browser you both can see"). Not tried: the sign-in from a signed-out browser, another client, a lab bench, or a learner.
+
 History: when the workflows were replaced on 2026-12-03, none had had a first run. They were: `start-here`, `stress-and-measure` (its scripts have had one real run, below; the workflow hadn't), `drive-a-robot` (simulation route), `drive-a-robot` (real SO-101 route, draft), `connect-and-look`, `first-build-on-your-computer`, `first-build-in-simulation`, `see-with-vision`, `capture-and-review-data`, `train-a-policy` (fast path), `train-a-policy` (smoke loop), `build-a-simulation-test`, `publish-your-own-fragment`, `debug-with-your-agent`, `write-your-own-workflow`, `connect-a-real-machine`.
 
 Fragments waiting for a first run: the three in `fragments/`.

@@ -53,6 +53,7 @@ Append `session_start` to `.learner/log.jsonl` at once, so the clock starts with
 | Viam's tools are loaded in this session | Call `list_organizations` (read-only). A server that is configured isn't the same as tools you can call: only the call tells you | "If Viam isn't connected", below |
 | The host's organization is visible | The join line's organization is in the result | The invitation isn't accepted yet: they accept it in their email or at app.viam.com, then you call again |
 | No terms-of-service error | The call returned organizations, not an error | They log in at app.viam.com and accept the terms |
+| You have a browser the learner can see (optional) | You have a tool that opens a web page in a pane or window they can watch | Skip it. They watch in their own browser, and you say where to look |
 | Python can make a secure connection | `python3 -c "import urllib.request; urllib.request.urlopen('https://app.viam.com', timeout=10)"` | "If Python can't verify certificates", below. Fix it now, before any stop runs SDK code |
 
 Check `viam-server`, the operating system, and the Viam CLI as part of the background start for stop 1, not here.
@@ -80,6 +81,23 @@ If the learner offered a project in their first message, save it in one line in 
 - **With no join line, and an organization that looks like a group's** (its name isn't the learner's own, or it holds many other people's machines): ask once which to build in, in the same message as the nickname. Say the trade in a line: "Your host can only see machines in the group's organization. In your own, nobody sees your work but you."
 
 Record the answer on the Group line of the progress file. Don't pick the learner's own organization silently when a group's is in reach.
+
+### A browser you both can see
+
+If you can open a web page where the learner can watch, use it for the Viam app. It turns "go and find the **3D SCENE** tab" into "look, here it is", and it's the fastest route to the first look. Set it up in setup, so the sign-in doesn't land in the middle of stop 1.
+
+1. Open app.viam.com in your browser. If the app shows the learner's machines, they're signed in already: say so and move on.
+2. If it shows a sign-in page, it's a **You do**, in the same message as the nickname and the standing yes: "Sign in to Viam in the browser I opened. I'll show you things there as we build." Never type their email, password or a code, and never ask for one in the chat (`AGENTS.md`, rule 8).
+3. Check the organization shown at the top of the app against the one you're building in.
+
+Rules for your browser, on every machine:
+
+- **Navigate and look. Nothing else.** Open a machine, open a tab, take a picture of it to check what's there. Every change still goes through a Viam tool, so it has a name and a category the learner can see.
+- **No controls.** Never press one on the **CONTROL** or **MOTION** tab. Those move hardware. If the learner wants to press one, it's theirs to press, in the pane, with their eyes on the robot.
+- **Someone else's machine:** open its page only if the join line or the host says tutors may connect to it. Opening the **CONTROL** or **3D SCENE** tab connects to the machine.
+- **Say what you see, and check it against a tool.** A picture of the scene is evidence for the learner to judge. The pose still comes from a read.
+
+Seen once: on 2026-12-05 the author's agent opened a simulated machine's **3D SCENE** tab in its own browser and saw the arm, the camera's point cloud and the frame tree (`docs/TESTING.md`). No learner has used it. Add a friction line if the app doesn't load or the scene stays empty where you are.
 
 ### If Viam isn't connected
 
@@ -174,7 +192,7 @@ Write the path in the progress file, with `Resume at:`, and record a `project` e
 
 **Goal:** They see a robot, within five of their turns from the project being set.
 
-When the background work is ready, show it before anything else: say where to look, the way the app names it (the **3D SCENE** tab for an arm, the **CONTROL** tab for a camera), read the config back in three lines (the arm, the gripper, the cameras), and show one camera image if you can see images. Record `first_look` with `what` (own machine, demo machine, or lab bench) and `turns`.
+When the background work is ready, show it before anything else. If you have a browser the learner can see, open the machine's **3D SCENE** tab there yourself and say "look". If not, say where to look, the way the app names it (the **3D SCENE** tab for an arm, the **CONTROL** tab for a camera). Then read the config back in three lines (the arm, the gripper, the cameras), and show one camera image if you can see images. Record `first_look` with `what` (own machine, demo machine, or lab bench) and `turns`.
 
 If the background work fails or runs past three learner turns, don't keep them waiting on it. Show them a robot another way in the same turn, and say why:
 
