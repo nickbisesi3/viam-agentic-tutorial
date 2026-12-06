@@ -238,7 +238,7 @@ VIAM_WORDING = [
     (re.compile(r"\bdrop[- ]down\b"), "write 'dropdown'"),
     (re.compile(r"\bon the app\b"), "write 'in the app'"),
     (re.compile(r"\b[Vv]iam org\b"), "spell out 'organization'"),
-    (re.compile(r"\s[—–]\s"), "no spaces around a dash; a comma or a full stop usually reads better"),
+    (re.compile(r"\s[—–]\s"), "no spaces around a dash; a comma or a full step usually reads better"),
     (re.compile(r"(?<!Stop )(?<!Restart )(?<![\w/-])sims?(?![\w-])"), "write 'simulation'; only the app's buttons say 'sim'"),
 ]
 

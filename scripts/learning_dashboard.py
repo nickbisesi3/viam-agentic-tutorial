@@ -123,7 +123,7 @@ def group_rows(notes):
         rows.append({
             "group": label, "first": min(n["date"] for n in members), "learners": count,
             "versions": ", ".join(sorted({n["version"] for n in members if n["version"]})) or "not recorded",
-            "stops": f"{sum(n['stops']['done'] for n in members) / count:.1f}",
+            "steps": f"{sum(n['steps']['done'] for n in members) / count:.1f}",
             "met": f"{sum(len(n['concepts_met']) for n in members) / count:.1f}",
             "decisions": f"{sum(len(n['decisions']) for n in members) / count:.1f}",
             "credentials": f"{sum(len(n['credentials']) for n in members) / count:.1f}",
@@ -139,13 +139,13 @@ def page(notes, concepts, skipped, title):
     learners = len(notes)
     held = collections.Counter(concept for note in notes for concept in note["credentials"])
     met = collections.Counter(concept for note in notes for concept in note["concepts_met"])
-    stops = sum(n["stops"]["done"] for n in notes)
+    steps = sum(n["steps"]["done"] for n in notes)
     decisions = collections.Counter(decision for note in notes for decision in note["decisions"])
     answers = sum(n["hints"]["answer"] for n in notes)
     stuck = collections.defaultdict(list)
     for note in notes:
         for item in note["stuck"]:
-            stuck[concepts[item["concept"]]["title"] if item["concept"] else "Setup, or a stop of their own project"].append(
+            stuck[concepts[item["concept"]]["title"] if item["concept"] else "Setup, or a step of their own project"].append(
                 (note["nickname"], item))
 
     out = [f"<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
@@ -154,7 +154,7 @@ def page(notes, concepts, skipped, title):
            f"<header><p class=\"tag\">Learning dashboard</p><h1>{e(title)}</h1></header>",
            "<section class=\"stats\">",
            f"<div><p class=\"tag\">Learners</p><b>{learners}</b><small>shared a note</small></div>",
-           f"<div><p class=\"tag\">Stops done</p><b>{stops}</b><small>across everyone's projects</small></div>",
+           f"<div><p class=\"tag\">Steps done</p><b>{steps}</b><small>across everyone's projects</small></div>",
            f"<div><p class=\"tag\">Concepts met</p><b>{len(met)}</b><small>of {len(concepts)} in the toolbox, by at least one learner</small></div>",
            f"<div><p class=\"tag\">Credentials</p><b>{sum(held.values())}</b><small>claimed across {len(held)} concepts</small></div>",
            f"<div><p class=\"tag\">Decisions made</p><b>{sum(decisions.values())}</b><small>worked out from what the project needs</small></div>",
@@ -196,7 +196,7 @@ def page(notes, concepts, skipped, title):
         out.append("</section>")
 
         out.append("<section><h2>Learners</h2><div class=\"scroll\"><table><tr><th>Learner</th><th>Group</th>"
-                   "<th>Milestone</th><th>Building</th><th>Stops done (no hints)</th><th>Briefs with a check</th>"
+                   "<th>Milestone</th><th>Building</th><th>Steps done (no hints)</th><th>Briefs with a check</th>"
                    "<th>Concepts met</th><th>Credentials</th><th>Decisions made</th><th>Shown or explained</th><th>Predictions matched</th>"
                    "<th>Help: nudges, pointers, answers</th></tr>")
         for note in notes:
@@ -206,7 +206,7 @@ def page(notes, concepts, skipped, title):
             out.append(f"<tr><td>{e(note['nickname'])}<br><span class=\"who\">{e(note['date'])}</span></td>"
                        f"<td>{e(note['group'])}</td><td>{e(note['milestone'] or 'a session')}</td>"
                        f"<td>{e(note.get('goal') or 'no project recorded')}</td>"
-                       f"<td class=\"n\">{note['stops']['done']} ({note['stops']['unaided']})</td>"
+                       f"<td class=\"n\">{note['steps']['done']} ({note['steps']['unaided']})</td>"
                        f"<td class=\"n\">{note['briefs']['with_check']} of {note['briefs']['given']}</td>"
                        f"<td class=\"n\">{len(note['concepts_met'])}</td><td>{chips}</td>"
                        f"<td class=\"n\">{len(note['decisions'])}</td>"
@@ -236,12 +236,12 @@ def page(notes, concepts, skipped, title):
 
         rows = group_rows(notes)
         out.append("<section><h2>Over time, by group</h2><div class=\"scroll\"><table><tr><th>Group</th><th>First day</th>"
-                   "<th>Repo version</th><th>Learners</th><th>Stops done each</th><th>Concepts met each</th>"
+                   "<th>Repo version</th><th>Learners</th><th>Steps done each</th><th>Concepts met each</th>"
                    "<th>Decisions each</th><th>Credentials each</th><th>Concepts shown or explained</th>"
                    "<th>Predictions matched</th><th>Answers given each</th></tr>")
         for row in rows:
             out.append(f"<tr><td>{e(row['group'])}</td><td class=\"n\">{e(row['first'])}</td><td>{e(row['versions'])}</td>"
-                       f"<td class=\"n\">{row['learners']}</td><td class=\"n\">{row['stops']}</td>"
+                       f"<td class=\"n\">{row['learners']}</td><td class=\"n\">{row['steps']}</td>"
                        f"<td class=\"n\">{row['met']}</td><td class=\"n\">{row['decisions']}</td>"
                        f"<td class=\"n\">{row['credentials']}</td>"
                        f"<td class=\"n\">{row['outcomes']}</td><td class=\"n\">{row['predictions']}</td>"
@@ -263,7 +263,7 @@ def spoken(notes, concepts, skipped):
     held = collections.Counter(concept for note in notes for concept in note["credentials"])
     met = collections.Counter(concept for note in notes for concept in note["concepts_met"])
     lines = [f"{len(notes)} learner{'' if len(notes) == 1 else 's'} shared a note.",
-             f"Stops done: {sum(note['stops']['done'] for note in notes)}. Concepts met: {len(met)}. "
+             f"Steps done: {sum(note['steps']['done'] for note in notes)}. Concepts met: {len(met)}. "
              f"Credentials claimed: {sum(held.values())}. Design decisions made: {sum(len(note['decisions']) for note in notes)}."]
     if held:
         top = ", ".join(f"{concepts[c]['title']} ({n})" for c, n in held.most_common(3))

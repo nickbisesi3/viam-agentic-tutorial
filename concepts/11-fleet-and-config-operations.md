@@ -1,6 +1,6 @@
 # Layer 11: Fleet and config operations
 
-What changes when one working machine becomes several: where machines live, how they share config, what changed and when, how updates arrive, and what runs on a schedule. A stop pulls these in when a second machine needs the same setup, or when the first has to run without anyone watching.
+What changes when one working machine becomes several: where machines live, how they share config, what changed and when, how updates arrive, and what runs on a schedule. A step pulls these in when a second machine needs the same setup, or when the first has to run without anyone watching.
 
 The order that works: organizations and locations first, because they decide who a change can reach. Then fragments, then history and updates. Ask what a change will reach before making it.
 
@@ -39,7 +39,7 @@ The order that works: organizations and locations first, because they decide who
 **End state:** You can turn working config into a fragment with a variable, use it on a second machine, and say which machines a change to it will reach.
 **Needs:** `config`, `machine`
 **Decision:** `one-machine-or-fragment`
-**Trap:** A write to a fragment is a write to every machine that follows it, a real arm included. Before each one, say which machines it reaches: the **Fragments in use** tab on the fragments page lists them. A variable with no default that a machine doesn't set stops that machine's config from loading. Making a fragment public or unlisted shows it, and every later change, to people outside the organization, so visibility is the learner's own click. Never edit a fragment the learner doesn't own.
+**Trap:** A write to a fragment is a write to every machine that follows it, a real arm included. Before each one, say which machines it reaches: the **Fragments in use** tab on the fragments page lists them. A variable with no default that a machine doesn't set steps that machine's config from loading. Making a fragment public or unlisted shows it, and every later change, to people outside the organization, so visibility is the learner's own click. Never edit a fragment the learner doesn't own.
 **Viam can show:**
 - `read_fragment_config` shows a `$variable` with a `default_value`.
 - A second machine's config lists the fragment, with a value set for the variable.

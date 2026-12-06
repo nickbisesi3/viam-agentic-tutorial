@@ -49,7 +49,7 @@ ul { margin: 0; padding-left: 1.1rem; } li { margin: .4rem 0; } li::marker { col
 <header><p class="tag">Learning dashboard</p><h1>open-lab-example</h1></header>
 <section class="stats">
 <div><p class="tag">Learners</p><b>2</b><small>shared a note</small></div>
-<div><p class="tag">Stops done</p><b>5</b><small>across everyone's projects</small></div>
+<div><p class="tag">Steps done</p><b>5</b><small>across everyone's projects</small></div>
 <div><p class="tag">Concepts met</p><b>9</b><small>of 111 in the toolbox, by at least one learner</small></div>
 <div><p class="tag">Credentials</p><b>3</b><small>claimed across 3 concepts</small></div>
 <div><p class="tag">Decisions made</p><b>4</b><small>worked out from what the project needs</small></div>
@@ -75,14 +75,14 @@ ul { margin: 0; padding-left: 1.1rem; } li { margin: .4rem 0; } li::marker { col
 <tr><td>Which interface drives it</td><td class="n">1</td></tr>
 </table></div>
 </section>
-<section><h2>Learners</h2><div class="scroll"><table><tr><th>Learner</th><th>Group</th><th>Milestone</th><th>Building</th><th>Stops done (no hints)</th><th>Briefs with a check</th><th>Concepts met</th><th>Credentials</th><th>Decisions made</th><th>Shown or explained</th><th>Predictions matched</th><th>Help: nudges, pointers, answers</th></tr>
+<section><h2>Learners</h2><div class="scroll"><table><tr><th>Learner</th><th>Group</th><th>Milestone</th><th>Building</th><th>Steps done (no hints)</th><th>Briefs with a check</th><th>Concepts met</th><th>Credentials</th><th>Decisions made</th><th>Shown or explained</th><th>Predictions matched</th><th>Help: nudges, pointers, answers</th></tr>
 <tr><td>learner-b<br><span class="who">2026-12-04</span></td><td>open-lab-example</td><td>end of the session</td><td>Make an arm go around things</td><td class="n">2 (0)</td><td class="n">1 of 2</td><td class="n">4</td><td><span class="empty">none yet</span></td><td class="n">1</td><td class="n">1 of 3</td><td class="n">0 of 1</td><td class="n">0, 1, 2</td></tr>
-<tr><td>learner-a<br><span class="who">2026-12-11</span></td><td>open-lab-example</td><td>finished the stop: stop a move on purpose</td><td>An arm that sorts blocks by color into two bins</td><td class="n">3 (2)</td><td class="n">3 of 4</td><td class="n">9</td><td><span class="chip">Obstacles and colliders</span><span class="chip">Motion planning</span><span class="chip">Reference frames</span></td><td class="n">3</td><td class="n">5 of 6</td><td class="n">1 of 2</td><td class="n">0, 1, 0</td></tr>
+<tr><td>learner-a<br><span class="who">2026-12-11</span></td><td>open-lab-example</td><td>finished the step: stop a move on purpose</td><td>An arm that sorts blocks by color into two bins</td><td class="n">3 (2)</td><td class="n">3 of 4</td><td class="n">9</td><td><span class="chip">Obstacles and colliders</span><span class="chip">Motion planning</span><span class="chip">Reference frames</span></td><td class="n">3</td><td class="n">5 of 6</td><td class="n">1 of 2</td><td class="n">0, 1, 0</td></tr>
 </table></div></section>
 <section><h2>Where people got stuck</h2>
 <ul>
 <li><b>Obstacles and colliders</b>: 2 of 2. the obstacle module didn&#x27;t load <span class="who">(learner-b)</span>; the first obstacle had no frame and the planner went through it <span class="who">(learner-a)</span></li>
-<li><b>Setup, or a stop of their own project</b>: 1 of 2. Viam&#x27;s MCP server wasn&#x27;t connected, and the learner had to leave the chat to add it <span class="who">(learner-b)</span></li>
+<li><b>Setup, or a step of their own project</b>: 1 of 2. Viam&#x27;s MCP server wasn&#x27;t connected, and the learner had to leave the chat to add it <span class="who">(learner-b)</span></li>
 <li><b>Fragments</b>: 1 of 2. the tutor asked the learner to add the fragment by hand, and they couldn&#x27;t find where; the app calls them Blocks <span class="who">(learner-b)</span></li>
 </ul>
 </section>
@@ -92,7 +92,7 @@ ul { margin: 0; padding-left: 1.1rem; } li { margin: .4rem 0; } li::marker { col
 <section><h2>What they want to build next</h2>
 <ul><li>The same arm, finding a block by its color <span class="who">(learner-a)</span></li></ul>
 </section>
-<section><h2>Over time, by group</h2><div class="scroll"><table><tr><th>Group</th><th>First day</th><th>Repo version</th><th>Learners</th><th>Stops done each</th><th>Concepts met each</th><th>Decisions each</th><th>Credentials each</th><th>Concepts shown or explained</th><th>Predictions matched</th><th>Answers given each</th></tr>
+<section><h2>Over time, by group</h2><div class="scroll"><table><tr><th>Group</th><th>First day</th><th>Repo version</th><th>Learners</th><th>Steps done each</th><th>Concepts met each</th><th>Decisions each</th><th>Credentials each</th><th>Concepts shown or explained</th><th>Predictions matched</th><th>Answers given each</th></tr>
 <tr><td>open-lab-example</td><td class="n">2026-12-04</td><td>0.5.0-dev</td><td class="n">2</td><td class="n">2.5</td><td class="n">6.5</td><td class="n">2.0</td><td class="n">1.5</td><td class="n">67% (6 of 9)</td><td class="n">33%</td><td class="n">1.0</td></tr>
 </table></div></section>
 <footer>Built from notes learners chose to share. Each one was written by the learner's own tutor agent from their record: claimed, not verified by a host. A concept where several people got stuck is a problem with the unit, the agent, or the platform, not with the learners. 1 comment or file held no valid note and were left out. viam-agentic-tutorial is a community project, not Viam's.</footer>

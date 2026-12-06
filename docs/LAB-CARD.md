@@ -43,8 +43,8 @@ These times are targets. Nobody has run them with a real group yet.
 |---|---|---|
 | 3 | You paste the join line. The tutor checks its own setup without asking you anything: files, the shell, `git`, `python3`, Viam, and that it can see the host's organization. It reports what works, and only what doesn't | Nothing, unless Viam isn't connected. Then: add the MCP server (the tutor offers to do it if your agent allows), sign in, start a new session, and paste one line. The tutor resumes from the saved file |
 | 5 | It asks for two things: a nickname, and the standing yes | Answer both |
-| 8 | It asks what you want to build, offers a few places people start, and talks with you until the project is yours. Then it says what the first stop is and which concepts it needs, with the one or two stops after it | Say your project, in your own words. Agree to the first stop, or change it |
-| 30 | The first stop. The tutor builds, shows you a robot, and puts the evidence in front of you | Say what to build and how you'll know it works. Judge what comes back |
+| 8 | It asks what you want to build, offers a few places people start, and talks with you until the project is yours. Then it says what the first step is and which concepts it needs, with the one or two steps after it | Say your project, in your own words. Agree to the first step, or change it |
+| 30 | The first step. The tutor builds, shows you a robot, and puts the evidence in front of you | Say what to build and how you'll know it works. Judge what comes back |
 
 The standing yes, in the tutor's words:
 
@@ -78,7 +78,7 @@ A card says: claimed, checked by your tutor agent, not verified by a host, and i
 
 ## Your learning note
 
-At a milestone, such as a stop you're proud of or the end of the session, the tutor offers to write a short note: what you can do now, what surprised you, where you got stuck, and what you want to build next. It asks you two questions and drafts the rest.
+At a milestone, such as a step you're proud of or the end of the session, the tutor offers to write a short note: what you can do now, what surprised you, where you got stuck, and what you want to build next. It asks you two questions and drafts the rest.
 
 If you say yes, it posts the note on the group's thread, or gives you the text to paste. A posted note is public and appears under your GitHub username. It holds your nickname and a few counts, and no names, keys, or IDs. Sharing is your choice.
 

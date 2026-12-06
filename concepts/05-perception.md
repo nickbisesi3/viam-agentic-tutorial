@@ -1,6 +1,6 @@
 # Layer 5: Perception
 
-How a machine turns camera pixels into something it can act on: a label, a box, a point in the world, a place to grasp. A stop pulls these in the moment the robot has to find something it wasn't told the position of.
+How a machine turns camera pixels into something it can act on: a label, a box, a point in the world, a place to grasp. A step pulls these in the moment the robot has to find something it wasn't told the position of.
 
 The order that works: know the camera (intrinsics, distortion), then get a label or a box, then turn the box into a point, then act on it. Thresholds and labeling come in when the first result is wrong in a way you can name.
 

@@ -1,6 +1,6 @@
 # Credentials that can be checked: a design
 
-This is a design, not a stop, and it is on hold. Nothing on this page is built or deployed, and nothing will be until the maintainer says so. It was written before the tutorial was rebuilt around a project, stops and concepts. The options below haven't been revisited since.
+This is a design, not a step, and it is on hold. Nothing on this page is built or deployed, and nothing will be until the maintainer says so. It was written before the tutorial was rebuilt around a project, steps and concepts. The options below haven't been revisited since.
 
 ## What exists today
 

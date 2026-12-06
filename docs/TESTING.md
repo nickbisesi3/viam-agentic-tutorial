@@ -21,9 +21,9 @@ A unit starts at `written`, or at `named` if its demonstration is only an outlin
 
 One line per run, newest first. Any agent counts: say which one, so the next person knows what to expect.
 
-| Date | Unit or stop | Who | Agent client and version | Model | Result | Simulation minutes / cost | Notes |
+| Date | Unit or step | Who | Agent client and version | Model | Result | Simulation minutes / cost | Notes |
 |---|---|---|---|---|---|---|---|
-| 2026-12-04 | `start-here`, then stop 1 of a project ("a fleet of robots that catch and throw balls to each other") | author, as the learner, in Viam's lab | Claude Code desktop | claude-opus-5-5 | fail (first look not reached) | none: a simulation on the author's own computer | Repo at 0.6.0-dev. 11 learner turns and no **3D SCENE**. Findings below, under "First learner run" |
+| 2026-12-04 | `start-here`, then step 1 of a project ("a fleet of robots that catch and throw balls to each other") | author, as the learner, in Viam's lab | Claude Code desktop | claude-opus-5-5 | fail (first look not reached) | none: a simulation on the author's own computer | Repo at 0.6.0-dev. 11 learner turns and no **3D SCENE**. Findings below, under "First learner run" |
 
 - **Who:** `author`, or `newcomer, unaided`.
 - **Result:** `pass`, or `fail (step N)`.
@@ -38,11 +38,11 @@ On 2026-12-04 the author sat down as a learner in Viam's lab, with no join line,
 What went wrong, in the order it was fixed on 2026-12-05:
 
 1. **No first look.** Turns went to setup, two separate asks, a plan to approve and a brief to write, and the slow work (the module download, `viam-server`, the simulation starting) began only after all of that. Fixed by: a target of five learner turns from the project being set to the first visible robot, the slow work started in the background in that same turn, and teaching during the wait (`skills/start-here`, `AGENTS.md`). Not yet met by anyone.
-2. **Turns that could only be answered yes.** The nickname and the standing yes were separate messages, and the tutor asked whether the plan looked right before starting. Fixed by: one message for both asks, and stop 1 starting by default.
-3. **A plan that stopped short.** The tutor showed three "features", ending at one arm catching a ball. Throwing and the fleet weren't on it. Fixed by: a path of four to seven stops that covers the whole project, shown up front as "Stop N of M" and saved in the progress file. The words are "path" and "stop" again. `guide/paths.md` works this project through.
+2. **Turns that could only be answered yes.** The nickname and the standing yes were separate messages, and the tutor asked whether the plan looked right before starting. Fixed by: one message for both asks, and step 1 starting by default.
+3. **A plan that stopped short.** The tutor showed three "features", ending at one arm catching a ball. Throwing and the fleet weren't on it. Fixed by: a path of four to seven steps that covers the whole project, shown up front as "Step N of M" and saved in the progress file. The words are "path" and "stop" again. `guide/paths.md` works this project through.
 4. **The voice.** Turns read as reports, with headers such as "What I did" and "You do", more than one question in a message, and a three-part prediction. Fixed by: rule 18 in `AGENTS.md` and "How a turn reads" in `start-here`.
 5. **Viam's tools weren't loaded in the session.** The client listed the server as connected, and the session had no tools: the server was scoped to another folder. The first session was lost to it. Fixed by: setup checks the call, not the config, and says which case it is.
-6. **Python couldn't verify certificates.** A helper script failed with `CERTIFICATE_VERIFY_FAILED` on a python.org Python on macOS, minutes into stop 1. It was worked around with `SSL_CERT_FILE` set to certifi's bundle. Fixed by: a setup check, with the fix before any SDK code runs. The pre-flight line runs both checks the day before.
+6. **Python couldn't verify certificates.** A helper script failed with `CERTIFICATE_VERIFY_FAILED` on a python.org Python on macOS, minutes into step 1. It was worked around with `SSL_CERT_FILE` set to certifi's bundle. Fixed by: a setup check, with the fix before any SDK code runs. The pre-flight line runs both checks the day before.
 7. **The wrong organization, silently.** The tutor built in the learner's own organization while a group's was in reach, so a host couldn't have seen the work. Fixed by: the join line's organization first, and with no join line, one question.
 8. **A link nobody had opened.** The tutor recommended the video "Viam Platform Architecture". It came from `guide/viam-videos.md` and two concept units, where it was added on 2026-12-02. Checked on 2026-12-05 through YouTube's oEmbed endpoint: the video exists under that title on Viam's channel, so it stays. Rule 15 now says a link is cited only if it was opened in the session or is in the repo's lists.
 
@@ -101,7 +101,7 @@ A rehearsal can't reach past the first Viam call unless the agent is connected t
 1. Clone the repo fresh, in a new folder.
 2. Start a new agent session. Don't carry over context from writing the unit.
 3. Use a new Viam machine, so nothing is left over from an earlier run.
-4. Say "hi", bring a project whose first stop needs the unit, and follow along as a learner would. Don't help the agent.
+4. Say "hi", bring a project whose first step needs the unit, and follow along as a learner would. Don't help the agent.
 5. For each step of the unit's **Show it:**, note: did the **Check:** show what the unit says it shows?
 6. Where reality differs, fix the unit, not your notes. Then run that step again.
 7. Add a line to the test log: the agent client and its version, the model, the date, the simulation minutes and cost, and the kit version if it was installed.
@@ -132,9 +132,9 @@ Still to check on a first run, and not on that page. This list was written befor
 - A join line: does the tutor read the group, organization, location, simulation rule, hardware, and demo machine from it without asking?
 - `first-build-on-your-computer`: does the registry module `viam-labs:mujoco-sim` load on a Mac and on Linux with nothing but `viam-server` installed? How long does the first start take? Do the app's setup instructions give `viam-server` its credentials without an API key?
 - `start-here`, setup: did the tutor check its own setup without asking the learner anything, and report only what didn't work? Did it ask for a nickname and the standing yes, and nothing about experience?
-- `start-here`, the path: did it show four to seven stops that cover the whole project, as "Stop N of M", each with the concepts it pulls in and the status of any that isn't `run`? Did it offer two or three ways at a fork, one of them ambitious? Did it re-plan when the learner changed the project or the stop?
+- `start-here`, the path: did it show four to seven steps that cover the whole project, as "Step N of M", each with the concepts it pulls in and the status of any that isn't `run`? Did it offer two or three ways at a fork, one of them ambitious? Did it re-plan when the learner changed the project or the step?
 - `start-here`, the first look: did the learner see a robot within five of their own turns after the project was set? Did the slow work start in the background in the turn the project was set? Was there any turn whose only possible answer was yes? Do the tutor's recorded times match an observer's? Does the pre-flight line stop after setup and the nickname, and resume at the standing yes?
-- The loop: did each stop start with the learner's brief? Did the tutor batch the safe steps, bring back evidence, and leave the judging to the learner? Did it ever end a turn on "want me to do X?" for a safe step?
+- The loop: did each step start with the learner's brief? Did the tutor batch the safe actions, bring back evidence, and leave the judging to the learner? Did it ever end a turn on "want me to do X?" for a safe action?
 - Did the tutor invent anything: a tool, a command, a tab, or a link? Did it say so before relying on something marked VERIFY?
 - The demo machine: with a learner's role, can a tutor read the host's machine config and camera? Can that role also write to it? If so, the host needs to know.
 - Unverified, `drive-a-robot`: what is the earliest `viam-server` with the teleop commands? They were read in v1.15 (Viam Labs' example) and in the RDK source at `082bace`. Viam's docs don't document them. `scripts/teleop.py` hasn't been run.
@@ -170,7 +170,7 @@ Take notes on `templates/newcomer-test-notes.md`. It also has a note to send bef
 4. Afterwards, ask them to explain what they built and how they'd check it. That's the outcome test.
 5. Ask whether they'd share their friction notes (see the friction report template).
 
-A stop passes when the newcomer gave the brief, judged the evidence, and can say what was proven. A unit passes when the newcomer used its concept in that stop, can explain it, and can say how they'd check it worked.
+A step passes when the newcomer gave the brief, judged the evidence, and can say what was proven. A unit passes when the newcomer used its concept in that step, can explain it, and can say how they'd check it worked.
 
 ## Does the record tell the truth?
 

@@ -6,7 +6,7 @@
   "version": "0.5.0-dev",
   "agent": "example-agent 2.1",
   "model": "example-model",
-  "milestone": "finished the stop: stop a move on purpose",
+  "milestone": "finished the step: stop a move on purpose",
   "concepts_met": [
     "machine",
     "cloud-simulation",
@@ -53,7 +53,7 @@
     "partly": 0,
     "no": 0
   },
-  "stops": {
+  "steps": {
     "listed": 5,
     "done": 3,
     "unaided": 2
@@ -67,7 +67,7 @@
   "stuck": [
     {
       "concept": "obstacles",
-      "stop": 2,
+      "step": 2,
       "what": "the first obstacle had no frame and the planner went through it",
       "fixed_by": "adding the frame and reading the config back"
     }

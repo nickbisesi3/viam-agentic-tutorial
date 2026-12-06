@@ -41,7 +41,7 @@ A fragment changes your machine's config as soon as you save. Read the JSON befo
 Make your fragment with the Fragments unit, then:
 
 1. Save your fragment's JSON here as `<what-it-adds>.json`. Take out organization IDs, machine addresses and keys.
-2. Give every variable a `default_value`. A variable with no default that a machine doesn't set stops that machine's config from loading.
+2. Give every variable a `default_value`. A variable with no default that a machine doesn't set steps that machine's config from loading.
 3. Add a row to the table above, with the date you tested it and what you saw.
 4. Run `python3 scripts/check_concepts.py`.
 

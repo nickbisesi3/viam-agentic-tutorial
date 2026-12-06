@@ -39,7 +39,7 @@ To pair a unit with a course of your own, change that line.
 
 ## What a friction report gives you
 
-When a learner agrees to share one, it says which concept unit and which stop, what the agent tried, what went wrong, and what fixed it, with IDs and credentials removed.
+When a learner agrees to share one, it says which concept unit and which step, what the agent tried, what went wrong, and what fixed it, with IDs and credentials removed.
 A set of them shows where newcomers struggle and where an agent misreads the docs.
 
 ## What isn't proven yet

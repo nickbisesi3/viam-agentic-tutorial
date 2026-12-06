@@ -1,6 +1,6 @@
 # Layer 2: Components
 
-A component represents one piece of hardware. Its type sets its API, and every model of that type answers the same methods. A stop pulls in the unit for each piece of hardware it touches, and no more.
+A component represents one piece of hardware. Its type sets its API, and every model of that type answers the same methods. A step pulls in the unit for each piece of hardware it touches, and no more.
 
 The order that works for every one of them: find it in the config, read one value from it, and only then command it. Most units here are outlines: the tutor reads the component's API page first, and the two of you work it out on the learner's machine.
 
@@ -29,7 +29,7 @@ Whether `read_machine_api` can call each read method below is not settled: VERIF
 ## Gripper
 
 **Id:** `gripper`
-**What it is:** A gripper component controls a grasping device. Its API has `Open`, `Grab`, which closes and reports whether it grabbed something, `IsHoldingSomething`, and `Stop`. To mount it on an arm, its `frame` names the arm as parent.
+**What it is:** A gripper component controls a grasping device. Its API has `Open`, `Grab`, which closes and reports whether it grabbed something, `IsHoldingSomething`, and `Step`. To mount it on an arm, its `frame` names the arm as parent.
 **The problem:** The gripper said it grabbed the block. Whether the block came up with it is a different question.
 **Show it:**
 1. Find the gripper in the config with `read_machine_config` (read-only): its model, and the `parent` of its `frame`.

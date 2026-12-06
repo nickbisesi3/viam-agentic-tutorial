@@ -47,4 +47,4 @@ The lint keeps the map honest: a file listed under a source must link to it, a u
 
 ## Not used yet
 
-Some entries have an `idea` and nothing that uses them, among them the SDKs, the API, the visualization tools, the test widgets, the module starter and build action, the samples, the Micro-RDK, the motion tests, and the Homebrew formulae. Each `idea` says what a unit or a stop could do with it. `docs/ROADMAP.md` has what's planned.
+Some entries have an `idea` and nothing that uses them, among them the SDKs, the API, the visualization tools, the test widgets, the module starter and build action, the samples, the Micro-RDK, the motion tests, and the Homebrew formulae. Each `idea` says what a unit or a step could do with it. `docs/ROADMAP.md` has what's planned.

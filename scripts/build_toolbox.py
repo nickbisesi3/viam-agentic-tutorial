@@ -132,8 +132,8 @@ def index_md(layers):
         "Built by `scripts/build_toolbox.py` from the unit files in this folder. Don't edit it by hand.",
         "",
         f"The curriculum is {units} concept units in {len(layers)} layers, in Viam's own terms. "
-        "Nobody walks it in order. A learner brings a project, the tutor lays out a path of stops to it, "
-        "and each stop pulls in the units it needs (`guide/paths.md`).",
+        "Nobody walks it in order. A learner brings a project, the tutor lays out a path of steps to it, "
+        "and each step pulls in the units it needs (`guide/paths.md`).",
         "",
         "Each unit is small: what the concept is, the problem that makes you reach for it, one live "
         "demonstration on the learner's own project or machine, and where Viam teaches it properly. "

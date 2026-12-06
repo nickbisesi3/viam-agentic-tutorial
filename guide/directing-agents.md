@@ -2,7 +2,7 @@
 
 This guide is for you, the person. You're the engineering lead and the agent is your crew: you say what to build and how you'll both know it works, it builds and brings back evidence, and you judge. You bring a project, and the tutor teaches you Viam as the project needs it. This page is about the directing, and it carries over to any agent and any platform.
 
-The loop at every stop of your project is **brief, delegate, verify, iterate**. Sections 4 and 7 are the two halves you do yourself.
+The loop at every step of your project is **brief, delegate, verify, iterate**. Sections 4 and 7 are the two halves you do yourself.
 
 ## 1. What the agent actually is
 
@@ -24,7 +24,7 @@ When the agent says "loading the X skill", it's reading instructions. When it ca
 
 ## 3. What the agent may do alone, and what it stops for
 
-Asking before every small step makes you a button, and you stop reading. So you give a **standing yes** once: on machines the tutor creates for you in the session, it creates and configures things and shows you each change in the app. Four things are never covered, and it asks each time:
+Asking before every small action makes you a button, and you stop reading. So you give a **standing yes** once: on machines the tutor creates for you in the session, it creates and configures things and shows you each change in the app. Four things are never covered, and it asks each time:
 
 - anything that costs money
 - anything that moves real hardware
@@ -60,7 +60,7 @@ A fuller brief has four parts:
 
 Vague briefs get confident guesses. On a robot, a confident guess about a dimension is a collision.
 
-**Delegate in batches.** One brief can cover several safe steps: "create the machine, add the arm, and show me a camera image". You don't need to hand out one call at a time. What you can't batch across is anything on the list in section 3.
+**Delegate in batches.** One brief can cover several safe actions: "create the machine, add the arm, and show me a camera image". You don't need to hand out one call at a time. What you can't batch across is anything on the list in section 3.
 
 **At a fork, pick.** Where there's more than one sound way to build something, the tutor offers two or three with their trade-offs. Your pick, plus your check, is the brief. If every option looks safe, ask for a bolder one.
 

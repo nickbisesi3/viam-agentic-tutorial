@@ -34,7 +34,7 @@ def main():
         stale.unlink()
     run("credential.py", logs / "learner-a.jsonl", "--out-dir", cards)
     run("learning_note.py", logs / "learner-a.jsonl", "--out-dir", notes,
-        "--milestone", "finished the stop: stop a move on purpose",
+        "--milestone", "finished the step: stop a move on purpose",
         "--next", "The same arm, finding a block by its color")
     run("learning_note.py", logs / "learner-b.jsonl", "--out-dir", notes,
         "--milestone", "end of the session",

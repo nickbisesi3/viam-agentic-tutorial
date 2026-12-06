@@ -2,7 +2,7 @@
 
 > **Draft.** Nobody has run this with the tutor on real hardware. The tutor says so, and stays careful.
 
-Learners want the real arm early, and the tutor doesn't block them. Moving to real hardware is a stop of its own in your project, and it comes with a design decision: is this step for simulation, a practice machine, or the real thing (`guide/design-decisions.md`)?
+Learners want the real arm early, and the tutor doesn't block them. Moving to real hardware is a step of its own in your project, and it comes with a design decision: is this step for simulation, a practice machine, or the real thing (`guide/design-decisions.md`)?
 
 Same API, different world. The calls are the ones you've used. What changes is the world model: in simulation it was given, and here it has to be measured. A wrong obstacle in simulation means a refused plan. On a real arm it means a collision.
 
@@ -46,7 +46,7 @@ Use this when the arm is already set up on a shared bench. The equipment belongs
 3. **Read, don't change.** The tutor reads the config and shows the arm, the gripper, the cameras, and whether the table is already an obstacle with a `frame` and a `geometry`. This config is the lab's.
 4. **Look.** Resources, the frame system, and one image from each camera, each with a timeout, and only if the host says tutors may connect to benches. VERIFY (`docs/LAB-CHECKS.md`, M1 to M3): what the live read tools return from a bench hasn't been checked. A camera on the arm sees from wherever the arm is. Viam's agent docs say to look from 300 mm or more above an object, and that the first frame after a start can be stale.
 5. **Agree on the stop.** As above.
-6. **One small move.** As above, with your yes and the host's OK. The standing yes never covers a bench. VERIFY (`docs/LAB-CHECKS.md`, R2): whether the lab lets an agent move an arm at all. If not, the stop ends at looking, or moves to teleoperation by hand.
+6. **One small move.** As above, with your yes and the host's OK. The standing yes never covers a bench. VERIFY (`docs/LAB-CHECKS.md`, R2): whether the lab lets an agent move an arm at all. If not, the step ends at looking, or moves to teleoperation by hand.
 
 Caution: the tutor doesn't send the motion service's raw teleop commands to a real arm itself. They plan without world state obstacles and without constraints. On hardware, a person drives through the lab's own teleop service.
 

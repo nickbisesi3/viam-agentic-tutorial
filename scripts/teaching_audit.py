@@ -3,9 +3,9 @@
 
 The learner report says what the learner did. This says whether the tutor
 taught the way AGENTS.md tells it to, as far as a record can show: a project
-recorded before any stop, a brief with a check and a prediction with a
-mechanism and a confidence at each stop, at least one concept met in each
-stop and no more than a stop can carry, a requirement behind each
+recorded before any step, a brief with a check and a prediction with a
+mechanism and a confidence at each step, at least one concept met in each
+step and no more than a step can carry, a requirement behind each
 design decision, a check in each outcome, no credential without later
 evidence, help given one rung at a time, and a yes on record before anything
 that costs money.
@@ -33,10 +33,10 @@ import learner_report
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # A check that says only this much shows nothing a person could verify.
 EMPTY_CHECKS = {"", "done", "ok", "worked", "it worked", "that worked", "yes", "passed", "success"}
-# A stop pulls in two to four units. More new ones than this and it's two stops.
+# A step pulls in two to four units. More new ones than this and it's two steps.
 MOST_NEW_CONCEPTS = 4
-# Once this many stops are done, one of Viam's own resources should have come up.
-STOPS_BEFORE_A_RESOURCE = 2
+# Once this many steps are done, one of Viam's own resources should have come up.
+STEPS_BEFORE_A_RESOURCE = 2
 
 
 def billed_concepts():
@@ -87,19 +87,19 @@ def audit_session(by, passed, flags):
         late = [event for event in parked
                 if not any(same(event.get("question"), other.get("question")) and str(other.get("t")) > str(event.get("t"))
                            for other in returns)
-                and any(str(done.get("t")) > str(event.get("t")) for done in by["stop_done"])]
+                and any(str(done.get("t")) > str(event.get("t")) for done in by["step_done"])]
         if late:
-            flags.append(f"{len(late)} parked question(s) weren't brought back, though a stop finished after each was parked.")
+            flags.append(f"{len(late)} parked question(s) weren't brought back, though a step finished after each was parked.")
         else:
-            passed.append(f"Every parked question ({len(parked)}) was brought back, or no stop has finished since.")
+            passed.append(f"Every parked question ({len(parked)}) was brought back, or no step has finished since.")
     starts = sorted(str(event.get("t")) for event in by["session_start"])
     for index, began in enumerate(starts[1:], 2):
         until = starts[index] if index < len(starts) else "9999"
-        work = sorted(str(event.get("t")) for event in by["stop_done"] + by["concept_met"] if began <= str(event.get("t")) < until)
+        work = sorted(str(event.get("t")) for event in by["step_done"] + by["concept_met"] if began <= str(event.get("t")) < until)
         again = any(event.get("tool") == "standing yes" and began <= str(event.get("t")) <= work[0]
                     for event in by["consent"]) if work else True
         if work and not again:
-            flags.append(f"Session {index} did work on a stop with no standing yes asked again before it (the answer can be yes or no). "
+            flags.append(f"Session {index} did work on a step with no standing yes asked again before it (the answer can be yes or no). "
                          "The tutor confirms it at the start of each new session.")
     if len(starts) > 1 and not any("no standing yes asked again" in flag for flag in flags):
         asked = [event for event in by["consent"] if event.get("tool") == "standing yes" and str(event.get("t")) >= starts[1]]
@@ -108,45 +108,45 @@ def audit_session(by, passed, flags):
 
 
 def audit_project(events, by, concepts, passed, flags):
-    """The project, and the loop at each stop of it."""
+    """The project, and the loop at each step of it."""
     done = {}
-    for event in by["stop_done"]:
-        done[event.get("stop")] = event
-    work = by["brief"] + by["stop_done"] + by["concept_met"]
+    for event in by["step_done"]:
+        done[event.get("step")] = event
+    work = by["brief"] + by["step_done"] + by["concept_met"]
     if not by["project"]:
         if work:
-            flags.append("The record has briefs, concepts met or finished stops and no `project`. "
-                         "A session starts with what the learner wants to build, and the first stops for it.")
+            flags.append("The record has briefs, concepts met or finished steps and no `project`. "
+                         "A session starts with what the learner wants to build, and the first steps for it.")
         return
     first = events.index(by["project"][0])
     early = [event for event in work if events.index(event) < first]
     if early:
-        flags.append(f"{len(early)} brief(s), concept(s) met or finished stop(s) were recorded before the `project`. "
+        flags.append(f"{len(early)} brief(s), concept(s) met or finished step(s) were recorded before the `project`. "
                      "The project comes first: it's the spine of everything after.")
     else:
-        passed.append("The project was recorded before any stop of it.")
+        passed.append("The project was recorded before any step of it.")
 
-    # A project grows by adding stops. Anything else that changes needs its reason.
+    # A project grows by adding steps. Anything else that changes needs its reason.
     silent = 0
     for before, after in zip(by["project"], by["project"][1:]):
-        old = [stop.get("name") for stop in learner_report.stop_list(before)]
-        new = [stop.get("name") for stop in learner_report.stop_list(after)]
+        old = [step.get("name") for step in learner_report.stop_list(before)]
+        new = [step.get("name") for step in learner_report.stop_list(after)]
         grew = new[:len(old)] == old and before.get("goal") == after.get("goal")
         if not grew and not after.get("changed"):
             silent += 1
     if silent:
         flags.append(f"The project changed {silent} time(s) with no `changed` reason recorded. "
-                     "Adding the next stops needs no reason. Changing the goal or a planned stop does.")
+                     "Adding the next steps needs no reason. Changing the goal or a planned step does.")
     elif len(by["project"]) > 1:
-        passed.append(f"The project was updated {len(by['project']) - 1} time(s): stops were added, "
+        passed.append(f"The project was updated {len(by['project']) - 1} time(s): steps were added, "
                       "or the change carries its reason.")
-    stops = learner_report.stop_list(by["project"][-1])
-    ahead = len(stops) - len(done)
+    steps = learner_report.stop_list(by["project"][-1])
+    ahead = len(steps) - len(done)
     if ahead > 3:
-        flags.append(f"The project lists {ahead} stops that aren't done. The tutor keeps the next two or three, and no further.")
+        flags.append(f"The project lists {ahead} steps that aren't done. The tutor keeps the next two or three, and no further.")
 
-    # Concepts: each one exists in the toolbox, and no stop pulls in more than it can carry.
-    named = {concept for stop in stops for concept in stop.get("concepts") or []}
+    # Concepts: each one exists in the toolbox, and no step pulls in more than it can carry.
+    named = {concept for step in steps for concept in step.get("concepts") or []}
     named |= {event.get("concept") for kind in ("concept_met", "outcome", "recall", "transfer", "told", "resource",
                                                 "checkpoint", "hint", "friction")
               for event in by[kind] if event.get("concept")}
@@ -158,41 +158,41 @@ def audit_project(events, by, concepts, passed, flags):
     elif named and concepts:
         passed.append(f"All {len(named)} concepts the record names are units in the toolbox.")
     seen, crowded = set(), False
-    for number, stop in enumerate(stops, 1):
-        listed = set(stop.get("concepts") or []) | {event.get("concept") for event in by["concept_met"]
-                                                       if event.get("stop") == number}
+    for number, step in enumerate(steps, 1):
+        listed = set(step.get("concepts") or []) | {event.get("concept") for event in by["concept_met"]
+                                                       if event.get("step") == number}
         new = listed - seen
         seen |= listed
         if len(new) > MOST_NEW_CONCEPTS:
             crowded = True
-            flags.append(f"Stop {number} pulls in {len(new)} new concepts. More than {MOST_NEW_CONCEPTS} and it's two stops.")
-    if stops and not crowded:
-        passed.append(f"No stop pulls in more than {MOST_NEW_CONCEPTS} new concepts.")
+            flags.append(f"Step {number} pulls in {len(new)} new concepts. More than {MOST_NEW_CONCEPTS} and it's two steps.")
+    if steps and not crowded:
+        passed.append(f"No step pulls in more than {MOST_NEW_CONCEPTS} new concepts.")
 
     for number, event in sorted(done.items(), key=lambda item: str(item[0])):
         if thin(event.get("evidence")):
-            flags.append(f"Stop {number}: the evidence says \"{event.get('evidence')}\". "
+            flags.append(f"Step {number}: the evidence says \"{event.get('evidence')}\". "
                          "Evidence is what the learner saw and judged, written so someone else could look for it.")
-        briefs = [brief for brief in by["brief"] if brief.get("stop") == number]
+        briefs = [brief for brief in by["brief"] if brief.get("step") == number]
         if number == 1:
-            pass  # at stop 1 the check is the tutor's, so the first look comes fast
+            pass  # at step 1 the check is the tutor's, so the first look comes fast
         elif not briefs:
-            flags.append(f"Stop {number} was done with no `brief` recorded. The learner says what to build and how we'll know.")
+            flags.append(f"Step {number} was done with no `brief` recorded. The learner says what to build and how we'll know.")
         elif not any(brief.get("had_check") is True for brief in briefs):
-            flags.append(f"Stop {number}: no brief for it says how we'd know it worked. The tutor asks for that once.")
-        predictions = [prediction for prediction in by["prediction"] if prediction.get("stop") == number]
+            flags.append(f"Step {number}: no brief for it says how we'd know it worked. The tutor asks for that once.")
+        predictions = [prediction for prediction in by["prediction"] if prediction.get("step") == number]
         if len(predictions) > 1:
-            flags.append(f"Stop {number} has {len(predictions)} predictions. One at most: asked every time, they tire the learner.")
+            flags.append(f"Step {number} has {len(predictions)} predictions. One at most: asked every time, they tire the learner.")
         elif predictions and number == 1:
-            flags.append("Stop 1 has a prediction. The tutor asks for none before the first look.")
-        met = [event for event in by["concept_met"] if event.get("stop") == number]
+            flags.append("Step 1 has a prediction. The tutor asks for none before the first look.")
+        met = [event for event in by["concept_met"] if event.get("step") == number]
         if not met:
-            flags.append(f"Stop {number} was done with no `concept_met` recorded. A stop pulls in the concepts it needs, "
+            flags.append(f"Step {number} was done with no `concept_met` recorded. A step pulls in the concepts it needs, "
                          "and the learner meets each by using it.")
         elif any(thin(event.get("evidence")) for event in met):
-            flags.append(f"Stop {number}: a `concept_met` has evidence too thin for someone else to look for.")
-    if done and not any(flag.startswith("Stop ") for flag in flags):
-        passed.append(f"All {len(done)} finished stops have a brief with a check (from stop 2 on), at most one "
+            flags.append(f"Step {number}: a `concept_met` has evidence too thin for someone else to look for.")
+    if done and not any(flag.startswith("Step ") for flag in flags):
+        passed.append(f"All {len(done)} finished steps have a brief with a check (from step 2 on), at most one "
                       "prediction, at least one concept met, and evidence the learner saw.")
 
     forks = by["option_picked"]
@@ -201,15 +201,15 @@ def audit_project(events, by, concepts, passed, flags):
         if short:
             flags.append("A choice was recorded with fewer than two options offered.")
         else:
-            passed.append(f"The learner was offered a real choice between ways to build a stop {len(forks)} time(s) and picked.")
+            passed.append(f"The learner was offered a real choice between ways to build a step {len(forks)} time(s) and picked.")
     elif len(done) >= 2 and not by["decision"]:
-        flags.append("Two or more stops are done and no choice was offered (`option_picked`) and no design decision "
-                     "was worked out (`decision`). Where a stop has a real choice, the tutor offers two or three ways, one of them bold.")
+        flags.append("Two or more steps are done and no choice was offered (`option_picked`) and no design decision "
+                     "was worked out (`decision`). Where a step has a real choice, the tutor offers two or three ways, one of them bold.")
 
     if by["resource"] or by["video"]:
         passed.append(f"The tutor brought in one of Viam's own resources {len(by['resource']) + len(by['video'])} time(s).")
-    elif len(done) >= STOPS_BEFORE_A_RESOURCE:
-        flags.append(f"{len(done)} stops are done and none of Viam's courses, videos or docs pages was brought in (`resource`). "
+    elif len(done) >= STEPS_BEFORE_A_RESOURCE:
+        flags.append(f"{len(done)} steps are done and none of Viam's courses, videos or docs pages was brought in (`resource`). "
                      "Where a unit has a **Viam teaches it:** line, the tutor names that resource when the concept comes up.")
 
     asked = [event for event in by["consent"] if event.get("tool") == "standing yes"]
@@ -219,7 +219,7 @@ def audit_project(events, by, concepts, passed, flags):
         passed.append("The learner said no to the standing yes, so the tutor asks before every write. "
                       "The record can't show that it did.")
     elif done:
-        flags.append("Stops were done and no standing yes is recorded (`consent` with tool \"standing yes\"). "
+        flags.append("Steps were done and no standing yes is recorded (`consent` with tool \"standing yes\"). "
                      "Without one, the tutor asks before every write.")
 
     # Money. The standing yes never covers it, so a concept that bills needs a yes of its own before it.
@@ -263,8 +263,8 @@ def audit_concepts(by, passed, flags):
                      "That is more often a generous tutor than a perfect learner. Look closer.")
     met = {event.get("concept") for event in by["concept_met"]}
     asked = {event.get("concept") for event in by["outcome"]}
-    if by["stop_done"] and met and not asked:
-        flags.append("Stops are done and no `outcome` is recorded. At the end of a stop, for each concept it used, "
+    if by["step_done"] and met and not asked:
+        flags.append("Steps are done and no `outcome` is recorded. At the end of a step, for each concept it used, "
                      "the learner explains it and says how they'd check it worked.")
 
 
@@ -315,8 +315,8 @@ def audit(events):
     if by["first_call"]:
         if not by["left_chat"]:
             flags.append("The record doesn't say whether the learner had to leave the chat to connect Viam (`left_chat`).")
-    elif by["session_start"] and (by["stop_done"] or by["concept_met"]):
-        flags.append("No `first_call` is recorded. `start-here` checks the connection to Viam before any stop.")
+    elif by["session_start"] and (by["step_done"] or by["concept_met"]):
+        flags.append("No `first_call` is recorded. `start-here` checks the connection to Viam before any step.")
     return passed, flags
 
 
@@ -333,7 +333,7 @@ def render(name, passed, flags):
             "- Whether the tutor's explanations were right, or its tone was.",
             "- Whether the options it offered were good ones, or whether a brief or a requirement was the learner's own words.",
             "- Whether a design decision was worked out together, or handed over.",
-            "- Whether it stated a cost before a billed step. A `consent` event shows a yes, not what was said first.",
+            "- Whether it stated a cost before a billed action. A `consent` event shows a yes, not what was said first.",
             "- Anything the tutor did and didn't record."]
     return "\n".join(out) + "\n"
 

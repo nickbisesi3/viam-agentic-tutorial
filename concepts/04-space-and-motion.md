@@ -1,6 +1,6 @@
 # Layer 4: Space and motion
 
-Where things are, and how an arm gets from one place to another without hitting them. A stop pulls these in the moment anything has to move to a place, or avoid one.
+Where things are, and how an arm gets from one place to another without hitting them. A step pulls these in the moment anything has to move to a place, or avoid one.
 
 The order that works: frames, then poses, then obstacles, then planning. Know where things are before moving anything.
 

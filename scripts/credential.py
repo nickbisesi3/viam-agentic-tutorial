@@ -141,7 +141,7 @@ def backing(events, credential):
     if decision:
         why = str(decision.get("requirement", "")).strip()
         talked = f"{learner_report.DECISIONS[wanted]}: {str(decision.get('chose', '')).strip()}" + (f", because {why}" if why else "")
-    return {"met": f"Stop {met['stop']} of their project" if met.get("stop") else "",
+    return {"met": f"Step {met['step']} of their project" if met.get("step") else "",
             "check": str(outcome.get("check", "")).strip(), "decision": talked}
 
 

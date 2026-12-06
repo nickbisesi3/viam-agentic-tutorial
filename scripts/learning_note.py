@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draft a learning note from a learner record.
 
-At a milestone (a stop of their project they're proud of, or the end of a
+At a milestone (a step of their project they're proud of, or the end of a
 group session) the tutor runs this to write a short note the learner can
 share with their host: what they can do now, what surprised them, where they
 got stuck, and what they want to build next. The learner reads it, edits it,
@@ -11,7 +11,7 @@ The note is Markdown for people, with one small block of JSON at the end for
 the host's dashboard (scripts/learning_dashboard.py). It holds a nickname and
 counts. It never holds a real name, a key, a machine name or an ID.
 
-    python3 scripts/learning_note.py --milestone "finished the stop: stop a move on purpose"
+    python3 scripts/learning_note.py --milestone "finished the step: stop a move on purpose"
     python3 scripts/learning_note.py FILE --surprised "..." --next "..." --out-dir DIR
 
 This script writes a file and prints where it is. It sends nothing anywhere.
@@ -75,7 +75,7 @@ def clean(data, concepts=None):
         given = data.get(key) if isinstance(data.get(key), dict) else {}
         note[key] = {name: min(999, given[name]) if isinstance(given.get(name), int) and given[name] > 0 else 0
                      for name in names}
-    for key, names in (("stops", ("listed", "done", "unaided")), ("briefs", ("given", "with_check"))):
+    for key, names in (("steps", ("listed", "done", "unaided")), ("briefs", ("given", "with_check"))):
         given = data.get(key) if isinstance(data.get(key), dict) else {}
         note[key] = {name: min(99, given[name]) if isinstance(given.get(name), int) and given[name] > 0 else 0
                      for name in names}
@@ -85,8 +85,8 @@ def clean(data, concepts=None):
     for item in (data.get("stuck") if isinstance(data.get("stuck"), list) else [])[:5]:
         if isinstance(item, dict) and item.get("what"):
             concept = item.get("concept") if item.get("concept") in concepts else ""
-            stop = item["stop"] if isinstance(item.get("stop"), int) and 0 < item["stop"] < 100 else 0
-            note["stuck"].append({"concept": concept, "stop": stop,
+            step = item["step"] if isinstance(item.get("step"), int) and 0 < item["step"] < 100 else 0
+            note["stuck"].append({"concept": concept, "step": step,
                                   "what": short(item.get("what"), 200), "fixed_by": short(item.get("fixed_by"), 200)})
     for key in ("surprised", "next"):
         note[key] = short(data.get(key), 300)
@@ -132,12 +132,12 @@ def collect(events, nickname, milestone, surprised, next_step):
         "predictions": {name: sum(1 for event in s["predictions"] if event.get("result") == name) for name in COUNTS["predictions"]},
         "hints": {"question": s["hints"].get(1, 0), "pointer": s["hints"].get(2, 0), "answer": s["hints"].get(3, 0)},
         "goal": s["goal"] or "",
-        "stops": {"listed": len(s["stops"]), "done": len(s["stops_done"]), "unaided": s["stops_unaided"]},
+        "steps": {"listed": len(s["steps"]), "done": len(s["stops_done"]), "unaided": s["stops_unaided"]},
         "briefs": {"given": len(s["briefs"]), "with_check": s["briefs_with_check"]},
         "checkpoints": len(s["checkpoints"]),
         "transfers": {name: sum(1 for event in s["transfers"] if event.get("result") == name) for name in COUNTS["transfers"]},
         "recall": {name: sum(1 for event in s["recalls"] if event.get("result") == name) for name in COUNTS["recall"]},
-        "stuck": [{"concept": event.get("concept", ""), "stop": event.get("stop", 0), "what": event.get("what"),
+        "stuck": [{"concept": event.get("concept", ""), "step": event.get("step", 0), "what": event.get("what"),
                    "fixed_by": event.get("fixed_by", "")} for event in s["friction"]],
         "surprised": surprised,
         "next": next_step or (s["ideas"][0] if s["ideas"] else ""),
@@ -145,18 +145,18 @@ def collect(events, nickname, milestone, surprised, next_step):
 
 
 def stuck_place(item):
-    """Where a stuck point happened, in words: the concept, the stop, or setup."""
+    """Where a stuck point happened, in words: the concept, the step, or setup."""
     if item["concept"]:
-        return f"`{item['concept']}`" + (f" (stop {item['stop']})" if item["stop"] else "")
-    return f"Stop {item['stop']}" if item["stop"] else "Setup"
+        return f"`{item['concept']}`" + (f" (step {item['step']})" if item["step"] else "")
+    return f"Step {item['step']}" if item["step"] else "Setup"
 
 
 def markdown(note, summary, concepts):
     out = [f"## Learning note: {note['nickname']}", "",
            f"**Milestone:** {note['milestone'] or 'a session'} · **Group:** {note['group']} · **Date:** {note['date']}", ""]
-    if note["stops"]["listed"]:
-        out += [f"**Building:** {note['goal']}. {note['stops']['done']} stops done, "
-                f"{note['stops']['unaided']} with no hints. {note['briefs']['with_check']} of {note['briefs']['given']} "
+    if note["steps"]["listed"]:
+        out += [f"**Building:** {note['goal']}. {note['steps']['done']} steps done, "
+                f"{note['steps']['unaided']} with no hints. {note['briefs']['with_check']} of {note['briefs']['given']} "
                 "briefs said how I'd know it worked.", ""]
     out += [f"**Concepts:** {len(note['concepts_met'])} met in my project, {len(note['credentials'])} with a credential claimed. "
             f"**Design decisions made:** {len(note['decisions'])}.", "", "### What I can do now", ""]

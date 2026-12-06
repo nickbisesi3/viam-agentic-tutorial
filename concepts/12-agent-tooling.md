@@ -1,6 +1,6 @@
 # Layer 12: Agent tooling
 
-How a coding agent reaches Viam, what it's allowed to do there, and where Viam has written down how to do it well. A stop pulls these in at the first call, the first write, the first move, and the first time a script needs a key.
+How a coding agent reaches Viam, what it's allowed to do there, and where Viam has written down how to do it well. A step pulls these in at the first call, the first write, the first move, and the first time a script needs a key.
 
 The order that works: connect, learn the tool categories, look before you move, then scope access. The docs and the two kinds of skills come in when a task needs them.
 
@@ -118,7 +118,7 @@ The order that works: connect, learn the tool categories, look before you move, 
 **The problem:** Your agent answers a Viam question from memory, and the attribute it names doesn't exist. The docs are the parts list, and there's a version of them made for agents to read.
 **Show it:**
 1. Fetch the index and show its "Start here for agents" section. Nothing about the learner or their machines goes in the request.
-2. Pick the docs page the learner's next stop needs, fetch its Markdown version, and quote the one fact the stop depends on, with the page's address.
+2. Pick the docs page the learner's next step needs, fetch its Markdown version, and quote the one fact the step depends on, with the page's address.
 3. If the MCP server is connected, ask the same question with `read_viam_docs` (Read-only, external) and compare what came back.
 **Check:** The learner sees the fact beside the address it came from, and opens the page to confirm it says so.
 **End state:** You can point your agent at Viam's docs for agents, and ask for the page a fact came from.
@@ -140,7 +140,7 @@ The order that works: connect, learn the tool categories, look before you move, 
 **End state:** You can give your agent Viam's guide for agents as context before it acts, and use its error table to say what a failure means.
 **Needs:** `mcp-server`, `machine`
 **Principle:** `brief-first`
-**Trap:** Read the error before doing anything, and don't let the agent retry or change three things at once: one hypothesis, one change. If the real error text differs from the table, trust the machine and show both. On a permission error, read the config, report what's in it, and stop: the guide says an agent can't change `user_permissions` itself.
+**Trap:** Read the error before doing anything, and don't let the agent retry or change three things at once: one hypothesis, one change. If the real error text differs from the table, trust the machine and show both. On a permission error, read the config, report what's in it, and step: the guide says an agent can't change `user_permissions` itself.
 **Viam teaches it:** [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), "What the machine will not tell you" and "Reading errors". [Drive a machine from the CLI](https://docs.viam.com/cli/drive-a-machine/) for the same steps as commands.
 **Source:** [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs), and [Drive a machine from the CLI](https://docs.viam.com/cli/drive-a-machine/) (docs). Read 2026-12-03.
 **Status:** written

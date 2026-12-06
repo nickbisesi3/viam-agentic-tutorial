@@ -1,6 +1,6 @@
 # Layer 8: Data
 
-What a machine records, where it goes, and how it becomes something a model can learn from. A stop pulls these in when the learner wants to see what the robot saw, or to teach it from examples.
+What a machine records, where it goes, and how it becomes something a model can learn from. A step pulls these in when the learner wants to see what the robot saw, or to teach it from examples.
 
 The order that works: capture, then look at what arrived, then a dataset. Sequences and episodes come in when one example is a stretch of time, not a single image. Capture slowly, and switch it off when you're done.
 

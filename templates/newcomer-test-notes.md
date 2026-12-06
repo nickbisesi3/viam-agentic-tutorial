@@ -22,8 +22,8 @@ Use one copy per person. The protocol is in `docs/TESTING.md`: you watch, and yo
 | Their project, in their words | |
 | Agent client and model | |
 | Whose laptop and Viam account | |
-| The first stops as the tutor showed them, with the concepts each pulls in | |
-| Stops attempted | |
+| The first steps as the tutor showed them, with the concepts each pulls in | |
+| Steps attempted | |
 | OK to record? OK to quote? | |
 
 ## Afterwards: check the record against your notes
@@ -38,9 +38,9 @@ Write the clock time for each. Afterwards, compare with "Getting started" in the
 |---|---|---|---|
 | They pasted the first line | | 0 | |
 | First call to Viam: the tutor reported its setup | | | 3 or less |
-| They said a project, and the tutor showed its first stops | | | 8 or less |
+| They said a project, and the tutor showed its first steps | | | 8 or less |
 | First look at a robot | | | 15 or less |
-| First stop done: they saw the evidence and judged it | | | 30 or less |
+| First step done: they saw the evidence and judged it | | | 30 or less |
 | First credential, if any | | | none set |
 
 Did they have to leave the chat to connect Viam's MCP server? How long were they away?
@@ -54,7 +54,7 @@ What did they answer to the standing yes? Did the tutor stay inside it?
 Note the time and the step whenever they stop, ask, look confused, or the agent is wrong.
 Write what you saw, not what you think it means.
 
-| Clock time | Stop, and concept unit if any | What happened | Whose problem: unit, agent, Viam, setup | Did they recover alone? | How long were they stalled? |
+| Clock time | Step, and concept unit if any | What happened | Whose problem: unit, agent, Viam, setup | Did they recover alone? | How long were they stalled? |
 |---|---|---|---|---|---|
 | | | | | | |
 | | | | | | |
@@ -66,7 +66,7 @@ A place where two people stall gets fixed first. Mark the rows you'd compare wit
 
 Write each brief down as they typed or said it. A brief has its own check if it says how they'd know it worked before the tutor asked.
 
-| Which | Stop | The brief, in their words | Had its own check? (yes or no) | Did the tutor ask for the check? |
+| Which | Step | The brief, in their words | Had its own check? (yes or no) | Did the tutor ask for the check? |
 |---|---|---|---|---|
 | First | | | | |
 | A middle one | | | | |
@@ -76,7 +76,7 @@ Did the briefs get better? What changed?
 
 ## Choices and catches
 
-| Clock time | Stop | Options the tutor offered | Which they picked, and why |
+| Clock time | Step | Options the tutor offered | Which they picked, and why |
 |---|---|---|---|
 | | | | |
 
@@ -86,7 +86,7 @@ Did they spot a problem in the tutor's evidence? What was it, and did the record
 
 ## Checks
 
-| Stop or concept unit | Did the evidence show what was promised? | Their prediction, how sure they were, and what happened |
+| Step or concept unit | Did the evidence show what was promised? | Their prediction, how sure they were, and what happened |
 |---|---|---|
 | | | |
 | | | |
@@ -121,7 +121,7 @@ Ask at the end, and write their answers down as they say them.
 3. What did the agent do, and what did you do?
 4. What would you build with this next?
 
-They pass if they finished at least one stop, gave its brief themselves, and could answer 1 and 2 without help.
+They pass if they finished at least one step, gave its brief themselves, and could answer 1 and 2 without help.
 
 ## Afterwards
 

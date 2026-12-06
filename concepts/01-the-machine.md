@@ -1,6 +1,6 @@
 # Layer 1: The machine
 
-What a Viam machine is made of, and how to read one. Every stop pulls in something from this layer, because every stop starts by looking at a machine before changing it.
+What a Viam machine is made of, and how to read one. Every step pulls in something from this layer, because every step starts by looking at a machine before changing it.
 
 The order that works: the machine and its part, then `viam-server`, then resources and their models, then the config that declares them. Logs and the test panel come in when something has to be checked or isn't working.
 
