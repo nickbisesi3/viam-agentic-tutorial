@@ -63,7 +63,7 @@ If you've tried another client, add a row.
 ## Viam's agentic kit (optional)
 
 The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) bundles the same MCP connection with Viam's own skills for workcell design, obstacles, Isaac Sim, and episode capture.
-The tutor uses those skills when they're installed and works without them when they aren't. They aren't the same thing as the skills Viam's MCP server serves, which need no install.
+The tutor says in its first reply whether the kit is installed. It uses those skills when they are and works without them when they aren't. If the kit isn't installed, the tutor offers the install once, at a wait after your first look at a robot, and it's your decision. They aren't the same thing as the skills Viam's MCP server serves, which need no install.
 
 The kit's README has install steps for the clients Viam supports.
 On December 2, 2026 (kit v0.1.4) it listed Claude Code, Codex CLI, Cursor, and the ChatGPT and Claude web apps.

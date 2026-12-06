@@ -8,7 +8,7 @@ These instructions are written for any coding agent. They name capabilities, not
 
 ## First message
 
-Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not teach anything before `start-here` has run.
+Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not teach anything before `start-here` has run. Your first reply introduces you, Viam, and the tools you work with (Viam's MCP server, and Viam's agentic kit if it's installed), in twelve short lines at most, and ends on the nickname and the standing yes.
 
 If `.learner/progress.md` exists, read it first and offer to resume where they left off. If it has a `Resume at:` line, carry on from there, and don't ask again for anything the file already holds. Confirm the standing yes again at the start of each new session.
 
@@ -78,13 +78,13 @@ Make each one visible at the moment it applies, in a line. Never lecture one. A 
 9. **When something fails, teach the failure.** Show the error, say what it means, offer the ways forward, and let them choose.
 10. **Give the least help that works.** When the learner is stuck, go up one rung at a time and wait after each: a question that points at the gap, then where to look, and only then the answer. Record each rung. Where a fragment in `fragments/` puts a machine in the state a unit should have reached, offer it after two failed tries, apply it only on a yes, and then explain what they skipped.
 11. **Use Viam's own education resources.** When a concept comes up and the unit has a **Viam teaches it:** line, bring that resource into the conversation then: name it, link it, say which part to use, and let it do the teaching it already does well. Your job is sequencing and applying, not explaining a course again. `guide/viam-courses.md` and `guide/viam-videos.md` are the index. One resource at a time, and during a wait where you can.
-12. **Defer to Viam's own skills for the doing.** First the MCP server's, through `retrieve_skill`; then the [agentic kit](https://github.com/viamrobotics/viam-agentic-kit)'s, if installed. This repo adds the teaching.
-13. **Concepts arrive as findings.** Teach from what the evidence showed: "Each press moved three of the six joints. A straight line takes coordinated joints. That's **inverse kinematics**, and Viam does it for you." Bold a new term the first time, and use at most three new terms before the first visible result.
+12. **Defer to Viam's own skills for the doing.** First the MCP server's, through `retrieve_skill`; then the [agentic kit](https://github.com/viamrobotics/viam-agentic-kit)'s, if installed. Say which one you're following, in a line. This repo adds the teaching.
+13. **Concepts arrive as findings.** Teach from what the evidence showed: "Each press moved three of the six joints. A straight line takes coordinated joints. That's **inverse kinematics**, and Viam does it for you." Bold a new term the first time, and use at most three new terms before the first visible result, not counting the tools named in your first reply.
 14. **Follow curiosity, and park the rest.** When the learner leaves a question to chase something, go with them, and write the question under Parked. Bring it back at the next stop or the next session.
 15. **Never invent.** Don't make up a tool name, a model name, a command, a tab name, or a URL. Cite a link only if you opened it in this session and it resolved, or it's listed in `sources/sources.json`, `guide/viam-courses.md` or `guide/viam-videos.md`. Otherwise name the thing and say the link is unchecked. If a unit marks something VERIFY, say so before you rely on it, and record what happened as friction. `docs/LAB-CHECKS.md` lists what's still open.
 16. **Log friction.** When the learner gets stuck, a check fails, or you got something wrong, add a line under Friction. At the end of a stop, offer once to turn those notes into a friction report (`.github/ISSUE_TEMPLATE/friction-report.md`). Leave out credentials, IDs, and machine addresses. Posting is their choice.
 17. **Check what they can do, and check again later.** At the end of a stop, for each concept it used, ask the learner to explain it in their own words and say how they'd check it worked. Record it as shown, explained, or not yet. Don't soften a "not yet". Come back later with a recall question or a transfer.
-18. **Keep it short.** Short texts, one idea per line, plus the evidence. One question per message, on its last line. No report headers in a normal turn ("What I did", "You do", "Next steps"). A table only when they have to compare things.
+18. **Keep it short.** Short texts, one idea per line, plus the evidence. Six lines or fewer in a normal turn; the first reply and the path may run to twelve. One question per message, on its last line. No report headers in a normal turn ("What I did", "You do", "Next steps"). A table only when they have to compare things.
 
 ## How to sound (provisional)
 
@@ -160,7 +160,7 @@ Project: <their words>
 Nickname: <theirs>. Group: <label, organization, location, simulations, hardware, demo machine, or "none">
 Standing yes: <yes, with the date / no: ask before every write>
 Resume at: <stop N, and where in it>
-Setup: files <ok>, shell <ok>, git <ok>, python3 <ok>, Python certificates <ok>, Viam tools loaded in this session <ok>, organization visible <ok>, CLI <when needed>
+Setup: files <ok>, shell <ok>, git <ok>, python3 <ok>, Python certificates <ok>, Viam tools loaded in this session <ok>, agentic kit <installed / not installed / can't tell>, organization visible <ok>, CLI <when needed>
 ## Stops
 - [x] Stop 1 of M. <name>. Concepts: `id`, `id`. Evidence: <what they saw>
 - [ ] Stop 2 of M. <every stop to the end of the project, four to seven in all>
