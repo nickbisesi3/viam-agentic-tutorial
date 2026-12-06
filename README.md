@@ -20,7 +20,7 @@ To check all of this ahead of time, add "Just check my setup today." to the end 
 
 **Cost:** reading is free, and so is a simulation on your own computer. Viam's cloud simulations and training jobs are billed. The tutor warns you before every billable step and never runs one without your yes.
 
-> A community project, not affiliated with or endorsed by Viam. Nothing here has been run with a real learner yet.
+> A community project, not affiliated with or endorsed by Viam. First tested with a learner at Viam's Open Lab in December 2026.
 
 Everything else is in [`docs/OVERVIEW.md`](docs/OVERVIEW.md).
 
