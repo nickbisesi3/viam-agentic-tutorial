@@ -1,6 +1,6 @@
 # viam-agentic-tutorial
 
-**Learn Viam by building your own project, with your coding agent as the tutor.**
+**Hey there! My name is Nick Bisesi and I put this repo together to help new users of Viam to get a guided introduction as you build your own projects, with your coding agent as the tutor. Below there is a single line that you can copy and paste to your agent to help you get started. I can't wait to see what you build!**
 
 Paste one line into the coding agent you already use:
 
