@@ -8,6 +8,10 @@ Paste one line into the coding agent you already use:
 Clone https://github.com/nickbisesi3/viam-agentic-tutorial into a new folder, or use the one you already cloned, then read AGENTS.md there and follow it. I'm here to learn.
 ```
 
+Want a look first? Watch [Build with Agents in Viam](https://youtu.be/B9XdspkLTyE), my video tour of Viam's agentic tooling.
+
+<a href="https://youtu.be/B9XdspkLTyE"><img src="https://img.youtube.com/vi/B9XdspkLTyE/maxresdefault.jpg" alt="Watch on YouTube: Build with Agents in Viam, a tour of Viam's agentic tooling" width="560"></a>
+
 ## What you need
 
 - A Viam account at [app.viam.com](https://app.viam.com), with the terms accepted. In a group, accept the invitation to the host's organization too.
