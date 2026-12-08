@@ -4,7 +4,7 @@ Sooner or later a step forces a choice about how your project is put together. W
 
 These aren't lessons and they aren't quizzes. There's no right answer you're being tested on. When one comes up, the tutor is your design partner: you both start from what the product has to do, reason out loud, and the decision comes out of the requirements.
 
-Nothing here has been run with a learner yet (`docs/TESTING.md`).
+No learner has reached a design decision with the tutor yet (`docs/TESTING.md`).
 
 ## How the conversation runs
 

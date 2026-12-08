@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-The tutor now teaches how to direct an agent to build robots on Viam: the learner is the engineering lead and the agent is the crew. None of it has been run with a learner yet. One script has run read-only against a live Viam account, and the experiment scripts have run once against a simulated cell on the author's computer.
+The tutor now teaches how to direct an agent to build robots on Viam: the learner is the engineering lead and the agent is the crew. One learner has run it, at Viam's Open Lab on 2026-12-04, and that session ended before the first look (`docs/TESTING.md`). One script has run read-only against a live Viam account, and the experiment scripts have run once against a simulated cell on the author's computer.
 
 ### After the first learner run (0.6.0-dev)
 
@@ -14,6 +14,11 @@ The first run with a learner, on 2026-12-04, ended after 11 learner turns with n
 - **Viam's skills from the first turn.** Setup now reads the MCP server's `using-viam` skill and clones Viam's agentic kit and Viam DevRel's agent skills into `.viam-skills/`, so their instructions work at once in any client with a shell, with no plugin install and no restart. Installing the kit as a plugin is still offered once, and is the learner's choice. A script that ships with a skill is read before it runs, and one that makes a key needs a fresh yes.
 - **More of Viam's work listed.** Twelve more repositories in `sources/sources.json`, four new videos, four new docs pages, and a new unit, `devrel-agent-skills` (112 units). `scripts/refresh_docs_pages.py` refreshes the docs page list. The MCP server serves four skills, not three.
 - **Fixes from a cold read.** The gripper's `Stop` had been renamed to `Step`. The audit flagged any path longer than three steps, which every correct path is. The example progress file, the lab card and the facilitator page still described the old start. The standing yes now has one wording, and it covers installs on the learner's computer.
+- **What Viam is.** The README and the overview now say what Viam is, in Viam's own terms, and the README lists what the tutor does on your account, in six lines. `guide/viam-courses.md` has a new table, "Viam's tutorials, by project", from Viam's tutorials catalog, and the tutor names a tutorial when a project is close to one.
+- **Lab passes folded in.** Seven checks passed at the Open Lab on 2026-12-04 and 2026-12-05 (`docs/TESTING.md`, "Lab checks passed"): a camera image an agent can look at, the read-only arm and gripper methods, `get_world_state`, the app's page addresses and its tab names. The units, the hosting skill and `start-here` now state those as dated facts in place of VERIFY marks.
+- **The test log matches what happened.** One learner ran the tutor at Viam's Open Lab on 2026-12-04. Pages that said nobody had, or that the author stood in for the learner, are corrected.
+- **The five-turn target is reported.** The learner report and the group view show how many messages the learner sent between setting the project and seeing a robot, against the target of five, and the audit flags a first look that took more.
+- **The link check skips a clone left inside the repo.** A folder with its own `.git` is someone else's repository.
 - **An introduction first.** The tutor's first reply says who it is, what Viam is, and what it works with: Viam's MCP server, and Viam's agentic kit with whether it's installed. The same reply asks for the nickname and the standing yes, so it costs no extra turn. With no kit, the tutor offers the install once, at a wait after the first look.
 - **The voice.** Short texts, one idea per line, one question per message, and no report headers in a normal turn. A normal turn is six lines or fewer; the first reply and the path may run to twelve.
 - **Fewer predictions.** Asked at every step they were tiring. The tutor now asks for one only when the result could go either way, never at step 1, and never more than one in a step. The audit flags too many, not too few.

@@ -2,7 +2,7 @@
 
 What the record shows about how the tutor taught. A flag is a question for the tutor or a concept unit, not a mark against the learner.
 
-17 rules shown to be followed, 0 flagged.
+18 rules shown to be followed, 0 flagged.
 
 ## Flagged
 
@@ -27,6 +27,7 @@ What the record shows about how the tutor taught. A flag is a question for the t
 - All 5 outcomes marked shown or explained say how the learner would check it worked.
 - Help went up one rung at a time: no answer was given before a question or a pointer.
 - All 3 credentials follow a concept the learner used in their project, an outcome with their own check, and later evidence (a recall, a transfer, or telling someone), with the facts re-read from Viam and the design decision talked through where the concept has them.
+- The learner saw a robot 4 message(s) after the project was set. The target is 5 or fewer.
 
 ## What a record can't show
 
@@ -41,7 +42,7 @@ What the record shows about how the tutor taught. A flag is a question for the t
 
 What the record shows about how the tutor taught. A flag is a question for the tutor or a concept unit, not a mark against the learner.
 
-3 rules shown to be followed, 11 flagged.
+3 rules shown to be followed, 12 flagged.
 
 ## Flagged
 
@@ -56,6 +57,7 @@ What the record shows about how the tutor taught. A flag is a question for the t
 - 1 outcome(s) marked shown or explained have no `check`: `machine`. The learner says how they'd check it worked, in their own words.
 - Step 2: the tutor gave the answer with no question or pointer recorded first.
 - Step 2: the tutor gave the answer with no question or pointer recorded first.
+- The first look took 8 learner messages after the project was set. The target is 5 or fewer. Start step 1's slow work the moment the project is set, and say in a friction line where the turns went.
 
 ## Shown to be followed
 

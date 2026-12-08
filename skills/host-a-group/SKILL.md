@@ -92,7 +92,7 @@ Then check it, read-only:
 
 1. `read_part_status` shows the part online, and for the cloud, `read_simulation` shows the simulation running.
 2. `read_machine_config` shows an arm and at least one camera. Note the camera's name.
-3. One image from that camera with `read_machine_api`. Say the tool and its category first. VERIFY (`docs/LAB-CHECKS.md`, M1): Viam's MCP reference doesn't list which methods this tool can call. If it can't get an image, the host opens the camera on the machine's **CONTROL** tab instead, and you tell them learners will do the same.
+3. One image from that camera with `read_machine_api`. Say the tool and its category first. It returned an image from a lab bench's camera on 2026-12-04 (`docs/LAB-CHECKS.md`, M1). If it can't get an image, the host opens the camera on the machine's **CONTROL** tab instead, and you tell them learners will do the same.
 
 Tell the host what a learner's role can do to this machine. Tutors are told to read it and never write to it, but Viam's permissions are what enforce that. If learners have a role that can change machines in the location, say so.
 

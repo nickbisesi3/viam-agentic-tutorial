@@ -12,6 +12,24 @@ Want a look first? Watch [Build with Agents in Viam](https://youtu.be/B9XdspkLTy
 
 <a href="https://youtu.be/B9XdspkLTyE"><img src="https://img.youtube.com/vi/B9XdspkLTyE/maxresdefault.jpg" alt="Watch on YouTube: Build with Agents in Viam, a tour of Viam's agentic tooling" width="560"></a>
 
+## What Viam is
+
+[Viam](https://www.viam.com) is a platform for building, operating and managing robots and other machines ([docs.viam.com](https://docs.viam.com/)).
+
+- A **machine** is your robot: a computer running `viam-server`, with its hardware and software declared in a config that the Viam app holds.
+- Hardware shows up as **components** (an arm, a camera, a gripper) and software as **services** (motion, vision, data). A real arm and a simulated one take the same calls.
+- **Modules** from Viam's registry add drivers and logic. **Fragments** reuse one config across many machines.
+- You reach a machine from the Viam app, the CLI, an SDK, or an agent. Viam's [MCP server](https://docs.viam.com/reference/mcp/) gives your coding agent the platform as tools.
+
+## What the tutor does
+
+1. It checks its own setup, says who it is, what Viam is and which of Viam's tools it has, and asks for a nickname and one standing yes.
+2. It asks what you want to build, and lays out four to seven steps that reach it.
+3. It shows you a robot early. The target is within five of your messages.
+4. At each step you say what to build and how you'll both know it works. It builds, brings back evidence, and you judge it.
+5. It asks first, every time, before anything that costs money, moves real hardware, changes a machine it didn't create, or deletes something. It never asks for a key in the chat.
+6. It keeps your progress in a `.learner` folder on your computer, so the next session picks up where you stopped.
+
 ## What you need
 
 - A Viam account at [app.viam.com](https://app.viam.com), with the terms accepted. In a group, accept the invitation to the host's organization too.

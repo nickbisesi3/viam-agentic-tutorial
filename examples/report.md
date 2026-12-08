@@ -18,7 +18,7 @@ Minutes from the start of your first session.
 | First concept met | 11 | none set |
 | First credential | 71 | none set |
 
-You didn't have to leave the chat. The targets are for the tutor to meet, not for you.
+You saw a robot 4 messages after saying what you wanted to build. The target is 5 or fewer. You didn't have to leave the chat. The targets are for the tutor to meet, not for you.
 
 ## Your project: An arm that sorts blocks by color into two bins
 

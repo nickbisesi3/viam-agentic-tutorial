@@ -3,7 +3,7 @@
 A learner finishing every step of a project doesn't show that they learned anything. An agent can carry a person through all of them.
 This page says what the tutor records to tell the difference, how to read it, and what it can't tell you.
 
-Nothing here has been run with a real learner yet. Treat the measures as a first design.
+One learner has run the tutor so far (`docs/TESTING.md`). Treat the measures as a first design.
 
 ## What the record needs to show
 
@@ -81,7 +81,9 @@ The report shows minutes from the first `session_start` to the first of each of 
 | First concept met | `concept_met` | none set |
 | First credential | `credential` | none set |
 
-Nobody has met these with a real learner yet. They are targets for the tutor to meet. A learner who takes longer hasn't failed anything. There is no target for the first credential, because a credential needs evidence from later in the session.
+Under the table the report says how many messages the learner sent between `goal_set` and the first look (`turns` on `first_look`), against the target of 5. The group view gives the median and how many were within it, and the audit flags a first look that took more.
+
+No learner has met these yet: the one run so far ended before the first look. They are targets for the tutor to meet. A learner who takes longer hasn't failed anything. There is no target for the first credential, because a credential needs evidence from later in the session.
 
 `examples/logs/` has two records, and `examples/report.md` is the report made from the first. Everything in them is made up.
 
@@ -139,7 +141,7 @@ For the project and its steps, it checks:
 
 - a `project` is recorded before any brief, concept met, or finished step;
 - a project that changed, other than by adding steps, carries its `changed` reason;
-- the project lists no more than three steps ahead of the ones done;
+- the path is four to seven steps, enough to cover the whole project;
 - every concept the record names is a unit in the toolbox;
 - no step pulls in more than four new concepts;
 - each finished step has evidence that says what the learner saw, not "done";
@@ -166,6 +168,7 @@ And across the record:
 - no answer was given before a question or a pointer in the same place;
 - a checkpoint fragment was used only after two hints or friction notes for that concept;
 - every credential follows the rule above;
+- where `first_look` carries `turns`, it's five or fewer;
 - `first_call` is recorded, and `left_chat` with it.
 
 A flag is a question for the tutor or a concept unit, never a mark against the learner. The audit can't tell whether a recorded check really happened, whether the options offered were good ones, whether a brief or a requirement was the learner's own words, whether a decision was worked out together or handed over, or whether a cost was stated before a billed action. An observer's notes are the test of those.

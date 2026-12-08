@@ -128,6 +128,22 @@ On a real SO-101, lessons 8 to 13 of the VLA course are the way. Nothing here co
 
 Directing an agent isn't a Viam concept, so it has no unit. `guide/directing-agents.md` here covers it, with "What the machine will not tell you" on the agent docs page. None of the courses read has a lesson on briefing an agent.
 
+## Viam's tutorials, by project
+
+Viam's [tutorials catalog](https://docs.viam.com/tutorials/catalog.md) lists worked examples, each with its level and the components and services it uses. Tutorials are hidden from the docs navigation, so the catalog is how to find them. When a learner's project is close to one, the tutor names it while it lays out the path, and reads the page before it leans on it: only the catalog has been read here, not the tutorials.
+
+| A project like | Viam's tutorial | Level, and what it uses |
+|---|---|---|
+| A first motor, or a first move | [Control a motor in 2 minutes](https://docs.viam.com/tutorials/control/control-motor/) | Beginner. A motor |
+| Picking things up with a camera | [Vision-guided pick-and-place with the xArm6](https://docs.viam.com/tutorials/pick-and-place/) | Intermediate, Python. Arm, gripper, camera, vision, motion, the frame system |
+| Stacking from poses taught by hand | [Miniature Palletizing with the SO-ARM101](https://docs.viam.com/tutorials/so-arm101-palletizing/) | Intermediate, Python. Arm, gripper, motion, the frame system |
+| Training a detector and judging it | [Train a dice reader and score Yahtzee](https://docs.viam.com/tutorials/dice-vision/) | Intermediate, Python. Camera, ML model, vision |
+| Teaching an arm by showing it | [Teach an xArm6 to Stack Blocks](https://docs.viam.com/tutorials/xarm-act-stacking/) | Intermediate, Python. Arm, gripper, camera, data management, motion. Training in the cloud is billed |
+| A fleet that reports data | [Monitor Air Quality with a Fleet of Sensors](https://docs.viam.com/tutorials/control/air-quality-fleet/) | Intermediate, TypeScript. Sensors, data management |
+| An arm game on real hardware | [Build a Robotic Claw Game with a Raspberry Pi](https://docs.viam.com/tutorials/projects/claw-game/) | Advanced, Python and TypeScript. Board, arm, gripper, motion, the frame system |
+
+The catalog has more, several of them hosted at codelabs.viam.com and viam.com/post.
+
 ## Viam's repositories, by concept
 
 Code from Viam's teams that a step can build on. `sources/sources.json` says what was read in each, and when.

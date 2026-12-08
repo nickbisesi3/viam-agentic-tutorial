@@ -4,7 +4,7 @@ A component represents one piece of hardware. Its type sets its API, and every m
 
 The order that works for every one of them: find it in the config, read one value from it, and only then command it. Most units here are outlines: the tutor reads the component's API page first, and the two of you work it out on the learner's machine.
 
-Whether `read_machine_api` can call each read method below is not settled: VERIFY (`docs/LAB-CHECKS.md`, M1 for camera images, M2 for the rest). If a read is refused and you can run shell commands, `viam machines part run --part=<part-id> --component=<name> --method=<method>` calls the same method. Failing that, the learner reads the value on the component's card on the **CONTROL** tab. Pass a timeout on every call to a live machine.
+On a lab bench on 2026-12-04, `read_machine_api` returned camera images and read an arm's end position, its joint positions, and whether a gripper was holding something (`docs/LAB-CHECKS.md`, M1 and M2). A value that is false can be left out of the result: a missing `IsHoldingSomething` means not holding. Other read methods haven't been tried. If a read is refused and you can run shell commands, `viam machines part run --part=<part-id> --component=<name> --method=<method>` calls the same method. Failing that, the learner reads the value on the component's card on the **CONTROL** tab. Pass a timeout on every call to a live machine that takes one. `read_machine_api` had no timeout parameter when it was checked, so watch how long it takes.
 
 ## Arm
 
@@ -197,7 +197,7 @@ Whether `read_machine_api` can call each read method below is not settled: VERIF
 **Check:** The learner points to the arm, or whatever their machine has, in the image, and confirms the image and the live feed show the same scene.
 **End state:** You can get an image from a machine's camera and use it as evidence of what the machine is doing.
 **Needs:** `config`
-**Trap:** The first frame after a machine boots can be stale. If an image doesn't match the scene, read again. A camera read that takes more than a few seconds is stuck, not slow. VERIFY (`docs/LAB-CHECKS.md`, M1): whether `read_machine_api` returns an image your agent can show hasn't been checked. With a shell, `viam machines part run --part=<part-id> --component=<camera> --method=GetImages` returns it base64-encoded.
+**Trap:** The first frame after a machine boots can be stale. If an image doesn't match the scene, read again. A camera read that takes more than a few seconds is stuck, not slow. On a lab bench on 2026-12-04, `read_machine_api` with `GetImages` returned a color image the agent could show, and a depth image that isn't useful by eye (`docs/LAB-CHECKS.md`, M1). With a shell, `viam machines part run --part=<part-id> --component=<camera> --method=GetImages` returns it base64-encoded.
 **Viam can show:**
 - The config has a component with `api` `rdk:component:camera`.
 **Viam teaches it:** The docs page [Add a camera](https://docs.viam.com/hardware/common-components/add-a-camera/), step 6, "Test the camera". [Viam 103](https://www.viam.com/education/viam-103) is where a camera becomes perception.

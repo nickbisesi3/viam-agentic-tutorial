@@ -147,7 +147,7 @@ def index_md(layers):
         f"- **named** ({count['named']}): in the toolbox with a source, and the demonstration is an outline. "
         "The tutor reads the source first.",
         "",
-        "No unit has been run with a learner yet (`docs/TESTING.md`).",
+        "No unit has been run with a learner through to its check yet: the one learner session so far ended before the first look (`docs/TESTING.md`).",
         "",
         "## Three names that mean more than one thing",
         "",

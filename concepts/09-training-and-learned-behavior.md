@@ -27,11 +27,11 @@ The order that works: drive it (teleoperation), record what was driven, learn fr
 ## Sense, think, act
 
 **Id:** `sense-think-act`
-**What it is:** The loop almost every robot runs: read the world (a camera frame, a joint position), decide what to do, move, and go round again. A script, a planner and a learned policy all sit in the "think" step. How fast the loop turns decides what the robot can react to.
+**What it is:** The loop almost every robot runs: read the world (a camera frame, a joint position), decide what to do, move, and go round again. A script, a planner and a learned policy all sit in the "think" part. How fast the loop turns decides what the robot can react to.
 **The problem:** The arm does the right thing, too late. You don't know whether the time went on seeing, deciding, or moving.
 **Show it:**
-1. Ask the learner to name the three steps in their own project: what is sensed, what decides, what acts.
-2. Ask which step takes longest in one 100 mm move, why, and how sure they are.
+1. Ask the learner to name the three parts in their own project: what is sensed, what decides, what acts.
+2. Ask which part takes longest in one 100 mm move, why, and how sure they are.
 3. On a simulated machine of the learner's own, run `python timing_budget.py <machine-address> --runs 10` from `templates/experiments/` if you can run shell commands, or the learner runs it. Show the whole table.
 **Check:** The learner reads three medians in milliseconds, names the biggest, and says one change that would shrink it.
 **End state:** You can split one cycle of a robot's loop into seeing, deciding and moving, and say which part to work on first.

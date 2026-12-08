@@ -64,7 +64,7 @@ The order that works: know the camera (intrinsics, distortion), then get a label
 **What it is:** A detection is a label, a confidence, and a bounding box in pixels. A vision service produces detections from a camera, either with a trained model (`mlmodel`) or with no model at all (`color_detector`, which finds regions of one hue).
 **The problem:** The arm can move, and it can't see. Something has to turn pixels into "there's a block, here".
 **Show it:**
-1. Get one image from the camera (`read_machine_api`, live machine, read-only; VERIFY `docs/LAB-CHECKS.md`, M1) and pick one object with the learner, by color.
+1. Get one image from the camera (`read_machine_api`, live machine, read-only: it returned a viewable image on 2026-12-04, `docs/LAB-CHECKS.md`, M1) and pick one object with the learner, by color.
 2. Add a `color_detector` vision service to the learner's own machine with `add_machine_config_item` (write): `detect_color` sampled from the image, `hue_tolerance_pct` 0.05, `segment_size_px` 100, a label, and the camera's name. `fragments/color-detector.json` has the shape. Show the values before writing.
 3. The learner opens the service on the **CONTROL** tab and selects the camera in its Camera dropdown. Then read the raw detections and show one: box, label, confidence.
 4. Raise `hue_tolerance_pct` to 0.25 with `update_machine_config_item` (write, destructive), look again, and set it back.
@@ -168,7 +168,7 @@ The order that works: know the camera (intrinsics, distortion), then get a label
 **End state:** You can turn an object's point cloud into a pose above it that the motion service can reach, and say what's still missing for a grasp.
 **Needs:** `3d-segmentation`, `pixel-to-world-point`, `motion-planning`, `gripper`
 **Principle:** `observe-before-actuate`
-**Trap:** On a real arm every step here moves hardware: it needs the learner's yes each time and a named person on the stop. The docs list each surface the arm could hit, such as the table, as a prerequisite, configured before the first approach.
+**Trap:** On a real arm every numbered action here moves hardware: it needs the learner's yes each time and a named person on the stop. The docs list each surface the arm could hit, such as the table, as a prerequisite, configured before the first approach.
 **Viam teaches it:** [Viam 103](https://www.viam.com/education/viam-103), lesson 13, "Grasp the side wall from a point cloud": the lesson that picks the grasp point.
 **Source:** [Pick an object](https://docs.viam.com/motion-planning/move-an-arm/pick-an-object/) (docs). Read 2026-12-03.
 **Status:** named

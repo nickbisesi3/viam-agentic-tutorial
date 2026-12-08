@@ -581,6 +581,18 @@
       "files": []
     },
     {
+      "id": "viam-tutorials-catalog",
+      "title": "Tutorials catalog",
+      "owner": "Viam",
+      "url": "https://docs.viam.com/tutorials/catalog.md",
+      "kind": "docs",
+      "what": "Viam's list of worked examples and walkthroughs, each with a level, the languages it uses, and the components and services it touches. Several are hosted outside the docs site, at codelabs.viam.com and viam.com/post. Tutorials are hidden from the docs navigation, so this catalog, linked from llms.txt, is how to find them. Seven pages on docs.viam.com were checked to resolve on the day it was read: pick-and-place, so-arm101-palletizing, dice-vision, xarm-act-stacking, control/control-motor, control/air-quality-fleet and projects/claw-game. Their contents were not read.",
+      "read": "2026-12-08",
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
       "id": "viam-isaac-sim",
       "title": "viam-isaac-sim",
       "owner": "Viam (viam-modules)",

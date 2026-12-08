@@ -319,6 +319,13 @@ def audit(events):
             flags.append("The record doesn't say whether the learner had to leave the chat to connect Viam (`left_chat`).")
     elif by["session_start"] and (by["step_done"] or by["concept_met"]):
         flags.append("No `first_call` is recorded. `start-here` checks the connection to Viam before any step.")
+    turns = learner_report.first_look_turns(by)
+    target = learner_report.FIRST_LOOK_TURNS
+    if turns is not None and turns <= target:
+        passed.append(f"The learner saw a robot {turns} message(s) after the project was set. The target is {target} or fewer.")
+    elif turns is not None:
+        flags.append(f"The first look took {turns} learner messages after the project was set. The target is {target} or fewer. "
+                     "Start step 1's slow work the moment the project is set, and say in a friction line where the turns went.")
     return passed, flags
 
 

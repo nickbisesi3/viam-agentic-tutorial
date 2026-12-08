@@ -69,7 +69,7 @@ RETIRED_EVENTS = {
 RETIRED_FIELDS = {"feature": "use 'step'", "features": "use 'steps'", "stop": "use 'step'", "stops": "use 'steps'",
                   "workflow": "name the 'concept' or the 'step'", "reroute": "use 'changed'"}
 # Onboarding targets: minutes from the first session_start. They are targets
-# to test, and nobody has met them with a real learner yet.
+# to test: the one learner session so far ended before the first look.
 MILESTONES = [
     ("first_call", "First call to Viam", 3),
     ("goal_set", "Said what they want to build", None),
@@ -79,6 +79,18 @@ MILESTONES = [
     ("concept_met", "First concept met", None),
     ("credential", "First credential", None),
 ]
+# The number that matters in start-here: the learner's messages between saying
+# what they want to build and seeing a robot. The tutor writes it on first_look.
+FIRST_LOOK_TURNS = 5
+
+
+def first_look_turns(by):
+    """The `turns` on the first `first_look` that has one, or None."""
+    for event in by["first_look"]:
+        turns = event.get("turns")
+        if isinstance(turns, int) and not isinstance(turns, bool) and turns >= 0:
+            return turns
+    return None
 # The five design decisions in guide/design-decisions.md.
 DECISIONS = {
     "where-logic-lives": "Where the logic lives",
@@ -391,6 +403,7 @@ def summarize(events):
         "ideas": [event.get("text") for event in by["idea"]],
         "resources": by["resource"] + by["video"],
         "onboarding": onboarding(by),
+        "first_look_turns": first_look_turns(by),
         "briefs": briefs,
         "briefs_with_check": sum(1 for event in briefs if event.get("had_check") is True),
         "options": by["option_picked"],
@@ -476,9 +489,16 @@ def learner_report(name, events):
         for kind, label, target in MILESTONES:
             if kind in s["onboarding"]:
                 out.append(f"| {label} | {s['onboarding'][kind]} | {f'{target} or less' if target else 'none set'} |")
+        notes = []
+        if s["first_look_turns"] is not None:
+            turns = s["first_look_turns"]
+            notes.append(f"You saw a robot {turns} message{'' if turns == 1 else 's'} after saying what you wanted to build. "
+                         f"The target is {FIRST_LOOK_TURNS} or fewer")
         if s["left_chat"] is not None:
-            left = "You had to leave the chat to connect Viam" if s["left_chat"] else "You didn't have to leave the chat"
-            out += ["", f"{left}. The targets are for the tutor to meet, not for you."]
+            notes.append("You had to leave the chat to connect Viam" if s["left_chat"]
+                         else "You didn't have to leave the chat")
+        if notes:
+            out += ["", ". ".join(notes) + ". The targets are for the tutor to meet, not for you."]
         out.append("")
 
     if s["steps"]:
@@ -653,6 +673,11 @@ def group_report(records):
                 continue
             within = f"{sum(1 for v in values if v <= target)} of {len(values)}" if target else "no target"
             out.append(f"| {label} | {statistics.median(values):g} | {f'{target} or less' if target else 'none set'} | {within} |")
+        counted = [s["first_look_turns"] for s in timed if s["first_look_turns"] is not None]
+        if counted:
+            out += ["", f"Learner messages from the project being set to the first look: median {statistics.median(counted):g}, "
+                    f"and {sum(1 for turns in counted if turns <= FIRST_LOOK_TURNS)} of {len(counted)} "
+                    f"within the target of {FIRST_LOOK_TURNS}."]
         asked = [s["left_chat"] for s in timed if s["left_chat"] is not None]
         if asked:
             out += ["", f"Had to leave the chat to connect Viam: {sum(1 for left in asked if left)} of {len(asked)}."]

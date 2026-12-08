@@ -6,7 +6,7 @@ You bring a project. The tutor doesn't hand you a syllabus. It lays out a **path
 
 You're always building your thing. The concepts arrive because the project needed them. This page says how a path is laid out, and works three projects through.
 
-One trial has started a path, on 2026-12-04, with the author as the learner, and the session ended before the first look (`docs/TESTING.md`). The rule about the first look, below, comes from that run.
+One learner has started a path, at Viam's Open Lab on 2026-12-04, and the session ended before the first look (`docs/TESTING.md`). The rule about the first look, below, comes from that run.
 
 ## The words
 
@@ -130,4 +130,4 @@ One thing to know before any live step: each call the tutor makes through Viam's
 
 Any project gets the same treatment. Tell the tutor what you want, and ask for the path: every step to the end, and which concepts each needs. If a concept's status is named, ask what it would read first. If the next step looks too safe, say so and ask for a bolder option.
 
-For what Viam's own courses and videos cover for each concept, see `guide/viam-courses.md` and `guide/viam-videos.md`.
+For what Viam's own courses and videos cover for each concept, see `guide/viam-courses.md` and `guide/viam-videos.md`. If your project is close to one of Viam's tutorials, the tutor names it when it lays out the path ("Viam's tutorials, by project" in `guide/viam-courses.md`).

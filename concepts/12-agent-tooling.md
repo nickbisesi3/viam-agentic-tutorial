@@ -169,7 +169,7 @@ The order that works: connect, learn the tool categories, look before you move, 
 **The problem:** Software can retry. A wrong motion can't be undone, and an agent that hasn't looked doesn't know what's in the way.
 **Show it:**
 1. Read the resources and their state: `read_part_status` and `read_machine_config` (read-only).
-2. Read the frame system with `get_world_state` (live machine, read-only) and get one camera image, each with a timeout. VERIFY (`docs/LAB-CHECKS.md`, M1): if the tool can't return an image, the learner opens the camera on the **CONTROL** tab.
+2. Read the frame system with `get_world_state` (live machine, read-only) and get one camera image with `read_machine_api`. Both worked on a lab bench on 2026-12-04 (`docs/LAB-CHECKS.md`, M1 and M3). If no image comes back, the learner opens the camera on the **CONTROL** tab.
 3. Say the stop before the first move. `StopAll` stops every actuator. A move started through the motion service continues after the client that started it disappears, so closing the agent doesn't stop the arm. VERIFY (`docs/LAB-CHECKS.md`, M13): whether `call_machine_api` can call `StopAll`. If it can't, the learner keeps `scripts/stop_all.py` ready in a terminal.
 4. Only then, one small move planned through the motion service, with the pose read back.
 **Check:** In the image the learner points to the arm and the gripper, says which way +x and +z go, and names how this session stops the arm, all before anything has moved.

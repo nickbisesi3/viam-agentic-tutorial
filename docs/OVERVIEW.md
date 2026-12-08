@@ -2,6 +2,23 @@
 
 What viam-agentic-tutorial is, what it teaches, and how the repository is laid out. To start, paste the one line in the [README](../README.md).
 
+## What Viam is
+
+Viam is a platform for building, operating and managing robots and other machines. A machine runs `viam-server` and exposes its hardware and services through typed APIs, so the app, the CLI, an SDK or an agent can all discover it, observe it and operate it. That's how Viam's own docs put it to an agent ([llms.txt](https://docs.viam.com/llms.txt)).
+
+| In Viam's words | What it is | Layer in the toolbox |
+|---|---|---|
+| Machine, part, `viam-server`, config | Your robot: a computer running Viam's server, and the config the app holds for it | 1 |
+| Components | Hardware with a typed API: an arm, a camera, a gripper, a sensor | 2 |
+| Services | Software with a typed API: motion, vision, data management | 3, and 5 for perception |
+| Frame system, motion planning | Where everything is, and how an arm gets from one pose to another without hitting anything | 4 |
+| Modules, the registry | Drivers and logic you add, from Viam, from other people, or your own | 6 |
+| The app, the CLI, the SDKs | The ways in for a person and for code | 7 |
+| Data capture, datasets, training | What a machine records, and what you can teach it from that | 8 and 9 |
+| Simulation | The same machine with no hardware: on your own computer, or in Viam's cloud | 10 |
+| Fragments | One config reused across a fleet | 11 |
+| The MCP server, Viam's skills for agents | The ways in for a coding agent | 12 |
+
 ## Why this exists
 
 Viam is built to be driven by agents. The [Viam MCP server](https://docs.viam.com/reference/mcp/) exposes the platform as tools, the [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) adds skills, and the docs are written for agents ([Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/)).
@@ -39,7 +56,7 @@ The concepts arrive because your project needs them, as findings from the eviden
 
 [`guide/paths.md`](../guide/paths.md) has the method and three worked projects: teleoperation from a simulation to a policy, and catching a ball. [`guide/design-decisions.md`](../guide/design-decisions.md) has the five decisions that keep coming back.
 
-What's honest to say: nothing here has been run with a real learner. Every unit says its status, and [`concepts/README.md`](../concepts/README.md) shows which demonstrations the author has run and which nobody has. Nothing on a real arm has been run with this tutor. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
+What's honest to say: one learner has run the tutor, at Viam's Open Lab in December 2026, and that session ended before they saw a robot. What it found is fixed and not yet tried again (`docs/TESTING.md`). Every unit says its status, and [`concepts/README.md`](../concepts/README.md) shows which demonstrations the author has run and which nobody has. Nothing on a real arm has been run with this tutor. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
 
 ## The toolbox
 

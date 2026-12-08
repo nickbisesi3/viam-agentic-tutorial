@@ -9,11 +9,11 @@ This file says how to test one and records what has been run.
 
 ## Status
 
-No concept unit has been run with a learner, and nothing has been run with a real learner at all.
+One learner has run the tutor, at Viam's Open Lab on 2026-12-04. The session ended before the first look, so no concept unit has yet been run with a learner through to its check. The fixes that run led to haven't been tried with a learner.
 
 The units marked `run` in `concepts/README.md` rest on the author's own run, recorded below: one person, one computer, no learner. A unit marked `written` or `named` hasn't been run by anyone.
 
-What can only be settled on a live account, in the lab, or with real learners is listed in `docs/LAB-CHECKS.md`, with a script and a skill to work through it. On 2026-12-02 the script's automatic checks, A1 to A6, ran read-only against a real shared lab location and passed. They read configs and connect to no machine. The same day, the five experiment scripts ran for real against a simulated cell on the author's computer ("First real run of the experiment scripts", below). Every other check on that page is open.
+What can only be settled on a live account, in the lab, or with real learners is listed in `docs/LAB-CHECKS.md`, with a script and a skill to work through it. On 2026-12-02 the script's automatic checks, A1 to A6, ran read-only against a real shared lab location and passed. They read configs and connect to no machine. The same day, the five experiment scripts ran for real against a simulated cell on the author's computer ("First real run of the experiment scripts", below). On 2026-12-04 and 2026-12-05 seven more checks passed in the lab ("Lab checks passed", below). The rest of that page is open.
 
 A unit starts at `written`, or at `named` if its demonstration is only an outline. It becomes `run` when its demonstration has run on a live or simulated machine and this file says when (`docs/METHODOLOGY.md`). No status yet means "a learner has done it": that needs a passing newcomer run in the log below.
 
@@ -23,17 +23,33 @@ One line per run, newest first. Any agent counts: say which one, so the next per
 
 | Date | Unit or step | Who | Agent client and version | Model | Result | Simulation minutes / cost | Notes |
 |---|---|---|---|---|---|---|---|
-| 2026-12-04 | `start-here`, then step 1 of a project ("a fleet of robots that catch and throw balls to each other") | author, as the learner, in Viam's lab | Claude Code desktop | claude-opus-5-5 | fail (first look not reached) | none: a simulation on the author's own computer | Repo at 0.6.0-dev. 11 learner turns and no **3D SCENE**. Findings below, under "First learner run" |
+| 2026-12-04 | `start-here`, then step 1 of a project ("a fleet of robots that catch and throw balls to each other") | one learner, at Viam's Open Lab | Claude Code desktop | claude-opus-5-5 | fail (first look not reached) | none: a simulation on the learner's own computer | Repo at 0.6.0-dev. 11 learner turns and no **3D SCENE**. Findings below, under "First learner run" |
 
-- **Who:** `author`, or `newcomer, unaided`.
+- **Who:** `author`, `one learner`, or `newcomer, unaided`.
 - **Result:** `pass`, or `fail (step N)`.
 - **Notes:** the Viam agentic kit version if it was installed, and anything that differed from the unit.
 
 Waiting for a first run in an agent: every unit in `concepts/README.md`, whatever its status. `start-here` has had one run, and it failed.
 
+## Lab checks passed
+
+Run at Viam's lab on 2026-12-04, read-only and with the host's OK, on one bench with an xArm6, an arm-mounted depth camera and a gripper. M4 and M5 were read on 2026-12-05 in an agent's browser. The units now state these as facts, with the date.
+
+| Check | What was seen |
+|---|---|
+| A7 | Through the CLI, `GetEndPosition` on the arm and `GetImages` on the camera both answered |
+| M1 | `read_machine_api` with `GetImages` returned a color image the agent could show, and a depth image that isn't useful by eye. The tool has no timeout parameter |
+| M2 | `read_machine_api` called `GetEndPosition`, `GetJointPositions` and `IsHoldingSomething`. The pose matched the CLI's. A false `IsHoldingSomething` is left out of the result |
+| M3 | `get_world_state` returned the arm, camera, gripper and four obstacles as frames, with poses matching the config. It returned no geometry for the obstacles: sizes came from `read_machine_config`. Its description says it creates an API key on the machine if none exists |
+| M4 | A machine's page is the app's address, then `/machine/`, the machine's id, and the tab: `/configure/builder` and `/3d-scene` were read |
+| M5 | The tabs are **CONFIGURE**, **CONTROL**, **LOGS**, **CONNECT**, **3D SCENE** and **MOTION** |
+| M11 | The first `list_organizations` in a fresh session answered in about five seconds |
+
+Still open: every check that writes or moves anything (M6 to M10, M12 to M14), the room checks (R1 to R10), and the session checks (S1 to S5).
+
 ## First learner run
 
-On 2026-12-04 the author sat down as a learner in Viam's lab, with no join line, and asked for "a fleet of robots that catch and throw balls to each other". The session ended after 11 learner turns, with a machine configured and nothing to look at. Result: **fail (first look not reached)**. The record's own `Resume at:` line reads "machine configured; prediction, then the 3D SCENE check".
+On 2026-12-04 a learner sat down at Viam's Open Lab, with no join line, and asked for "a fleet of robots that catch and throw balls to each other". The session ended after 11 learner turns, with a machine configured and nothing to look at. Result: **fail (first look not reached)**. The record's own `Resume at:` line reads "machine configured; prediction, then the 3D SCENE check".
 
 What went wrong, in the order it was fixed on 2026-12-05:
 

@@ -11,7 +11,7 @@
 {"t": "2026-12-04T15:13", "event": "concept_met", "concept": "machine", "step": 1, "evidence": "list_machines showed the new machine, with the nickname at the start of its name, and its part online"}
 {"t": "2026-12-04T15:16", "event": "concept_met", "concept": "cloud-simulation", "step": 1, "evidence": "read_simulation showed the simulation running for that machine"}
 {"t": "2026-12-04T15:19", "event": "concept_met", "concept": "config", "step": 1, "evidence": "read the config back and named the fragment, the arm, the gripper and the three cameras in it"}
-{"t": "2026-12-04T15:20", "event": "first_look", "what": "own machine"}
+{"t": "2026-12-04T15:20", "event": "first_look", "what": "own machine", "turns": 4}
 {"t": "2026-12-04T15:21", "event": "resource", "title": "Viam 101", "concept": "machine"}
 {"t": "2026-12-04T15:24", "event": "concept_met", "concept": "arm", "step": 1, "evidence": "pointed to the arm, the gripper and the table in the camera image, and read six joint positions"}
 {"t": "2026-12-04T15:25", "event": "step_done", "step": 1, "evidence": "camera image shows the arm over the table; part status online", "hints": 0}

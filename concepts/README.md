@@ -12,7 +12,7 @@ Each unit is small: what the concept is, the problem that makes you reach for it
 - **written** (66): written from the source, not run. The tutor says so.
 - **named** (37): in the toolbox with a source, and the demonstration is an outline. The tutor reads the source first.
 
-No unit has been run with a learner yet (`docs/TESTING.md`).
+No unit has been run with a learner through to its check yet: the one learner session so far ended before the first look (`docs/TESTING.md`).
 
 ## Three names that mean more than one thing
 

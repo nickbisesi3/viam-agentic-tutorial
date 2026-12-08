@@ -81,6 +81,7 @@ def write_doc():
            "a note: the script refuses what looks like an ID, an address, a link, or an email, and it can't "
            "recognize a name. The bench survey in `.lab/benches.md` does name machines, so keep it "
            "out of the repo.", "",
+           "`docs/TESTING.md`, \"Lab checks passed\", lists the checks that have passed, and when. "
            "Until a check passes, the concept units mark what depends on it with VERIFY and its number, "
            "and the tutor says so before relying on it.", ""]
     checks = load_checks()

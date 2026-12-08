@@ -16,7 +16,7 @@ The order that works: read what's already there first. Some services are built i
 **Check:** The learner sees a pose come back from a service that isn't in their config, and can say what it would need from them to plan a move.
 **End state:** You can say what the motion service is, find it on any machine, and ask it where a component is.
 **Needs:** `machine`, `config`, `reference-frames`
-**Trap:** A motion service move keeps going after the client that started it disconnects. Closing your agent doesn't stop the arm. `StopAll` stops every actuator, `GetOperations` lists what's running, and `CancelOperation` stops one. VERIFY (`docs/LAB-CHECKS.md`, M2 and M12): which of these an agent's tools can call hasn't been checked. With a shell, `viam machines part motion get-pose --part=<part-id> --component=<gripper>` reads the pose, and `scripts/stop_all.py` stops everything.
+**Trap:** A motion service move keeps going after the client that started it disconnects. Closing your agent doesn't stop the arm. `StopAll` stops every actuator, `GetOperations` lists what's running, and `CancelOperation` stops one. An agent's tools read the gripper's pose on a lab bench on 2026-12-04 (`docs/LAB-CHECKS.md`, M2). VERIFY (`docs/LAB-CHECKS.md`, M12): whether they can call `Move` hasn't been checked. With a shell, `viam machines part motion get-pose --part=<part-id> --component=<gripper>` reads the pose, and `scripts/stop_all.py` stops everything.
 **Viam teaches it:** [Viam 101](https://www.viam.com/education/viam-101), lesson 11, "Move", and [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/), "Moving with the motion service".
 **Source:** [The motion service reference](https://docs.viam.com/reference/services/motion/) (docs); [Service APIs overview](https://docs.viam.com/reference/apis/services/overview/) (docs); and [Drive a machine from the CLI](https://docs.viam.com/cli/drive-a-machine/) (docs), "Stop, and what stops for you". Read 2026-12-03. On the author's run (`docs/TESTING.md`) the gripper's pose was read from the motion service through the SDK.
 **Status:** run
@@ -34,7 +34,7 @@ The order that works: read what's already there first. Some services are built i
 **End state:** You can say what the frame system is, where its contents come from, and what's missing from it on your machine.
 **Needs:** `config`
 **Principle:** `frames-before-motion`
-**Trap:** Geometry without a `frame` is invisible to the planner, and it plans straight through with no error. The check is the `frame` with its `parent`, not "the call succeeded". The frame system holds fixed things. Things that move are read from a vision service and passed with a move request. Layer 4's `reference-frames` unit reads the tree in depth. VERIFY (`docs/LAB-CHECKS.md`, M3): `get_world_state` hasn't been checked on a real bench.
+**Trap:** Geometry without a `frame` is invisible to the planner, and it plans straight through with no error. The check is the `frame` with its `parent`, not "the call succeeded". The frame system holds fixed things. Things that move are read from a vision service and passed with a move request. Layer 4's `reference-frames` unit reads the tree in depth. On a lab bench on 2026-12-04, `get_world_state` returned the arm, the camera, the gripper and four obstacles as frames, with poses that matched the config. It returned no geometry for the obstacles, so their sizes came from `read_machine_config` (`docs/LAB-CHECKS.md`, M3). Its description says it creates an API key on the machine if none exists: on a machine the tutor didn't create, say so first.
 **Viam teaches it:** [Viam 101](https://www.viam.com/education/viam-101), lesson 6, "The Frame System and Geometry", and the video [Viam 101: The Frame System Explained](https://www.youtube.com/watch?v=IQKPbYTnQoI).
 **Source:** [Frame system reference](https://docs.viam.com/reference/services/frame-system/) (docs), and [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs), "Units and frames". Read 2026-12-03.
 **Status:** written
@@ -51,7 +51,7 @@ The order that works: read what's already there first. Some services are built i
 **Check:** The learner sees a box on the feed, matches it to one line of the raw result, and says what the arm would still need to know to pick that object up.
 **End state:** You can say what a vision service returns, read a detection from one, and say why a pixel box isn't yet a place to reach.
 **Needs:** `camera`, `config`
-**Trap:** "It's detecting the block" means a box you can see on the feed, not a call that returned. A vision service returns objects in the frame of the camera it read, and a 2D box is in pixels. Getting to a pose the arm can use is layer 5's work. VERIFY (`docs/LAB-CHECKS.md`, M2): this read through an agent's tools hasn't been checked.
+**Trap:** "It's detecting the block" means a box you can see on the feed, not a call that returned. A vision service returns objects in the frame of the camera it read, and a 2D box is in pixels. Getting to a pose the arm can use is layer 5's work. Reads of an arm and a gripper through an agent's tools worked on a lab bench on 2026-12-04 (`docs/LAB-CHECKS.md`, M2); a vision service's read hasn't been tried that way.
 **Viam can show:**
 - The config has a service with `api` `rdk:service:vision`.
 **Viam teaches it:** [Viam 103](https://www.viam.com/education/viam-103), lesson 9, "Your first detection". On a real arm, [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101), lesson 11, "What a vision service does".
@@ -65,7 +65,7 @@ The order that works: read what's already there first. Some services are built i
 **The problem:** You have a model file. Something on the machine has to load it and run it, and you'd like to swap the model later without touching your code.
 **Show it:**
 1. Read the config with `read_machine_config` (read-only) and find the ML model service, the model it loads, and the vision service that names it. If there's none, say so.
-2. Read the model's `Metadata` (live machine, read-only; VERIFY `docs/LAB-CHECKS.md`, M2): its name, its inputs and its outputs, with their shapes.
+2. Read the model's `Metadata` (live machine, read-only; VERIFY: `docs/LAB-CHECKS.md`, M2, passed for three arm and gripper methods, and this one hasn't been tried): its name, its inputs and its outputs, with their shapes.
 3. Ask the learner what a vision service has to add before those outputs are a detection.
 **Check:** The learner traces the chain on their own machine, camera to vision service to ML model service, and reads what the model expects and returns.
 **End state:** You can say what the ML model service does and what the vision service adds on top, and read a deployed model's inputs and outputs.
@@ -119,7 +119,7 @@ The order that works: read what's already there first. Some services are built i
 **The problem:** You plugged in a camera and don't know its device path. Something on the machine could look and tell you.
 **Show it:**
 1. Read the config with `read_machine_config` (read-only) and say whether a discovery service is configured. If not, read with the learner whether the module for their hardware offers one.
-2. Ask it what it found (`DiscoverResources`; live machine, read-only; VERIFY `docs/LAB-CHECKS.md`, M2), or have the learner open the service's test panel, which lists the suggested configs.
+2. Ask it what it found (`DiscoverResources`; live machine, read-only; VERIFY: `docs/LAB-CHECKS.md`, M2, passed for three arm and gripper methods, and this one hasn't been tried), or have the learner open the service's test panel, which lists the suggested configs.
 3. Compare one suggested config with what's in the machine's config for that device.
 **Check:** The learner sees a list of discovered hardware, and matches one entry to a device they can point to.
 **End state:** You can say what a discovery service does, and use one to get a config for hardware that's plugged in.

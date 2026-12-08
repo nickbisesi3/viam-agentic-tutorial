@@ -6,7 +6,8 @@ It checks two kinds of reference in every Markdown file:
   1. Relative Markdown links:  [text](docs/TESTING.md)
   2. Paths in backticks that start with a top-level folder or file of this
      repo:  `skills/start-here/SKILL.md`
-Placeholders such as <name> and wildcards are skipped.
+Placeholders such as <name> and wildcards are skipped. So is any folder that
+holds a repository of its own (a clone left inside this one).
 """
 import pathlib
 import re
@@ -18,13 +19,18 @@ LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 TICKED = re.compile(r"`([^`\s]+)`")
 
 
-def top_level():
-    return {p.name for p in ROOT.iterdir() if p.name not in SKIP_DIRS}
+def nested_repos():
+    """Folders directly under the root that are repositories of their own."""
+    return {p.name for p in ROOT.iterdir() if p.is_dir() and p.name != ".git" and (p / ".git").exists()}
 
 
-def markdown_files():
+def top_level(skip):
+    return {p.name for p in ROOT.iterdir() if p.name not in skip}
+
+
+def markdown_files(skip):
     for path in sorted(ROOT.rglob("*.md")):
-        if not SKIP_DIRS & set(path.relative_to(ROOT).parts):
+        if not skip & set(path.relative_to(ROOT).parts):
             yield path
 
 
@@ -54,9 +60,10 @@ def check(path, tops):
 
 
 def main():
-    tops = top_level()
+    skip = SKIP_DIRS | nested_repos()
+    tops = top_level(skip)
     failed = False
-    for path in markdown_files():
+    for path in markdown_files(skip):
         errors = check(path, tops)
         if errors:
             failed = True

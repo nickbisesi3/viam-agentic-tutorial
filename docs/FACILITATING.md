@@ -62,7 +62,7 @@ What only you can answer: where the stop is at each bench, whether a learner's a
 
 ## Watching the first sessions
 
-Rehearsals so far had an expert playing the learner. Real learners are the first real data, so watch closely the first few times.
+Rehearsals had an expert playing the learner, and one learner has run the tutor at Viam's Open Lab. Real learners are the first real data, so watch closely the first few times.
 
 - Give each observer `templates/newcomer-test-notes.md` and have them write clock times.
 - Record where each person stalls.

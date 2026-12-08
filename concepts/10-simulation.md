@@ -35,7 +35,7 @@ The order that works: pick where to run, get one machine online with a scene, lo
 **The problem:** Your project needs photorealistic camera images, or a scene you design yourself, and you want to drive it through the same arm and camera APIs a real machine has.
 **Show it:**
 1. Read the learner's config with `read_machine_config` (read-only). Find the component whose model is `viam-labs:isaac-sim:world`, and list the components that name it in their `world` attribute.
-2. Get an image from one of its cameras (live machine, read-only; VERIFY `docs/LAB-CHECKS.md`, M1, or the **CONTROL** tab) and put it beside the **3D SCENE** tab. Name one thing that's in the image and not in the 3D scene.
+2. Get an image from one of its cameras (`read_machine_api`, live machine, read-only: it returned a viewable image on 2026-12-04, `docs/LAB-CHECKS.md`, M1; or the **CONTROL** tab) and put it beside the **3D SCENE** tab. Name one thing that's in the image and not in the 3D scene.
 3. Read the module's README for the world's `props` attribute, propose one change to a prop on the learner's own machine, show it, and write it with `update_machine_config_item` (write, destructive). Wait for the world to finish reconfiguring, then get the image again.
 **Check:** The learner sees two camera images, before and after the change, and can say which component is the world and which components belong to it.
 **End state:** You can read an Isaac Sim scene from a machine's config, say which component owns the simulation, and change one thing in the scene and see it on camera.
