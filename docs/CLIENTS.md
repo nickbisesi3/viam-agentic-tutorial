@@ -12,7 +12,7 @@ It isn't written for one product, and the concept units name none.
 | Writes files | Saving your progress between sessions | The agent keeps progress in the chat |
 | Runs shell commands | The Viam CLI, the simulation test script, training | You run the commands and paste the output |
 | Shows or reads images | Camera checks | You look at the camera in the Viam app |
-| Opens web pages in a browser you can watch (optional) | The tutor showing you the Viam app: your machine's **3D SCENE** tab, a camera | You open the app in your own browser, and the tutor says where to look |
+| Opens web pages in a browser you can watch | The tutor opening the Viam app beside the chat and guiding you through it | It opens your machine's page in your own browser if it has a shell. Otherwise it says where to look |
 
 ## Connect to Viam
 
@@ -48,11 +48,15 @@ After adding the server you sign in, then start a new session. An agent loads it
 
 **Check:** ask your agent to call `list_organizations`. It should name your organization.
 
-## A browser you both can see (optional)
+## The Viam app, open where you can see it
 
-Some clients give the agent a browser that you can watch: a pane beside the chat, or a window it drives. If yours does, sign in to [app.viam.com](https://app.viam.com) there once. The tutor then opens your machine's page for you and shows you the **3D SCENE** tab, so your first look at a robot doesn't depend on finding the right tab.
+The tutor tries to open the Viam app for you at the start of every session, and then guides you through it as you build: which tab shows the change it just made, and what to look at on the page.
 
-You sign in yourself. The tutor never types your password, and it only navigates and looks: every change to a machine still goes through a named Viam tool.
+- **If your client gives the agent a browser you can watch** (a pane beside the chat, or a window it drives), the tutor opens [app.viam.com](https://app.viam.com) there. Sign in once. It then opens your machine's page, reads what's on it, and points things out: the **3D SCENE** tab for your first look at a robot, the **CONFIGURE** tab after a change, the **LOGS** tab when something fails.
+- **If it only has a shell,** it opens your machine's page in your own browser and asks what you see.
+- **If it has neither,** it says where to look.
+
+You sign in yourself. The tutor never types your password. In the app it only navigates and looks: every change to a machine still goes through a named Viam tool, it presses no control, and it stays off the **CONNECT** tab, where your keys are. Your client may ask you to allow the site first.
 
 | Client | Browser the agent can open | Seen working |
 |---|---|---|

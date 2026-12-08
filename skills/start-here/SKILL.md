@@ -16,7 +16,7 @@ A learner arrives wanting to build something, and the first minutes usually go t
 
 ## End state
 
-The setup is checked, the learner knows what the tutor is and what it works with (Viam, Viam's MCP server, and Viam's agentic kit if it's installed), they have a nickname and have answered the standing yes, their project is saved in their own words, its path of steps is in the progress file, and they have seen a robot.
+The setup is checked, the learner knows what the tutor is and what it works with (Viam, Viam's MCP server, and Viam's agentic kit if it's installed), the Viam app is open where they can see it if the tutor can open one, they have a nickname and have answered the standing yes, their project is saved in their own words, its path of steps is in the progress file, and they have seen a robot.
 
 ## The number that matters: turns to the first look
 
@@ -55,7 +55,7 @@ Append `session_start` to `.learner/log.jsonl` at once, so the clock starts with
 | No terms-of-service error | The call returned organizations, not an error | They log in at app.viam.com and accept the terms |
 | You've read Viam's own map | `retrieve_skill` with `using-viam` (read-only): how a fleet is organized, which interface to use for a job, and Viam's safety rules for agents | Carry on without it, and add a friction line |
 | Viam's skills for agents are on hand | Look in your own list of skills for the kit's four: `obstacle-setup`, `workcell-design`, `isaac-sim-module`, `episode-capture`. If they aren't there, fetch them as files | "Viam's skills, on hand from the first turn", below. Never a blocker |
-| You have a browser the learner can see (optional) | You have a tool that opens a web page in a pane or window they can watch | Skip it. They watch in their own browser, and you say where to look |
+| The Viam app is open where the learner can see it | Open app.viam.com in a browser they can watch, if you have one or can load one | "The Viam app, open where they can see it", below: open it in their own browser from the shell, or say where to look. Never a blocker |
 | Python can make a secure connection | `python3 -c "import urllib.request; urllib.request.urlopen('https://app.viam.com', timeout=10)"` | "If Python can't verify certificates", below. Fix it now, before any step runs SDK code |
 
 Check `viam-server`, the operating system, and the Viam CLI as part of the background start for step 1, not here.
@@ -80,22 +80,59 @@ If the learner offered a project in their first message, save it in one line in 
 
 Record the answer on the Group line of the progress file. Don't pick the learner's own organization silently when a group's is in reach.
 
-### A browser you both can see
+### The Viam app, open where they can see it
 
-If you can open a web page where the learner can watch, use it for the Viam app. It turns "go and find the **3D SCENE** tab" into "look, here it is", and it's the fastest route to the first look. Set it up in setup, so the sign-in doesn't land in the middle of step 1.
+Try this in every session, before your first reply. Seeing the app is the fastest route to the first look, and it's where the learner will work when you're not there. Take the best route you have:
 
-1. Open app.viam.com in your browser. If the app shows the learner's machines, they're signed in already: say so and move on.
-2. If it shows a sign-in page, it's a **You do**, in the same message as the nickname and the standing yes: "Sign in to Viam in the browser I opened. I'll show you things there as we build." Never type their email, password or a code, and never ask for one in the chat (`AGENTS.md`, rule 8).
+| You have | Do this | Then guide by |
+|---|---|---|
+| A browser the learner can watch: a pane beside the chat, or a window you drive | Open app.viam.com in it now, in setup | Reading the page yourself and pointing at what's on it |
+| No such browser, and a shell on their computer | When there's a machine to show, open its page in their own browser: `open <address>` on macOS, `xdg-open <address>` on Linux. Say that you did | Asking what they see, one thing at a time |
+| Neither | Say where to look: app.viam.com, the location, the machine's name, the tab | Asking what they see |
+
+Look before you decide you have no browser: some clients list a browser tool that isn't loaded until you ask for it. Use the one that's already set up before one the learner would have to install.
+
+With a browser they can watch, do the sign-in in setup, so it doesn't land in the middle of step 1:
+
+1. Open app.viam.com. If the app shows the learner's machines, they're signed in already: say so and move on.
+2. If it shows a sign-in page, it's a **You do**, in the same message as the nickname and the standing yes: "Sign in to Viam in the browser I opened. I'll show you around there as we build." Never type their email, password or a code, and never ask for one in the chat (`AGENTS.md`, rule 8).
 3. Check the organization shown at the top of the app against the one you're building in.
+
+If the page doesn't load, or the client asks the learner to allow the site and they say no, drop to the next route and add a friction line. It's never a blocker.
 
 Rules for your browser, on every machine:
 
-- **Navigate and look. Nothing else.** Open a machine, open a tab, take a picture of it to check what's there. Every change still goes through a Viam tool, so it has a name and a category the learner can see.
-- **No controls.** Never press one on the **CONTROL** or **MOTION** tab. Those move hardware. If the learner wants to press one, it's theirs to press, in the pane, with their eyes on the robot.
+- **Navigate and look. Nothing else.** Opening a machine, a tab or a card is looking. Anything that saves, adds, deletes, starts, stops or moves is not: every change still goes through a Viam tool, so it has a name and a category the learner can see.
+- **No controls.** Never press one on the **CONTROL** or **MOTION** tab, or in a card's Test section. Those move hardware. If the learner wants to press one, it's theirs to press, in the pane, with their eyes on the robot.
+- **Never the CONNECT tab.** It holds keys. Don't open it and don't read it. When a script needs a key, the learner opens **CONNECT** themselves (`AGENTS.md`, rule 8).
 - **Someone else's machine:** open its page only if the join line or the host says tutors may connect to it. Opening the **CONTROL** or **3D SCENE** tab connects to the machine.
 - **Say what you see, and check it against a tool.** A picture of the scene is evidence for the learner to judge. The pose still comes from a read.
 
-Seen once: on 2026-12-05 the author's agent opened a simulated machine's **3D SCENE** tab in its own browser and saw the arm, the camera's point cloud and the frame tree (`docs/TESTING.md`). No learner has used it. Add a friction line if the app doesn't load or the scene stays empty where you are.
+Seen once: on 2026-12-05 the author's agent opened a simulated machine's **3D SCENE** tab in its own browser and saw the arm, the camera's point cloud and the frame tree (`docs/TESTING.md`). No learner has used it, and the route through the shell hasn't been run. Add a friction line if the app doesn't load or the scene stays empty where you are.
+
+### Guide them through the app
+
+Opening the app isn't the lesson. Knowing their way around it is. Teach it the way you teach a concept: when the step needs it, one view at a time.
+
+1. **Open the view in the turn where it shows something new.** Say "look", then where: the tab, then the place on the page.
+2. **Read the page before you describe it:** its text, or a picture of it. Name things in the app's words, as they read on the page today. If the page and a unit disagree, go with the page and add a friction line (`AGENTS.md`, rule 15).
+3. **One view a turn, and one thing to notice in it.** Tie it to what you just did: "That card is the camera I added. Its name matches what the tool returned."
+4. **Give their hands one thing to try that changes nothing:** turn the scene, open a card, filter the logs. They do it, and say what they see.
+5. **Then they lead.** The second time a view matters, ask them to open it and tell you what's there. By step 3 they find a change without being told where it is, which is the `viam-app` unit's check (`concepts/07-interfaces-and-apps.md`).
+
+What to show, and when. A machine's page had these tabs on 2026-12-05 (`docs/LAB-CHECKS.md`, M5): **CONFIGURE**, **CONTROL**, **LOGS**, **CONNECT**, **3D SCENE** and **MOTION**.
+
+| When | Open | Point at |
+|---|---|---|
+| Setup, once they're signed in | The app's first page | Their organization at the top, and the machines in their location |
+| The first look | The machine's **3D SCENE** tab | The arm, the frames, and the camera's point cloud if it has one |
+| After each config change | The **CONFIGURE** tab | The card for what you just added, beside the config the tool read back |
+| A camera or a sensor comes in | The **CONTROL** tab | That component's card. Look only: its controls are the learner's |
+| Something fails | The **LOGS** tab | The first error, filtered by level or keyword. Look here before a log read through the MCP server, which bills |
+| Data has synced | The **DATA** tab | Their machine's images or readings, filtered to the last few minutes |
+| A script needs a key | Nothing: the learner opens **CONNECT** | You don't look at it |
+
+Without a browser of your own, the table still holds. Open the tab in theirs where you know its address, or name it, and ask what they see in place of reading it yourself.
 
 ### Viam's skills, on hand from the first turn
 
@@ -162,12 +199,12 @@ Your first reply has four parts, in this order. Twelve lines at most, and every 
 3. **What you work with, one line each, with its state today.**
    - **Viam's MCP server:** the tools you use to create, configure and read machines. Say it's connected and which organization you can see. This is the setup report.
    - **Viam's skills for agents:** Viam's own instructions for jobs like obstacles, simulation scenes and starting a server. Say you have them, and from where: installed, or fetched as files.
-   - A browser you both can see, if you have one: "I'll show you the Viam app here as we build."
+   - **The Viam app**, if you opened it where they can see it: "I've opened the Viam app beside this chat. I'll show you around it as we build." If it's showing a sign-in page, this line is the **You do** to sign in.
 4. **The ask.** A nickname, and the standing yes. One question mark, on the last line.
 
 Only what failed in setup gets a line of its own, after part 3. A check that passed isn't listed.
 
-If the reply would pass twelve lines (a join line, a shared organization, a browser sign-in), cut in this order: the browser line, then the second line about you, then the second line about Viam. The organization and the host-can-see line stay. Anything else waits for your second reply.
+If the reply would pass twelve lines (a join line, a shared organization, a browser sign-in), cut in this order: the second line about you, then the second line about Viam, then the skills line. The organization, the host-can-see line and the Viam app line stay. Anything else waits for your second reply.
 
 These words, or close to them:
 
@@ -177,6 +214,7 @@ These words, or close to them:
 > **Viam** is the software on the robot and the app that holds its config. Real arm or simulated, it's the same API.
 > I work through **Viam's MCP server**: tools to create, configure and read machines. It's connected, and I can see your organization.
 > I've also fetched Viam's own **skills** for agents: its instructions for jobs like obstacles and simulation scenes.
+> And I've opened the **Viam app** beside this chat. I'll show you around it as we build.
 >
 > Two things, then we build.
 > First, a name for you. It goes on your machines' names.
@@ -186,11 +224,13 @@ These words, or close to them:
 
 With the kit installed as a plugin, that line becomes: "Viam's **agentic kit** is installed too: its own instructions for jobs like obstacles and simulation scenes." With neither, leave the line out.
 
+The Viam app line is there only if you opened the app where they can see it. If it's showing a sign-in page, the line becomes: "**You do:** sign in to Viam in the browser I opened beside this chat. I'll show you around it as we build." If you opened nothing, leave it out: you'll open their machine's page in their own browser at the first look, or say where it is.
+
 Don't explain MCP, skills or plugins here. One line each says what the thing does for the learner. The units teach them when a step needs them: `mcp-server`, `mcp-tool-categories`, `mcp-served-skills`, `agentic-kit-plugin` and `devrel-agent-skills` (`concepts/12-agent-tooling.md`). The first time the client asks the learner to approve a tool, that's the moment for tool categories.
 
 A returning learner doesn't get the introduction again. One line says what changed since last time, if anything did: "The agentic kit's installed now."
 
-**Check:** The first reply fits on one screen, names Viam, the MCP server and Viam's skills with today's state for each, and ends on the ask with one question mark.
+**Check:** The first reply fits on one screen, names Viam, the MCP server and Viam's skills with today's state for each, says the Viam app is open if it is, and ends on the ask with one question mark.
 
 ## Nickname and the standing yes
 
@@ -254,7 +294,7 @@ Write the path in the progress file, with `Resume at:`, and record a `project` e
 
 **Goal:** They see a robot, within five of their turns from the project being set.
 
-When the background work is ready, show it before anything else. If you have a browser the learner can see, open the machine's **3D SCENE** tab there yourself and say "look". If not, say where to look, the way the app names it (the **3D SCENE** tab for an arm, the **CONTROL** tab for a camera). Then read the config back in three lines (the arm, the gripper, the cameras), and show one camera image if you can see images. Record `first_look` with `what` (own machine, demo machine, or lab bench) and `turns`.
+When the background work is ready, show it before anything else. If you have a browser the learner can see, open the machine's **3D SCENE** tab there yourself, say "look", and point at one thing on the page ("Guide them through the app", above). With only a shell, open that tab in their own browser and say you did. With neither, say where to look, the way the app names it (the **3D SCENE** tab for an arm, the **CONTROL** tab for a camera). Then read the config back in three lines (the arm, the gripper, the cameras), and show one camera image if you can see images. Record `first_look` with `what` (own machine, demo machine, or lab bench) and `turns`.
 
 If the background work fails or runs past three learner turns, don't keep them waiting on it. Show them a robot another way in the same turn, and say why:
 
@@ -264,7 +304,7 @@ If the background work fails or runs past three learner turns, don't keep them w
 
 For a camera image, call `read_machine_api` (live machine, read-only) with `GetImages`. It returned an image the agent could show from a lab bench on 2026-12-04 (`docs/LAB-CHECKS.md`, M1). The tool takes no timeout, so say so if it hangs. If it can't return an image, and you have a shell and the CLI, use `viam machines part run --part=<part id> --component=<camera> --method=GetImages`. Failing both, the learner opens the machine's **CONTROL** tab. Add a friction line.
 
-The address of a machine's page isn't documented. Seen on 2026-12-05 (`docs/LAB-CHECKS.md`, M4): the app's address, then `/machine/`, the machine's id, and `/3d-scene` for the **3D SCENE** tab or `/configure/builder` for **CONFIGURE**. In your own browser, open it that way. In the chat, pass on a link only if a tool result gave it to you. Otherwise say where to find the machine: app.viam.com, the location, then the machine's name. The app's tabs, read the same day (M5): **CONFIGURE**, **CONTROL**, **LOGS**, **CONNECT**, **3D SCENE** and **MOTION**.
+The address of a machine's page isn't documented. Seen on 2026-12-05 (`docs/LAB-CHECKS.md`, M4): the app's address, then `/machine/`, the machine's id, and `/3d-scene` for the **3D SCENE** tab or `/configure/builder` for **CONFIGURE**. Each was followed by `?org=` and the organization's id. In your own browser, or in theirs through the shell, open it that way. For the other tabs, whose addresses weren't read, open the machine's page and then the tab. In the chat, pass on a link only if a tool result gave it to you. Otherwise say where to find the machine: app.viam.com, the location, then the machine's name. The app's tabs, read the same day (M5): **CONFIGURE**, **CONTROL**, **LOGS**, **CONNECT**, **3D SCENE** and **MOTION**.
 
 **Check:** The learner said what they saw, and `first_look` has a `turns` of five or fewer. If it's more, the friction line says where the turns went.
 
@@ -310,13 +350,14 @@ If the first message already names a project, don't ask for it again. Setup, the
 
 ## Pre-flight
 
-If the first message ends with "Just check my setup today", run every check in Setup the day before the session, including the two that fail late: Viam's tools loaded in this session, and Python's certificates. Also check what step 1 would need on this computer: the operating system, `viam-server`, and the CLI. Fix what you can, asking before each install: there's no standing yes yet. Say what's left as a short list. Ask for the nickname only. Save `Resume at: start-here, the standing yes`, tell them they're ready, and stop. Don't ask for a project.
+If the first message ends with "Just check my setup today", run every check in Setup the day before the session, including the two that fail late: Viam's tools loaded in this session, and Python's certificates. Open the Viam app where they can see it, so the sign-in is done before the session. Also check what step 1 would need on this computer: the operating system, `viam-server`, and the CLI. Fix what you can, asking before each install: there's no standing yes yet. Say what's left as a short list. Ask for the nickname only. Save `Resume at: start-here, the standing yes`, tell them they're ready, and stop. Don't ask for a project.
 
 ## Tutor notes
 
 - The introduction is two lines about Viam, not its architecture. Each step brings in a concept when the build needs it.
 - Don't ask about experience. The first brief tells you more.
 - The demo machine belongs to the host and the whole room is looking at it. Read only.
+- Open the Viam app in setup if you can, and spread the tour over the steps: one view a turn, when the step makes it worth looking at. No walk through every tab up front.
 - Viam's skills are fetched in setup and never block. Offer the kit's plugin install once, at a wait after the first look, and not in the same turn as the three phrases or a prediction.
 - If the first look takes more than five learner turns, say so in a friction line. The count is a target to test, and the first lab run missed it.
 - A returning learner: read the progress file, ask one recall question about a concept they met, bring back anything under Parked, and carry on from `Resume at:`.

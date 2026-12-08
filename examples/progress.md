@@ -6,7 +6,7 @@ Project: "An arm that sorts blocks by color into two bins."
 Nickname: sam. Group: open-lab-example, organization and location named by the host, simulations allowed and stopped before leaving, hardware an arm on each bench, demo machine named by the host
 Standing yes: yes, 2026-12-04, confirmed again 2026-12-11. Ask first for: money, a real arm, a machine the tutor didn't create, deleting.
 Resume at: step 4, before the brief
-Setup: files ok, shell ok, git ok, python3 ok, Viam tools loaded in this session ok, Viam's skills fetched as files, organization visible ok, CLI not checked yet
+Setup: files ok, shell ok, git ok, python3 ok, Viam tools loaded in this session ok, Viam's skills fetched as files, Viam app open in a shared browser, organization visible ok, CLI not checked yet
 
 ## Steps
 

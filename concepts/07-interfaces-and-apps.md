@@ -47,7 +47,7 @@ The order that works: the Viam app to watch, then the CLI for what you'll repeat
 **What it is:** The Viam app is Viam's web interface at app.viam.com. A machine's page has tabs: **CONFIGURE** for its config, **CONTROL** for a card per component and service, **3D SCENE** for its frames and geometry, **LOGS**, and **CONNECT** for code samples and keys.
 **The problem:** Your agent says it added a camera. You need somewhere to see that for yourself, and to watch the machine while it works.
 **Show it:**
-1. The learner opens their machine's page. Say where it is by organization, location and name. Give a link only if a tool result handed you one.
+1. Open their machine's page where they can see it: in a browser you both can see if you have one, or in theirs from the shell (`skills/start-here/SKILL.md`, "The Viam app, open where they can see it"). Failing both, say where it is by organization, location and name. Give a link in the chat only if a tool result handed you one.
 2. Make one safe change to the learner's own machine (write), and have them find it on the **CONFIGURE** tab.
 3. On the **CONTROL** tab, the learner opens one card, such as a camera's live feed, and says what they see.
 **Check:** The learner finds the agent's change in the app without being told where on the page it is, and describes one live reading.

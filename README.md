@@ -25,7 +25,7 @@ Want a look first? Watch [Build with Agents in Viam](https://youtu.be/B9XdspkLTy
 
 1. It checks its own setup, says who it is, what Viam is and which of Viam's tools it has, and asks for a nickname and one standing yes.
 2. It asks what you want to build, and lays out four to seven steps that reach it.
-3. It shows you a robot early. The target is within five of your messages.
+3. It shows you a robot early. The target is within five of your messages. If your agent has a browser you can watch, it opens the Viam app there and guides you through it as you build.
 4. At each step you say what to build and how you'll both know it works. It builds, brings back evidence, and you judge it.
 5. It asks first, every time, before anything that costs money, moves real hardware, changes a machine it didn't create, or deletes something. It never asks for a key in the chat.
 6. It keeps your progress in a `.learner` folder on your computer, so the next session picks up where you stopped.
