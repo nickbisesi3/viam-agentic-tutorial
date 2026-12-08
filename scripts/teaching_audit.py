@@ -129,8 +129,8 @@ def audit_project(events, by, concepts, passed, flags):
     # A project grows by adding steps. Anything else that changes needs its reason.
     silent = 0
     for before, after in zip(by["project"], by["project"][1:]):
-        old = [step.get("name") for step in learner_report.stop_list(before)]
-        new = [step.get("name") for step in learner_report.stop_list(after)]
+        old = [step.get("name") for step in learner_report.step_list(before)]
+        new = [step.get("name") for step in learner_report.step_list(after)]
         grew = new[:len(old)] == old and before.get("goal") == after.get("goal")
         if not grew and not after.get("changed"):
             silent += 1
@@ -140,10 +140,12 @@ def audit_project(events, by, concepts, passed, flags):
     elif len(by["project"]) > 1:
         passed.append(f"The project was updated {len(by['project']) - 1} time(s): steps were added, "
                       "or the change carries its reason.")
-    steps = learner_report.stop_list(by["project"][-1])
-    ahead = len(steps) - len(done)
-    if ahead > 3:
-        flags.append(f"The project lists {ahead} steps that aren't done. The tutor keeps the next two or three, and no further.")
+    steps = learner_report.step_list(by["project"][-1])
+    if steps and not 4 <= len(steps) <= 7:
+        flags.append(f"The path has {len(steps)} steps. A path is four to seven steps that cover the whole project, "
+                     "shown up front.")
+    elif steps:
+        passed.append(f"The path has {len(steps)} steps, shown up front.")
 
     # Concepts: each one exists in the toolbox, and no step pulls in more than it can carry.
     named = {concept for step in steps for concept in step.get("concepts") or []}

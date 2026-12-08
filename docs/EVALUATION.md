@@ -65,7 +65,7 @@ Most events happen in a step of the learner's project, and a step is named by it
 | `left_chat` | `left`: `true` if they had to leave the chat to connect Viam's MCP server, `false` if not |
 | `first_look` | `what` (optional): `own machine`, `demo machine`, or `lab bench`. `turns`: how many messages the learner sent between `goal_set` and seeing a robot. The target is 5 or fewer, and it's the first number to read in any record |
 
-Older records used `path`, `feature_done`, `step_done`, `workflow_done`, `workflow_start` and `challenge`, and the fields `feature`, `workflow`, `step` and `reroute`. `--check` fails those and names the replacement.
+Older records used `path`, `feature_done`, `stop_done`, `workflow_done`, `workflow_start` and `challenge`, and the fields `feature`, `features`, `stop`, `stops`, `workflow` and `reroute`. `--check` fails those and names the replacement.
 
 ### Getting started
 

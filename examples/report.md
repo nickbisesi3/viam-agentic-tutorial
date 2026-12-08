@@ -22,7 +22,7 @@ You didn't have to leave the chat. The targets are for the tutor to meet, not fo
 
 ## Your project: An arm that sorts blocks by color into two bins
 
-3 of the 5 steps listed so far are done, 2 of them with no hints. The list holds the next two or three steps and grows as you build.
+3 of the 5 steps listed so far are done, 2 of them with no hints. The path lists every step to the end of the project.
 
 | Step | What it is | Concepts | Evidence |
 |---|---|---|---|
@@ -64,7 +64,7 @@ Worked out with the tutor from what the project needs. There's no right answer t
 | Pose and PoseInFrame (`pose`) | step 2 | Not yet | Not said yet | Not yet |
 | Obstacles and colliders (`obstacles`) | step 2 | Shown | throw targets at it: every target inside the box is refused and none of the others are | Claimed 2026-12-04: used it on a changed problem |
 | Look before you move (`look-before-you-move`) | step 3 | Explained | ask what was read before the first move, and look for those reads in the session | Not yet |
-| Motion planning (`motion-planning`) | step 3 | Shown | read the pose back after the move, and again ten seconds after a step | Claimed 2026-12-04: recalled it later |
+| Motion planning (`motion-planning`) | step 3 | Shown | read the pose back after the move, and again ten seconds after a stop | Claimed 2026-12-04: recalled it later |
 
 A concept is met when you used it in your project. A credential also needs your explanation, your check, and something later: a recall, a transfer, or telling someone.
 

@@ -174,7 +174,7 @@ def kind_of(item):
 
 
 def survey_bench(items):
-    """Reduce one bench's resources to what a feature needs to know about it."""
+    """Reduce one bench's resources to what a step needs to know about it."""
     bench = {"arms": [], "leader": False, "simulated": False, "grippers": 0, "cameras": 0, "obstacles": 0, "teleop": False,
              "capture": False, "webapp": False, "policy": False, "data": False, "speeds": []}
     for kind, item in items:
@@ -208,8 +208,8 @@ def survey_bench(items):
     return bench
 
 
-def features_for(bench):
-    """Which kinds of feature a bench's config is set up for."""
+def steps_for(bench):
+    """Which kinds of step a bench's config is set up for."""
     kinds = []
     if bench["arms"] and bench["cameras"]:
         kinds.append("look")
@@ -302,7 +302,7 @@ def automatic(organization, location, bench_name, live):
             "| Machine | Online | Arm | Cameras | Obstacles | Set up for |", "|---|---|---|---|---|---|"]
     for name, bench in sorted(benches.items()):
         rows.append(f"| {name} | {'yes' if online[name] else 'no'} | {', '.join(bench['arms']) or 'none'} | "
-                    f"{bench['cameras']} | {bench['obstacles']} | {features_for(bench)} |")
+                    f"{bench['cameras']} | {bench['obstacles']} | {steps_for(bench)} |")
     rows += [f"| {name} | config couldn't be read | | | | |" for name in unread]
     rows += ["", "Obstacles counts items with a geometry that aren't the arm, a gripper, or a camera. "
              "It doesn't say the table is the right height: measure one (check R9)."]

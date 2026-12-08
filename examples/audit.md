@@ -2,7 +2,7 @@
 
 What the record shows about how the tutor taught. A flag is a question for the tutor or a concept unit, not a mark against the learner.
 
-16 rules shown to be followed, 0 flagged.
+17 rules shown to be followed, 0 flagged.
 
 ## Flagged
 
@@ -15,6 +15,7 @@ What the record shows about how the tutor taught. A flag is a question for the t
 - The standing yes was confirmed again in a later session.
 - The project was recorded before any step of it.
 - The project was updated 2 time(s): steps were added, or the change carries its reason.
+- The path has 5 steps, shown up front.
 - All 13 concepts the record names are units in the toolbox.
 - No step pulls in more than 4 new concepts.
 - All 3 finished steps have a brief with a check (from step 2 on), at most one prediction, at least one concept met, and evidence the learner saw.
@@ -40,12 +41,13 @@ What the record shows about how the tutor taught. A flag is a question for the t
 
 What the record shows about how the tutor taught. A flag is a question for the tutor or a concept unit, not a mark against the learner.
 
-3 rules shown to be followed, 10 flagged.
+3 rules shown to be followed, 11 flagged.
 
 ## Flagged
 
 - 1 of 1 high-confidence misses have no restatement recorded (`restated`). The tutor names the misconception and the learner says the corrected idea in a line.
 - 1 parked question(s) weren't brought back, though a step finished after each was parked.
+- The path has 3 steps. A path is four to seven steps that cover the whole project, shown up front.
 - Step 1: the evidence says "done". Evidence is what the learner saw and judged, written so someone else could look for it.
 - 2 steps are done and none of Viam's courses, videos or docs pages was brought in (`resource`). Where a unit has a **Viam teaches it:** line, the tutor names that resource when the concept comes up.
 - Steps were done and no standing yes is recorded (`consent` with tool "standing yes"). Without one, the tutor asks before every write.

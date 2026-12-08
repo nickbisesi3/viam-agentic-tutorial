@@ -29,7 +29,7 @@ Whether `read_machine_api` can call each read method below is not settled: VERIF
 ## Gripper
 
 **Id:** `gripper`
-**What it is:** A gripper component controls a grasping device. Its API has `Open`, `Grab`, which closes and reports whether it grabbed something, `IsHoldingSomething`, and `Step`. To mount it on an arm, its `frame` names the arm as parent.
+**What it is:** A gripper component controls a grasping device. Its API has `Open`, `Grab`, which closes and reports whether it grabbed something, `IsHoldingSomething`, and `Stop`. To mount it on an arm, its `frame` names the arm as parent.
 **The problem:** The gripper said it grabbed the block. Whether the block came up with it is a different question.
 **Show it:**
 1. Find the gripper in the config with `read_machine_config` (read-only): its model, and the `parent` of its `frame`.

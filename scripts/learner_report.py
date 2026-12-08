@@ -209,7 +209,7 @@ def basis_problems(event, concept, outcome, later):
     return []
 
 
-def stop_list(event):
+def step_list(event):
     """The steps a `project` event lists, leaving out anything that isn't one."""
     steps = event.get("steps")
     return [step for step in steps if isinstance(step, dict)] if isinstance(steps, list) else []
@@ -292,7 +292,7 @@ def load(path):
                                 "add it with a new `project` event first")
             finished[event.get("step")] = names.get(event.get("step"))
         if kind == "project":
-            listed = {index: step.get("name") for index, step in enumerate(stop_list(event), 1)}
+            listed = {index: step.get("name") for index, step in enumerate(step_list(event), 1)}
             for index, name in finished.items():
                 if name and listed.get(index) != name:
                     problems.append(f"line {number}: a changed project must keep finished steps where they are; "
@@ -355,9 +355,9 @@ def summarize(events):
     for event in by["outcome"]:  # the latest result for a concept wins
         outcomes[event.get("concept")] = event
     projects = by["project"]
-    stops_done = {}
+    steps_done = {}
     for event in by["step_done"]:  # the latest evidence for a step wins
-        stops_done[event.get("step")] = event
+        steps_done[event.get("step")] = event
     met = {}
     for event in by["concept_met"]:  # the first time a concept was used is where it was met
         met.setdefault(event.get("concept"), event)
@@ -375,9 +375,9 @@ def summarize(events):
         "setups": sorted({setup_label(event) for event in by["session_start"]} - {""}),
         "sessions": len(by["session_start"]),
         "goal": projects[-1].get("goal") if projects else None,
-        "steps": stop_list(projects[-1]) if projects else [],
-        "stops_done": stops_done,
-        "stops_unaided": sum(1 for event in stops_done.values() if not count(event.get("hints"))),
+        "steps": step_list(projects[-1]) if projects else [],
+        "steps_done": steps_done,
+        "steps_unaided": sum(1 for event in steps_done.values() if not count(event.get("hints"))),
         "changes": [event.get("changed") for event in projects[1:] if event.get("changed")],
         "concepts_met": met,
         "decisions": by["decision"],
@@ -417,7 +417,7 @@ def suggestions(summary):
     for event in summary["checkpoints"]:
         lines.append(f"A checkpoint fragment was used for `{event.get('concept')}` (`{event.get('fragment')}`). "
                      "Redo that part without it when you have time.")
-    if summary["stops_done"] and not summary["transfers"]:
+    if summary["steps_done"] and not summary["transfers"]:
         lines.append("No transfer tried yet. Ask the tutor for a concept you've met, on a changed problem.")
     briefs = summary["briefs"]
     if len(briefs) >= 2 and summary["briefs_with_check"] * 2 < len(briefs):
@@ -430,13 +430,13 @@ def suggestions(summary):
         lines.append("One later check away from a credential (a recall, a transfer, or telling someone): "
                      + ", ".join(f"`{concept}`" for concept in close) + ".")
     left = [step.get("name") for number, step in enumerate(summary["steps"], 1)
-            if number not in summary["stops_done"]]
+            if number not in summary["steps_done"]]
     if left:
         lines.append(f"Next step for your project: {left[0]}.")
     for event in summary["transfers"]:
         if event.get("result") == "not_done":
             lines.append(f"Try the transfer again: {event.get('what')}.")
-    if not lines and summary["stops_done"]:
+    if not lines and summary["steps_done"]:
         if summary["ideas"]:
             lines.append(f"You're ready to build something of your own. Start with: {summary['ideas'][0]}.")
         else:
@@ -464,7 +464,7 @@ def learner_report(name, events):
         return concepts.get(concept, {}).get("title", concept)
 
     span = s["days"][0] if len(s["days"]) == 1 else f"{s['days'][0]} to {s['days'][-1]}" if s["days"] else "no dates"
-    out += [f"{span}. Sessions: {s['sessions']}. Steps done: {len(s['stops_done'])}. "
+    out += [f"{span}. Sessions: {s['sessions']}. Steps done: {len(s['steps_done'])}. "
             f"Concepts met: {len(s['concepts_met'])}. Credentials: {len(s['credentials'])}. "
             f"Decisions made: {len(s['decisions'])}.", ""]
     if s["setups"]:
@@ -482,13 +482,13 @@ def learner_report(name, events):
         out.append("")
 
     if s["steps"]:
-        done, total = len(s["stops_done"]), len(s["steps"])
+        done, total = len(s["steps_done"]), len(s["steps"])
         out += [f"## Your project: {s['goal']}", "",
-                f"{done} of the {total} steps listed so far are done, {s['stops_unaided']} of them with no hints. "
-                "The list holds the next two or three steps and grows as you build.", "",
+                f"{done} of the {total} steps listed so far are done, {s['steps_unaided']} of them with no hints. "
+                "The path lists every step to the end of the project.", "",
                 "| Step | What it is | Concepts | Evidence |", "|---|---|---|---|"]
         for number, step in enumerate(s["steps"], 1):
-            event = s["stops_done"].get(number)
+            event = s["steps_done"].get(number)
             pulled = ", ".join(f"`{concept}`" for concept in step.get("concepts") or []) or "none listed"
             out.append(f"| {number}{' (done)' if event else ''} | {step.get('name')} | {pulled} | "
                        f"{event.get('evidence') if event else 'Planned: ' + str(step.get('evidence'))} |")
@@ -617,7 +617,7 @@ def group_report(records):
         s = summarize(events)
         groups[s["group"]].append(s)
         good = sum(1 for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
-        out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['stops_done'])} ({s['stops_unaided']}) | "
+        out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['steps_done'])} ({s['steps_unaided']}) | "
                    f"{len(s['concepts_met'])} | {s['briefs_with_check']} of {len(s['briefs'])} | {good} of {len(s['outcomes'])} | "
                    f"{len(s['decisions'])} | {len(s['credentials'])} | {s['prediction_hits']} of {len(s['predictions'])} | "
                    f"{s['hints'].get(3, 0)} | {len(s['friction'])} |")
@@ -676,7 +676,7 @@ def group_report(records):
         predictions = sum(len(s["predictions"]) for s in members)
         versions = ", ".join(sorted({v for s in members for v in s["versions"]})) or "not recorded"
         out.append(f"| {label} | {first_day(members)} | {versions} | {count} | "
-                   f"{sum(len(s['stops_done']) for s in members) / count:.1f} | "
+                   f"{sum(len(s['steps_done']) for s in members) / count:.1f} | "
                    f"{sum(len(s['concepts_met']) for s in members) / count:.1f} | "
                    f"{share(sum(s['briefs_with_check'] for s in members), sum(len(s['briefs']) for s in members))} | "
                    f"{share(good, outcomes)} | "

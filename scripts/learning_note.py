@@ -132,7 +132,7 @@ def collect(events, nickname, milestone, surprised, next_step):
         "predictions": {name: sum(1 for event in s["predictions"] if event.get("result") == name) for name in COUNTS["predictions"]},
         "hints": {"question": s["hints"].get(1, 0), "pointer": s["hints"].get(2, 0), "answer": s["hints"].get(3, 0)},
         "goal": s["goal"] or "",
-        "steps": {"listed": len(s["steps"]), "done": len(s["stops_done"]), "unaided": s["stops_unaided"]},
+        "steps": {"listed": len(s["steps"]), "done": len(s["steps_done"]), "unaided": s["steps_unaided"]},
         "briefs": {"given": len(s["briefs"]), "with_check": s["briefs_with_check"]},
         "checkpoints": len(s["checkpoints"]),
         "transfers": {name: sum(1 for event in s["transfers"] if event.get("result") == name) for name in COUNTS["transfers"]},

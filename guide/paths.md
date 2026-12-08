@@ -6,7 +6,7 @@ You bring a project. The tutor doesn't hand you a syllabus. It lays out a **path
 
 You're always building your thing. The concepts arrive because the project needed them. This page says how a path is laid out, and works three projects through.
 
-One learner has started a path, on 2026-12-04, and the session ended before the first look (`docs/TESTING.md`). The rule about the first look, below, comes from that run.
+One trial has started a path, on 2026-12-04, with the author as the learner, and the session ended before the first look (`docs/TESTING.md`). The rule about the first look, below, comes from that run.
 
 ## The words
 
@@ -52,7 +52,7 @@ At step 1 the check is the tutor's: you see the robot in the **3D SCENE** tab. F
 ## At every step: brief, delegate, verify, iterate
 
 - **Brief.** You say what to build and how you'll both know it works. This is your work, and it carries over to any agent.
-- **Delegate.** The tutor does the building, in one batched move where the steps are safe.
+- **Delegate.** The tutor does the building, in one batched move where the actions are safe.
 - **Verify.** It brings back evidence. You judge it. If the numbers and the summary disagree, say so: catching that is part of the job.
 - **Iterate.** You change the brief, try to break what was built, or move on.
 
@@ -81,7 +81,7 @@ Your pick, plus your check, is your brief. If the fork is about how the project 
 
 Steps 1 to 4 fit in one session and bill nothing. Steps 5 and 6 bill in Viam's cloud, and each is your call. Step 2 forces the first design decision: which interface drives the arm. Step 5 forces another: where to run.
 
-## Worked project 3: a fleet of arms that catch and throw balls to each other
+## Worked project 2: a fleet of arms that catch and throw balls to each other
 
 The project from the first lab run. The first path offered for it stopped at one arm catching, which left out the throwing and the fleet. This one goes to the end.
 
@@ -96,7 +96,7 @@ The project from the first lab run. The first path offered for it stopped at one
 
 **What's honest to say at the start:** steps 1 and 2 use units that have been run once by the author. Nobody has made a simulated arm throw here, and catching hasn't worked yet (project 2, below). Steps 4 and 6 are experiments, and a clear "no, and here's the number that says why" is a good result. Whether three simulated arms can share one simulation on one computer hasn't been checked either: the tutor says so at step 5 and reads the module's source first.
 
-## Worked project 2: make an arm catch a ball
+## Worked project 3: make an arm catch a ball
 
 This one is hard on purpose. The tutor doesn't refuse it and doesn't promise it. It turns it into numbers: an object dropped from one meter lands in about 0.45 seconds. So the question at every step is how long seeing, deciding, and moving take, and what has to change to fit inside that.
 
