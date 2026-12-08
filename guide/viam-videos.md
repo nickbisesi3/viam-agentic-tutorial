@@ -2,7 +2,7 @@
 
 Viam publishes short videos for each of its courses on [its YouTube channel](https://www.youtube.com/@viamrobotics). This page indexes them the way the toolbox is ordered, by layer and then by concept (`concepts/README.md`), so the tutor can bring in the right one when a concept comes up.
 
-Important: the videos were matched to concepts by their titles, read from the channel's playlists on 2026-12-02. Nobody on this project has checked each one against the concept beside it. If a video doesn't fit where it's suggested, that's worth a friction report.
+Important: the videos were matched to concepts by their titles, read from the channel's playlists on 2026-12-02 and its newest uploads on 2026-12-08. Nobody on this project has checked each one against the concept beside it. If a video doesn't fit where it's suggested, that's worth a friction report.
 
 ## How the tutor uses this page
 
@@ -20,6 +20,7 @@ For a wait during setup, before your project has any concepts in it.
 |---|---|---|
 | After the first look | [Viam Platform Architecture](https://www.youtube.com/watch?v=OIGP7ZnYzJU) | How the pieces you just read fit together |
 | Any pause | [Viam is the harness for physical AI](https://www.youtube.com/watch?v=mZ3F8urZuA8) | Why Viam is built for agents |
+| When choosing what to build | [Viam Robotics: See What You Can Build](https://www.youtube.com/watch?v=WYUs2msp5gw) | A short look at what gets built on Viam |
 | When choosing what to build | [We Gave Software Engineers Robot Arms. Here's What They Built.](https://www.youtube.com/watch?v=CGBPuu7W0nA) | What people made in a few days |
 
 ## By layer, then concept
@@ -67,6 +68,7 @@ A concept that isn't listed has no video matched to it. None of the titles read 
 | Object detection | [Why Your Detector Only Finds What You Labelled](https://www.youtube.com/watch?v=BWjroqil544) | After the first detection: what a detector can and can't see |
 | Pixel and depth to a world point | [From a Bounding Box to a Point in the World](https://www.youtube.com/watch?v=bnKUMv6tj8k) | When a 2D box needs to become a place: the step from pixels to millimeters |
 | Classification | [What a Classifier Does](https://www.youtube.com/watch?v=ANEQHLm3hCs) | At the end of a detection step: the other kind of vision model |
+| Pixels to millimeters | [Convert Pixels to Millimetres with Camera Intrinsics](https://www.youtube.com/watch?v=UFG0rLjXxT4) | When a size or a distance in the image has to become millimeters |
 
 ### Layer 6: Modules and the registry
 
@@ -97,6 +99,8 @@ A concept that isn't listed has no video matched to it. None of the titles read 
 | Demonstrations as data | [Demonstrations as Data](https://www.youtube.com/watch?v=M4gXZRxZNJI) | Before the first recording: why recorded motion is training data |
 | VLA policies | [What a VLA Learns](https://www.youtube.com/watch?v=B3--90lahwI) | Before training: what the model is, before you train one |
 | Cosmos world action models | [Train a robot arm policy with NVIDIA Cosmos and Viam](https://www.youtube.com/watch?v=klpd8u1zkpA) | Before the first policy step: the tutorial the unit follows |
+| Cosmos world action models, and Kit skills (layer 12) | [Develop a Robot Policy with Agent Skills and NVIDIA Cosmos 3 Edge on Viam](https://www.youtube.com/watch?v=4LsLPOPVWrs) | When an agent is doing the policy work: Viam's own walkthrough with agent skills |
+| The whole layer | [SO-101: Training a VLA Policy, Course Recap](https://www.youtube.com/watch?v=jPNwMz8QJUw) | After a policy step: the course in one video |
 | Custom training jobs | [How Training Works](https://www.youtube.com/watch?v=pawo3iv8b9U) | While a training job runs: you have the time, and it's the thing you're waiting on |
 | Policy evaluation | [Running the Policy](https://www.youtube.com/watch?v=GhVLo5UB_bQ), then [Evaluating the Policy](https://www.youtube.com/watch?v=XBQFRfav9mE) | After the policy runs: the same steps on a real arm |
 | The training units | [SO-101: Training a VLA Policy, Course Overview](https://www.youtube.com/watch?v=rNJdNHISZQ0) | At the end of a policy step: the course to take next |

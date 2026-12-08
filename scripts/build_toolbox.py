@@ -151,7 +151,7 @@ def index_md(layers):
         "",
         "## Three names that mean more than one thing",
         "",
-        "- **Skills.** Viam's MCP server serves skills. Viam's agentic kit has its own. They're different things.",
+        "- **Skills.** Viam's MCP server serves skills. Viam's agentic kit has its own, and so does Viam DevRel. They're three different things.",
         "- **Obstacles.** A motion concept, a skill the MCP server serves, and a kit skill.",
         "- **Training.** The flow from demonstrations to a policy that needs no code of yours, a custom training job that "
         "runs your script, and built-in training, which makes vision models only.",

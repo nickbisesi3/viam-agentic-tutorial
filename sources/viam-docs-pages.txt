@@ -1,5 +1,5 @@
-# Every page in the navigation of docs.viam.com, read from https://docs.viam.com/sitetree.json on 2026-12-03.
-# A concept unit may cite a docs page only if it is listed here. Refresh: see sources/README.md.
+# Every page in the navigation of docs.viam.com, read from https://docs.viam.com/sitetree.json on 2026-12-08.
+# A concept unit may cite a docs page only if it is listed here. Refresh: python3 scripts/refresh_docs_pages.py
 Overview | https://docs.viam.com/overview/
   What is Viam? | (redirect)
   How to use Viam | https://docs.viam.com/overview/interfaces/
@@ -126,6 +126,8 @@ Build and deploy modules | (redirect)
   Anatomy of a module | https://docs.viam.com/build-modules/module-anatomy/
   Write an inline module | https://docs.viam.com/build-modules/write-an-inline-module/
   Write a driver module | https://docs.viam.com/build-modules/write-a-driver-module/
+  Composite models | https://docs.viam.com/build-modules/composite-models/
+  Build a composite model | https://docs.viam.com/build-modules/build-a-composite-model/
   Write a logic module | https://docs.viam.com/build-modules/write-a-logic-module/
   Deploy a module | https://docs.viam.com/build-modules/deploy-a-module/
   Update and manage modules | https://docs.viam.com/build-modules/manage-modules/
@@ -264,6 +266,7 @@ Admin and access | (redirect)
   Overview | https://docs.viam.com/organization/overview/
   Control access | https://docs.viam.com/organization/access/
   Permissions | https://docs.viam.com/organization/rbac/
+  Fine-grained permissions | https://docs.viam.com/organization/fine-grained-permissions/
   Manage API keys | https://docs.viam.com/organization/api-keys/
   OAuth | https://docs.viam.com/organization/oauth/
   Choose data region | https://docs.viam.com/organization/data-regions/
@@ -324,6 +327,7 @@ Reference | (redirect)
   Built-in components | https://docs.viam.com/reference/components/
     Arm | https://docs.viam.com/reference/components/arm/
       fake | https://docs.viam.com/reference/components/arm/fake/
+      simulated | https://docs.viam.com/reference/components/arm/simulated/
     Base | https://docs.viam.com/reference/components/base/
       fake | https://docs.viam.com/reference/components/base/fake/
       wheeled | https://docs.viam.com/reference/components/base/wheeled/

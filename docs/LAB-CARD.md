@@ -42,13 +42,13 @@ These times are targets. Nobody has run them with a real group yet.
 | By minute | What happens | What you do |
 |---|---|---|
 | 3 | You paste the join line. The tutor checks its own setup without asking you anything: files, the shell, `git`, `python3`, Viam, and that it can see the host's organization. It reports what works, and only what doesn't | Nothing, unless Viam isn't connected. Then: add the MCP server (the tutor offers to do it if your agent allows), sign in, start a new session, and paste one line. The tutor resumes from the saved file |
-| 5 | It asks for two things: a nickname, and the standing yes | Answer both |
-| 8 | It asks what you want to build, offers a few places people start, and talks with you until the project is yours. Then it says what the first step is and which concepts it needs, with the one or two steps after it | Say your project, in your own words. Agree to the first step, or change it |
-| 30 | The first step. The tutor builds, shows you a robot, and puts the evidence in front of you | Say what to build and how you'll know it works. Judge what comes back |
+| 5 | In the same reply it says who it is, what Viam is and which tools it has, then asks for two things: a nickname, and the standing yes | Answer both |
+| 8 | It asks what you want to build, offers a few places people start, and talks with you until the project is yours. Then it shows the whole path, four to seven steps as "Step N of M", and starts step 1 | Say your project, in your own words. Say so if you want a different route |
+| 30 | Step 1. The tutor builds, shows you a robot within five of your messages, and puts the evidence in front of you | Judge what comes back. From step 2 on, you say what to build and how you'll know it works |
 
 The standing yes, in the tutor's words:
 
-> On machines I create for you, I'll create and configure things and tell you where to see each change in the app. I'll always ask first before anything that costs money, moves real hardware, changes a machine I didn't create (your lab bench included), or deletes something. OK?
+> On machines I create for you, I'll create and configure things and show you where to see each change. On this computer I'll fetch and install what a step needs, and say what. I'll always ask first before anything that costs money, moves real hardware, changes a machine I didn't create (a lab bench included), or deletes something.
 
 Say no and it asks before every write.
 

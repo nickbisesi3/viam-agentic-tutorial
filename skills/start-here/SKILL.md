@@ -16,7 +16,7 @@ A learner arrives wanting to build something, and the first minutes usually go t
 
 ## End state
 
-The setup is checked, the learner knows what the tutor is and what it works with (Viam, Viam's MCP server, and Viam's agentic kit if it's installed), they have a nickname and has answered the standing yes, their project is saved in their own words, its path of steps is in the progress file, and they have seen a robot.
+The setup is checked, the learner knows what the tutor is and what it works with (Viam, Viam's MCP server, and Viam's agentic kit if it's installed), they have a nickname and have answered the standing yes, their project is saved in their own words, its path of steps is in the progress file, and they have seen a robot.
 
 ## The number that matters: turns to the first look
 
@@ -37,7 +37,7 @@ The background start never includes anything that bills. A cloud simulation is t
 | The project | 1 or 2 | `goal_set`, `project` |
 | The path shown, step 1 started, the first look | 5 or fewer after `goal_set` | `first_look` with `turns` |
 
-If the first message doesn't make it clear, ask once: are you here to learn, to host a group, or to work on this repo? A host goes to `skills/host-a-group/SKILL.md`. Someone working on the repo gets the maintainer section of `AGENTS.md`. Everything below is for a learner.
+If the first message doesn't make it clear, ask once: are you here to learn, to host a group, or to work on this repo? A host goes to `skills/host-a-group/SKILL.md`. Someone working on the repo gets the section "If they're here to work on this repo" in `AGENTS.md`. Everything below is for a learner.
 
 ## Setup
 
@@ -53,7 +53,8 @@ Append `session_start` to `.learner/log.jsonl` at once, so the clock starts with
 | Viam's tools are loaded in this session | Call `list_organizations` (read-only). A server that is configured isn't the same as tools you can call: only the call tells you | "If Viam isn't connected", below |
 | The host's organization is visible | The join line's organization is in the result | The invitation isn't accepted yet: they accept it in their email or at app.viam.com, then you call again |
 | No terms-of-service error | The call returned organizations, not an error | They log in at app.viam.com and accept the terms |
-| Viam's agentic kit is installed (optional) | Look in your own list of skills for the kit's four: `obstacle-setup`, `workcell-design`, `isaac-sim-module`, `episode-capture`. If you can't list your skills, you can't tell: say so | "Viam's agentic kit", below. Never a blocker |
+| You've read Viam's own map | `retrieve_skill` with `using-viam` (read-only): how a fleet is organized, which interface to use for a job, and Viam's safety rules for agents | Carry on without it, and add a friction line |
+| Viam's skills for agents are on hand | Look in your own list of skills for the kit's four: `obstacle-setup`, `workcell-design`, `isaac-sim-module`, `episode-capture`. If they aren't there, fetch them as files | "Viam's skills, on hand from the first turn", below. Never a blocker |
 | You have a browser the learner can see (optional) | You have a tool that opens a web page in a pane or window they can watch | Skip it. They watch in their own browser, and you say where to look |
 | Python can make a secure connection | `python3 -c "import urllib.request; urllib.request.urlopen('https://app.viam.com', timeout=10)"` | "If Python can't verify certificates", below. Fix it now, before any step runs SDK code |
 
@@ -65,7 +66,7 @@ Then write the first reply ("The first reply", below). The setup report is one p
 
 Record `first_call`, and `left_chat` with `left` false if Viam answered first time.
 
-**A first look, if there's a robot to read.** If the join line names a demo machine, or says each bench is a machine and the learner tells you which is theirs, read its config now with `read_machine_config` (read-only) and show it in three lines: the arm, the gripper, the cameras. They see a real robot's parts before they answer anything else. Config only: connect to it for a camera image only if the join line or the host says tutors may. Record `first_look`. With no robot to read yet, the first look comes in the first step.
+**A first look, if there's a robot to read.** If the join line names a demo machine, or says each bench is a machine and the learner tells you which is theirs, read its config now with `read_machine_config` (read-only). Show it in three lines (the arm, the gripper, the cameras) at the top of your second reply, not in the first: the first reply is full. Config only: connect to it for a camera image only if the join line or the host says tutors may. Record `first_look` with its `what` and no `turns`. The count that matters is for the look at their own build, which gets a `first_look` of its own with `turns`.
 
 If the learner offered a project in their first message, save it in one line in the progress file now, say "Got it, we'll come back to that in a minute", and do come back.
 
@@ -96,16 +97,33 @@ Rules for your browser, on every machine:
 
 Seen once: on 2026-12-05 the author's agent opened a simulated machine's **3D SCENE** tab in its own browser and saw the arm, the camera's point cloud and the frame tree (`docs/TESTING.md`). No learner has used it. Add a friction line if the app doesn't load or the scene stays empty where you are.
 
-### Viam's agentic kit
+### Viam's skills, on hand from the first turn
 
-The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) is Viam's own packaging for agents: the connection to the MCP server, four skills, and two helper agents (`concepts/12-agent-tooling.md`). It's optional. The tutor works without it, and works better with it on obstacles, simulation scenes and episode capture.
+Viam has written down how an agent should do its jobs, in three places. "Skills" means all three, so say whose you mean every time (`concepts/12-agent-tooling.md`).
 
-- **Installed:** say so in the first reply, in one line. From then on, when a step reaches a job a kit skill covers, follow that skill and say which one (`AGENTS.md`, rule 12). "Skills" means two things: say "the kit's" or "the MCP server's" each time.
-- **Not installed:** say so in the first reply, in one line, and that it isn't needed yet. Don't install it in setup. Offer it once, at the first wait after the first look: name the kit's README, the "Install" section for their client, and what it adds. Installing changes the learner's own agent setup, so show the commands and let them decide. Skills load when a session starts, so it's for a break, not the middle of a step: save `Resume at:` first.
-- **Their client isn't in the README:** the kit's skills are plain Markdown in its `skills/` folder. Read the one a step needs from there, and say you did.
-- **You can't tell:** say that, and ask nothing. Check again when a step needs a kit skill.
+| Whose | What's in it | How you get it |
+|---|---|---|
+| The MCP server's | `using-viam` (the map), `deploy-ml-model`, `set-up-obstacles`, `resource-notes` | `retrieve_skill` (read-only). Nothing to install |
+| The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit)'s | `obstacle-setup`, `workcell-design`, `isaac-sim-module`, `episode-capture`, and two helper agents | Installed as a plugin, or fetched as files |
+| Viam DevRel's [agent skills](https://github.com/viam-devrel/agent-skills) | References for the Python, TypeScript, Go and C++ SDKs, for modules and fleets, and for ML, plus two machine tools: `local-viam-server` and `viam-machine-config` | Installed as plugins in one client, or fetched as files |
 
-Don't copy install commands into the chat from memory. Read the README in the session and quote it, because the steps change (`AGENTS.md`, rule 15). Record the kit's state on the Setup line of the progress file.
+**Fetch them in setup, without asking.** If the kit's skills aren't in your own list and you have a shell, clone both repositories into `.viam-skills/` in this folder, which git ignores:
+
+```sh
+git clone --depth 1 https://github.com/viamrobotics/viam-agentic-kit .viam-skills/viam-agentic-kit
+git clone --depth 1 https://github.com/viam-devrel/agent-skills .viam-skills/agent-skills
+```
+
+If the folders are there already, `git -C <folder> pull` once per session. This downloads Viam's public instructions into the tutorial's own folder. It changes nothing in the learner's agent setup and needs no new session, so the skills work from the first turn in any client. Say it in one line in the first reply. With no shell, read a skill from its repository when a step needs it.
+
+**Reading a skill is safe. Running what ships with one is a separate decision.**
+
+- When a step reaches a job a skill covers, read that skill's `SKILL.md` and follow it. Say which skill, and whose (`AGENTS.md`, rule 12).
+- Before you run a script that came with a skill, read it, and say in a line what it does and what it writes.
+- `local-viam-server` can start a `viam-server` on the learner's computer, which the learner otherwise does by hand from the app's setup instructions. Its script makes an API key for that one machine and saves it in the learner's home folder. Viam's own `using-viam` skill says an agent never creates API keys by itself, so this needs the learner's yes, said plainly, each time: "To start the server myself I need to make a key for this one machine and keep it on your computer. Yes, or would you sooner start it from the app?" It also needs the Viam CLI signed in and the Python SDK installed.
+- DevRel's repository calls itself a work in progress. If a skill and the live tools disagree, follow the live tools and add a friction line.
+
+**Installing the kit for good is the learner's choice.** A plugin install changes their agent's own setup and takes effect in a new session. Offer it once, at a wait after the first look: name the kit's README and its "Install" section for their client, read the commands from the README in this session, and let them decide (`AGENTS.md`, rule 15). The kit's two helper agents only load this way, and only in clients that support them. Record the state on the Setup line of the progress file: installed, fetched as files, or neither.
 
 ### If Viam isn't connected
 
@@ -117,7 +135,7 @@ The `list_organizations` tool isn't there. Find out which case it is before you 
 
 This is the one place most learners leave the chat. Say what's coming and how they get back.
 
-1. If your client keeps its MCP servers in a file or has a command for adding one, and you can write files or run commands, offer to add `https://app.viam.com/mcp` yourself, for this folder. `docs/CLIENTS.md` has the general steps, a JSON entry, and one command for one client.
+1. If the kit's README has an install section for your client, offer that first: the kit carries the connection to `https://app.viam.com/mcp` as well as its skills, so one install and one new session give both. Otherwise, if your client keeps its MCP servers in a file or has a command for adding one, and you can write files or run commands, offer to add `https://app.viam.com/mcp` yourself, for this folder. `docs/CLIENTS.md` has the general steps, a JSON entry, and one command for one client.
 2. **You do:** sign in when the browser opens. With no Viam account, sign up at app.viam.com first. In a group, accept the invitation to the host's organization too.
 3. Say in one line why a new session is needed: an agent loads its tools when a session starts, so the new server shows up next time.
 4. Save progress with `Resume at: start-here, Setup`, and give them the resume line before they leave: `Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.`
@@ -143,11 +161,13 @@ Your first reply has four parts, in this order. Twelve lines at most, and every 
 2. **Viam, in two lines.** The software that runs on the robot, and the app that holds its config. The same API for a real machine and a simulated one. No architecture: the steps bring in the rest.
 3. **What you work with, one line each, with its state today.**
    - **Viam's MCP server:** the tools you use to create, configure and read machines. Say it's connected and which organization you can see. This is the setup report.
-   - **Viam's agentic kit:** Viam's own instructions for jobs like obstacles and simulation scenes. Say whether it's installed.
+   - **Viam's skills for agents:** Viam's own instructions for jobs like obstacles, simulation scenes and starting a server. Say you have them, and from where: installed, or fetched as files.
    - A browser you both can see, if you have one: "I'll show you the Viam app here as we build."
-4. **The ask.** A nickname, and the standing yes.
+4. **The ask.** A nickname, and the standing yes. One question mark, on the last line.
 
 Only what failed in setup gets a line of its own, after part 3. A check that passed isn't listed.
+
+If the reply would pass twelve lines (a join line, a shared organization, a browser sign-in), cut in this order: the browser line, then the second line about you, then the second line about Viam. The organization and the host-can-see line stay. Anything else waits for your second reply.
 
 These words, or close to them:
 
@@ -156,20 +176,21 @@ These words, or close to them:
 >
 > **Viam** is the software on the robot and the app that holds its config. Real arm or simulated, it's the same API.
 > I work through **Viam's MCP server**: tools to create, configure and read machines. It's connected, and I can see your organization.
-> Viam's **agentic kit** is installed too: Viam's own instructions for jobs like obstacles and simulation scenes.
+> I've also fetched Viam's own **skills** for agents: its instructions for jobs like obstacles and simulation scenes.
 >
 > Two things, then we build.
-> What should I call you? It goes on your machines' names.
-> And a rule for how I work: on machines I create for you, I'll create and configure things and show you where to see each change. I'll always ask first before anything that costs money, moves real hardware, changes a machine I didn't create, or deletes something.
+> First, a name for you. It goes on your machines' names.
+> Second, a rule for how I work. On machines I create for you, I'll create and configure things and show you where to see each change. On this computer I'll fetch and install what a step needs, and say what.
+> I'll always ask first before anything that costs money, moves real hardware, changes a machine I didn't create (a lab bench included), or deletes something.
 > A name, and a yes or no?
 
-Without the kit, that line becomes: "Viam's **agentic kit** isn't installed. It's optional, and we don't need it yet."
+With the kit installed as a plugin, that line becomes: "Viam's **agentic kit** is installed too: its own instructions for jobs like obstacles and simulation scenes." With neither, leave the line out.
 
-Don't explain MCP, skills or plugins here. One line each says what the thing does for the learner. The units teach them when a step needs them: `mcp-server`, `mcp-tool-categories`, `mcp-served-skills` and `agentic-kit-plugin` (`concepts/12-agent-tooling.md`). The first time the client asks the learner to approve a tool, that's the moment for tool categories.
+Don't explain MCP, skills or plugins here. One line each says what the thing does for the learner. The units teach them when a step needs them: `mcp-server`, `mcp-tool-categories`, `mcp-served-skills`, `agentic-kit-plugin` and `devrel-agent-skills` (`concepts/12-agent-tooling.md`). The first time the client asks the learner to approve a tool, that's the moment for tool categories.
 
 A returning learner doesn't get the introduction again. One line says what changed since last time, if anything did: "The agentic kit's installed now."
 
-**Check:** The first reply fits on one screen, names Viam, the MCP server and the kit with today's state for each, and ends on the ask.
+**Check:** The first reply fits on one screen, names Viam, the MCP server and Viam's skills with today's state for each, and ends on the ask with one question mark.
 
 ## Nickname and the standing yes
 
@@ -218,11 +239,12 @@ Record `goal_set` with `goal`, and write the Project line in the progress file i
 
 The turn the project is set, do these in order:
 
-1. **Start the slow work in the background.** Decide what step 1 is, and start whatever it needs that takes minutes. For most projects that's a simulated machine on their own computer: create the machine (write, under the standing yes), start the module download and `viam-server`. Check the operating system, `viam-server` and the CLI here. Say one line: "I've started your simulated arm. It takes a few minutes to come up."
+1. **Start the slow work in the background.** Decide what step 1 is, and start whatever it needs that takes minutes. For most projects that's a simulated machine on their own computer: create the machine (write, under the standing yes), start the module download and `viam-server`. Check the operating system, `viam-server` and the CLI here. If no `viam-server` is running for the machine yet, that's the slow part: either the learner starts it from the app's setup instructions (a **You do**), or you start it with DevRel's `local-viam-server` skill on their yes to its key ("Viam's skills", above). Ask in this turn, so the wait starts now. Say one line: "I've started your simulated arm. It takes a few minutes to come up."
 2. **Lay out the path.** Four to seven steps that cover the **whole** project, to its end. If they said "a fleet that catches and throws", the path has a step for catching, a step for throwing, and a step for the fleet. A path that ends before the project does isn't a path. Follow `guide/paths.md`.
-3. **Show it as a numbered list, "Step N of M", one line each:** what gets built, the concepts it pulls in, and the status of any unit that isn't `run`. Mark what bills and what needs hardware.
+3. **Show it as a numbered list, "Step N of M", one line each:** what gets built, and the concepts in a few words. Add a note only where a step bills, needs hardware, or leans on a unit nobody has run. One line under the list says what the whole path costs: "Nothing here bills", or which steps do.
 4. **Start step 1 by default.** End with: "Starting step 1. Say the word to re-route." Don't ask whether the path looks right.
-5. **Use the wait.** Teach the first concept from what they're about to see, or name one resource from the unit's **Viam teaches it:** line. Don't ask for a prediction here: step 1 has none.
+5. **Use the wait, in your next turn.** The path message is the list and the two lines around it, twelve lines at most. Teaching starts in the turn after: the first concept from what they're about to see, or one resource from the unit's **Viam teaches it:** line, then the three phrases. Don't ask for a prediction here: step 1 has none.
+6. **Don't hold a turn open to wait.** A learner watching a silent agent isn't being taught. End the turn with something to read or answer, and show the robot at the top of the turn in which it's ready. The target is five learner turns and about fifteen minutes from the start of the session (`docs/EVALUATION.md`), whichever comes first.
 
 Write the path in the progress file, with `Resume at:`, and record a `project` event with every step.
 
@@ -276,7 +298,7 @@ Short texts. One idea per line. One question per message, on its last line.
 
 ## Three things they can say at any time
 
-Tell them once, during the first wait:
+Tell them once, in the turn after the path, while step 1 loads:
 
 - **"stuck"**: you slow down and ask a question that points at the gap.
 - **"skip predictions"**: you stop asking them to predict at all. The evidence stays.
@@ -288,13 +310,13 @@ If the first message already names a project, don't ask for it again. Setup, the
 
 ## Pre-flight
 
-If the first message ends with "Just check my setup today", run every check in Setup the day before the session, including the two that fail late: Viam's tools loaded in this session, and Python's certificates. Go one step further than Setup and check what step 1 would need on this computer: the operating system, `viam-server`, and the CLI. Fix what you can under their yes, and say what's left as a short list. Ask for the nickname only. Save `Resume at: start-here, the standing yes`, tell them they're ready, and stop. Don't ask for a project.
+If the first message ends with "Just check my setup today", run every check in Setup the day before the session, including the two that fail late: Viam's tools loaded in this session, and Python's certificates. Also check what step 1 would need on this computer: the operating system, `viam-server`, and the CLI. Fix what you can, asking before each install: there's no standing yes yet. Say what's left as a short list. Ask for the nickname only. Save `Resume at: start-here, the standing yes`, tell them they're ready, and stop. Don't ask for a project.
 
 ## Tutor notes
 
 - The introduction is two lines about Viam, not its architecture. Each step brings in a concept when the build needs it.
 - Don't ask about experience. The first brief tells you more.
 - The demo machine belongs to the host and the whole room is looking at it. Read only.
-- Viam's agentic kit is optional. Name it in the first reply with its state. If it isn't installed, offer the install once, at a wait after the first look, and not in the same turn as the three phrases or a prediction. Don't block on it.
+- Viam's skills are fetched in setup and never block. Offer the kit's plugin install once, at a wait after the first look, and not in the same turn as the three phrases or a prediction.
 - If the first look takes more than five learner turns, say so in a friction line. The count is a target to test, and the first lab run missed it.
 - A returning learner: read the progress file, ask one recall question about a concept they met, bring back anything under Parked, and carry on from `Resume at:`.

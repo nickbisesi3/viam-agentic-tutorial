@@ -2,21 +2,21 @@
 
 Built by `scripts/build_toolbox.py` from the unit files in this folder. Don't edit it by hand.
 
-The curriculum is 111 concept units in 12 layers, in Viam's own terms. Nobody walks it in order. A learner brings a project, the tutor lays out a path of steps to it, and each step pulls in the units it needs (`guide/paths.md`).
+The curriculum is 112 concept units in 12 layers, in Viam's own terms. Nobody walks it in order. A learner brings a project, the tutor lays out a path of steps to it, and each step pulls in the units it needs (`guide/paths.md`).
 
 Each unit is small: what the concept is, the problem that makes you reach for it, one live demonstration on the learner's own project or machine, and where Viam teaches it properly. `docs/METHODOLOGY.md` has the contract.
 
 ## What the status means
 
 - **run** (9): what the demonstration shows has been seen once on a simulated machine, by the author, from a script. The same steps through an agent's tools may still be open.
-- **written** (65): written from the source, not run. The tutor says so.
+- **written** (66): written from the source, not run. The tutor says so.
 - **named** (37): in the toolbox with a source, and the demonstration is an outline. The tutor reads the source first.
 
 No unit has been run with a learner yet (`docs/TESTING.md`).
 
 ## Three names that mean more than one thing
 
-- **Skills.** Viam's MCP server serves skills. Viam's agentic kit has its own. They're different things.
+- **Skills.** Viam's MCP server serves skills. Viam's agentic kit has its own, and so does Viam DevRel. They're three different things.
 - **Obstacles.** A motion concept, a skill the MCP server serves, and a kit skill.
 - **Training.** The flow from demonstrations to a policy that needs no code of yours, a custom training job that runs your script, and built-in training, which makes vision models only.
 
@@ -236,6 +236,7 @@ How a coding agent reaches Viam, what it's allowed to do there, and where Viam h
 | Agentic kit plugin | `agentic-kit-plugin` | Say what the agentic kit adds to an agent that already has the MCP server, and install it or read it without installing | named |
 | Kit skills | `kit-skills` | Name the kit's four skills, say what each is for, and choose between a kit skill and an MCP-served one for the same job | written |
 | Kit subagents | `kit-subagents` | Hand a spatial question to a second agent with the evidence it needs, and judge its answer against what the machine shows | named |
+| DevRel agent skills | `devrel-agent-skills` | Point your agent at Viam's reference for the SDK you're using, and decide when it may run a script that ships with a skill | written |
 | llms.txt and llms-full.txt | `llms-txt` | Point your agent at Viam's docs for agents, and ask for the page a fact came from | written |
 | Agent-facing guides | `agent-facing-guides` | Give your agent Viam's guide for agents as context before it acts, and use its error table to say what a failure means | written |
 | Look before you move | `look-before-you-move` | Say what your agent must read on a machine before it commands motion, and how you'd stop a move it started | written |

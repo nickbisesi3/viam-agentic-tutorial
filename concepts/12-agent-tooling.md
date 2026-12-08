@@ -2,7 +2,7 @@
 
 How a coding agent reaches Viam, what it's allowed to do there, and where Viam has written down how to do it well. A step pulls these in at the first call, the first write, the first move, and the first time a script needs a key.
 
-The order that works: connect, learn the tool categories, look before you move, then scope access. The docs and the two kinds of skills come in when a task needs them.
+The order that works: connect, learn the tool categories, look before you move, then scope access. The docs and the three kinds of skills come in when a task needs them.
 
 ## MCP server
 
@@ -46,7 +46,7 @@ The order that works: connect, learn the tool categories, look before you move, 
 ## MCP-served skills
 
 **Id:** `mcp-served-skills`
-**What it is:** Viam's MCP server also serves skills: Markdown instructions that tell an agent how to do a multi-step Viam task, which tools to call in which order, and how to check the result. It serves three: `deploy-ml-model`, `set-up-obstacles` and `resource-notes`. An agent reads one with the `retrieve_skill` tool (read-only). A skill adds no tools and no permissions.
+**What it is:** Viam's MCP server also serves skills: Markdown instructions that tell an agent how to do a multi-step Viam task, which tools to call in which order, and how to check the result. It serves four: `using-viam`, which is the map of how a fleet is organized, which interface to use for a job, and Viam's safety rules for agents, and `deploy-ml-model`, `set-up-obstacles` and `resource-notes`. An agent reads one with the `retrieve_skill` tool (read-only). A skill adds no tools and no permissions.
 **The problem:** Your agent has the tools and still does a multi-step job wrong, because the order and the checks aren't in any tool's description.
 **Show it:**
 1. Retrieve `resource-notes` with `retrieve_skill` (read-only) and show the learner the text: what it says to read first, which tools it uses, and how it says to check.
@@ -55,9 +55,9 @@ The order that works: connect, learn the tool categories, look before you move, 
 **Check:** The learner sees the note on the resource's card, and can point to the line of the instructions the agent followed.
 **End state:** You can have your agent fetch Viam's own instructions for a task before it starts, and check its work against them.
 **Needs:** `mcp-server`, `config`
-**Trap:** Two things are called "skills". These are served by the MCP server and read with `retrieve_skill`. Viam's agentic kit has its own skills, installed with the kit: `obstacle-setup`, `isaac-sim-module`, `episode-capture` and `workcell-design`. And "obstacles" is three things: the motion concept in `concepts/04-space-and-motion.md`, the MCP-served skill `set-up-obstacles`, and the kit skill `obstacle-setup`. Say which one you mean.
+**Trap:** Three things are called "skills". These are served by the MCP server and read with `retrieve_skill`. Viam's agentic kit has its own skills, installed with the kit or fetched as files: `obstacle-setup`, `isaac-sim-module`, `episode-capture` and `workcell-design`. Viam DevRel's agent skills are a third set (`devrel-agent-skills`). `using-viam` says an agent never creates an API key by itself, and that it confirms before deleting anything or changing config on a machine in use. And "obstacles" is three things: the motion concept in `concepts/04-space-and-motion.md`, the MCP-served skill `set-up-obstacles`, and the kit skill `obstacle-setup`. Say which one you mean.
 **Viam teaches it:** The [MCP server](https://docs.viam.com/reference/mcp/) reference, "Skills": the list of what the server serves today.
-**Source:** [MCP server](https://docs.viam.com/reference/mcp/) (docs), "Skills". Read 2026-12-03.
+**Source:** [MCP server](https://docs.viam.com/reference/mcp/) (docs), "Skills", and the `retrieve_skill` tool's own list of four, with the text of `using-viam`. Read 2026-12-08.
 **Status:** written
 
 ## Agentic kit plugin
@@ -67,14 +67,14 @@ The order that works: connect, learn the tool categories, look before you move, 
 **The problem:** Connecting the MCP server gives your agent tools. It doesn't give it Viam's instructions for workcells, simulation scenes or episode capture, and adding them by hand differs in every client.
 **Show it:**
 1. Check whether the kit is already installed: ask the agent to list the skills it has, and look for the kit's four names.
-2. If it isn't, read the kit's README with the learner and find the install section for their client. Installing changes the learner's own agent setup, so show the commands and let them decide. If their client isn't listed, the kit's skills can be read as plain Markdown in its repository.
+2. If it isn't, the tutor has it as files: setup clones the kit into `.viam-skills/` (`skills/start-here`), and its skills are plain Markdown there. For an install that lasts beyond this folder, read the kit's README with the learner and find the install section for their client. Installing changes the learner's own agent setup, so show the commands and let them decide.
 3. Run the README's connectivity check, which changes nothing: ask which Viam organizations the agent can access. That is one `list_organizations` call (read-only).
 **Check:** The learner sees the kit's skills listed in their client, or open as Markdown, and sees their organization come back.
 **End state:** You can say what the agentic kit adds to an agent that already has the MCP server, and install it or read it without installing.
 **Needs:** `mcp-server`
 **Trap:** Two things are called "skills": the kit's, which arrive with the plugin, and the ones the MCP server serves through `retrieve_skill`. The README's contents table and manifest describe one skill, `obstacle-setup`, and the repository ships four. The README also says which install routes its authors ran and which they didn't, so read that before you rely on one. The server accepts only its own sign-in: the README says Viam API keys are rejected.
 **Viam teaches it:** The kit's [README](https://github.com/viamrobotics/viam-agentic-kit), "Install" and "Try it": follow it there, because the steps change.
-**Source:** [viam-agentic-kit](https://github.com/viamrobotics/viam-agentic-kit) (repo): README, `plugin.json` at version 0.1.4, and `mcp.json`. Read 2026-12-03.
+**Source:** [viam-agentic-kit](https://github.com/viamrobotics/viam-agentic-kit) (repo): README, `plugin.json` at version 0.1.4, and `mcp.json`. Read 2026-12-03, and cloned on 2026-12-08: it is public, though its README still says its visibility is internal.
 **Status:** named
 
 ## Kit skills
@@ -110,6 +110,23 @@ The order that works: connect, learn the tool categories, look before you move, 
 **Trap:** A second opinion isn't evidence. The camera is. The two definitions are written in one client's subagent format, so in other clients there is nothing to install: the agent does the same work itself. `obstacle-planner` leans on a kit skill, and "skills" and "obstacles" both mean more than one thing: see the Trap on Kit skills.
 **Source:** The two agent files in [viam-agentic-kit](https://github.com/viamrobotics/viam-agentic-kit/tree/HEAD/agents) (repo), and the README. Read 2026-12-03.
 **Status:** named
+
+## DevRel agent skills
+
+**Id:** `devrel-agent-skills`
+**What it is:** Viam's DevRel team publishes a second repository of skills for agents. Seven are references built from SDK source and real modules: the Python, TypeScript and C++ SDKs, two for Go, one for modules and fleets, and one for ML. Two are machine tools that each ship a script: `local-viam-server` creates a machine and brings up a `viam-server` for it on your computer, and `viam-machine-config` replaces a machine's config from a file. The repository calls itself a work in progress.
+**The problem:** The MCP server gives your agent tools, and the kit covers a few jobs. Neither tells it how to write a module in Go, which SDK call reads a camera, or how to start a server without you copying a command from the app.
+**Show it:**
+1. Open the skill for the learner's SDK, such as `viam-python`, from `.viam-skills/agent-skills/skills/` (setup fetched it), and show its first screen: what it covers and where its reference files are.
+2. Read `local-viam-server` with the learner. Find the three things it needs (the Viam CLI signed in, the Python SDK, a `viam-server` binary) and the line that says it makes a machine-scoped API key.
+3. The learner decides whether the agent may run it. On a yes, the tutor creates the machine with `create_machine` (write), runs the script for that existing machine, starts `viam-server`, and reads `read_part_status` (read-only) until the part is online.
+**Check:** The learner can say which of the three kinds of skills this came from, what the script wrote on their computer, and sees the part online.
+**End state:** You can point your agent at Viam's reference for the SDK you're using, and decide when it may run a script that ships with a skill.
+**Needs:** `mcp-served-skills`, `viam-server`
+**Principle:** `human-judges`
+**Trap:** Three things are called "skills": the MCP server's, the kit's, and these. A skill that only says how to do something is safe to read. One that ships a script can act: read the script before it runs. `local-viam-server` writes a key to the learner's home folder, and the MCP server's `using-viam` skill says an agent never creates an API key by itself, so this is the learner's yes each time. `viam-machine-config` replaces a whole config: on any machine the tutor didn't create, that is never a safe action. A server started as a background job from some shells runs at a lowered priority, and a simulation behind it can stall under load: seen by the author on 2026-12-05, fixed by starting it at normal priority.
+**Source:** [Viam agent skills](https://github.com/viam-devrel/agent-skills) (repo): README and the `local-viam-server` skill, at commit `33ec9ac`. Read 2026-12-08.
+**Status:** written
 
 ## llms.txt and llms-full.txt
 

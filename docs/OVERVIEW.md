@@ -19,7 +19,7 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 ## What you need
 
 - A Viam account at [app.viam.com](https://app.viam.com).
-- A coding agent that can open a folder and connect to a remote MCP server. Any one will do. [`docs/CLIENTS.md`](CLIENTS.md) lists what it has to be able to do.
+- A coding agent that can open a folder, run shell commands, and connect to a remote MCP server. Any one will do, and one without a shell still works: you run the commands it gives you. [`docs/CLIENTS.md`](CLIENTS.md) lists what it has to be able to do.
 - The Viam MCP server, `https://app.viam.com/mcp`, added to that agent. The tutor walks you through it.
 
 **Cost:** reading is free, and so is a simulation on your own computer. Viam's cloud simulations are billed by the minute while they run, and training jobs are billed for compute. Viam shows the current rate before you start one. The tutor states the cost before every billable step and waits for you to say when.
@@ -31,13 +31,13 @@ You are the engineering lead, and your agent is the crew.
 1. **You bring a project.** Drive a robot arm live, teach an arm by showing it, sort things by color, catch a ball, or something of your own. It's the spine of every session.
 2. **The tutor lays out a path.** Four to seven steps that cover your whole project, shown up front as "Step N of M". A step is one working piece of your project, small enough to finish and show someone. The tutor says what it needs: "Your picker needs to know where the block is. That means a camera and the frame system."
 3. **Each step pulls in concepts.** The curriculum is the toolbox: small concept units, one per Viam concept, in twelve layers. A step pulls in two to four, in the order they depend on each other. Nobody walks the toolbox from top to bottom.
-4. **At every step: brief, delegate, verify, iterate.** You say what to build and how you'll both know it works. The tutor builds it, in one move where the steps are safe. It brings back evidence: numbers, an image, a config read back, a success rate over a number of trials. You judge it.
+4. **At every step: brief, delegate, verify, iterate.** You say what to build and how you'll both know it works. The tutor builds it, in one move where the actions are safe. It brings back evidence: numbers, an image, a config read back, a success rate over a number of trials. You judge it.
 5. **At a fork, you choose.** Where a step has a real choice, the tutor offers two or three ways with their trade-offs, and one is ambitious: a stress test that tries to break the build, randomized trials, a measured budget.
 6. **Design decisions are worked out together.** When a step forces a choice about how the project is put together, the tutor is a design partner, not an examiner. The two of you start from what the product needs, and the decision comes out of the requirements.
 
 The concepts arrive because your project needs them, as findings from the evidence in front of you. You can change the project or the path at any time.
 
-[`guide/paths.md`](../guide/paths.md) has the method and two worked projects: teleoperation from a simulation to a policy, and catching a ball. [`guide/design-decisions.md`](../guide/design-decisions.md) has the five decisions that keep coming back.
+[`guide/paths.md`](../guide/paths.md) has the method and three worked projects: teleoperation from a simulation to a policy, and catching a ball. [`guide/design-decisions.md`](../guide/design-decisions.md) has the five decisions that keep coming back.
 
 What's honest to say: nothing here has been run with a real learner. Every unit says its status, and [`concepts/README.md`](../concepts/README.md) shows which demonstrations the author has run and which nobody has. Nothing on a real arm has been run with this tutor. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
 

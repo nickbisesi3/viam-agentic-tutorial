@@ -8,7 +8,7 @@
       "url": "https://docs.viam.com/reference/mcp/",
       "kind": "docs",
       "what": "Exposes the Viam platform as tools an agent can call, each with a risk category, and serves Viam's own skills (`deploy-ml-model`, `set-up-obstacles`, `resource-notes`). Read 2026-12-02: `create_machine`, `add_machine_config_item` and `start_simulation` are Write; `update_machine_config_item`, `delete_machine_config_item`, `set_machine_config` and `stop_simulation` are Write (destructive); `read_machine_api` and `get_world_state` are Live machine (read-only); `call_machine_api` and `run_docommand` are Live machine (destructive). The page names no tool for adding a fragment to a machine, and doesn't list which methods `read_machine_api` or `call_machine_api` can call.",
-      "read": "2026-12-02",
+      "read": "2026-12-08",
       "files": [
         "AGENTS.md",
         "guide/viam-courses.md"
@@ -45,14 +45,15 @@
       "owner": "Viam",
       "url": "https://github.com/viamrobotics/viam-agentic-kit",
       "kind": "repo",
-      "what": "Viam's skills for obstacles, Isaac Sim, episode capture, and workcell design, plus two helper agents. The tutor uses them for the doing and adds the teaching.",
-      "read": "2026-12-02",
+      "what": "Viam's packaging for agents: the connection to the MCP server, four skills (obstacles, Isaac Sim, episode capture, workcell design) and two helper agents. The tutor fetches it in setup, uses its skills for the doing, and adds the teaching.",
+      "read": "2026-12-08",
       "version": "0.1.4",
       "mentions": [
         "agentic kit"
       ],
       "files": [
-        "AGENTS.md"
+        "AGENTS.md",
+        "skills/start-here/SKILL.md"
       ]
     },
     {
@@ -352,7 +353,7 @@
       "url": "https://www.youtube.com/@viamrobotics",
       "kind": "video",
       "what": "Short videos for each course (Viam 101, 102, 103, and both SO-101 courses), the Cosmos tutorial, platform walkthroughs, and builds from Viam's lab and hackathons. `guide/viam-videos.md` indexes them by concept, matched by title; nobody here has checked each video against the concept beside it.",
-      "read": "2026-12-02",
+      "read": "2026-12-08",
       "files": [
         "guide/viam-videos.md"
       ]
@@ -598,6 +599,162 @@
       "what": "Saves five named arm poses (home, approach, grasp, travel, place) with the `arm-position-saver` switch from the `erh:vmodutils` module. Position 1 (update config) writes the arm's current joint positions, in radians, into the switch's own config; position 2 (go to) moves the arm to the saved pose. Then adds a table and two walls as `vmodutils/obstacle` components. Tutorials are hidden from the docs navigation, so this page isn't in viam-docs-pages.txt.",
       "read": "2026-12-03",
       "files": []
+    },
+    {
+      "id": "devrel-agent-skills",
+      "title": "Viam agent skills",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/agent-skills",
+      "kind": "repo",
+      "what": "Nine skills for agents. Seven are references built from SDK source and real modules: Python, TypeScript, Go (two), C++, modules and fleets, and ML. Two are machine tools with a script each: `local-viam-server` creates a machine and brings up a local `viam-server` for it, and `viam-machine-config` replaces a machine's config from a file. The repository calls itself a work in progress.",
+      "read": "2026-12-08",
+      "version": "33ec9ac",
+      "mentions": [
+        "agent skills"
+      ],
+      "files": [
+        "AGENTS.md",
+        "skills/start-here/SKILL.md",
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "pick-and-place-companion",
+      "title": "Pick-and-place workshop companion",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/pick-and-place",
+      "kind": "repo",
+      "what": "Config and code for Viam's Vision-Guided Pick-and-Place workshop: detect blocks by shape, pick them with motion planning, and sort them into a bin, on a UFACTORY xArm6 with a wrist-mounted RealSense depth camera.",
+      "read": "2026-12-08",
+      "version": "915ce3d",
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "viam-lerobot-training",
+      "title": "LeRobot training for Viam",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/viam-lerobot-training",
+      "kind": "repo",
+      "what": "A custom training script, public in the registry as `viam-labs:lerobot-training`, that trains a LeRobot policy from a Viam sequence dataset for the `viam-labs:vla:policy` module.",
+      "read": "2026-12-08",
+      "version": "8ee72b8",
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "viam-training-kit",
+      "title": "Viam training kit",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/viam-training-kit",
+      "kind": "repo",
+      "what": "Helpers for writing custom training scripts that don't waste billed GPU time: a dataset cache that converts once per sweep, fast copies of images, and registry package downloads.",
+      "read": "2026-12-08",
+      "version": "2b8f710",
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "sequence-playback",
+      "title": "Sequence playback",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/sequence-playback",
+      "kind": "repo",
+      "what": "A module that replays a recorded sequence on a real arm and gripper at the speed it was recorded. It doesn't record: the data manager's sequence capture does.",
+      "read": "2026-12-08",
+      "version": "7a2b63c",
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "camera-calibration",
+      "title": "Camera calibration",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/camera-calibration",
+      "kind": "repo",
+      "what": "A module that finds where a camera sits relative to an arm: it moves the arm to about 20 positions, photographs a board from each, solves for the transform, and writes the frame to the camera's config.",
+      "read": "2026-12-08",
+      "version": "8f718b1",
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "error-simulators",
+      "title": "Error simulators",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/error-simulators",
+      "kind": "repo",
+      "what": "Module `viam:everything-errors`: components that start normally and then return an error from every API call, for testing how code, logs and alerts handle a failing part.",
+      "read": "2026-12-08",
+      "version": "b7e11f5",
+      "files": [
+        "guide/viam-courses.md"
+      ]
+    },
+    {
+      "id": "cosmos-tutorial-scripts",
+      "title": "Cosmos tutorial scripts",
+      "owner": "Viam Labs",
+      "url": "https://github.com/viam-labs/cosmos-tutorial",
+      "kind": "repo",
+      "what": "The supporting scripts for the Cosmos tutorial: training job wrappers, and scripts that generate simulated actions and make random sets of them for training. Its README points to the agentic kit for MCP and agent support.",
+      "read": "2026-12-08",
+      "version": "6cd5b18",
+      "files": [],
+      "idea": "The `cosmos-world-action-models` unit could name these scripts where it follows the tutorial's 'Create training episodes' section."
+    },
+    {
+      "id": "xarm-act-stacking",
+      "title": "xArm6 ACT stacking workshop",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/xarm-act-stacking",
+      "kind": "repo",
+      "what": "The companion repository for Viam's workshop 'Teach an xArm6 to Stack Blocks': the cell config, and the policy and controller configuration. Its README says the workshop now trains with `viam-labs:lerobot-training`.",
+      "read": "2026-12-08",
+      "version": "6410d7e",
+      "files": [],
+      "idea": "A real-arm step on a lab bench with an xArm6: read this cell config beside the bench's own before a policy step."
+    },
+    {
+      "id": "diff-ik",
+      "title": "Differential IK servo",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/diff-ik",
+      "kind": "repo",
+      "what": "A motion service that tracks a stream of pose targets with a 50 Hz differential-IK loop, with speed and acceleration limits and a dead-man on every session. Its README calls it a proof of concept, and says it works as the motion backend of `viam:teleop`.",
+      "read": "2026-12-08",
+      "version": "49c1eb7",
+      "files": [],
+      "idea": "The `teleoperation` unit could compare it with the motion service's teleop commands for a target that keeps moving, such as a ball to catch."
+    },
+    {
+      "id": "viam-codelabs",
+      "title": "Viam Codelabs",
+      "owner": "Viam DevRel",
+      "url": "https://github.com/viam-devrel/viamcodelabs",
+      "kind": "repo",
+      "what": "The source for Viam's step-by-step Codelabs tutorials, written in Markdown. Its README says they are published at codelabs.viam.com; that site has not been opened here.",
+      "read": "2026-12-08",
+      "version": "b455f98",
+      "files": [],
+      "idea": "`guide/viam-courses.md` could index the Codelabs by concept, once each has been read."
+    },
+    {
+      "id": "armfarm-setup",
+      "title": "Arm farm setup",
+      "owner": "Viam",
+      "url": "https://github.com/viamrobotics/armfarm-setup",
+      "kind": "repo",
+      "what": "Provisioning for the lab's arm benches: compute boxes that each run an xArm with a wrist-mounted RealSense. It has a read-only survey script and a setup flow for hackathons away from the lab.",
+      "read": "2026-12-08",
+      "version": "74e3200",
+      "files": [],
+      "idea": "`skills/host-a-group` could point a host at its read-only survey when the bench table and the room disagree."
     }
   ]
 }

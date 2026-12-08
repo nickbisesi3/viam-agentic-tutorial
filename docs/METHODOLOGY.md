@@ -61,7 +61,7 @@ No status means a learner has done it. Nothing here does yet.
 
 Units handle these every time they come up, with a **Trap:** line:
 
-1. **Two things are called "skills".** Viam's MCP server serves skills (`retrieve_skill`). Viam's agentic kit has its own skills, installed with the kit. They are different things with overlapping jobs.
+1. **Three things are called "skills".** Viam's MCP server serves skills (`retrieve_skill`). Viam's agentic kit has its own skills, and so does Viam DevRel's agent skills repository. They are different things with overlapping jobs.
 2. **"Obstacles" exists in three layers.** It's a motion concept (geometry the planner avoids), a skill the MCP server serves (`set-up-obstacles`), and a kit skill (`obstacle-setup`).
 3. **"Training" splits in two.** One is the flow from demonstrations to a policy that needs no code of yours. The other is a custom training job that runs your own script. Read on 2026-12-03, Viam's docs say built-in training makes vision models only, so the no-code policy flow is itself a custom training job running a script someone else published in the registry. Say which one you mean.
 

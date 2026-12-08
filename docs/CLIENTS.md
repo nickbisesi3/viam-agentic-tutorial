@@ -60,16 +60,21 @@ You sign in yourself. The tutor never types your password, and it only navigates
 
 If you've tried another client, add a row.
 
-## Viam's agentic kit (optional)
+## Viam's skills for agents
 
-The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) bundles the same MCP connection with Viam's own skills for workcell design, obstacles, Isaac Sim, and episode capture.
-The tutor says in its first reply whether the kit is installed. It uses those skills when they are and works without them when they aren't. If the kit isn't installed, the tutor offers the install once, at a wait after your first look at a robot, and it's your decision. They aren't the same thing as the skills Viam's MCP server serves, which need no install.
+Viam has written down how an agent should do its jobs, in three places. The tutor uses all three and says which one it's following.
 
-The kit's README has install steps for the clients Viam supports.
-On December 2, 2026 (kit v0.1.4) it listed Claude Code, Codex CLI, Cursor, and the ChatGPT and Claude web apps.
-Follow the README there instead of a copy here, because those steps change.
+| Whose | What it is | How the tutor gets it |
+|---|---|---|
+| The MCP server's | Four skills served by the server itself, including `using-viam`, Viam's own map for agents | It asks the server. Nothing to install |
+| The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit) | Viam's skills for workcell design, obstacles, Isaac Sim and episode capture, two helper agents, and the same MCP connection | Installed as a plugin, or fetched as files |
+| Viam DevRel's [agent skills](https://github.com/viam-devrel/agent-skills) | References for the SDKs, modules and ML, and two machine tools | Fetched as files |
 
-If your client isn't on that list, you can still read the kit's skills as plain Markdown in its `skills/` folder.
+In setup the tutor clones the last two into `.viam-skills/` inside this folder, which git ignores. That is a download of Viam's public instructions. It changes nothing in your agent's own setup and needs no restart, so it works in any client that has a shell. To update them, delete the folder or let the tutor pull.
+
+Installing the kit as a plugin is separate, and it's your decision: it changes your agent's setup, lasts beyond this folder, and takes effect in a new session. The kit's README has install steps for the clients Viam supports. On December 8, 2026 (kit v0.1.4) it listed Claude Code, Codex CLI, Cursor, and the ChatGPT and Claude apps, and said which of those routes its authors had run. Follow the README there instead of a copy here, because those steps change. If Viam isn't connected yet, the kit's install is also a way to connect: it carries the connection with it.
+
+Some skills ship a script. The tutor reads a script before running it and says what it does. One of DevRel's makes an API key for a single machine and saves it on your computer, so the tutor asks you first, every time.
 
 ## Make your agent read the tutor instructions
 

@@ -30,7 +30,7 @@ There is no list of the units that cite a source. The lint finds them by their l
 
 The lint checks every docs link on a unit's **Source:** and **Viam teaches it:** lines against this list. A link to a page that isn't in it fails, which catches an address that was guessed or has moved.
 
-To refresh it:
+To refresh it, run `python3 scripts/refresh_docs_pages.py`. By hand, the script does this:
 
 1. Fetch `https://docs.viam.com/sitetree.json`.
 2. Walk the tree it holds, and write one line for each node: the node's title, ` | `, and its path as a full address starting with `https://docs.viam.com`. Indent each level by two spaces.

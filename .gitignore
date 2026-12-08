@@ -6,3 +6,4 @@ home.json
 __pycache__/
 .env
 .lab/
+.viam-skills/

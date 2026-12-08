@@ -45,7 +45,7 @@ The order that works: the machine and its part, then `viam-server`, then resourc
 **The problem:** A machine in the Viam app is only a config until a `viam-server` process somewhere reads it. If nothing answers, this is the first thing to check.
 **Show it:**
 1. Read the part's status with `read_part_status` (read-only). If it's offline, `viam-server` isn't running or can't reach the cloud.
-2. **You do:** on a new machine, open it in the Viam app and follow the setup instructions it shows for your computer. They install `viam-server` and start it with this machine's credentials. Only the learner can do this: it runs on their computer, with a secret.
+2. **You do:** on a new machine, open it in the Viam app and follow the setup instructions it shows for your computer. They install `viam-server` and start it with this machine's credentials. It runs on their computer, with a secret, so it's theirs to do. If the learner would sooner the agent did it, DevRel's `local-viam-server` skill can, on their yes to the key it makes (`devrel-agent-skills`, `concepts/12-agent-tooling.md`).
 3. Read the status again and show the change.
 **Check:** The part shows online, and the learner can point to the terminal or service where `viam-server` is running.
 **End state:** You can say what `viam-server` does on a part, and tell whether it's running.

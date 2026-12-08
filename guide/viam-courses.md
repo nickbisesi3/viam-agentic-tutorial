@@ -138,6 +138,12 @@ Code from Viam's teams that a step can build on. `sources/sources.json` says wha
 | Teleoperation (layer 9), on hardware | [teleop module](https://github.com/viam-modules/teleop), [SO-101 module](https://github.com/viam-devrel/so-101) | A follower arm that mirrors a leader arm |
 | Episodes (layer 8), on hardware | [capture control web app](https://github.com/viam-labs/capture-control-webapp), [capture control sensor](https://github.com/viam-labs/capture-control-sensor) | Recording demonstrations on a lab workstation, and keeping or discarding each one |
 | Cosmos world action models (layer 9) | [arm policy module](https://github.com/viam-labs/arm-policy) | Runs the trained policy in the Cosmos tutorial |
+| Custom training jobs (layer 9) | [LeRobot training](https://github.com/viam-labs/viam-lerobot-training), [training kit](https://github.com/viam-devrel/viam-training-kit) | A registry training script that turns a sequence dataset into a LeRobot policy, and helpers that keep a custom script from wasting billed GPU time |
+| Sequences (layer 8) and Record and replay motions (layer 9), on hardware | [sequence playback](https://github.com/viam-devrel/sequence-playback) | Replays a recorded sequence on a real arm at the speed it was recorded |
+| Reference frames (layer 4), for a camera on an arm | [camera calibration](https://github.com/viam-labs/camera-calibration) | Finds where the camera sits relative to the arm and writes the frame to its config. Needs a calibration board |
+| Object detection (layer 5) and Motion planning (layer 4), on an xArm6 | [pick-and-place companion](https://github.com/viam-devrel/pick-and-place) | Config and code for Viam's vision-guided pick-and-place workshop |
+| Logs (layer 1) | [error simulators](https://github.com/viam-labs/error-simulators) | Components that fail on every call, for practising debugging without breaking anything |
+| DevRel agent skills (layer 12) | [agent skills](https://github.com/viam-devrel/agent-skills) | SDK, module and ML references for agents, and two machine tools. The tutor fetches them in setup |
 | VLA policies and Custom training jobs (layer 9), on hardware | [SmolVLA training script](https://github.com/viam-labs/smolvla-so101-training), [VLA inference service](https://github.com/viam-labs/vla-inference-service) | Training and running a policy on a real SO-101. Nothing here covers that yet |
 
 ## How the two fit together
