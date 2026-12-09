@@ -1,32 +1,25 @@
 {
  "start": {
-  "about": "The map and the trackers before anything is checked. Follow it with: tools mcp=done ...",
+  "about": "The setup checklist, before anything is checked: the first thing the learner sees. Follow it with setup_check.py --page, then: tools mcp=done ...",
   "state": {
-   "map": {
-    "you": {
-     "state": "done"
-    },
-    "agent": {
-     "state": "done"
-    },
-    "org": {
-     "state": "todo"
-    },
-    "machine": {
-     "state": "todo"
-    }
-   },
+   "headline": "Getting set up",
    "tools": {
+    "browser": {
+     "state": "done",
+     "note": "you're looking at it"
+    },
     "mcp": {
-     "state": "todo"
+     "state": "working",
+     "note": "checking"
     },
     "skills": {
      "state": "todo"
     },
-    "browser": {
-     "state": "todo"
-    },
     "app": {
+     "state": "later",
+     "note": "opens in a new tab when there's a machine to see"
+    },
+    "computer": {
      "state": "todo"
     },
     "server": {

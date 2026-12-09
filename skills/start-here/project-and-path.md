@@ -78,7 +78,7 @@ Write the path in the progress file, with `Resume at:`, and record a `project` e
 When the background work is ready, show it before anything else:
 
 1. Run `use first-look '{"handoff": "...", "open": {"machine": "<name>", "tab": "3d-scene"}}'`. It clears the wait and marks the machine ready. From here the Viam app is where they watch a machine, and the page stays in a second tab for the path and the waits.
-2. Open the machine's **3D SCENE** tab where they can see it, say "look", and point at one thing (`the-viam-app.md`, which also has the routes with no browser).
+2. Open the machine's **3D SCENE** tab in a new tab, beside their page and not over it, say "look", and point at one thing (`the-viam-app.md`, which also has the routes with no browser).
 3. Read the config back in three lines (the arm, the gripper, the cameras), and show one camera image if you can see images.
 4. Record `first_look` with `what` (own machine, demo machine, or lab bench) and `turns`.
 

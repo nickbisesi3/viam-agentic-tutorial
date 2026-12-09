@@ -19,6 +19,7 @@ The demo's learners and machines are made up. The live page shows only what the 
 | Part | Shows | State field |
 |---|---|---|
 | The map | You, your agent, your organization, your machine, and which one is waiting | `map` |
+| Getting set up | The first screen: a checklist of what the tutor is checking, with anything that needs the learner marked and a link that opens the Viam app in a new tab. It gives way to "Where things stand" once nothing is waiting | `tools` |
 | Set up for this build | Trackers under the map: Viam's MCP server, Viam's skills for agents, a browser you both see, the Viam app, `viam-server`, the CLI, the SDK. Each is ready, setting up, waiting on the learner, or "when a step needs it" | `tools` |
 | A field of the wrong shape | Dropped, not drawn. Each part of the page draws on its own, so one bad field can't blank the rest | any |
 | What you already have | The learner's machines by name, each with a status dot. One press picks a machine. "What's on each one?" unfolds a tile for each: location, resources, and anything that bills | `have` |

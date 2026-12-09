@@ -52,7 +52,7 @@ PROJECTS = ROOT / "companion" / "projects.json"
 
 STATES = ("done", "working", "doing", "needs_you", "todo", "later")
 MAP = ("you", "agent", "org", "machine")
-TOOLS = ("mcp", "skills", "kit", "browser", "app", "server", "cli", "sdk")
+TOOLS = ("mcp", "skills", "kit", "browser", "app", "computer", "server", "cli", "sdk")
 MADE = ("fragment", "module", "inline_module", "ml_model", "dataset")
 PLACES = ("fleet/machines", "fleet/locations", "fleet/modules", "fragments", "data/all", "registry", "teleop", "dashboard")
 TABS = ("3d-scene", "configure", "control", "logs", "motion")
@@ -62,7 +62,7 @@ FIELDS = {
     "headline": (str, "One line at the top of the page.", '"Your arm is up"'),
     "project": (str, "The project, in the learner's words. Set it once.", '"An arm that sorts blocks by color"'),
     "map": (dict, f"Where things stand. Keys: {', '.join(MAP)}. Each: state, note.", '{"org": {"state": "done", "note": "Connected. 3 machines."}}'),
-    "tools": (dict, f"Set-up trackers. Keys: {', '.join(TOOLS)}. Each: state, note. Shorter: the `tools` command.", '{"cli": {"state": "later"}}'),
+    "tools": (dict, f"The setup checklist, the first thing on the page. Keys: {', '.join(TOOLS)}. Each: state, note, and url with label for a page of Viam's. Shorter: the `tools` command.", '{"mcp": {"state": "needs_you", "note": "Sign in when your agent asks."}}'),
     "have": (dict, "What's in their organization: org (its ID), machines [{name, id, location, status, resources, flags}].", '{"org": "<id>", "machines": [{"name": "sam-arm-1", "id": "<id>", "status": "online"}]}'),
     "needs_you": (list, "What only the learner can do: [{title, detail, copy, url, label, done}]. Mark one done: the `need` command.", '[{"title": "Sign in to Viam", "url": "https://app.viam.com/", "label": "Open the Viam app"}]'),
     "now": (dict, "Slow work that's running: title, expect, stage (0 is the first), stages [{name, why}], watch. Prefilled: `use sim-arm`. Move on: the `stage` command.", '{"title": "Training the model", "expect": "about 20 minutes", "stages": [{"name": "Upload", "why": "..."}]}'),
@@ -201,6 +201,8 @@ def check(change):
                     wrong.append(f"'map' has no '{name}': its keys are {', '.join(MAP)}")
                 elif not isinstance(item, dict) or item.get("state", "todo") not in STATES:
                     wrong.append(f"'{key}.{name}' takes an object with a state: {', '.join(STATES)}")
+                elif key == "tools" and item.get("url") and not str(item["url"]).startswith(VIAM):
+                    wrong.append(f"'tools.{name}' links off Viam: only {', '.join(VIAM)}")
                 elif key == "tools" and name not in TOOLS and not item.get("name"):
                     wrong.append(f"'tools.{name}' isn't one of {', '.join(TOOLS)}: give it a 'name' to show")
         elif key in ("needs_you", "path", "ideas"):

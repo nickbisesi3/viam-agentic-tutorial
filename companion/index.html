@@ -35,6 +35,18 @@
     button.sq { transition:transform .12s; } button.sq:hover { transform:scale(1.25); }
   }
   .chip.quiet { border-style:dashed; color:var(--muted); }
+  .top { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; }
+  ol.checks { list-style:none; margin:.7rem 0 0; padding:0; display:flex; flex-direction:column; }
+  ol.checks li { display:grid; grid-template-columns:1.4rem minmax(9rem, 16rem) 1fr; gap:.2rem .7rem; align-items:baseline; padding:.55rem 0; border-top:1px solid var(--line); }
+  ol.checks li:first-child { border-top:0; }
+  ol.checks .mark { color:var(--muted); } ol.checks b { font-weight:500; }
+  ol.checks .say { color:var(--muted); font-size:.92rem; } ol.checks .say .app { margin-left:.5rem; }
+  ol.checks li[data-state=done] .mark { color:var(--accent); }
+  ol.checks li[data-state=working] .mark { color:var(--accent); animation:pulse 1.6s ease-in-out 3; }
+  ol.checks li[data-state=needs_you] { background:rgba(255,255,255,.04); margin:0 -.6rem; padding-left:.6rem; padding-right:.6rem; border-left:3px solid #fff; }
+  ol.checks li[data-state=needs_you] .mark, ol.checks li[data-state=needs_you] .say { color:#fff; }
+  ol.checks li[data-state=later] b, ol.checks li[data-state=todo] b { color:var(--muted); }
+  @media (max-width:520px) { ol.checks li { grid-template-columns:1.4rem 1fr; } ol.checks .say { grid-column:2; } }
   .tools { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.45rem .5rem; align-items:center; }
   .tools > .tag { margin-right:.4rem; }
   .tool { display:inline-flex; align-items:baseline; gap:.4rem; border:1px solid var(--line); padding:.3rem .6rem; font-size:.9rem; }
@@ -241,11 +253,12 @@
 
 <div class="wrap">
   <header>
-    <div class="tag" id="live">Your build</div>
+    <div class="top"><div class="tag" id="live">Your build</div><span id="viam"></span></div>
     <h1 id="headline">Your build</h1>
     <p class="muted" id="project"></p>
     <div class="bar" id="bar" aria-label="Progress: set up, then build"></div>
   </header>
+  <section class="cells one" id="setup" aria-label="Getting set up" hidden></section>
   <section class="cells map" id="map" aria-label="Where you are"></section>
   <section class="cells two" id="status">
     <div class="cell" id="now"></div>
@@ -357,18 +370,35 @@ const chosen = s => [saved("machine"), s.have && s.have.chosen].find(n => n && m
 const modeOf = s => s.project ? "next" : (saved("problem") || s.problem) ? "problem" : machines(s).length && !saved("fresh") ? "carry" : "plan";
 
 // What the agent checked for this build. Only what the tutor reports is shown.
-const TOOLS = [["mcp", "Viam's MCP server"], ["skills", "Viam's skills for agents"], ["kit", "Viam's agentic kit"], ["browser", "A browser we both see"], ["app", "Viam app"],
+const TOOLS = [["mcp", "Viam's MCP server"], ["skills", "Viam's skills for agents"], ["kit", "Viam's agentic kit"], ["browser", "A browser we both see"], ["app", "Viam app"], ["computer", "This computer"],
   ["server", "viam-server"], ["cli", "Viam CLI"], ["sdk", "Viam SDK"]];
 const TOOL_WORDS = { done: "ready", working: "setting up", needs_you: "needs you", later: "when a step needs it", todo: "not yet" };
+const toolKeys = s => { const t = s.tools || {}; return [...TOOLS.map(([k]) => k).filter(k => t[k]), ...Object.keys(t).filter(k => t[k] && !TOOLS.some(([x]) => x === k))]; };
+const toolName = (s, k) => (s.tools[k] || {}).name || (TOOLS.find(([x]) => x === k) || [k, k])[1];
+// Setup is under way while any tracker is still to check, being checked, or waiting on the learner. "later" is not a wait.
+const settingUp = s => !(s.path || []).length && toolKeys(s).some(k => ["todo", "working", "needs_you"].includes(s.tools[k].state || "todo"));
+const CHECK_MARK = { done: "&#10003;", working: "&#9679;", needs_you: "&#9654;", later: "&#8211;", todo: "&#9675;" };
+const viamApp = s => orgOf(s) ? `${APP}/fleet/machines?org=${orgOf(s)}` : APP + "/";
+function renderSetup(s) {   // the first thing a learner sees: what their agent is checking, and what needs them. The Viam app opens from here, in a new tab.
+  const on = settingUp(s); $("setup").hidden = !on; if (!on) return;
+  const keys = toolKeys(s), t = s.tools, mine = keys.filter(k => t[k].state === "needs_you").length;
+  $("setup").innerHTML = `<div class="cell">${head("Getting set up", mine ? `Your agent checks these itself. ${mine === 1 ? "The marked one needs" : "The marked ones need"} you.` : "Your agent checks these itself. Nothing here needs you yet.")}
+    <ol class="checks">${keys.map(k => { const it = t[k], st = it.state || "todo";
+      const link = it.url ? urlLink(s, { url: it.url, label: it.label || "Open it" }) : k === "app" && st !== "later" ? anchor(s, viamApp(s), "Open the Viam app") : "";
+      return `<li data-state="${esc(st)}"><span class="mark">${CHECK_MARK[st] || CHECK_MARK.todo}</span><b>${esc(toolName(s, k))}</b><span class="say">${esc(it.note || TOOL_WORDS[st] || st)}${link}</span></li>`; }).join("")}</ol></div>`;
+}
 function toolsRow(s) {
-  const t = s.tools || {}, keys = [...TOOLS.map(([k]) => k).filter(k => t[k]), ...Object.keys(t).filter(k => t[k] && !TOOLS.some(([x]) => x === k))];
+  const t = s.tools || {}, keys = toolKeys(s);
   if (!keys.length) return "";
   return `<div class="cell tools"><span class="tag">Set up for this build</span>${keys.map(k => { const it = t[k], st = it.state || "todo";
-    return `<span class="tool" data-state="${esc(st)}"><i></i>${esc(it.name || (TOOLS.find(([x]) => x === k) || [k, k])[1])}<small>${esc(it.note || TOOL_WORDS[st] || st)}</small></span>`; }).join("")}</div>`;
+    return `<span class="tool" data-state="${esc(st)}"><i></i>${esc(toolName(s, k))}<small>${esc(it.note || TOOL_WORDS[st] || st)}</small></span>`; }).join("")}</div>`;
 }
 
 function renderMap(s) {
   const map = s.map || {};
+  $("map").hidden = settingUp(s) || (!toolKeys(s).length && !Object.keys(map).length && !(s.path || []).length);   // nothing to show yet
+  $("viam").innerHTML = anchor(s, viamApp(s), "Viam app");   // always one click away, in a new tab, so it never covers this page
+  if ($("map").hidden) return;
   const waiting = NODES.some(([key]) => ((map[key] || {}).state || "todo") !== "done");
   $("map").innerHTML = head("Where things stand", waiting ? "The marked one is waiting." : "All four are ready.") + NODES.map(([key, name, what]) => {
     const n = map[key] || {}, st = n.state || "todo", say = n.note || (st === "done" ? "" : what);
@@ -409,7 +439,7 @@ function clock(started) {
 
 function renderNow(s) {
   const now = s.now, todo = s.needs_you || [];
-  $("status").hidden = !now && !todo.length && !s.idle;
+  $("status").hidden = !now && !todo.length && (!s.idle || settingUp(s));
   $("status").classList.toggle("solo", !todo.length);
   $("needs").hidden = !todo.length;
   $("now").innerHTML = (!now ? `${head("Right now", "What your agent is doing.")}<h2>${esc(s.idle || "Nothing is running.")}</h2>`
@@ -510,8 +540,10 @@ function renderThink(s) {
 // Both come from what the tutor wrote, so the bar moves when the real state does.
 function renderBar(s) {
   const map = s.map || {}, path = s.path || [];
-  const setup = NODES.map(([key, name]) => ({ name, st: (map[key] || {}).state || "todo" }));
-  const ready = setup.filter(x => x.st === "done").length, wait = setup.find(x => x.st !== "done");
+  const checking = settingUp(s);
+  const setup = checking ? toolKeys(s).filter(k => s.tools[k].state !== "later").map(k => ({ name: toolName(s, k), st: s.tools[k].state || "todo" }))
+    : NODES.map(([key, name]) => ({ name, st: (map[key] || {}).state || "todo" }));
+  const ready = setup.filter(x => x.st === "done").length, wait = setup.find(x => x.st === "needs_you") || setup.find(x => x.st !== "done");
   const at = path.findIndex(p => p.state !== "done"), cls = st => ({ done: "done", working: "doing", doing: "doing", needs_you: "you" })[st] || "";
   const setupSays = !wait ? "ready" : `${ready} of ${setup.length} ready &middot; ${wait.st === "needs_you" ? esc(wait.name) + " needs you" : wait.st === "working" ? esc(wait.name).toLowerCase() + " is starting" : "next: " + esc(wait.name).toLowerCase()}`;
   const buildSays = !path.length ? "no project yet" : at < 0 ? `all ${path.length} steps done` : `step ${at + 1} of ${path.length} &middot; ${esc(path[at].name)}`;
@@ -712,7 +744,7 @@ function render(s) {
     if (s.handoff && !hand) { hand = document.createElement("div"); hand.id = "handoff"; hand.className = "handoff"; document.querySelector("header").after(hand); }
     if (hand) { if (s.handoff) hand.innerHTML = esc(s.handoff) + openLink(s); else hand.remove(); } };
   partErrors = [];
-  for (const part of [renderBar, renderMap, renderHave, renderProblem, renderNow, renderMeanwhile, renderActivity, thinkIfCalm, renderExtras, renderMade, renderLearn, renderShare, handoff])
+  for (const part of [renderBar, renderSetup, renderMap, renderHave, renderProblem, renderNow, renderMeanwhile, renderActivity, thinkIfCalm, renderExtras, renderMade, renderLearn, renderShare, handoff])
     try { part(state); } catch (e) { partErrors.push(`${part.name}: ${e.message}`); console.warn("companion: a part of the page couldn't be drawn", part.name, e); }
 }
 
@@ -811,7 +843,7 @@ function fresh(route) {
     const todo = (a, b, c) => [...(cold ? [{ title: "Create a Viam account", detail: "It's free to start. Come back here when you're in.", url: "https://app.viam.com/", label: "Open the Viam app", done: a }] : []),
       { title: "Let your agent in", detail: "Sign in when the browser opens. Your agent then acts as you.", done: b },
       { title: "New session, paste one line", detail: "An agent loads its tools at the start of a session.", copy: RESUME, done: c }];
-    say(`**Hi, I'm your Viam tutor. Let's build a robot.**\n- **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together.\n- **${cold ? "Three" : "Two"} things need you** before I can reach Viam. They're on the page I opened for you.\n- **That page** has every concept. As we build, I'll ask you to explain or architect parts, and we'll track it there.\n${RULE}\nA name for you, and a yes or no to the rule?`, "Sam. Yes.",
+    say(`**Setup's on your page**\n- **${cold ? "Three" : "Two"} things need you** before I can reach Viam. They're marked on the page.\n- **Your page** has the checklist, project ideas and every concept. As we build, I'll ask you to explain or design parts of the project there. The **Viam app** opens from it, in a new tab.\n${RULE}\nA name for you, and a yes or no to the rule?`, "Sam. Yes.",
       { headline: `${cold ? "Three" : "Two"} steps from a robot`, map: mapOf("needs_you", "todo", "Not connected yet."), needs_you: todo(false, false, false), idle: "Waiting for your name and your yes." });
     say(`**Thanks, Sam. I'm getting this computer ready while you sign in.**\n- **No waiting on me:** the page has project ideas, and a box for your own.\nWhat do you want to build?`, brief,
       { headline: "Getting ready while you sign in", map: mapOf("needs_you", "working", "Not connected yet."), needs_you: todo(cold, false, false), now: INSTALL, video: V1 });
@@ -820,7 +852,7 @@ function fresh(route) {
     say(`**I'm connected. First up: a simulated arm you can look at.**\n- **Your organization is empty**, so we start clean.\n- **I'm starting it now.** The page shows each stage, and why.\n- **This takes a few minutes.** Your page shows what's starting and why, and two questions that become your next brief.`, "(writes the next brief on the page)",
       { project: "An arm that sorts blocks by color", headline: "Step 1 of 5 is starting", map: mapOf("done", "working", "Connected. No machines yet."), now: BOOT(2), meanwhile: MEANWHILE, next_brief: NEXT_BRIEF, next: "the arm, in the **3D SCENE** tab", path: steps(NEW_PATH, 0, true), video: V2 });
   } else {
-    say(`**Hi, I'm your Viam tutor. Let's build a robot.**\n- **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together.\n- **I'm connected to Viam.** Your organization has no machines yet.\n- **A page for you:** I opened one beside this chat. It has every concept. As we build, I'll ask you to explain or architect parts, and we'll track it there.\n${RULE}\nA name for you, and a yes or no to the rule?`, "Sam. Yes.",
+    say(`**Setup's on your page**\n- **I'm connected to Viam.** Your organization has no machines yet.\n- **Your page** has the checklist, project ideas and every concept. As we build, I'll ask you to explain or design parts of the project there. The **Viam app** opens from it, in a new tab.\n${RULE}\nA name for you, and a yes or no to the rule?`, "Sam. Yes.",
       { headline: "One step from a robot", map: mapOf("done", "todo", "Connected. No machines yet."), idle: "Waiting for your name and your yes." });
     say(`**Thanks, Sam.**${install ? "\n- **I'm installing viam-server** while we talk." : ""}\n- **The page has project ideas**, and a box for your own.\nWhat do you want to build?`, brief,
       { headline: "What do you want to build?", map: mapOf("done", install ? "working" : "todo", "Connected. No machines yet."), now: install ? INSTALL : null, idle: "Ready when you are.", video: V1 });
@@ -831,6 +863,10 @@ function fresh(route) {
     { project: "An arm that sorts blocks by color", headline: "Your arm is up", handoff: "Your arm is up. The browser now shows it in the Viam app's 3D SCENE tab.", map: mapOf("done", "done", "Connected. 1 machine.", "Online. 1 arm, 1 gripper."), idle: "Nothing is running.", next_brief: NEXT_BRIEF, path: steps(NEW_PATH, 1, false), open: { machine: "sam-arm-1", tab: "3d-scene" },
       have: { machines: [{ name: "sam-arm-1", location: "Home", status: "online", last: "now", resources: { arm: 1, gripper: 1, simulation: 1 } }] },
       record: { concepts: [{ title: "Machine", state: "explained" }, { title: "Machine configuration", state: "met" }, { title: "Arm", state: "met" }, { title: "MuJoCo module", state: "met" }] } });
+  m.unshift({ tutor: "**Hi, I'm your Viam tutor. Let's build a robot.**\n- **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together, so you always know it works.\n- **Give me a minute to set up.** I'm opening a page beside this chat with a checklist. Watch it fill in as I check my tools.",
+    learner: "(says nothing yet: the tutor says this before it opens or checks anything, and the same reply carries on below)",
+    state: { headline: "Getting set up", tools: { browser: { state: "done", note: "you're looking at it" }, mcp: { state: "working", note: "checking" }, skills: { state: "todo" },
+      app: { state: "later", note: "opens in a new tab when there's a machine to see" }, computer: { state: "todo" }, server: { state: "later" }, cli: { state: "later" }, sdk: { state: "later" } } } });
   return m;
 }
 
@@ -959,6 +995,13 @@ async function selfTest() {
   const width = document.documentElement.clientWidth, spill = [...page.querySelectorAll("*")].filter(e => e.clientWidth > 0 && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 2 && !e.matches(".node"));
   check(`a build with 60 machines, 12 steps, 40 things made and names with no spaces draws`, !bad.length, bad.join(" | "));
   check(`nothing is wider than the page at ${width}px (narrow the window and reload to test a phone)`, document.documentElement.scrollWidth <= width + 2 && !spill.length, spill.slice(0, 5).map(e => e.tagName + "." + e.className).join(" "));
+  render({ tools: { browser: { state: "done" }, mcp: { state: "needs_you", note: "Sign in when your agent asks." }, app: { state: "needs_you" }, sdk: { state: "later" } } });
+  const first = [...document.querySelectorAll(".wrap > section")].filter(e => !e.hidden && e.offsetParent)[0], rows = document.querySelectorAll("#setup ol.checks li").length;
+  const appLink = document.querySelector("#setup li a[href]"), top = document.querySelector("#viam a[href]");
+  check("setup opens on the checklist, with the map and an idle panel left out, and the Viam app a link to a new tab",
+    first && first.id === "setup" && rows === 4 && $("map").hidden && $("status").hidden && appLink && appLink.target === "_blank" && top && top.target === "_blank" && allowed(appLink.href) && allowed(top.href), `${first && first.id}, ${rows} rows`);
+  render({ tools: { browser: { state: "done" }, mcp: { state: "done" }, sdk: { state: "later" } }, map: { org: { state: "done" } } });
+  check("once setup is done, the checklist gives way to where things stand", $("setup").hidden && !$("map").hidden && !!document.querySelector("#map .tools"));
   render({}); const viam = viamProjects[0];   // one of Viam's tutorials, picked: its card, what it takes, and the line it adds to the brief
   if (viam) { keep("idea", viam.title); renderThink(state); }
   check(`Viam's ${viamProjects.length} tutorial projects draw, and a picked one shows its steps and goes into the brief`,
