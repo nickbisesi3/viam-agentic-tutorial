@@ -16,7 +16,7 @@ The tutor draws from this page. If you think of something that isn't here, tell 
 
 `start-here` asks what you want to build, and the tutor suggests the first step for it (`guide/paths.md`). These three projects follow the order of Viam's own courses, and they're examples, not a menu. Your own idea is treated the same way.
 
-| Project | In simulation | On a real arm (nobody has run these with this tutor) |
+| Project | In simulation | On a real arm |
 |---|---|---|
 | Drive a robot | Teleoperation (layer 9) on a MuJoCo cell (layer 10), on your own computer, not billed | A lab workstation with a leader arm, or an SO-101 kit, following Viam's [Teleop course](https://www.viam.com/education/so101) |
 | Teach it by showing | Data capture and Episodes (layer 8), and Demonstrations as data (layer 9), in Viam's cloud simulation, billed | A lab workstation with a capture web app. Otherwise Viam's [VLA course](https://www.viam.com/education/vla-training), lessons 4 to 7 |

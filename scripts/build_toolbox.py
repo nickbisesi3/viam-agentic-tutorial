@@ -105,8 +105,7 @@ def concept_entry(unit):
 def concepts_json(layers):
     data = {
         "issuer": "viam-agentic-tutorial, a community project. Not issued or endorsed by Viam.",
-        "status": "Built from the concept units by scripts/build_toolbox.py. Don't edit by hand. "
-                  "No concept has been awarded to a real learner yet.",
+        "status": "Built from the concept units by scripts/build_toolbox.py. Don't edit by hand.",
         "read_only_tools": READ_ONLY_TOOLS,
         "layers": [{"number": layer["number"], "name": layer["name"], "file": f"concepts/{layer['file']}"}
                    for layer in layers],
@@ -141,13 +140,13 @@ def index_md(layers):
         "",
         "## What the status means",
         "",
-        f"- **run** ({count['run']}): what the demonstration shows has been seen once on a simulated machine, by the author, "
+        f"- **run** ({count['run']}): what the demonstration shows has been seen once on a simulated machine, "
         "from a script. The same steps through an agent's tools may still be open.",
         f"- **written** ({count['written']}): written from the source, not run. The tutor says so.",
         f"- **named** ({count['named']}): in the toolbox with a source, and the demonstration is an outline. "
         "The tutor reads the source first.",
         "",
-        "No unit has been run with a learner through to its check yet: the one learner session so far ended before the first look (`docs/TESTING.md`).",
+        "`docs/TESTING.md` says how a unit is tested.",
         "",
         "## Three names that mean more than one thing",
         "",

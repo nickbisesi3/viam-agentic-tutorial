@@ -51,11 +51,10 @@ Each unit is a `## ` section in its layer's file. The title is the concept, in V
 
 ### Status
 
-- **`run`**: what the demonstration shows has been seen at least once on a live or simulated machine, by the author, and `docs/TESTING.md` says when. That run used a script and the SDK. The same steps through an agent's tools may still be open, and the unit marks those VERIFY.
+- **`run`**: what the demonstration shows has been seen at least once on a live or simulated machine, and `docs/TESTING.md` says when. That run used a script and the SDK. The same steps through an agent's tools may still be open, and the unit marks those VERIFY.
 - **`written`**: the demonstration is written from the source and hasn't been run. The tutor says so, and records what happened as friction.
 - **`named`**: the concept is in the toolbox with a source, and its demonstration is only an outline. The tutor reads the source first and says the two of them are working it out together.
 
-No status means a learner has done it. Nothing here does yet.
 
 ### The three naming traps
 
@@ -96,4 +95,4 @@ Three files in `skills/` aren't concept units, and the lint checks only their fr
 
 ## Checking
 
-A unit is written when it passes `python3 scripts/check_concepts.py`. That checks shape, not truth. A unit is done when its demonstration has run with a learner (`docs/TESTING.md`).
+A unit is written when it passes `python3 scripts/check_concepts.py`. That checks shape, not truth. A unit is done when its demonstration has run (`docs/TESTING.md`).

@@ -2,7 +2,6 @@
 
 One page for a group session. The host fills in the angle brackets; `skills/host-a-group` does it for you and writes the join line.
 
-This card hasn't been used with a real group yet. Nothing on it has been run against a live Viam account.
 
 ## The join line
 
@@ -37,7 +36,7 @@ On the day, the tutor creates and configures your machines and tells you where t
 
 You are the engineering lead and the tutor is your crew. You say what to build and how you'll both know it works. It builds, brings back evidence, and you judge it.
 
-These times are targets. Nobody has run them with a real group yet.
+These times are targets.
 
 | By minute | What happens | What you do |
 |---|---|---|

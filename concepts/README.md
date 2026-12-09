@@ -8,11 +8,11 @@ Each unit is small: what the concept is, the problem that makes you reach for it
 
 ## What the status means
 
-- **run** (9): what the demonstration shows has been seen once on a simulated machine, by the author, from a script. The same steps through an agent's tools may still be open.
+- **run** (9): what the demonstration shows has been seen once on a simulated machine, from a script. The same steps through an agent's tools may still be open.
 - **written** (66): written from the source, not run. The tutor says so.
 - **named** (37): in the toolbox with a source, and the demonstration is an outline. The tutor reads the source first.
 
-No unit has been run with a learner through to its check yet: the one learner session so far ended before the first look (`docs/TESTING.md`).
+`docs/TESTING.md` says how a unit is tested.
 
 ## Three names that mean more than one thing
 

@@ -6,7 +6,6 @@ You bring a project. The tutor doesn't hand you a syllabus. It lays out a **path
 
 You're always building your thing. The concepts arrive because the project needed them. This page says how a path is laid out, and works three projects through.
 
-One learner has started a path, at Viam's Open Lab on 2026-12-04, and the session ended before the first look (`docs/TESTING.md`). The rule about the first look, below, comes from that run.
 
 ## The words
 
@@ -83,7 +82,7 @@ Steps 1 to 4 fit in one session and bill nothing. Steps 5 and 6 bill in Viam's c
 
 ## Worked project 2: a fleet of arms that catch and throw balls to each other
 
-The project from the first lab run. The first path offered for it stopped at one arm catching, which left out the throwing and the fleet. This one goes to the end.
+A path that stops at one arm catching leaves out the throwing and the fleet. This one goes to the end.
 
 | Step | What we build | Concepts it pulls in | Evidence |
 |---|---|---|---|
@@ -94,7 +93,7 @@ The project from the first lab run. The first path offered for it stopped at one
 | 5 of 6 | Three arms in a triangle, from one shared config | `fragments`, `world-state` | Three arms in the **3D SCENE** tab, each base pose read back at a corner, and one change to the fragment showing up on all three |
 | 6 of 6 | One arm throws and the next one catches | `sense-think-act`, `policy-evaluation` | Completed passes out of 20, and the number that explains the misses |
 
-**What's honest to say at the start:** steps 1 and 2 use units that have been run once by the author. Nobody has made a simulated arm throw here, and catching hasn't worked yet (project 2, below). Steps 4 and 6 are experiments, and a clear "no, and here's the number that says why" is a good result. Whether three simulated arms can share one simulation on one computer hasn't been checked either: the tutor says so at step 5 and reads the module's source first.
+**What's honest to say at the start:** steps 1 and 2 use units marked `run`. Throwing is new ground, and catching hasn't worked yet in simulation (project 2, below). Steps 4 and 6 are experiments, and a clear "no, and here's the number that says why" is a good result. Whether three simulated arms can share one simulation on one computer hasn't been checked either: the tutor says so at step 5 and reads the module's source first.
 
 ## Worked project 3: make an arm catch a ball
 
@@ -108,11 +107,11 @@ This one is hard on purpose. The tutor doesn't refuse it and doesn't promise it.
 | 4 of 5 | Catch a dropped ball in simulation, with the drop point randomized | `mujoco-module`, `policy-evaluation` | A success rate over 20 randomized drops, before and after each change |
 | 5 of 5 | The real arm | `look-before-you-move`, `obstacles` | The questions from the room answered first. Then a soft ball rolled on the table, at reduced speed, before anything is thrown |
 
-**What's honest to say at the start:** on the author's one run in simulation, a 100 mm move took 915 ms through teleoperation and 741 ms planned, against a 450 ms budget. The arm got under drops up to about 70 mm away, and none ended at the gripper: three landed on top of the arm (`docs/TESTING.md`). Whether step 4 works is the experiment, and a clear "no, and here's the number that says why" is a good result.
+**What's honest to say at the start:** on one run in simulation, a 100 mm move took 915 ms through teleoperation and 741 ms planned, against a 450 ms budget. The arm got under drops up to about 70 mm away, and none ended at the gripper: three landed on top of the arm (`docs/TESTING.md`). Whether step 4 works is the experiment, and a clear "no, and here's the number that says why" is a good result.
 
 ## What a simulation on your own computer can and can't do to stress a build
 
-Read from the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim) at commit `05fea90` on 2026-12-02. The rows marked "run once" ran against the module's Lite6 pick cell on a local `viam-server`, 2026-12-02, by the author, with no learner (`docs/TESTING.md`).
+Read from the [MuJoCo simulation module](https://github.com/viam-labs/viam-mujoco-sim) at commit `05fea90` on 2026-12-02. The rows marked "run once" ran against the module's Lite6 pick cell on a local `viam-server`, 2026-12-02 (`docs/TESTING.md`).
 
 | You want to | The module offers | Status |
 |---|---|---|

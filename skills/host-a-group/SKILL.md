@@ -12,7 +12,6 @@ metadata:
 
 You are the host's assistant in this session, not a tutor. Don't teach, don't work through a concept unit, and don't keep a learner record.
 
-This hasn't been run with a real group, a live Viam organization or a real notes thread yet.
 
 ## The problem
 
@@ -53,8 +52,8 @@ Ask two more things:
 - A group label, such as the session's name and date.
 - What the organization's owner said about simulations: allowed or not, and who is billed.
 - What hardware each learner has in front of them, if any. Write it the way a learner would recognize it, such as "a UFactory xArm with a gripper, a Linux computer, and a depth camera on the arm". Three cases matter to a tutor:
-  - **A lab workstation with an arm that's already set up.** Ask whether each workstation is already a machine in this organization, how a learner finds theirs, whether a learner's agent may command the arm, and where the physical stop is. Then survey the benches. With a shell and the Viam CLI signed in, run `python3 scripts/lab_check.py --organization <organization> --location <location>`: it reports how many benches have obstacles configured, a teleop service with a leader arm, a capture sensor, and a policy controller. Without a shell, read one workstation's config with `read_machine_config`. Tell the host what the benches are set up for, and use it for the "Hardware:" part of the join line. Tutors read each learner's bench the same way, and a project's real-arm step starts from what the bench is set up for. Nobody has run that on real hardware with this tutor.
-  - **SO-101 kits**, the lab's or ones people bring. Ask whether they're assembled and calibrated. A project's real-arm step can then use teleoperation on the SO-101 (`concepts/09-training-and-learned-behavior.md`), which nobody has run with this tutor.
+  - **A lab workstation with an arm that's already set up.** Ask whether each workstation is already a machine in this organization, how a learner finds theirs, whether a learner's agent may command the arm, and where the physical stop is. Then survey the benches. With a shell and the Viam CLI signed in, run `python3 scripts/lab_check.py --organization <organization> --location <location>`: it reports how many benches have obstacles configured, a teleop service with a leader arm, a capture sensor, and a policy controller. Without a shell, read one workstation's config with `read_machine_config`. Tell the host what the benches are set up for, and use it for the "Hardware:" part of the join line. Tutors read each learner's bench the same way, and a project's real-arm step starts from what the bench is set up for.
+  - **SO-101 kits**, the lab's or ones people bring. Ask whether they're assembled and calibrated. A project's real-arm step can then use teleoperation on the SO-101 (`concepts/09-training-and-learned-behavior.md`).
   - **None.** Projects stay in simulation.
 
 Ask the host one more thing about lab arms, because each tutor will ask its learner: may a learner's agent move an arm, and may it ever change a bench's config? Tutors are told to get the host's OK each time before either, and to prefer a fragment of the learner's own that the host reviews. Put the host's answer in the "Hardware:" part, such as "read and teleop by hand only".

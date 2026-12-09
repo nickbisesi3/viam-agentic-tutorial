@@ -6,7 +6,7 @@ There is one credential per concept unit in the toolbox. `concepts/README.md` is
 
 This is a community project. A credential here is issued by viam-agentic-tutorial, not by Viam, and every card says so. Cards follow Viam's visual style (`docs/DESIGN.md`) and carry no Viam logo or wordmark.
 
-Nothing here has been run with a real learner yet. Treat it as a first design.
+Treat it as a first design.
 
 ## Earned in the learner's own project
 

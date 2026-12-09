@@ -54,7 +54,7 @@ The order that works: the machine and its part, then `viam-server`, then resourc
 **Viam can show:**
 - `read_part_status` shows the machine's part online.
 **Viam teaches it:** [Viam 101](https://www.viam.com/education/viam-101), lesson 3, "Run viam-server". On a single-board computer, the video [How To Install viam-server on Single Board Computer](https://www.youtube.com/watch?v=gmIW9JoWStA).
-**Source:** [viam-agent and viam-server](https://docs.viam.com/set-up-a-machine/viam-agent-and-server/) (docs), and [viam-server reference](https://docs.viam.com/reference/viam-server/) (docs). Read 2026-12-03. The author ran a local `viam-server` on 2026-12-02 (`docs/TESTING.md`); the setup steps in the app have not been run with a learner.
+**Source:** [viam-agent and viam-server](https://docs.viam.com/set-up-a-machine/viam-agent-and-server/) (docs), and [viam-server reference](https://docs.viam.com/reference/viam-server/) (docs). Read 2026-12-03. A local `viam-server` ran on 2026-12-02 (`docs/TESTING.md`); the setup steps in the app haven't been run here.
 **Status:** written
 
 ## Resource

@@ -45,4 +45,4 @@ A set of them shows where newcomers struggle and where an agent misreads the doc
 ## What isn't proven yet
 
 `docs/TESTING.md` is the record of what has been run and in which agent.
-Until a unit has a passing line there, treat it as a draft that passes lint. A unit's status says the same thing: `written` and `named` mean nobody has run it.
+Until a unit has a passing line there, treat it as a draft that passes lint. A unit's status says the same thing: `written` and `named` mean its demonstration hasn't run.

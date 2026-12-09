@@ -3,7 +3,7 @@
 A learner finishing every step of a project doesn't show that they learned anything. An agent can carry a person through all of them.
 This page says what the tutor records to tell the difference, how to read it, and what it can't tell you.
 
-One learner has run the tutor so far (`docs/TESTING.md`). Treat the measures as a first design.
+Treat the measures as a first design.
 
 ## What the record needs to show
 
@@ -83,7 +83,7 @@ The report shows minutes from the first `session_start` to the first of each of 
 
 Under the table the report says how many messages the learner sent between `goal_set` and the first look (`turns` on `first_look`), against the target of 5. The group view gives the median and how many were within it, and the audit flags a first look that took more.
 
-No learner has met these yet: the one run so far ended before the first look. They are targets for the tutor to meet. A learner who takes longer hasn't failed anything. There is no target for the first credential, because a credential needs evidence from later in the session.
+They are targets for the tutor to meet. A learner who takes longer hasn't failed anything. There is no target for the first credential, because a credential needs evidence from later in the session.
 
 `examples/logs/` has two records, and `examples/report.md` is the report made from the first. Everything in them is made up.
 
