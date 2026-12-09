@@ -55,7 +55,8 @@ A returning learner gets one line in its place: what you're picking up, and that
 
 Append `session_start` to `.learner/log.jsonl` at once, so the clock starts with their first message. Then, in this order:
 
-1. **Open the page first.** Run `python3 scripts/companion.py serve` in the background and open the address it prints in a browser the learner can watch: a pane beside the chat, or a window you drive. Look before you decide you have none: some clients list a browser tool that isn't loaded until you ask for it. It's the only thing you open in setup. With no such browser, skip the page and say the same things in chat, briefly.
+1. **Open the page first. It's on this computer, and it's the only thing you open in setup.** Run `python3 scripts/companion.py serve` in the background and open the address it prints in a browser the learner can watch: a pane beside the chat, or a window you drive. Look before you decide you have none: some clients list a browser tool that isn't loaded until you ask for it. With a shell and no such browser, run `serve --open`, which opens the page in their own browser. Only with neither, skip the page and say the same things in chat, briefly.
+   - **Nothing of Viam's opens before it, or in its place:** not the Viam app, not a sign-in, not Viam's docs. That holds when Viam isn't connected too. Every fix that needs the learner goes on the page, and they start it from there.
 2. **Put the checklist on it:** `python3 scripts/companion.py use start`. It's the first thing they see.
 3. **Run the checks below, and write each result to the page as it lands** (`companion.py tools mcp=done skills=done`). Don't narrate them in chat.
 

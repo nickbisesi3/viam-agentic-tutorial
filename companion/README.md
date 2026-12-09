@@ -8,6 +8,7 @@ It answers three questions at any moment: where am I, what's running and why, an
 
 ```sh
 python3 scripts/companion.py serve
+python3 scripts/companion.py serve --open   # the same, and open the page in this computer's own browser
 ```
 
 Open the address it prints. Add `?demo` to the address to click through six scripted learners, from the tutor's first message to the first look: four who start with no machines, at different stages of setup, one with a project part built, and one with a problem.

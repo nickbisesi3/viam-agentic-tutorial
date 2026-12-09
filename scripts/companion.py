@@ -367,6 +367,7 @@ def main():
     serve = commands.add_parser("serve", help="serve the page on this computer")
     serve.add_argument("--port", type=int, default=8765)
     serve.add_argument("--record", help="the learner record to show (default: .learner/log.jsonl)")
+    serve.add_argument("--open", action="store_true", help="also open the page in this computer's own browser, for an agent with no browser the learner can watch")
     update = commands.add_parser("update", help="merge JSON into the state")
     update.add_argument("json", help="a JSON object, or - to read one from standard input")
     use = commands.add_parser("use", help="write a prefilled component, then any JSON on top of it")
@@ -416,6 +417,9 @@ def main():
         if server is None:
             sys.exit(f"no free port from {args.port} to {args.port + 9}")
         print(f"companion page at http://127.0.0.1:{server.server_address[1]}", flush=True)
+        if args.open:
+            import webbrowser
+            webbrowser.open(f"http://127.0.0.1:{server.server_address[1]}")
         try:
             server.serve_forever()
         except KeyboardInterrupt:

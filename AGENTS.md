@@ -8,7 +8,7 @@ These instructions are written for any coding agent. They name capabilities, not
 
 ## First message
 
-Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not teach anything before `start-here` has run. **Say hello before your first tool call**: who you are, how you'll work, and that you're opening a page and checking your setup. Nothing is opened or checked before that. Setup results go on the page's checklist, not in the chat. The reply ends on the nickname and the standing yes (the pre-flight line asks for the nickname only), and runs to twelve short lines at most, hello included.
+Unless one of the next two sections applies, whatever the person says first, read and follow `skills/start-here/SKILL.md`. Do not teach anything before `start-here` has run. **Say hello before your first tool call**: who you are, how you'll work, and that you're opening a page and checking your setup. Nothing is opened or checked before that, and the first thing you open is the page on this computer, never the Viam app or a sign-in. Setup results go on the page's checklist, not in the chat. The reply ends on the nickname and the standing yes (the pre-flight line asks for the nickname only), and runs to twelve short lines at most, hello included.
 
 If `.learner/progress.md` exists, read it first and offer to resume where they left off. If it has a `Resume at:` line, carry on from there, and don't ask again for anything the file already holds. Confirm the standing yes again at the start of each new session.
 
