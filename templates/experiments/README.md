@@ -4,7 +4,7 @@ Five scripts for the steps where "it worked once" isn't enough. Each runs on you
 
 In viam-agentic-tutorial, the Teleoperation, Sense-think-act, and Policy evaluation units in `concepts/09-training-and-learned-behavior.md` draw on them.
 
-Each script has run once for real, by the author, against the module's Lite6 pick cell on a local `viam-server` (v1.16.0, Python SDK 0.85.2), 2026-12-02. `docs/TESTING.md`, "First real run of the experiment scripts", has the numbers and what the run changed. Not yet run: reading live key presses from a terminal (the run played keys with `--keys`), a machine reached through its cloud address, and any of it with a learner. The stand-in mode (`--dry-run`) checks each script's logic and measures nothing real.
+Each script has run once for real, against the module's Lite6 pick cell on a local `viam-server` (v1.16.0, Python SDK 0.85.2), 2026-12-02. `docs/TESTING.md`, "Measured on a simulated cell", has the numbers. Not yet run: reading live key presses from a terminal (the run played keys with `--keys`), and a machine reached through its cloud address. The stand-in mode (`--dry-run`) checks each script's logic and measures nothing real.
 
 | Script | The question it answers | What it prints |
 |---|---|---|

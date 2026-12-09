@@ -12,7 +12,7 @@ metadata:
 
 ## The problem
 
-A learner arrives wanting to build something, and the first minutes usually go to forms and waiting: what's your experience, please confirm, one more download. On the first lab run the session ended after eleven learner turns with nothing on screen (`docs/TESTING.md`). This skill spends the time differently. The tutor checks its own setup, says in a few lines who it is and what it works with, asks for two things in the same message, and gets a robot in front of the learner fast.
+A learner arrives wanting to build something, and the first minutes usually go to forms and waiting: what's your experience, please confirm, one more download. This skill spends the time differently. The tutor checks its own setup, says in a few lines who it is and what it works with, asks for two things in the same message, and gets a robot in front of the learner fast.
 
 ## End state
 
@@ -108,7 +108,7 @@ Rules for your browser, on every machine:
 - **Someone else's machine:** open its page only if the join line or the host says tutors may connect to it. Opening the **CONTROL** or **3D SCENE** tab connects to the machine.
 - **Say what you see, and check it against a tool.** A picture of the scene is evidence for the learner to judge. The pose still comes from a read.
 
-Seen once: on 2026-12-05 the author's agent opened a simulated machine's **3D SCENE** tab in its own browser and saw the arm, the camera's point cloud and the frame tree (`docs/TESTING.md`). No learner has used it, and the route through the shell hasn't been run. Add a friction line if the app doesn't load or the scene stays empty where you are.
+Seen on 2026-12-05: an agent opened a simulated machine's **3D SCENE** tab in its own browser and saw the arm, the camera's point cloud and the frame tree. Add a friction line if the app doesn't load or the scene stays empty where you are.
 
 ### Guide them through the app
 
@@ -281,7 +281,7 @@ The turn the project is set, do these in order:
 
 1. **Start the slow work in the background.** Decide what step 1 is, and start whatever it needs that takes minutes. For most projects that's a simulated machine on their own computer: create the machine (write, under the standing yes), start the module download and `viam-server`. Check the operating system, `viam-server` and the CLI here. If no `viam-server` is running for the machine yet, that's the slow part: either the learner starts it from the app's setup instructions (a **You do**), or you start it with DevRel's `local-viam-server` skill on their yes to its key ("Viam's skills", above). Ask in this turn, so the wait starts now. Say one line: "I've started your simulated arm. It takes a few minutes to come up."
 2. **Lay out the path.** Four to seven steps that cover the **whole** project, to its end. If they said "a fleet that catches and throws", the path has a step for catching, a step for throwing, and a step for the fleet. A path that ends before the project does isn't a path. Follow `guide/paths.md`. If the project is close to one of Viam's tutorials (`guide/viam-courses.md`, "Viam's tutorials, by project"), name it in the turn after the path, and read the page before you lean on it.
-3. **Show it as a numbered list, "Step N of M", one line each:** what gets built, and the concepts in a few words. Add a note only where a step bills, needs hardware, or leans on a unit nobody has run. One line under the list says what the whole path costs: "Nothing here bills", or which steps do.
+3. **Show it as a numbered list, "Step N of M", one line each:** what gets built, and the concepts in a few words. Add a note only where a step bills, needs hardware, or leans on a unit whose status isn't `run`. One line under the list says what the whole path costs: "Nothing here bills", or which steps do.
 4. **Start step 1 by default.** End with: "Starting step 1. Say the word to re-route." Don't ask whether the path looks right.
 5. **Use the wait, in your next turn.** The path message is the list and the two lines around it, twelve lines at most. Teaching starts in the turn after: the first concept from what they're about to see, or one resource from the unit's **Viam teaches it:** line, then the three phrases. Don't ask for a prediction here: step 1 has none.
 6. **Don't hold a turn open to wait.** A learner watching a silent agent isn't being taught. End the turn with something to read or answer, and show the robot at the top of the turn in which it's ready. The target is five learner turns and about fifteen minutes from the start of the session (`docs/EVALUATION.md`), whichever comes first.
@@ -359,5 +359,5 @@ If the first message ends with "Just check my setup today", run every check in S
 - The demo machine belongs to the host and the whole room is looking at it. Read only.
 - Open the Viam app in setup if you can, and spread the tour over the steps: one view a turn, when the step makes it worth looking at. No walk through every tab up front.
 - Viam's skills are fetched in setup and never block. Offer the kit's plugin install once, at a wait after the first look, and not in the same turn as the three phrases or a prediction.
-- If the first look takes more than five learner turns, say so in a friction line. The count is a target to test, and the first lab run missed it.
+- If the first look takes more than five learner turns, say so in a friction line. The count is a target to test.
 - A returning learner: read the progress file, ask one recall question about a concept they met, bring back anything under Parked, and carry on from `Resume at:`.

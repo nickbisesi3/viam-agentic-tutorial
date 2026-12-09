@@ -60,7 +60,7 @@ You sign in yourself. The tutor never types your password. In the app it only na
 
 | Client | Browser the agent can open | Seen working |
 |---|---|---|
-| Claude Code desktop | The built-in browser pane | 2026-12-05, by the author: a simulated machine's **3D SCENE** tab loaded and showed the arm |
+| Claude Code desktop | The built-in browser pane | 2026-12-05: a simulated machine's **3D SCENE** tab loaded and showed the arm |
 
 If you've tried another client, add a row.
 

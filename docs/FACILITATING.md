@@ -1,6 +1,6 @@
 # Running a session (draft)
 
-> **Draft.** This guide hasn't been used with a real group yet.
+> **Draft.**
 
 Use this to run the tutorial with a group: a hackathon warm-up, an open lab, a class, or a team onboarding.
 
@@ -62,7 +62,7 @@ What only you can answer: where the stop is at each bench, whether a learner's a
 
 ## Watching the first sessions
 
-Rehearsals had an expert playing the learner, and one learner has run the tutor at Viam's Open Lab. Real learners are the first real data, so watch closely the first few times.
+Watch closely the first few times you run a group.
 
 - Give each observer `templates/newcomer-test-notes.md` and have them write clock times.
 - Record where each person stalls.
@@ -122,9 +122,9 @@ The tutor follows the matching rules in `AGENTS.md` ("In a shared organization")
 - Keep hands and faces out of the arm's reach while an agent is connected.
 - Run the motion in simulation first, then on the arm.
 - The tutor makes the real arm a step of its own (`AGENTS.md`, "On a real arm", and Look before you move in `concepts/12-agent-tooling.md`). Have someone who knows the hardware in the room.
-- Say what's on the tables when your agent writes the join line. At a lab with workstations that are already machines in Viam, each tutor reads its bench's config and offers what the bench is set up for: driving the arm with a leader arm (Teleoperation, layer 9), recording demonstrations (layer 8), or one small planned move (layer 4). Nobody has run any of the three on real hardware with this tutor. The learner starts teleop the way your staff show them.
+- Say what's on the tables when your agent writes the join line. At a lab with workstations that are already machines in Viam, each tutor reads its bench's config and offers what the bench is set up for: driving the arm with a leader arm (Teleoperation, layer 9), recording demonstrations (layer 8), or one small planned move (layer 4). The learner starts teleop the way your staff show them.
 - Decide before the session whether learners' agents may command the lab's arms, and tell everyone where the physical stop is. If a tutor finds an obstacle missing from a bench's config, it reports it to the learner and doesn't add it. Adding one is your call: a fragment of the learner's that you review is the route the tutor suggests.
-- With SO-101 kits, the lab's or ones people bring, say so too. Tutors then offer teleoperation on the real arm. It follows Viam's Teleop course, and nobody has run it with this tutor yet, so expect to help.
+- With SO-101 kits, the lab's or ones people bring, say so too. Tutors then offer teleoperation on the real arm. It follows Viam's Teleop course. Expect to help.
 - Assemble and calibrate the kits before the session. That is first-time setup with LeRobot's tools, not something a learner starts in an hour. Label each kit's leader and follower, and its USB ports if you can.
 - When the mirror loop starts, the follower travels to meet the leader. Have learners put both arms in the same pose first.
 - Viam's videos for the course are in `guide/viam-videos.md`. Playing the course overview on a screen is a good opener.

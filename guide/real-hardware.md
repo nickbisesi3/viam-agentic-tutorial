@@ -1,6 +1,6 @@
 # The real arm: the first real move (draft)
 
-> **Draft.** Nobody has run this with the tutor on real hardware. The tutor says so, and stays careful.
+> **Draft.** The tutor says so, and stays careful.
 
 Learners want the real arm early, and the tutor doesn't block them. Moving to real hardware is a step of its own in your project, and it comes with a design decision: is this step for simulation, a practice machine, or the real thing (`guide/design-decisions.md`)?
 

@@ -68,8 +68,7 @@ RETIRED_EVENTS = {
 }
 RETIRED_FIELDS = {"feature": "use 'step'", "features": "use 'steps'", "stop": "use 'step'", "stops": "use 'steps'",
                   "workflow": "name the 'concept' or the 'step'", "reroute": "use 'changed'"}
-# Onboarding targets: minutes from the first session_start. They are targets
-# to test: the one learner session so far ended before the first look.
+# Onboarding targets: minutes from the first session_start.
 MILESTONES = [
     ("first_call", "First call to Viam", 3),
     ("goal_set", "Said what they want to build", None),

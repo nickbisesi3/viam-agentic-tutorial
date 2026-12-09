@@ -17,7 +17,7 @@ They do two jobs:
 | `color-detector.json` | A `color_detector` vision service | `block_color` (default `#FF0000`), `camera_name` (default `scene-cam`) | A camera with that name | The vision service (`vision-service`, layer 3) | seed, not yet run on a machine |
 | `sensor-data-capture.json` | A fake sensor capturing `Readings` at 0.2 Hz, and a data management service with capture switched **off** | none | Nothing | Data capture (`data-capture`, layer 8) | seed, not yet run on a machine |
 
-**Seed** means the JSON was written from Viam's documentation and parses, but nobody has added it to a machine yet.
+**Seed** means the JSON was written from Viam's documentation and parses, and hasn't been exported from a running machine.
 A fragment becomes **tested** when its JSON is replaced with an export from a machine where the unit's check passed, with the date.
 Two things to check first when testing:
 

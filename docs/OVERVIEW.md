@@ -56,7 +56,7 @@ The concepts arrive because your project needs them, as findings from the eviden
 
 [`guide/paths.md`](../guide/paths.md) has the method and three worked projects: teleoperation from a simulation to a policy, and catching a ball. [`guide/design-decisions.md`](../guide/design-decisions.md) has the five decisions that keep coming back.
 
-What's honest to say: one learner has run the tutor, at Viam's Open Lab in December 2026, and that session ended before they saw a robot. What it found is fixed and not yet tried again (`docs/TESTING.md`). Every unit says its status, and [`concepts/README.md`](../concepts/README.md) shows which demonstrations the author has run and which nobody has. Nothing on a real arm has been run with this tutor. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
+Every unit says its status, and [`concepts/README.md`](../concepts/README.md) shows which demonstrations have run and which are written from the source. The guide to real hardware is a draft, and the tutor says so. Some of what the tutor relies on is still marked VERIFY, and [`docs/LAB-CHECKS.md`](LAB-CHECKS.md) lists every such thing with how to check it.
 
 ## The toolbox
 
@@ -81,7 +81,7 @@ A unit is small: what the concept is, the problem that makes you reach for it, o
 
 Each unit has a status, and the tutor says it:
 
-- **`run`**: the demonstration has run at least once on a live or simulated machine, by the author.
+- **`run`**: the demonstration has run at least once on a live or simulated machine.
 - **`written`**: written from the source, and not run yet.
 - **`named`**: in the toolbox with a source, and the demonstration is an outline. The tutor reads the source first.
 

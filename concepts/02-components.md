@@ -201,7 +201,7 @@ On a lab bench on 2026-12-04, `read_machine_api` returned camera images and read
 **Viam can show:**
 - The config has a component with `api` `rdk:component:camera`.
 **Viam teaches it:** The docs page [Add a camera](https://docs.viam.com/hardware/common-components/add-a-camera/), step 6, "Test the camera". [Viam 103](https://www.viam.com/education/viam-103) is where a camera becomes perception.
-**Source:** [Add a camera](https://docs.viam.com/hardware/common-components/add-a-camera/) (docs); [Camera API](https://docs.viam.com/reference/apis/components/camera/) (docs); and [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs), "Looking" and "Waiting". Read 2026-12-03. On the author's run (`docs/TESTING.md`) images were read through the SDK for timing; nobody has run this demonstration through an agent's tools.
+**Source:** [Add a camera](https://docs.viam.com/hardware/common-components/add-a-camera/) (docs); [Camera API](https://docs.viam.com/reference/apis/components/camera/) (docs); and [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) (docs), "Looking" and "Waiting". Read 2026-12-03. On the author's run (`docs/TESTING.md`) images were read through the SDK for timing; this demonstration hasn't been run through an agent's tools.
 **Status:** written
 
 ## Sensor
