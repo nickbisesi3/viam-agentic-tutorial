@@ -2,7 +2,7 @@
 
 ## The method
 
-The learner is the engineering lead and the agent is the crew. A session starts with a **project**: something the learner wants to build, in their own words. The project is the spine of everything after.
+The learner directs and the agent builds. A session starts with a **project**: something the learner wants to build, in their own words. The project is the spine of everything after.
 
 The curriculum is the **toolbox** in `concepts/`: small units, one per Viam concept, in Viam's own terms and grouped in twelve layers. A learner doesn't walk the toolbox in order. The tutor lays out a **path** of four to seven **steps** to their project, and each step pulls in the concepts it needs, in the order they depend on each other (`guide/paths.md`). The learner is always building their thing. The concepts arrive because the project needed them.
 
@@ -15,7 +15,7 @@ At every step the same loop runs:
 
 When a step forces an architecture decision, the tutor is a design partner, not an examiner. The two of them start from what the product needs and reason to a decision together (`guide/design-decisions.md`). The decision and the requirement that drove it go in the learner's record.
 
-A credential is earned per concept: the learner used it in their project, can explain it, can say how they'd check it worked, and showed it again later (`credentials/README.md`).
+Progress is tracked per concept, in four levels: not met, met (used in their project), explained (in their own words, with how they'd check it worked), and architected (designed with it on a changed problem, or taught it). `docs/EVALUATION.md` has the evidence for each.
 
 `AGENTS.md` has the rules the tutor follows.
 
@@ -25,7 +25,7 @@ A unit is small: what the concept is, the problem that makes you reach for it, o
 
 A unit is not a lesson to read out. Where Viam's education team already has a course lesson, a video, a docs page or a tutorial for the concept, the unit names it and says which part to use. The tutor's job is sequencing and applying, not explaining again what a course already covers.
 
-Units live in one file per layer, `concepts/NN-<layer>.md`. `scripts/build_toolbox.py` reads them and writes the index (`concepts/README.md`) and the credential list (`credentials/concepts.json`), so a unit is written once.
+Units live in one file per layer, `concepts/NN-<layer>.md`. `scripts/build_toolbox.py` reads them and writes the index (`concepts/README.md`) and the same list for scripts (`concepts/toolbox.json`), so a unit is written once.
 
 ## The contract
 
@@ -33,12 +33,12 @@ Each unit is a `## ` section in its layer's file. The title is the concept, in V
 
 | Field | Required | Meaning |
 |---|---|---|
-| **Id:** | yes | A short name in backticks: lowercase words joined by hyphens. Used in the learner's record and on the credential |
+| **Id:** | yes | A short name in backticks: lowercase words joined by hyphens. Used in the learner's record and on the companion page |
 | **What it is:** | yes | One to three sentences, in Viam's terms. Define it; don't sell it |
 | **The problem:** | yes | When you'd reach for it, in the learner's terms: what's hard or unknown in a project without it |
 | **Show it:** | yes | The live demonstration: one to four numbered steps on the learner's own project or machine. Each step says what the agent does and names the tool's risk category the first time. Small enough to finish in about five minutes |
 | **Check:** | yes | What the learner looks at to judge it. Must be something they can see, not something the agent asserts |
-| **End state:** | yes | One sentence starting "You can": what the learner can now do. It goes on the credential |
+| **End state:** | yes | One sentence starting "You can": what the learner can now do. The reports and the companion page show it |
 | **Source:** | yes | Where the facts came from: a link to Viam's docs, a course, or a repo, and the date it was read. A docs link must be in `sources/viam-docs-pages.txt`. Anything else must be in `sources/sources.json` |
 | **Status:** | yes | `run`, `written`, or `named` (see below) |
 | **Viam teaches it:** | where one exists | The course lesson, video, docs page or tutorial repo to bring into the conversation, with which part to use |
@@ -47,7 +47,7 @@ Each unit is a `## ` section in its layer's file. The title is the concept, in V
 | **Principle:** | optional | The principle to make visible while showing it: one or two ids from the list below |
 | **Trap:** | optional | A name that means two things, or a mistake people make. Required on the units the three naming traps touch |
 | **Cost:** | where it bills | What bills, and that it's the learner's call |
-| **Viam can show:** | optional | Facts someone else can confirm with read-only tools, one per line starting with `- `. They become the credential's facts |
+| **Viam can show:** | optional | Facts someone else can confirm with read-only tools, one per line starting with `- `. The tutor and a host's agent re-read them |
 
 ### Status
 

@@ -39,7 +39,6 @@ EVENTS = {
     "recall": ["concept", "question", "result"],
     "transfer": ["concept", "what", "result", "hints"],
     "told": ["concept", "to"],
-    "credential": ["concept", "level", "evidence", "facts"],
     "caught": ["what"],
     # A question the learner left to follow something else. A second event with "returned": true brings it back.
     "parked": ["question"],
@@ -65,6 +64,7 @@ RETIRED_EVENTS = {
     "workflow_start": "it has no replacement",
     "workflow_done": "it has no replacement",
     "challenge": "use `transfer`",
+    "credential": "progress is now read from `concept_met`, `outcome`, `recall`, `transfer` and `told`; delete the line",
 }
 RETIRED_FIELDS = {"feature": "use 'step'", "features": "use 'steps'", "stop": "use 'step'", "stops": "use 'steps'",
                   "workflow": "name the 'concept' or the 'step'", "reroute": "use 'changed'"}
@@ -76,7 +76,6 @@ MILESTONES = [
     ("first_look", "First look at a robot", 15),
     ("step_done", "First step done", 30),
     ("concept_met", "First concept met", None),
-    ("credential", "First credential", None),
 ]
 # The number that matters in start-here: the learner's messages between saying
 # what they want to build and seeing a robot. The tutor writes it on first_look.
@@ -100,16 +99,17 @@ DECISIONS = {
 }
 RAISED_BY = {"learner", "tutor"}
 CONFIDENCE = {"low", "medium", "high"}
-BASES = {"recall", "transfer", "told"}
-# A recall counts toward a credential only this long after the outcome it recalls.
-RECALL_GAP_MINUTES = 15
+# Progress through a concept, lowest first. A concept the learner hasn't met has no level.
+LEVELS = ("met", "explained", "architected")
+# A transfer shows a concept architected only with this many hints or fewer.
+MOST_HINTS_TO_ARCHITECT = 1
 RESULTS = {
     "prediction": {"hit", "partial", "miss"},
     "outcome": {"shown", "explained", "not_yet"},
     "transfer": {"done", "done_with_help", "not_done"},
     "recall": {"yes", "partly", "no"},
 }
-CONCEPTS_FILE = pathlib.Path(__file__).resolve().parent.parent / "credentials" / "concepts.json"
+CONCEPTS_FILE = pathlib.Path(__file__).resolve().parent.parent / "concepts" / "toolbox.json"
 # Things that must never be in a record. The tutor is told to leave them out;
 # this is a second check before a record is shared.
 SECRET_MARKS = ["api_key", "api-key", "apikey", "password", ".viam.cloud", "bearer "]
@@ -117,6 +117,7 @@ SECRET_MARKS = ["api_key", "api-key", "apikey", "password", ".viam.cloud", "bear
 PRIVATE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-|[\w.+-]+@[\w-]+\.\w+|app\.viam\.com/\S|\b[\w.-]+\.(local|cloud|com|net|io):\d+"
                      r"|\b\d{1,3}(\.\d{1,3}){3}\b", re.I)
 TOLD_TO = {"peer", "host"}
+ONE_VALUE = ("event", "result", "confidence", "decision", "raised_by", "to", "step", "level", "concept", "nickname", "t")
 
 
 def count(value):
@@ -133,7 +134,7 @@ def said(value):
 
 
 def load_toolbox():
-    """Return what credentials/concepts.json holds, or {} if it isn't there or can't be read."""
+    """Return what concepts/toolbox.json holds, or {} if it isn't there or can't be read."""
     try:
         data = json.loads(CONCEPTS_FILE.read_text())
     except (OSError, ValueError):
@@ -142,7 +143,7 @@ def load_toolbox():
 
 
 def load_concepts():
-    """Return {id: concept} from credentials/concepts.json, or {} if it isn't there."""
+    """Return {id: concept} from concepts/toolbox.json, or {} if it isn't there."""
     try:
         return {c["id"]: c for c in load_toolbox()["concepts"]}
     except (KeyError, TypeError):
@@ -157,67 +158,64 @@ def load_layers():
         return {}
 
 
-def credential_problems(event, earlier, concepts):
-    """A credential is never the tutor's say-so: check the evidence is in the record."""
-    problems = []
-    if event.get("level") != "claimed":
-        problems.append("credential level must be 'claimed'")
-    if not said(event.get("evidence")):
-        problems.append("credential needs the learner's evidence")
-    if not isinstance(event.get("facts"), list):
-        problems.append("credential 'facts' must be a list of what was read from Viam")
-    concept = concepts.get(event.get("concept"))
-    if concepts and concept is None:
-        problems.append(f"credential names an unknown concept '{event.get('concept')}'")
-    if concept:
-        name = concept["id"]
-        if concept["evidence"]["viam"] and not event.get("facts"):
-            problems.append(f"credential '{name}' has facts to read from Viam, and none are recorded")
-        mine = [e for e in earlier if e.get("concept") == name]
-        if not any(e.get("event") == "concept_met" for e in mine):
-            problems.append(f"credential '{name}' needs an earlier `concept_met` for it: the learner used it in their project")
-        outcomes = [e for e in mine if e.get("event") == "outcome"]
-        if not outcomes or outcomes[-1].get("result") not in ("shown", "explained"):
-            problems.append(f"credential '{name}' needs an earlier outcome with \"concept\": \"{name}\" "
-                            "that the learner showed or explained, and the latest one isn't")
-        else:
-            if not said(outcomes[-1].get("check")):
-                problems.append(f"credential '{name}' needs the outcome's 'check': how the learner said they'd check it worked")
-            later = mine[mine.index(outcomes[-1]) + 1:]
-            problems += basis_problems(event, name, outcomes[-1], later)
-        wanted = concept.get("decision")
-        if wanted and not any(e.get("event") == "decision" and e.get("decision") == wanted for e in earlier):
-            problems.append(f"credential '{name}' comes with the decision '{wanted}', and no earlier `decision` event "
-                            "records that the learner talked it through")
-    return problems
+def level_evidence(event):
+    """The level one event is evidence for: "met", "explained", "architected", or None.
 
-
-def basis_problems(event, concept, outcome, later):
-    """Same-moment explanation isn't enough: a credential needs later evidence, and says which kind.
-
-    `later` holds the events about this concept recorded after the outcome.
+    met: a `concept_met`. The learner used the concept in their build.
+    explained: an `outcome` with result `explained`, or a `recall` with result `yes`.
+    architected: a `transfer` with result `done` and at most one hint (they designed with it on a
+    changed problem), or a `told` (they taught it).
     """
-    basis = event.get("basis")
-    if basis not in BASES:
-        return [f"credential '{concept}' needs a basis: recall, transfer or told"]
-    if basis == "recall":
-        recalls = [e for e in later if e.get("event") == "recall"]
-        gap = minutes_between(outcome.get("t"), recalls[-1].get("t")) if recalls else None
-        if not recalls or recalls[-1].get("result") != "yes" or gap is None or gap < RECALL_GAP_MINUTES:
-            return [f"credential '{concept}' is based on recall, and the latest recall for it isn't a 'yes' recorded "
-                    f"at least {RECALL_GAP_MINUTES} minutes after the outcome"]
-    if basis == "transfer":
-        if not any(e.get("event") == "transfer" and e.get("result") in ("done", "done_with_help")
-                   and count(e.get("hints")) <= 1 for e in later):
-            return [f"credential '{concept}' is based on a transfer, and none done with at most one hint "
-                    "is recorded after the outcome"]
-    if basis == "told":
-        told = [e for e in later if e.get("event") == "told"]
-        gap = minutes_between(outcome.get("t"), told[-1].get("t")) if told else None
-        if not told or not gap:
-            return [f"credential '{concept}' is based on telling someone, and no `told` event is recorded "
-                    "some time after the outcome"]
-    return []
+    kind, result = event.get("event"), event.get("result")
+    if kind == "concept_met":
+        return "met"
+    if (kind == "outcome" and result == "explained") or (kind == "recall" and result == "yes"):
+        return "explained"
+    if kind == "told" or (kind == "transfer" and result == "done" and count(event.get("hints")) <= MOST_HINTS_TO_ARCHITECT):
+        return "architected"
+    return None
+
+
+def concept_levels(events):
+    """Return {concept id: "met" | "explained" | "architected"}: how far up the ladder each concept is.
+
+    `events` is a record's list of events, as `load` returns it. The levels are a ladder: a concept
+    needs a `concept_met` to be in the result at all, explained needs met, and architected needs
+    explained. A transfer on a concept the learner hasn't explained leaves it at met.
+    The result keeps the order the concepts were met in. `level_evidence` says what counts for
+    each level. Every level is read from what the learner did, never from the tutor's say-so.
+    """
+    found = {}
+    for event in events:
+        level, concept = level_evidence(event), event.get("concept")
+        if level and isinstance(concept, str) and concept:
+            found.setdefault(concept, set()).add(level)
+    levels = {}
+    for event in events:
+        concept = event.get("concept")
+        if event.get("event") != "concept_met" or concept not in found or concept in levels:
+            continue
+        levels[concept] = "met"
+        for level in LEVELS[1:]:
+            if level not in found[concept]:
+                break
+            levels[concept] = level
+    return levels
+
+
+def skipped_a_level(events):
+    """Concepts with evidence for architected and none for explained: they stay at met until explained."""
+    found = {}
+    for event in events:
+        level, concept = level_evidence(event), event.get("concept")
+        if level and isinstance(concept, str) and concept:
+            found.setdefault(concept, set()).add(level)
+    return sorted(concept for concept, have in found.items() if "architected" in have and "explained" not in have)
+
+
+def reached(levels, level):
+    """The concepts at a level or past it, in the order they were met."""
+    return [concept for concept, got in levels.items() if LEVELS.index(got) >= LEVELS.index(level)]
 
 
 def step_list(event):
@@ -244,7 +242,6 @@ def load(path):
     """Return (events, problems) for one record file."""
     events, problems = [], []
     finished, names = {}, {}
-    concepts = load_concepts()
     for number, line in enumerate(pathlib.Path(path).read_text().splitlines(), 1):
         if not line.strip():
             continue
@@ -253,7 +250,14 @@ def load(path):
         except json.JSONDecodeError:
             problems.append(f"line {number}: not valid JSON")
             continue
-        kind = event.get("event") if isinstance(event, dict) else None
+        if not isinstance(event, dict):
+            problems.append(f"line {number}: an event is an object, in braces")
+            continue
+        for field in ONE_VALUE:   # these are looked up or counted, so a list or an object here would stop the reader
+            if isinstance(event.get(field), (list, dict)):
+                problems.append(f"line {number}: '{field}' must be one value, not a list or an object")
+                event[field] = json.dumps(event[field])
+        kind = event.get("event")
         if kind in RETIRED_EVENTS:
             problems.append(f"line {number}: '{kind}' is from an older record: {RETIRED_EVENTS[kind]}")
             continue
@@ -286,8 +290,6 @@ def load(path):
                 problems.append(f"line {number}: decision 'raised_by' must be learner or tutor")
         if kind == "option_picked" and not isinstance(event.get("options"), list):
             problems.append(f"line {number}: option_picked 'options' must be a list")
-        if kind == "credential":
-            problems += [f"line {number}: {problem}" for problem in credential_problems(event, events, concepts)]
         if "step" in event and not (isinstance(event["step"], int) and not isinstance(event["step"], bool)
                                        and event["step"] > 0):
             problems.append(f"line {number}: 'step' must be the step's number, such as 2")
@@ -375,11 +377,8 @@ def summarize(events):
     briefs = by["brief"]
     predictions = by["prediction"]
     hints = collections.Counter(event.get("level") for event in by["hint"])
-    credentials = {}
-    for event in by["credential"]:  # the latest award for a concept wins
-        credentials[event.get("concept")] = event
     return {
-        "credentials": list(credentials.values()),
+        "levels": concept_levels(events),
         "group": next((str(event["group"]) for event in by["session_start"] if event.get("group")), "no group"),
         "versions": sorted({str(event["version"]) for event in by["session_start"] if event.get("version")}),
         "days": sorted({str(event.get("t", ""))[:10] for event in events if event.get("t")}),
@@ -434,13 +433,10 @@ def suggestions(summary):
     briefs = summary["briefs"]
     if len(briefs) >= 2 and summary["briefs_with_check"] * 2 < len(briefs):
         lines.append("Most of your briefs left out how you'd know it worked. Next step, say the check before the tutor asks.")
-    held = {event.get("concept") for event in summary["credentials"]}
-    close = [event.get("concept") for event in summary["outcomes"]
-             if event.get("result") in ("shown", "explained") and said(event.get("check"))
-             and event.get("concept") in summary["concepts_met"] and event.get("concept") not in held]
-    if close:
-        lines.append("One later check away from a credential (a recall, a transfer, or telling someone): "
-                     + ", ".join(f"`{concept}`" for concept in close) + ".")
+    ready = [concept for concept, level in summary["levels"].items() if level == "explained"]
+    if ready:
+        lines.append("Explained, and ready to architect with (design the approach to a changed problem yourself, "
+                     "or teach it to someone): " + ", ".join(f"`{concept}`" for concept in ready) + ".")
     left = [step.get("name") for number, step in enumerate(summary["steps"], 1)
             if number not in summary["steps_done"]]
     if left:
@@ -457,12 +453,11 @@ def suggestions(summary):
 
 
 def concept_rows(summary):
-    """One row per concept the record touches: where it was met, the outcome, the check, and the credential."""
-    held = {event.get("concept"): event for event in summary["credentials"]}
+    """One row per concept the record touches: where it was met, the outcome, the check, and the level."""
     outcome = {event.get("concept"): event for event in summary["outcomes"]}
     order = list(summary["concepts_met"]) + [c for c in outcome if c not in summary["concepts_met"]]
-    order += [c for c in held if c not in order]
-    return [(concept, summary["concepts_met"].get(concept), outcome.get(concept), held.get(concept)) for concept in order]
+    return [(concept, summary["concepts_met"].get(concept), outcome.get(concept), summary["levels"].get(concept))
+            for concept in order]
 
 
 def learner_report(name, events):
@@ -477,7 +472,8 @@ def learner_report(name, events):
 
     span = s["days"][0] if len(s["days"]) == 1 else f"{s['days'][0]} to {s['days'][-1]}" if s["days"] else "no dates"
     out += [f"{span}. Sessions: {s['sessions']}. Steps done: {len(s['steps_done'])}. "
-            f"Concepts met: {len(s['concepts_met'])}. Credentials: {len(s['credentials'])}. "
+            f"Concepts met: {len(s['levels'])}. Explained: {len(reached(s['levels'], 'explained'))}. "
+            f"Architected: {len(reached(s['levels'], 'architected'))}. "
             f"Decisions made: {len(s['decisions'])}.", ""]
     if s["setups"]:
         out += ["Tutor setup: " + "; ".join(s["setups"]) + ".", ""]
@@ -544,33 +540,21 @@ def learner_report(name, events):
     rows = concept_rows(s)
     if rows:
         label = {"shown": "Shown", "explained": "Explained", "not_yet": "Not yet"}
-        basis = {"recall": "recalled it later", "transfer": "used it on a changed problem", "told": "explained it to someone"}
-        out += ["| Concept | Met in | Explained | How you'd check it worked | Credential |", "|---|---|---|---|---|"]
-        for concept, met, outcome, held in rows:
-            claimed = f"Claimed {str(held.get('t', ''))[:10]}: {basis.get(held.get('basis'), 'no later evidence recorded')}" \
-                if held else "Not yet"
+        out += ["| Concept | Met in | Asked to explain it | How you'd check it worked | Level |", "|---|---|---|---|---|"]
+        for concept, met, outcome, level in rows:
             out.append(f"| {title(concept)} (`{concept}`) | {where(met) if met else 'not used yet'} | "
                        f"{label.get(outcome.get('result'), '?') if outcome else 'Not asked yet'} | "
-                       f"{(outcome.get('check') if outcome else '') or 'Not said yet'} | {claimed} |")
-        out += ["", "A concept is met when you used it in your project. A credential also needs your explanation, "
-                "your check, and something later: a recall, a transfer, or telling someone."]
+                       f"{(outcome.get('check') if outcome else '') or 'Not said yet'} | {(level or 'not met').capitalize()} |")
+        out += ["", "A concept is met when you used it in your project. It is explained when you said it in your own "
+                "words, or recalled it later. It is architected when you designed with it yourself on a changed problem, "
+                "with at most one hint, or taught it to someone.", "",
+                "This is your own progress in a community project. It isn't issued or verified by Viam, or by a host."]
     else:
         out.append("No concepts met yet. A concept is met when a step of your project uses it.")
     out.append("")
 
-    if s["credentials"]:
-        out += ["## Credentials", ""]
-        for event in s["credentials"]:
-            read = len(event.get("facts") or [])
-            checked = f"{read} fact{'' if read == 1 else 's'} read from Viam" if read else "nothing to read from Viam"
-            basis = {"recall": "you recalled it later", "transfer": "you used it on a changed problem",
-                     "told": "you explained it to someone"}.get(event.get("basis"), "no later evidence recorded")
-            out.append(f"- {title(event.get('concept'))} (`{event.get('concept')}`): claimed {str(event.get('t', ''))[:10]}, {basis}, {checked}")
-        out += ["", "Claimed means your tutor agent checked the evidence. No host has verified it. "
-                "`python3 scripts/credential.py` makes a card for each.", ""]
-
     out += ["## On your own", ""]
-    label = {"done": "done unaided", "done_with_help": "done with help", "not_done": "not done"}
+    label = {"done": "done", "done_with_help": "done with help", "not_done": "not done"}
     for event in s["transfers"]:
         given = event.get("hints", 0)
         out.append(f"- Transfer, {event.get('what')}: {label.get(event.get('result'), '?')}, {given} hint{'' if given == 1 else 's'}")
@@ -627,7 +611,7 @@ def learner_report(name, events):
 def group_report(records):
     out = ["# Group report", "", f"{len(records)} learners. Names come from the file names.", "",
            "| Learner | Tutor setup | Steps done (unaided) | Concepts met | Briefs with a check | Concepts shown or explained | "
-           "Decisions made | Credentials claimed | Predictions matched | Answers given | Stuck points |",
+           "Decisions made | Concepts architected | Predictions matched | Answers given | Stuck points |",
            "|---|---|---|---|---|---|---|---|---|---|---|"]
     stuck = collections.Counter()
     not_yet = collections.Counter()
@@ -638,7 +622,7 @@ def group_report(records):
         good = sum(1 for event in s["outcomes"] if event.get("result") in ("shown", "explained"))
         out.append(f"| {name} | {'; '.join(s['setups']) or 'not recorded'} | {len(s['steps_done'])} ({s['steps_unaided']}) | "
                    f"{len(s['concepts_met'])} | {s['briefs_with_check']} of {len(s['briefs'])} | {good} of {len(s['outcomes'])} | "
-                   f"{len(s['decisions'])} | {len(s['credentials'])} | {s['prediction_hits']} of {len(s['predictions'])} | "
+                   f"{len(s['decisions'])} | {len(reached(s['levels'], 'architected'))} | {s['prediction_hits']} of {len(s['predictions'])} | "
                    f"{s['hints'].get(3, 0)} | {len(s['friction'])} |")
         # A concept is the place to compare across learners: two people's step 2 are different things.
         for place in {f"`{event['concept']}`" if event.get("concept") else where(event) for event in s["friction"]}:
@@ -684,7 +668,7 @@ def group_report(records):
             "One row per group label, oldest first. Compare rows to see whether a change to a concept unit, "
             "the tutor's rules or the agent helped.", "",
             "| Group | First day | Repo version | Learners | Steps done each | Concepts met each | Briefs with a check | "
-            "Concepts shown or explained | Decisions each | Credentials each | Predictions matched | Answers given each |",
+            "Concepts shown or explained | Decisions each | Architected each | Predictions matched | Answers given each |",
             "|---|---|---|---|---|---|---|---|---|---|---|---|"]
 
     def share(part, whole):
@@ -705,7 +689,7 @@ def group_report(records):
                    f"{share(sum(s['briefs_with_check'] for s in members), sum(len(s['briefs']) for s in members))} | "
                    f"{share(good, outcomes)} | "
                    f"{sum(len(s['decisions']) for s in members) / count:.1f} | "
-                   f"{sum(len(s['credentials']) for s in members) / count:.1f} | "
+                   f"{sum(len(reached(s['levels'], 'architected')) for s in members) / count:.1f} | "
                    f"{share(sum(s['prediction_hits'] for s in members), predictions)} | "
                    f"{sum(s['hints'].get(3, 0) for s in members) / count:.1f} |")
     out += ["", "A concept where several people got stuck is a problem with the unit, the agent, or the platform, not with the learners. Fix it, or report it."]

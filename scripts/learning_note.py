@@ -26,9 +26,9 @@ import urllib.parse
 
 import learner_report
 
-SCHEMA = "viam-agentic-tutorial/learning-note/2"
+SCHEMA = "viam-agentic-tutorial/learning-note/3"
 REPO = "https://github.com/nickbisesi3/viam-agentic-tutorial"
-FOOTER = ("Written with my tutor agent from my own learner record. Claimed, not verified by a host. "
+FOOTER = ("Written with my tutor agent from my own learner record. It's my own progress, not verified by a host. "
           "viam-agentic-tutorial is a community project, not Viam's.")
 COUNTS = {
     "outcomes": ("shown", "explained", "not_yet"),
@@ -66,9 +66,13 @@ def clean(data, concepts=None):
     if not note["nickname"] or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", note["date"]):
         return None
     note["group"] = note["group"] or "no group"
-    for key in ("concepts_met", "credentials"):  # ids the toolbox knows, each once, in the order given
+    # Ids the toolbox knows, each once, in the order given. `explained` and `architected` list the concepts
+    # that reached that level or passed it, so each is part of the list before it.
+    for key in ("concepts_met", "explained", "architected"):
         listed = data.get(key) if isinstance(data.get(key), list) else []
         note[key] = list(dict.fromkeys(c for c in listed if isinstance(c, str) and c in concepts))[:200]
+    note["explained"] = [c for c in note["explained"] if c in note["concepts_met"]]
+    note["architected"] = [c for c in note["architected"] if c in note["explained"]]
     made = data.get("decisions") if isinstance(data.get("decisions"), list) else []
     note["decisions"] = [d for d in made if isinstance(d, str) and d in learner_report.DECISIONS][:50]
     for key, names in COUNTS.items():
@@ -91,8 +95,8 @@ def clean(data, concepts=None):
     for key in ("surprised", "next"):
         note[key] = short(data.get(key), 300)
     lowered = json.dumps(note).lower()
-    if any(mark in lowered for mark in learner_report.SECRET_MARKS):
-        return None
+    if any(mark in lowered for mark in learner_report.SECRET_MARKS) or learner_report.PRIVATE.search(lowered):
+        return None   # a key, an ID, an email or an address: never in a note
     return note
 
 
@@ -127,7 +131,8 @@ def collect(events, nickname, milestone, surprised, next_step):
         "milestone": milestone,
         "concepts_met": list(s["concepts_met"]),
         "decisions": [event.get("decision") for event in s["decisions"]],
-        "credentials": [event.get("concept") for event in s["credentials"]],
+        "explained": learner_report.reached(s["levels"], "explained"),
+        "architected": learner_report.reached(s["levels"], "architected"),
         "outcomes": {name: sum(1 for event in s["outcomes"] if event.get("result") == name) for name in COUNTS["outcomes"]},
         "predictions": {name: sum(1 for event in s["predictions"] if event.get("result") == name) for name in COUNTS["predictions"]},
         "hints": {"question": s["hints"].get(1, 0), "pointer": s["hints"].get(2, 0), "answer": s["hints"].get(3, 0)},
@@ -158,21 +163,22 @@ def markdown(note, summary, concepts):
         out += [f"**Building:** {note['goal']}. {note['steps']['done']} steps done, "
                 f"{note['steps']['unaided']} with no hints. {note['briefs']['with_check']} of {note['briefs']['given']} "
                 "briefs said how I'd know it worked.", ""]
-    out += [f"**Concepts:** {len(note['concepts_met'])} met in my project, {len(note['credentials'])} with a credential claimed. "
+    out += [f"**Concepts:** {len(note['concepts_met'])} met in my project, {len(note['explained'])} explained, "
+            f"{len(note['architected'])} architected. "
             f"**Design decisions made:** {len(note['decisions'])}.", "", "### What I can do now", ""]
-    for concept in note["credentials"]:
+    for concept in note["architected"]:
         can = concepts[concept]["you_can"].replace("You can ", "I can ", 1)
-        out.append(f"- **{concepts[concept]['title']}**: {can} *(credential claimed)*")
+        out.append(f"- **{concepts[concept]['title']}**: {can} *(architected)*")
     shown = [event for event in summary["outcomes"] if event.get("result") in ("shown", "explained")
-             and event.get("concept") in concepts and event.get("concept") not in note["credentials"]]
+             and event.get("concept") in concepts and event.get("concept") not in note["architected"]]
     for event in shown:
         how = "showed it" if event.get("result") == "shown" else "explained it"
         check = f", and I'd check it like this: {short(event.get('check'), 200)}" if event.get("check") else ""
         out.append(f"- **{concepts[event['concept']]['title']}**: {how}{check}")
-    used = [c for c in note["concepts_met"] if c not in note["credentials"] and c not in {e.get("concept") for e in summary["outcomes"]}]
+    used = [c for c in note["concepts_met"] if c not in note["architected"] and c not in {e.get("concept") for e in summary["outcomes"]}]
     if used:
         out.append("- Used in my project, not explained yet: " + ", ".join(concepts[c]["title"] for c in used))
-    if not note["credentials"] and not shown and not used:
+    if not note["architected"] and not shown and not used:
         out.append("- Nothing checked yet.")
     not_yet = [event for event in summary["outcomes"] if event.get("result") == "not_yet" and event.get("concept") in concepts]
     if not_yet:
@@ -194,6 +200,12 @@ def markdown(note, summary, concepts):
             "```json", json.dumps(note, indent=2, ensure_ascii=False), "```", "", "</details>", "",
             f"*{FOOTER}*", ""]
     return "\n".join(out)
+
+
+def issue_link(nickname, text):
+    """A link that opens a new issue on the public repo with the note filled in. The learner posts it themself."""
+    query = urllib.parse.urlencode({"title": f"Learning note: {nickname}", "labels": "learning-notes", "body": text})
+    return f"{REPO}/issues/new?{query}"
 
 
 def main():
@@ -222,7 +234,7 @@ def main():
     concepts = learner_report.load_concepts()
     note, summary = collect(events, nickname, args.milestone, args.surprised, args.next_step)
     if note is None:
-        print("The note would hold something that looks like a credential or an address. Check the record's "
+        print("The note would hold something that looks like a key or an address. Check the record's "
               "friction lines and the words passed in.", file=sys.stderr)
         return 1
     text = markdown(note, summary, concepts)
@@ -233,8 +245,7 @@ def main():
     print(f"Note written: {path}")
     print("Read it with the learner before anything is posted. Posting is their choice.")
     if args.new_issue_link:
-        query = urllib.parse.urlencode({"title": f"Learning note: {nickname}", "labels": "learning-notes", "body": text})
-        print(f"New issue with the note filled in: {REPO}/issues/new?{query}")
+        print(f"New issue with the note filled in: {issue_link(nickname, text)}")
     return 0
 
 

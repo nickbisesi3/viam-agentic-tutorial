@@ -1,5 +1,4 @@
 {
-  "issuer": "viam-agentic-tutorial, a community project. Not issued or endorsed by Viam.",
   "status": "Built from the concept units by scripts/build_toolbox.py. Don't edit by hand.",
   "read_only_tools": [
     "list_organizations",
@@ -79,13 +78,12 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "written",
+      "what": "A machine is the combination of compute and hardware you control with Viam: a robot or device running `viam-server`. It belongs to a location, and a location belongs to an organization.",
+      "problem": "Before you build anything you need a map: which organization, which location, which machine. Without it, \"my robot\" isn't something an agent can find.",
       "you_can": "You can find a machine by its organization and location, and say whether it's online.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`list_machines` shows a machine with the learner's nickname at the start of its name."
-        ]
-      },
+      "viam_can_show": [
+        "`list_machines` shows a machine with the learner's nickname at the start of its name."
+      ],
       "needs": [],
       "go_deeper": [
         {
@@ -109,11 +107,10 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "written",
+      "what": "A part is one computer running `viam-server`, with the hardware attached to it and the resources running on it. Every machine has at least one. The main part is the one you talk to, and a machine can add sub-parts and remote parts.",
+      "problem": "The camera is wired to one computer and the arm to another. You need to know which computer owns which hardware, and which one is down.",
       "you_can": "You can say what a part is, name your machine's main part, and say when a machine needs a second one.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine"
       ],
@@ -135,13 +132,12 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "written",
+      "what": "`viam-server` is the runtime on a part. It fetches the machine's config from Viam's cloud, loads each component and service, downloads and runs the modules the config names, and serves every resource through an API.",
+      "problem": "A machine in the Viam app is only a config until a `viam-server` process somewhere reads it. If nothing answers, this is the first thing to check.",
       "you_can": "You can say what `viam-server` does on a part, and tell whether it's running.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`read_part_status` shows the machine's part online."
-        ]
-      },
+      "viam_can_show": [
+        "`read_part_status` shows the machine's part online."
+      ],
       "needs": [
         "machine"
       ],
@@ -166,11 +162,10 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "written",
+      "what": "A resource is one addressable thing on a machine. There are two kinds: components, which represent hardware such as an arm or a camera, and services, which are software such as motion planning or vision. Every resource has an API, a model and a name.",
+      "problem": "Your code and your agent call things by name. You need to know what's there, what each one is called, and what you're allowed to ask it.",
       "you_can": "You can list a machine's resources, tell a component from a service, and say what a \"not found\" error means.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine",
         "config"
@@ -193,11 +188,10 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "written",
+      "what": "A model is one implementation of a resource's API. Two different arms are two models of the arm API, with the same methods. Built-in models ship with `viam-server` and are named `rdk:builtin:name`. The others come from modules and are named `namespace:module-name:model-name`.",
+      "problem": "You want to change hardware without rewriting your code, or to know why a method that worked on one arm fails on another.",
       "you_can": "You can read a resource's API and model from a config, and say where the model's code comes from.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "resource"
       ],
@@ -223,13 +217,12 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "run",
+      "what": "Every part has a JSON configuration that declares its resources. Each one is a block with a `name`, an `api`, a `model`, `attributes`, and optionally `depends_on` and a `frame`. A `modules` section lists the modules to download. `viam-server` picks up a saved change on its own.",
+      "problem": "You think you know what's on the machine. The config is what the machine was told, and the two differ more often than you'd expect.",
       "you_can": "You can read a machine's config and say what each block declares, before you change or command anything.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`read_machine_config` returns a config with at least one component that has a `name`, an `api` and a `model`."
-        ]
-      },
+      "viam_can_show": [
+        "`read_machine_config` returns a config with at least one component that has a `name`, an `api` and a `model`."
+      ],
       "needs": [
         "machine"
       ],
@@ -257,11 +250,10 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "written",
+      "what": "`viam-server` logs what it and each resource are doing. A machine's **LOGS** tab shows them, filtered by level, keyword, time and source, and each resource's card on the **CONFIGURE** tab shows its own errors.",
+      "problem": "Something failed. An agent that retries, or changes three things and says it's fixed, has learned nothing. You need the error, the evidence, and one change.",
       "you_can": "You can read a Viam error, gather evidence in order of cost, and hold your agent to one hypothesis and one change.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine",
         "config"
@@ -291,11 +283,10 @@
       "layer": 1,
       "unit": "concepts/01-the-machine.md",
       "status": "written",
+      "what": "The test panel is the Test section on a component's configuration card on the **CONFIGURE** tab. Most component types have one. It uses the same API your code will use, so a component that works there will work in a program. The **CONTROL** tab has a card with controls for every component and service.",
+      "problem": "You added a camera. Before writing any code, you want to know whether the fault, if there is one, is in the hardware and config or in your program.",
       "you_can": "You can check a component in the Viam app before any code runs, and say what a working Test section proves.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config",
         "resource"
@@ -317,13 +308,12 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "written",
+      "what": "An arm component controls a multi-jointed robotic arm. Its API reads joint positions and the end pose, moves joints to angles, and moves the end of the arm to a pose. Arm models almost always come from modules, because each manufacturer has its own protocol.",
+      "problem": "You have an arm, real or simulated, and you don't yet know where it is, how many joints it has, or what it will do when asked to move.",
       "you_can": "You can find an arm on a machine, read where it is, and say why you read before you command it.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a component with `api` `rdk:component:arm`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a component with `api` `rdk:component:arm`."
+      ],
       "needs": [
         "config",
         "resource"
@@ -353,13 +343,12 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "written",
+      "what": "A gripper component controls a grasping device. Its API has `Open`, `Grab`, which closes and reports whether it grabbed something, `IsHoldingSomething`, and `Stop`. To mount it on an arm, its `frame` names the arm as parent.",
+      "problem": "The gripper said it grabbed the block. Whether the block came up with it is a different question.",
       "you_can": "You can open and close a gripper, and check a grasp by looking instead of by the return value.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a component with `api` `rdk:component:gripper` whose `frame` has a `parent`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a component with `api` `rdk:component:gripper` whose `frame` has a `parent`."
+      ],
       "needs": [
         "config",
         "arm"
@@ -386,11 +375,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A gantry component moves a tool head, camera or sensor to coordinates along one or more linear axes. Positions and axis lengths are in millimeters.",
+      "problem": "Your machine moves in straight lines along rails, not through joints, and you need to know where each axis is and how far it can go.",
       "you_can": "You can find a gantry on a machine and read where each axis is.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -411,11 +399,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A base component wraps a mobile robot's drive system in one interface: move straight a distance, spin an angle, or set a velocity or a power, without commanding each motor.",
+      "problem": "You want the rover to go forward 300 mm. You don't want to work out what each wheel has to do.",
       "you_can": "You can find a base on a machine, read its state, and say how to stop it before you drive it.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -439,11 +426,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A motor component controls a DC or stepper motor: set its power, spin it at a speed, or turn it a number of revolutions. With an encoder it can report its position.",
+      "problem": "Something has to spin: a wheel, a conveyor, a pump. You need to know whether it's running and how far it has turned.",
       "you_can": "You can find a motor on a machine and read whether it's powered and where it is.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -464,11 +450,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A servo component sets the angular position of a hobby servo, in degrees. Viam's docs say industrial servos should use the motor API, which has more features.",
+      "problem": "You need something to turn to an angle and hold it: a latch, a flap, a pan mount.",
       "you_can": "You can find a servo on a machine and read the angle it's set to.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -488,11 +473,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "An encoder component reports the position of a motor or a joint. A relative encoder returns ticks since it was last zeroed, and an absolute encoder returns degrees.",
+      "problem": "You told the motor to turn. You need to know how far it turned.",
       "you_can": "You can find an encoder on a machine and read its position with the right unit.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -512,11 +496,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A board component exposes the GPIO pins, analog readers and digital interrupts of a single-board computer or an IO expander. Many other components depend on a board.",
+      "problem": "A motor, a button or a sensor is wired to pins. Something has to own those pins before anything else can use them.",
       "you_can": "You can find a board on a machine, say what depends on it, and read one pin.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -538,11 +521,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A button component represents a physical push button. Its API has one method of its own, `Push`.",
+      "problem": "A person at the machine needs one physical way to start something, or to say \"go\".",
       "you_can": "You can find a button on a machine and see a press arrive in the Viam app.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -563,11 +545,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A switch component represents a physical switch with discrete positions. A simple switch has two, and a knob could have any number. Its API reads and sets the position.",
+      "problem": "The machine has modes, and a person picks one with a selector. Your code needs to know which.",
       "you_can": "You can find a switch on a machine and read which position it's in.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -587,11 +568,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "An input controller component represents a gamepad, joystick or other input device. Its API lists the controls the device has and the most recent event on each.",
+      "problem": "You want to drive something by hand with a gamepad, and first need to know what the gamepad sends.",
       "you_can": "You can find an input controller on a machine and read which controls it has and what they're sending.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -611,13 +591,12 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "written",
+      "what": "A camera component returns images, and from a depth camera, point clouds. The API is the same whatever the hardware: `GetImages` for frames and `GetPointCloud` for depth data.",
+      "problem": "Everything you'll check on this robot, you'll check by looking. You need one image you trust before you trust anything else.",
       "you_can": "You can get an image from a machine's camera and use it as evidence of what the machine is doing.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a component with `api` `rdk:component:camera`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a component with `api` `rdk:component:camera`."
+      ],
       "needs": [
         "config"
       ],
@@ -643,11 +622,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A sensor component reads something from the physical world: temperature, humidity, distance, air quality. Its API has one method of its own, `GetReadings`, which returns a flat set of named values.",
+      "problem": "You need one number from the world, and you'd like the same call to work whichever sensor you bought.",
       "you_can": "You can find a sensor on a machine, read it, and say what each reading means.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -668,11 +646,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A movement sensor component reports position or motion from a GPS, an IMU or an odometry source: position, velocity, acceleration, orientation or compass heading. Different models support different methods.",
+      "problem": "A robot that moves needs to know where it is, or which way it's facing, from something other than the commands it was sent.",
       "you_can": "You can find a movement sensor on a machine, say what it can measure, and read one measurement.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -692,11 +669,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A power sensor component measures voltage, current and power, and on models that support it, a battery's remaining charge.",
+      "problem": "The robot runs on a battery, or a motor draws more than it should, and you want a number before something browns out.",
       "you_can": "You can find a power sensor on a machine and read what it's measuring.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -716,11 +692,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "An audio input component streams audio from a microphone or another audio-in device. Viam's API reference calls it \"audio in\".",
+      "problem": "Your machine should hear something: a spoken command, or a sound that means a fault.",
       "you_can": "You can find an audio input on a machine and say what its API returns.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -736,11 +711,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "An audio output component plays audio on a speaker or another audio-out device. Viam's API reference calls it \"audio out\".",
+      "problem": "Your machine should say something to the person next to it: a warning before it moves, or \"done\".",
       "you_can": "You can find an audio output on a machine and play a sound through it on purpose.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -756,11 +730,10 @@
       "layer": 2,
       "unit": "concepts/02-components.md",
       "status": "named",
+      "what": "A generic component is for hardware that fits no other component type. Its API has no typed methods of its own: everything goes through `DoCommand`, with commands the model defines.",
+      "problem": "Your hardware isn't an arm, a camera or a sensor, and you still want it on the machine with a name and an API.",
       "you_can": "You can find a generic component, find out what commands it takes, and say why its API can't tell you.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config",
         "model"
@@ -786,11 +759,10 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "run",
+      "what": "The motion service plans and runs movement for a component. It gathers where the machine's components are from the frame system, plans a path to the destination under any constraints, and executes it. It's built into `viam-server`, always enabled, under the resource name `builtin`.",
+      "problem": "You know where the gripper should go. Something has to turn that into coordinated joint motion that doesn't hit anything.",
       "you_can": "You can say what the motion service is, find it on any machine, and ask it where a component is.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine",
         "config",
@@ -818,11 +790,10 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "written",
+      "what": "The frame system stores the reference frame of each component: where it is relative to its parent and to the world. It's built in, and it's the basis for the motion service and the vision service. You don't add it as a service: you configure it by giving components a `frame`.",
+      "problem": "The motion service can only plan around what the frame system holds. A component with no `frame` isn't in the picture at all.",
       "you_can": "You can say what the frame system is, where its contents come from, and what's missing from it on your machine.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -850,13 +821,12 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "written",
+      "what": "A vision service turns camera frames into structured results: 2D detections with a label and a confidence, classifications for a whole image, or 3D objects. Your code calls the same methods whichever model does the finding: `mlmodel`, which wraps an ML model, or `color_detector`, which matches a hue. Both are built into `viam-server`.",
+      "problem": "Your arm can move, but it can't see. Something has to turn pixels into \"there's a block, here\".",
       "you_can": "You can say what a vision service returns, read a detection from one, and say why a pixel box isn't yet a place to reach.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a service with `api` `rdk:service:vision`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a service with `api` `rdk:service:vision`."
+      ],
       "needs": [
         "camera",
         "config"
@@ -883,11 +853,10 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "named",
+      "what": "The ML model service does the mechanics of running a model: it loads the file, prepares the inference runtime, and exposes `Infer`, which takes and returns raw tensors, and `Metadata`. A vision service sits on top and turns those tensors into detections. Different model formats have different ML model service models behind the same API.",
+      "problem": "You have a model file. Something on the machine has to load it and run it, and you'd like to swap the model later without touching your code.",
       "you_can": "You can say what the ML model service does and what the vision service adds on top, and read a deployed model's inputs and outputs.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config",
         "vision-service"
@@ -910,13 +879,12 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "written",
+      "what": "A world state store service holds transforms, each a named reference frame with a pose and an optional geometry, and publishes them for the **3D SCENE** tab to draw. A built-in model, `rdk:builtin:builtin`, keeps them in memory. It isn't added to a machine by default.",
+      "problem": "Your script knows where something is, and you want to see it in the scene beside the robot without writing a module.",
       "you_can": "You can put a shape in a machine's 3D scene from config, and say what the scene draws and what the planner checks.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a service with `api` `rdk:service:world_state_store`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a service with `api` `rdk:service:world_state_store`."
+      ],
       "needs": [
         "config",
         "reference-frames"
@@ -937,11 +905,10 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "named",
+      "what": "The data management service records data on the machine in two independent steps. Capture writes readings and images from components to the machine's local disk. Sync uploads the captured files to Viam's cloud, then deletes them from the machine.",
+      "problem": "You want a record of what the robot saw and did: to review it, or to learn from it. Something has to write it down and get it off the robot.",
       "you_can": "You can say what the data management service does, tell capture from sync, and read from a config whether a machine is recording.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -966,11 +933,10 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "named",
+      "what": "A discovery service returns a list of the hardware available on a machine, with a suggested config for each piece. A module that supports a kind of hardware can include a discovery service that finds it.",
+      "problem": "You plugged in a camera and don't know its device path. Something on the machine could look and tell you.",
       "you_can": "You can say what a discovery service does, and use one to get a config for hardware that's plugged in.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config",
         "model"
@@ -991,11 +957,10 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "named",
+      "what": "The base remote control service makes an input controller, such as a gamepad, the remote control for a base. Its `control_mode` attribute picks one of five ways the controls map to linear and angular motion. The default is `arrowControl`.",
+      "problem": "You want to drive your rover with a gamepad today, without writing the loop that reads a stick and sets a velocity.",
       "you_can": "You can say what the base remote control service connects, and read from the config how a controller will drive a base.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -1018,11 +983,10 @@
       "layer": 3,
       "unit": "concepts/03-services.md",
       "status": "named",
+      "what": "The generic service API is for a service that fits no other service API. It supports only `DoCommand`, so the module that provides it defines every command. There are no built-in generic service models apart from a fake one.",
+      "problem": "Your machine needs its own piece of logic running on it, such as a controller for one task, and no existing service API describes it.",
       "you_can": "You can find a generic service, learn its commands from its module, and say when custom logic belongs in one.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config",
         "model"
@@ -1044,13 +1008,12 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "run",
+      "what": "A frame is a named coordinate system attached to something: the world, an arm's base, a gripper, a camera. The frame system is the tree that says where each frame sits relative to its parent, so any point can be expressed in any frame.",
+      "problem": "Your camera says the block is at one place and your arm thinks in another. Without frames, a number has no \"from where\".",
       "you_can": "You can read a machine's frame tree from its config and say where one thing is relative to another, with the unit and the frame.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has at least one component with a `frame` that has a `parent`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has at least one component with a `frame` that has a `parent`."
+      ],
       "needs": [],
       "go_deeper": [
         {
@@ -1073,11 +1036,10 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "run",
+      "what": "A pose is a position and an orientation together. A PoseInFrame is a pose plus the name of the frame it's measured in, which is what makes it mean something.",
+      "problem": "\"Move to 200, 0, 300\" is half an instruction. The arm also needs to know which way the tool points, and in whose coordinates.",
       "you_can": "You can give a goal as a pose in a named frame, and say why the frame is part of the instruction.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "reference-frames"
       ],
@@ -1101,13 +1063,12 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "written",
+      "what": "An obstacle is a shape with a frame that the motion planner must not pass through: a table, a wall, a bin. The planner avoids only what it has been told about, with a geometry.",
+      "problem": "The arm will happily plan a path through your table unless the table is in its picture of the world.",
       "you_can": "You can add an obstacle the motion planner respects, and prove it with a move the planner refuses.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a component the learner added that has a `frame` with a `parent` and a `geometry`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a component the learner added that has a `frame` with a `parent` and a `geometry`."
+      ],
       "needs": [
         "reference-frames",
         "pose"
@@ -1133,11 +1094,10 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "written",
+      "what": "World state is the set of obstacles and extra frames passed to the motion service with one request, for things that aren't in the config: an object a camera just found, or a part the gripper is holding.",
+      "problem": "The table never moves, so it belongs in the config. The box on the conveyor is somewhere new every time.",
       "you_can": "You can say which obstacles belong in a machine's config and which belong in a request's world state, and why.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "obstacles"
       ],
@@ -1159,11 +1119,10 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "run",
+      "what": "The motion service takes a goal pose and finds a path of joint positions that reaches it without a collision, then runs it. A move that can't be made safely is refused before anything moves.",
+      "problem": "You know where the gripper should go. You don't want to work out six joint angles, or find out about the table by hitting it.",
       "you_can": "You can ask the motion service for a move to a pose, read the pose back to check it, and stop a move on purpose.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "reference-frames",
         "pose"
@@ -1193,11 +1152,10 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "named",
+      "what": "A constraint limits how the arm may travel, not only where it ends: in a straight line, with the tool's orientation held, or with two frames allowed to touch.",
+      "problem": "The arm reaches the cup, and tips it on the way. The goal was right and the path was wrong.",
       "you_can": "You can say what a move must preserve on the way, and ask the planner for it as a constraint.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "motion-planning"
       ],
@@ -1217,11 +1175,10 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "run",
+      "what": "Kinematics is the description of an arm's joints and links that lets Viam turn joint angles into a gripper pose, and a gripper pose back into joint angles. The second direction is inverse kinematics.",
+      "problem": "A goal can look close and still be impossible, because no set of joint angles puts the tool there the right way up.",
       "you_can": "You can say why a goal is reachable or not, and tell a reach problem from an obstacle problem by its error.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "pose"
       ],
@@ -1241,11 +1198,10 @@
       "layer": 4,
       "unit": "concepts/04-space-and-motion.md",
       "status": "named",
+      "what": "A saved position is a named arm pose you record once and return to on demand: home, approach, grasp, travel, place. Viam's pick-and-place tutorial saves each one with an `arm-position-saver` switch from the `erh:vmodutils` module, which writes the arm's current joint positions into its own config and can move the arm back to them.",
+      "problem": "When a part always lands in the same spot, a fixed sequence of saved poses is simpler than detecting it every cycle, and it proves the arm, the gripper and the obstacles before perception is added.",
       "you_can": "You can save a named arm pose, return to it, and say when a fixed sequence of poses beats detecting the part every time.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "motion-planning"
       ],
@@ -1269,13 +1225,12 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "A camera's intrinsic parameters describe how it projects the 3D world onto its 2D sensor: focal length (`fx`, `fy`), principal point (`ppx`, `ppy`), and image size, all in pixels. A camera's frame says where the camera is. Its intrinsics say what a pixel means.",
+      "problem": "The detector found the part at pixel 412, 230. Without intrinsics, nothing can say which direction from the camera that pixel looks along.",
       "you_can": "You can read a camera's intrinsics from its config and say what each one is for.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The camera's config has `intrinsic_parameters` with `fx`, `fy`, `ppx`, `ppy`, `width_px` and `height_px`."
-        ]
-      },
+      "viam_can_show": [
+        "The camera's config has `intrinsic_parameters` with `fx`, `fy`, `ppx`, `ppy`, `width_px` and `height_px`."
+      ],
       "needs": [
         "camera",
         "config",
@@ -1301,11 +1256,10 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "named",
+      "what": "A lens bends straight lines, most of all a wide or fisheye lens. Distortion parameters describe the bend: three radial coefficients (`rk1`, `rk2`, `rk3`) and two tangential ones (`tp1`, `tp2`). Undistorting an image uses them to put the pixels back where a perfect lens would have put them.",
+      "problem": "You measured a part near the edge of a wide camera's image and it came out the wrong size. The same part in the center measured fine.",
       "you_can": "You can say why a wide camera's image has to be undistorted before you measure in it, and where the parameters that do it live.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "camera-intrinsics"
       ],
@@ -1326,11 +1280,10 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "A classification is a label and a confidence for a whole image, with no position. A vision service returns the top results ranked by confidence, and a `count` argument says how many.",
+      "problem": "You don't need to know where the part is. You need to know whether the tray is empty, or whether this part is good or defective.",
       "you_can": "You can get a classification from a camera and say when a label for the whole image is enough.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "camera",
         "vision-service"
@@ -1355,15 +1308,14 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "A detection is a label, a confidence, and a bounding box in pixels. A vision service produces detections from a camera, either with a trained model (`mlmodel`) or with no model at all (`color_detector`, which finds regions of one hue).",
+      "problem": "The arm can move, and it can't see. Something has to turn pixels into \"there's a block, here\".",
       "you_can": "You can add a detector to a camera, read its boxes, and say what one setting trades away.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a service with `api` `rdk:service:vision` and `model` `color_detector` that the learner added.",
-          "That service has a `detect_color` and a `camera_name`.",
-          "`hue_tolerance_pct` is back near 0.05, not left at the value used to break it."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a service with `api` `rdk:service:vision` and `model` `color_detector` that the learner added.",
+        "That service has a `detect_color` and a `camera_name`.",
+        "`hue_tolerance_pct` is back near 0.05, not left at the value used to break it."
+      ],
       "needs": [
         "camera",
         "vision-service"
@@ -1390,13 +1342,12 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "3D segmentation turns each 2D detection into a 3D object: a label, a point cloud, a bounding box, and a center, in the camera's frame. It takes three resources: a depth camera, a 2D detector, and a segmenter (the `viam:vision:detections-to-segments` vision service). Results come back through `GetObjectPointClouds`.",
+      "problem": "A box in pixels says where the object appears. An arm needs where it is.",
       "you_can": "You can say what a machine needs before it can report an object's position in 3D, and read that position.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a vision service with `model` `viam:vision:detections-to-segments`, a `detector_name` and a `camera_name`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a vision service with `model` `viam:vision:detections-to-segments`, a `detector_name` and a `camera_name`."
+      ],
       "needs": [
         "object-detection",
         "point-clouds",
@@ -1419,11 +1370,10 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "A pixel plus the depth at that pixel is a 3D point in the camera's frame, once the camera's intrinsics are applied. The frame system then expresses that point in the world frame, which is where the motion service plans.",
+      "problem": "The detector says the block is at pixel 320, 240. The arm needs x, y and z in millimeters, in a frame it knows.",
       "you_can": "You can say each step between a detection and a point an arm can be sent to, and check the result against a measurement.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "object-detection",
         "camera-intrinsics",
@@ -1454,11 +1404,10 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "named",
+      "what": "A length in pixels has no size in the world until you know how far away it is. The same part is twice as many pixels wide at half the distance. Depth and the focal length together turn a pixel measurement into millimeters.",
+      "problem": "You want the width of a part, or how far apart two holes are, and all the detector gives you is a box that is 84 pixels wide.",
       "you_can": "You can turn a measurement in pixels into millimeters, and say which two numbers that needs.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "camera-intrinsics",
         "object-detection"
@@ -1480,11 +1429,10 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "A point cloud is a set of 3D points, each with x, y and z measured from the sensor, sometimes with color. A depth camera produces one. The **3D SCENE** tab draws it at the camera's frame, in the same space as the rest of the machine.",
+      "problem": "A flat image can't tell you whether the box is 30 centimeters away or 3 meters away.",
       "you_can": "You can find a camera's point cloud in the 3D scene and say whether it lines up with the machine.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "camera",
         "reference-frames"
@@ -1510,11 +1458,10 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "named",
+      "what": "Choosing where the gripper closes, from the 3D points of the object instead of a pose someone typed. Viam's docs build a pick in four steps: detect, localize in 3D, approach from above, close.",
+      "problem": "The object is never in exactly the same place twice, so a saved pose misses it.",
       "you_can": "You can turn an object's point cloud into a pose above it that the motion service can reach, and say what's still missing for a grasp.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "3d-segmentation",
         "pixel-to-world-point",
@@ -1540,13 +1487,12 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "Every detection and classification carries a confidence from 0.0 to 1.0. A threshold is the score below which a result is thrown away. On an `mlmodel` vision service, `default_minimum_confidence` sets one for every label and `label_confidences` sets one per label.",
+      "problem": "The detector fires on things that aren't there, or misses things that are. Which mistake costs you more?",
       "you_can": "You can set a confidence threshold from scores you observed and say which mistake it trades for which.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The vision service's config has a `default_minimum_confidence` or a `label_confidences` that the learner chose."
-        ]
-      },
+      "viam_can_show": [
+        "The vision service's config has a `default_minimum_confidence` or a `label_confidences` that the learner chose."
+      ],
       "needs": [
         "object-detection"
       ],
@@ -1568,11 +1514,10 @@
       "layer": 5,
       "unit": "concepts/05-perception.md",
       "status": "written",
+      "what": "Annotating is labeling captured data so a model can learn from it. A tag labels a whole image, for classification. A bounding box with a label marks one object, for detection. A sequence's tags label a whole recording, such as the task a demonstration shows.",
+      "problem": "The model from the Viam Registry doesn't know your part. To get one that does, someone has to say what's in your images.",
       "you_can": "You can label an image two ways and say which kind of model each label feeds.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "datasets"
       ],
@@ -1596,13 +1541,12 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "A module is a code package that adds one or more models to a machine. A driver module adds support for hardware through a component API. A logic module ties resources together with decision-making code, usually as a generic service. `viam-server` runs each module as a separate process and restarts it if it crashes.",
+      "problem": "Your script works while your computer is open. Close the lid and the robot stops deciding. Or your hardware has no model yet, so nothing in Viam can talk to it.",
       "you_can": "You can say what a module is, tell which resources on a machine come from one, and decide whether a piece of logic belongs in a module.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The machine's config lists the module under `modules`, and at least one resource uses a model from it."
-        ]
-      },
+      "viam_can_show": [
+        "The machine's config lists the module under `modules`, and at least one resource uses a model from it."
+      ],
       "needs": [
         "machine",
         "config"
@@ -1630,11 +1574,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "`viam module generate` is a CLI command that creates a complete module project: an entry point, a resource file with stub methods, a `meta.json` for the registry, build scripts, and two GitHub workflows. It asks for a name, a language (Python or Go), a visibility, a namespace, the resource API to implement, and a model name.",
+      "problem": "A module needs a dozen files to exist before your first line of logic can run. Written by hand, each one is a place to be wrong.",
       "you_can": "You can generate a module project from a brief and say what each generated file is for.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "modules",
         "cli"
@@ -1663,11 +1606,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "`DoCommand` is a method on every component and service API that takes a map of keys and values and returns one. It carries commands that have no built-in API method. The model's author decides what the map means, and most models don't implement it. It's the only method of the generic API, which is why logic modules use it.",
+      "problem": "Your logic has verbs of its own: \"start the cycle\", \"report status\". No standard API has a method for them.",
       "you_can": "You can send a documented command to a resource through DoCommand, and say why its meaning comes from the model and not from Viam.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -1692,11 +1634,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "Attributes are the values a person sets on a resource in the machine's config: a device address, a threshold, the name of a sensor to read. The model defines which attributes it expects and checks them in its validation method. If validation fails, `viam-server` reports the error and doesn't create the resource.",
+      "problem": "A threshold typed into the code means a rebuild every time it changes, and a different build for every machine.",
       "you_can": "You can decide which values belong in config as attributes, and prove a module rejects a config it can't run.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "modules",
         "config"
@@ -1723,11 +1664,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "named",
+      "what": "A dependency is another resource on the same machine that a modular resource uses. The module returns the names it needs from its validation method, as required or optional. `viam-server` starts required dependencies first and hands the running resources to the constructor.",
+      "problem": "Your pick logic needs the arm and the camera. Something has to make sure they exist and are ready before your code starts, and tell you when they aren't.",
       "you_can": "You can declare what a module needs from the machine, and say what happens when a required or an optional dependency isn't there.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "attributes-and-validation"
       ],
@@ -1748,11 +1688,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "named",
+      "what": "`viam-server` takes every module through the same stages: start the process, validate each resource's config, call the constructor, rebuild the resource when its config changes, and close it on shutdown. A module that crashes is restarted every five seconds until it comes up.",
+      "problem": "\"I deployed it\" and \"it's running\" are different facts. A module can build, upload, and then fail on the machine, over and over.",
       "you_can": "You can say what `viam-server` does with a module from start to shutdown, and tell a module that's running from one that's stuck restarting.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "modules"
       ],
@@ -1776,11 +1715,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "Hot reload puts a module you're still writing onto one machine in one command: build, copy, add to the machine's config. `viam module reload` builds in the cloud and works across architectures. `viam module reload-local` builds on your computer when it matches the machine's architecture.",
+      "problem": "You changed three lines. A full release to see whether they work would take longer than writing them.",
       "you_can": "You can get a change to a module running on one machine in one command, and confirm it from the machine.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "module-generation",
         "module-lifecycle"
@@ -1805,11 +1743,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "The Viam Registry stores versioned module packages and serves them to machines. A machine with a module in its config downloads the right build for its operating system and architecture. A module is private (its organization only), public (every Viam user), or unlisted (usable by ID, not shown in search).",
+      "problem": "The module runs on your one machine. The second machine, and the person at the next bench, need a way to get exactly the same code.",
       "you_can": "You can find a module in the registry, judge whether to rely on it, and say who a module's visibility lets in.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "modules"
       ],
@@ -1830,11 +1767,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "A versioned release publishes a module to the registry under a semantic version such as `0.1.0`. Cloud build is Viam's build service: it compiles the module for every platform listed in `meta.json`, from a GitHub repository. You start it with `viam module build start --version`, or a GitHub workflow starts it when you push a version tag. A manual `viam module upload` is the other way, one archive per platform.",
+      "problem": "Your machines aren't all the same computer. Building by hand for each architecture is slow and easy to get wrong.",
       "you_can": "You can release a version of a module for every platform your machines run, and say which machines will take it.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "module-registry",
         "hot-reload"
@@ -1856,11 +1792,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "Modules and ML models reach a machine as versioned packages from the registry. Each one has a version setting on the machine: the latest version (the default, which updates as soon as a new one exists), a pinned version (which never updates on its own), or a pinned fragment tag.",
+      "problem": "A new release restarts the module wherever it lands. In the middle of a pick, that's a dropped part.",
       "you_can": "You can read which versions a machine will take on its own, and pin the ones that mustn't change mid-task.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "module-registry",
         "config"
@@ -1883,11 +1818,10 @@
       "layer": 6,
       "unit": "concepts/06-modules-and-the-registry.md",
       "status": "written",
+      "what": "An inline module is written in the Viam app's browser editor, in Python or Go. Viam keeps the source, versions every save, and deploys it to the machine. The default is a generic service with one `DoCommand` method. It's private to its organization.",
+      "problem": "You want to try twenty lines of control logic on the machine today, without a repository, a build, or a release.",
       "you_can": "You can prototype logic on a machine as an inline module, and say when it should graduate to a module in your own repository.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "modules",
         "docommand"
@@ -1910,11 +1844,10 @@
       "layer": 7,
       "unit": "concepts/07-interfaces-and-apps.md",
       "status": "written",
+      "what": "The Viam CLI is one program, `viam`, that reaches the Viam platform from a terminal: creating and configuring machines, calling a machine's methods, managing data, and building modules. Some operations exist only there: generating a module, a shell on a remote machine, copying files, tunneling a port, and hot reload.",
+      "problem": "You did it once through your agent. Now it has to happen fifty times, or in a script, or it's a command your agent's tools don't have.",
       "you_can": "You can reach your machines from a terminal, and say when the CLI is the right interface.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine"
       ],
@@ -1941,11 +1874,10 @@
       "layer": 7,
       "unit": "concepts/07-interfaces-and-apps.md",
       "status": "written",
+      "what": "The Viam SDKs are libraries for code that controls machines and talks to Viam's cloud: Python, Go, TypeScript, Flutter and C++. They share one model of resources and methods, so what you learn in one carries over. Python, Go and C++ can also write modules. TypeScript is for web apps and Node.js, and Flutter for mobile and desktop apps.",
+      "problem": "A tool call takes seconds. A loop that follows a moving object, or a product that runs without you, needs code.",
       "you_can": "You can read a value from your machine with an SDK, and say which SDK fits where your code will run.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine"
       ],
@@ -1972,11 +1904,10 @@
       "layer": 7,
       "unit": "concepts/07-interfaces-and-apps.md",
       "status": "written",
+      "what": "The Viam app is Viam's web interface at app.viam.com. A machine's page has tabs: **CONFIGURE** for its config, **CONTROL** for a card per component and service, **3D SCENE** for its frames and geometry, **LOGS**, and **CONNECT** for code samples and keys.",
+      "problem": "Your agent says it added a camera. You need somewhere to see that for yourself, and to watch the machine while it works.",
       "you_can": "You can check anything your agent did to a machine by looking in the Viam app, and name the tab for config, for control and for logs.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine",
         "config"
@@ -1999,11 +1930,10 @@
       "layer": 7,
       "unit": "concepts/07-interfaces-and-apps.md",
       "status": "written",
+      "what": "The Viam mobile app gives similar access from a phone: which machines are online, live camera feeds, component controls, logs, a machine's config as read-only JSON, and images synced to the cloud.",
+      "problem": "The robot is across the room, or across town, and your computer isn't with you.",
       "you_can": "You can check on a machine from your phone, and say what the mobile app can and can't change.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "viam-app"
       ],
@@ -2023,11 +1953,10 @@
       "layer": 7,
       "unit": "concepts/07-interfaces-and-apps.md",
       "status": "written",
+      "what": "The AI assistant is built into the Viam app, on a machine's page and on a fragment's page. You describe a config change in plain language, and it stages the change for review. Nothing reaches the machine until you click **Save**. It can also create and edit inline modules and, with your approval each time, run diagnostic shell commands on the machine.",
+      "problem": "You're in the app, you know what you want, and you don't know the model's name or the JSON.",
       "you_can": "You can have the in-app assistant propose a config change, review it, and keep or discard it.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "viam-app",
         "config"
@@ -2051,11 +1980,10 @@
       "layer": 7,
       "unit": "concepts/07-interfaces-and-apps.md",
       "status": "written",
+      "what": "An app of your own is software that uses a Viam SDK from outside `viam-server`: in a browser, on a phone, on a server. It can be a web app you host, a web app Viam hosts (Viam Applications, which handles sign-in and passes the machine's credentials to the browser), an installed app, a long-running service, or a script.",
+      "problem": "The person who'll run your robot shouldn't need the Viam app, a terminal, or you. They need one screen with a camera and a button.",
       "you_can": "You can say which shape of app fits a user, and get a first page of your own connected to a machine.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "sdks"
       ],
@@ -2079,11 +2007,10 @@
       "layer": 7,
       "unit": "concepts/07-interfaces-and-apps.md",
       "status": "written",
+      "what": "A dashboard is a page in the Viam app that shows captured sensor data from machines across an organization, through widgets: GPS, stat, time series and table. A widget can group readings into time windows and combine them across machines. Dashboards are read-only.",
+      "problem": "One reading tells you about now. You want the last day, for every machine, on one page.",
       "you_can": "You can chart captured data from your machines on a dashboard, and say what windowing and aggregation each do.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "data-capture"
       ],
@@ -2104,15 +2031,14 @@
       "layer": 8,
       "unit": "concepts/08-data.md",
       "status": "written",
+      "what": "The data management service records in two independent steps. Capture writes images and readings from components to the machine's disk. Sync uploads those files to Viam's cloud, then deletes them from the machine. Each component captures a method you choose, such as a camera's `GetImages`, at a frequency in hertz.",
+      "problem": "A robot that records nothing can't learn and can't explain itself. Every review starts with \"what did it see?\"",
       "you_can": "You can turn capture on for a component at a rate you chose, find what arrived, and switch it off.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a service with `api` `rdk:service:data_manager`.",
-          "The camera has a capture method under `service_configs`.",
-          "`capture_disabled` is `true` on the data management service at the end, so nothing is still being stored."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a service with `api` `rdk:service:data_manager`.",
+        "The camera has a capture method under `service_configs`.",
+        "`capture_disabled` is `true` on the data management service at the end, so nothing is still being stored."
+      ],
       "needs": [
         "camera",
         "config"
@@ -2136,11 +2062,10 @@
       "layer": 8,
       "unit": "concepts/08-data.md",
       "status": "written",
+      "what": "Synced data shows on the **DATA** tab of the Viam app. Images open first. Sensor readings are tabular data, under the Sensors subtab, and can be queried with SQL or MQL in the query editor. Filters narrow by machine, component, and time range.",
+      "problem": "Capture is on. Did anything arrive, is it from your machine, and is it what you thought you were recording?",
       "you_can": "You can find what a machine captured, filter it to one machine and component, and tell data that is missing from data that is late.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "data-capture"
       ],
@@ -2164,13 +2089,12 @@
       "layer": 8,
       "unit": "concepts/08-data.md",
       "status": "written",
+      "what": "A dataset is a named collection of data in an organization, made to learn from. There are two types, chosen when it's created and fixed after that. A binary dataset holds individual files, usually images. A sequence dataset holds sequences: time windows of images and readings from one machine part.",
+      "problem": "A pile of captured images isn't an input to anything. Someone has to choose which ones count.",
       "you_can": "You can build a dataset from captured data and say which of the two types your project needs.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The organization has a dataset the learner named."
-        ]
-      },
+      "viam_can_show": [
+        "The organization has a dataset the learner named."
+      ],
       "needs": [
         "data-capture"
       ],
@@ -2198,14 +2122,13 @@
       "layer": 8,
       "unit": "concepts/08-data.md",
       "status": "written",
+      "what": "A sequence marks a time window of data that one machine part captured, so the window can be used as one example. It names the part, the start and end, the components and methods to include, and tags for the whole window. It is a saved filter over captured data, not a copy of it.",
+      "problem": "One image of a pick teaches nothing about picking. The example is the whole ten seconds: the camera frames and the joint positions, in order.",
       "you_can": "You can record a stretch of time as one sequence, find it, and say what it holds.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a `viam:capture-control:capture-control-sensor` with a `resources` list.",
-          "`list_sequences` returns a sequence with the tag the learner chose."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a `viam:capture-control:capture-control-sensor` with a `resources` list.",
+        "`list_sequences` returns a sequence with the tag the learner chose."
+      ],
       "needs": [
         "data-capture"
       ],
@@ -2227,13 +2150,12 @@
       "layer": 8,
       "unit": "concepts/08-data.md",
       "status": "named",
+      "what": "An episode is one attempt at a task, from start to finish. In Viam's capture tools each episode becomes one sequence, tagged with its task and its session, and nothing is captured between episodes. A session is a run of episodes recorded together.",
+      "problem": "You recorded forty attempts. Six went wrong. A policy copies whatever it's shown, mistakes included.",
       "you_can": "You can record attempts at a task as episodes and decide which ones are fit to learn from.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`list_sequences` returns sequences tagged `task:` with the learner's task."
-        ]
-      },
+      "viam_can_show": [
+        "`list_sequences` returns sequences tagged `task:` with the learner's task."
+      ],
       "needs": [
         "sequences",
         "teleoperation"
@@ -2262,11 +2184,10 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "run",
+      "what": "Teleoperation is a person driving a robot live. A planned move is one question and one answer. Teleoperation is a stream of goals, and the robot chases the newest one. On Viam it comes two ways: a leader arm you move by hand that a follower arm mirrors, through a teleop service, or goals sent to the motion service's four teleop commands (`teleop_start`, `teleop_move`, `teleop_status`, `teleop_stop`).",
+      "problem": "You want the arm to follow a hand or a moving target, or you want to show it a task. A planned move finishes before it listens again.",
       "you_can": "You can drive an arm with a stream of goals, stop it on purpose, and say what teleoperation checks and what it leaves out.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "motion-service",
         "pose",
@@ -2299,11 +2220,10 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "run",
+      "what": "The loop almost every robot runs: read the world (a camera frame, a joint position), decide what to do, move, and go round again. A script, a planner and a learned policy all sit in the \"think\" part. How fast the loop turns decides what the robot can react to.",
+      "problem": "The arm does the right thing, too late. You don't know whether the time went on seeing, deciding, or moving.",
       "you_can": "You can split one cycle of a robot's loop into seeing, deciding and moving, and say which part to work on first.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "camera",
         "motion-service"
@@ -2333,11 +2253,10 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "named",
+      "what": "Showing a robot a motion by doing it: a person moves the arm, by hand or through a leader arm, and the arm's joint positions are recorded as they go. The recording is the motion.",
+      "problem": "You know what the motion looks like. Writing it as poses would take an afternoon, and doing it takes ten seconds.",
       "you_can": "You can say what is recorded when a motion is captured by demonstration, and what it takes to capture one on your arm.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "teleoperation",
         "arm"
@@ -2365,11 +2284,10 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "named",
+      "what": "Recording an arm's and a gripper's motion under a name, and playing it back later. The SO-101 course saves a home pose first, so every replay starts from the same place.",
+      "problem": "You showed the arm a wave once. You want it to do that same wave again tomorrow, on request.",
       "you_can": "You can record a motion, replay it from a known starting pose, and say what a replay does not check.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "motion-capture-by-demonstration"
       ],
@@ -2396,13 +2314,12 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "written",
+      "what": "A hand gesture seen by a camera, used as a trigger for an action. Viam Labs' `viam:hand-gesture-recognition:gestures` is a vision service that reports seven gestures as detections: the gesture's name is the label, with a box around the hand.",
+      "problem": "You want the arm to act on what it sees. A gesture is a detection you can make on purpose, as many times as you like.",
       "you_can": "You can turn a hand gesture into a detection and say when it counts as a trigger.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a vision service with `model` `viam:hand-gesture-recognition:gestures` and a `camera_name`."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a vision service with `model` `viam:hand-gesture-recognition:gestures` and a `camera_name`."
+      ],
       "needs": [
         "camera",
         "vision-service",
@@ -2430,11 +2347,10 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "written",
+      "what": "A demonstration is one recording of a person doing the task through the robot: the camera images and the arm's joint positions from start to finish, tagged with the instruction it shows. A policy learns from a set of them. On Viam each demonstration is one sequence.",
+      "problem": "You can do the task with the leader arm in your hand. The robot needs that turned into something a model can read, and the model will copy whatever you did.",
       "you_can": "You can say what a demonstration records, and judge whether a set of them is fit to learn from.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "teleoperation",
         "sequences",
@@ -2465,13 +2381,12 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "named",
+      "what": "A vision-language-action (VLA) policy takes camera images, the arm's state and a typed instruction, and outputs the arm's next actions. It learns the task from demonstrations instead of being programmed move by move. Viam's docs call this model type a robot policy. The course's is SmolVLA, a small open VLA.",
+      "problem": "The task is easy to show and hard to write down: put the mug on the blue square, wherever the mug happens to be.",
       "you_can": "You can say what a VLA policy takes in and puts out, and when a classical vision and motion pipeline is the better tool.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The config has a `viam-labs:vla:controller` service with a `task` and a `safety` block."
-        ]
-      },
+      "viam_can_show": [
+        "The config has a `viam-labs:vla:controller` service with a `task` and a `safety` block."
+      ],
       "needs": [
         "demonstrations-as-data",
         "sense-think-act",
@@ -2500,11 +2415,10 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "written",
+      "what": "NVIDIA Cosmos 3 Edge is a world action model: a pretrained vision model that predicts physical motion, plus an action model that produces joint sequences. Because it starts out knowing how things move, a policy for one task can be post-trained on a small set of episodes. Viam's tutorial does the whole loop in cloud simulation.",
+      "problem": "You want to see a learned policy pick something up, today, with no robot on the desk and no demonstrations recorded by hand.",
       "you_can": "You can run a pretrained policy from a typed prompt in simulation and say what the model brought and what the episodes added.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "cloud-simulation",
         "episodes",
@@ -2535,13 +2449,12 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "written",
+      "what": "Viam's built-in training makes an image classifier or an object detector from a dataset of labeled images, with no code. You choose the dataset, the task type, the labels and a framework (TFLite or TensorFlow). Viam runs the job on cloud GPUs and saves the model in the organization's registry.",
+      "problem": "The detector from the Viam Registry doesn't know your part. You have labeled images of it.",
       "you_can": "You can say whether a dataset is ready for built-in training, start a job, and follow it.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`list_training_jobs` shows a job on the learner's dataset."
-        ]
-      },
+      "viam_can_show": [
+        "`list_training_jobs` shows a job on the learner's dataset."
+      ],
       "needs": [
         "datasets",
         "annotate-data"
@@ -2568,13 +2481,12 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "written",
+      "what": "A custom training script is Python code that Viam runs in a cloud container to make a model from one of your datasets. Scripts live in the registry, so you can run one someone else wrote. It is the only way to make a robot policy, or anything from a sequence dataset. The script declares the model's task type and framework.",
+      "problem": "Built-in training can't make the model you need: a policy from your demonstrations, or a model whose architecture you control.",
       "you_can": "You can choose a training script for a dataset, say what a short first run does and doesn't prove, and submit a job safely.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`list_training_jobs` shows the job the learner submitted, and its state."
-        ]
-      },
+      "viam_can_show": [
+        "`list_training_jobs` shows the job the learner submitted, and its state."
+      ],
       "needs": [
         "datasets",
         "sequences"
@@ -2602,11 +2514,10 @@
       "layer": 9,
       "unit": "concepts/09-training-and-learned-behavior.md",
       "status": "written",
+      "what": "Measuring a learned policy on the machine: run the task many times from varied starts, count the successes, and sort the failures by kind. Viam's built-in evaluation covers classifiers and detectors only, so a policy is judged by a success rate you measure yourself.",
+      "problem": "The policy picked up the mug once, on camera. Is that one in two, or nineteen in twenty?",
       "you_can": "You can report a success rate over N trials for a behavior, compare two versions fairly, and say whether the fix is more data or a different approach.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "vla-policies",
         "sense-think-act"
@@ -2636,14 +2547,13 @@
       "layer": 10,
       "unit": "concepts/10-simulation.md",
       "status": "written",
+      "what": "A cloud simulation runs `viam-server` in a simulated environment in Viam's cloud, in place of a machine part. The machine appears in the Viam app like any other: it has a config, a **CONTROL** tab and logs, and an SDK can connect to it. Viam's tutorial scenes for it run on NVIDIA Isaac Sim.",
+      "problem": "You want to build and test a machine and you don't have its hardware, or a computer that can run a GPU simulator.",
       "you_can": "You can start a cloud simulation of your machine knowing what it costs, check that it's running, and stop it on purpose.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`read_simulation` reports a simulation for the machine's part.",
-          "`read_part_status` shows the part online."
-        ]
-      },
+      "viam_can_show": [
+        "`read_simulation` reports a simulation for the machine's part.",
+        "`read_part_status` shows the part online."
+      ],
       "needs": [
         "machine",
         "config",
@@ -2675,11 +2585,10 @@
       "layer": 10,
       "unit": "concepts/10-simulation.md",
       "status": "named",
+      "what": "NVIDIA Isaac Sim is a GPU simulator. Viam's `viam-labs:isaac-sim` module puts it behind ordinary Viam components: one `world` model that runs the simulation, and a model each for arms, grippers, cameras, lidar, bases, motors and movement sensors that name that world.",
+      "problem": "Your project needs photorealistic camera images, or a scene you design yourself, and you want to drive it through the same arm and camera APIs a real machine has.",
       "you_can": "You can read an Isaac Sim scene from a machine's config, say which component owns the simulation, and change one thing in the scene and see it on camera.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine",
         "config",
@@ -2703,14 +2612,13 @@
       "layer": 10,
       "unit": "concepts/10-simulation.md",
       "status": "run",
+      "what": "Viam Labs' module `viam-labs:mujoco-sim` simulates arms, grippers, bases, cameras, sensors and whole cells in MuJoCo, on the learner's own computer. Its physics runs on the CPU. One `world` component owns the scene and its props, and each other component names that world. Its smallest complete cell is the Lite6 pick cell, `lite6-pick.json` in the repo's `pick` example.",
+      "problem": "You want an arm that plans and moves today, on your own computer, with a scene you can put back to the same start as often as you like.",
       "you_can": "You can run a simulated cell on your own computer, move a prop in it, and put the scene back to its start.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`read_part_status` shows the machine's part online.",
-          "The config has a component with model `viam-labs:mujoco-sim:world`."
-        ]
-      },
+      "viam_can_show": [
+        "`read_part_status` shows the machine's part online.",
+        "The config has a component with model `viam-labs:mujoco-sim:world`."
+      ],
       "needs": [
         "machine",
         "config",
@@ -2737,11 +2645,10 @@
       "layer": 10,
       "unit": "concepts/10-simulation.md",
       "status": "written",
+      "what": "Viam's \"Your First Project\" tutorial runs on a Gazebo simulation: a Docker container with Gazebo Harmonic and `viam-server` already installed, showing an inspection station with a conveyor belt, cans and an overhead camera. The container connects to a machine in the Viam app with that machine's credentials file.",
+      "problem": "You want to follow Viam's quality inspection tutorial, or you already work in Gazebo, and you need the simulated station to show up as a Viam machine.",
       "you_can": "You can bring Viam's Gazebo inspection station online as a machine of your own and read what's on it.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine",
         "config"
@@ -2762,11 +2669,10 @@
       "layer": 10,
       "unit": "concepts/10-simulation.md",
       "status": "named",
+      "what": "A generic service named `simjam-test` with two commands, the shape Viam's Sim Jam entries use. `reset` puts the scene back to its starting state. `run` does the task once and returns `passed` (true or false), a one-line `summary`, and `metrics` such as run time.",
+      "problem": "\"It worked when I tried it\" tells nobody whether it will work again. A test that sets the scene up the same way every time, runs the task, and measures the result is something you can run a hundred times and hand to someone else.",
       "you_can": "You can say what pass means before the code exists, and build a reset and a run that report pass or fail from what the simulation measures.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "mujoco-module",
         "cloud-simulation"
@@ -2794,14 +2700,13 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "written",
+      "what": "Viam groups machines in three levels: an organization contains locations, and a location contains machines. An organization has its own members, API keys, billing and data region. Access granted at one level applies to everything below it.",
+      "problem": "Before you change anything, you need to know whose it is, who else can see it, and who pays for it.",
       "you_can": "You can place any machine in its organization and location, and say what that placement means for access.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "The learner's account can list at least one organization and one location in it.",
-          "The machine they name is in the location they named."
-        ]
-      },
+      "viam_can_show": [
+        "The learner's account can list at least one organization and one location in it.",
+        "The machine they name is in the location they named."
+      ],
       "needs": [
         "machine"
       ],
@@ -2826,14 +2731,13 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "written",
+      "what": "A fragment is a reusable piece of config that many machines share. Its JSON has the same shape as a machine's config. Change the fragment and every machine that uses it gets the change. Variables, with defaults, are where machines are allowed to differ. Every save makes a new revision, and a machine follows the latest one unless it's pinned to a version or a tag.",
+      "problem": "It works on one machine. To use it on a second you'd copy and paste, and the copies would drift apart.",
       "you_can": "You can turn working config into a fragment with a variable, use it on a second machine, and say which machines a change to it will reach.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`read_fragment_config` shows a `$variable` with a `default_value`.",
-          "A second machine's config lists the fragment, with a value set for the variable."
-        ]
-      },
+      "viam_can_show": [
+        "`read_fragment_config` shows a `$variable` with a `default_value`.",
+        "A second machine's config lists the fragment, with a value set for the variable."
+      ],
       "needs": [
         "config",
         "machine"
@@ -2861,11 +2765,10 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "written",
+      "what": "Viam keeps a record of every change to a machine part's config: what changed, when, and who saved it. You can read the history, see the config as it was at a past moment, and restore an earlier version.",
+      "problem": "It worked yesterday. Something changed, and nobody remembers what.",
       "you_can": "You can find what changed in a machine's config and when, and get back to a version that worked.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config",
         "cli"
@@ -2892,11 +2795,10 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "named",
+      "what": "Machines pull their software from Viam's cloud, so an update needs no visit. A machine that tracks a module's or model's latest version downloads a new one when it's published. `viam-agent` does the same for `viam-server` itself. A maintenance window holds changes until a sensor on the machine says it's safe, and fragment tags let a few test machines take a change before the rest.",
+      "problem": "Ten machines in three buildings need the fix. And none of them should take it in the middle of a job.",
       "you_can": "You can say how a change reaches a fleet of machines without visiting them, and how to hold it back until it's safe.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "version-pinning",
         "fragments"
@@ -2924,11 +2826,10 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "written",
+      "what": "A job calls one method on one of a machine's components or services on a schedule: an interval, a cron expression, or continuously. It lives in the machine's config, or in a fragment, and runs on the machine. `DoCommand` is the only method a job can pass arguments to.",
+      "problem": "The module has a \"run one cycle\" command. Somebody still has to send it every morning.",
       "you_can": "You can put a method call on a schedule in a machine's config, and confirm from the logs that it runs.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -2949,11 +2850,10 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "written",
+      "what": "A trigger sends a webhook, an email or a push notification when an event happens on one machine: data synced, synced data meeting a condition, the part coming online or going offline, or errors appearing in its logs. It's configured in that machine's config.",
+      "problem": "You want to know when the temperature passes a limit or the robot drops offline, without watching a screen.",
       "you_can": "You can have a machine tell you when something happens, and say which events a trigger can watch for.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "config"
       ],
@@ -2974,11 +2874,10 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "named",
+      "what": "The fleet management API does in code what the Viam app does for a fleet: create and manage organizations, locations and machines, manage permissions and API keys, and create and manage fragments. It talks to Viam's cloud, not to a machine. In the Python SDK it's the `AppClient`.",
+      "problem": "Setting up one machine by hand takes ten minutes. Setting up forty, the same way every time, is a script.",
       "you_can": "You can list your machines from code, and say which fleet operations you'd script.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "sdks",
         "organizations-and-locations"
@@ -3000,11 +2899,10 @@
       "layer": 11,
       "unit": "concepts/11-fleet-and-config-operations.md",
       "status": "written",
+      "what": "The machine management API is the set of methods on a connection to one machine, as opposed to one of its components: list its resources, read its status and config revision, read its frame system, get a pose, restart a module, and stop everything with `StopAll`. In the SDKs it's the `RobotClient`.",
+      "problem": "Before your code calls an arm, it should know what's on the machine, whether it's ready, and how to stop it.",
       "you_can": "You can ask a machine what it has and whether it's ready, and stop everything on it with one call.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "sdks",
         "machine"
@@ -3030,13 +2928,12 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "Viam's MCP server, at `https://app.viam.com/mcp`, exposes your organizations, locations, machines, fragments, datasets and training jobs to an agent as tools. You sign in to Viam once in a browser, and every tool call is then scoped to what your Viam account can already reach. The server runs in Viam's cloud and holds the connection to a machine for you.",
+      "problem": "Your agent can write code about a robot. It can't see your machines, read a config, or look through a camera until it has a way in.",
       "you_can": "You can connect an agent to Viam's MCP server, confirm what it can see, and say when you'd use the CLI or an SDK.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": [
-          "`list_organizations` returns the organization the learner works in."
-        ]
-      },
+      "viam_can_show": [
+        "`list_organizations` returns the organization the learner works in."
+      ],
       "needs": [
         "machine",
         "config"
@@ -3063,11 +2960,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "Every tool on Viam's MCP server has a category that says what it risks. There are seven: Read-only, Read-only (external), Read (billable), Live machine (read-only), Write, Write (destructive), and Live machine (destructive). Writes save or act at once, with no draft and no undo.",
+      "problem": "Your client asks you to approve a tool call. Without the category you can't tell a look from a change, or a change from a move.",
       "you_can": "You can read a tool's category and say what you're approving before you approve it.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "mcp-server"
       ],
@@ -3090,11 +2986,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "Viam's MCP server also serves skills: Markdown instructions that tell an agent how to do a multi-step Viam task, which tools to call in which order, and how to check the result. It serves four: `using-viam`, which is the map of how a fleet is organized, which interface to use for a job, and Viam's safety rules for agents, and `deploy-ml-model`, `set-up-obstacles` and `resource-notes`. An agent reads one with the `retrieve_skill` tool (read-only). A skill adds no tools and no permissions.",
+      "problem": "Your agent has the tools and still does a multi-step job wrong, because the order and the checks aren't in any tool's description.",
       "you_can": "You can have your agent fetch Viam's own instructions for a task before it starts, and check its work against them.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "mcp-server",
         "config"
@@ -3115,11 +3010,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "named",
+      "what": "Viam's agentic kit is a repository of instructions and packaging that help an agent use Viam's MCP server well. It holds a plugin manifest, the connection settings for `https://app.viam.com/mcp`, a catalog file for each of several agent clients, four skills and two subagents. It contains no server code and no credentials.",
+      "problem": "Connecting the MCP server gives your agent tools. It doesn't give it Viam's instructions for workcells, simulation scenes or episode capture, and adding them by hand differs in every client.",
       "you_can": "You can say what the agentic kit adds to an agent that already has the MCP server, and install it or read it without installing.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "mcp-server"
       ],
@@ -3139,11 +3033,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "The agentic kit ships four skills, each a Markdown file of instructions for an agent. `obstacle-setup` sets up obstacles for motion planning. `isaac-sim-module` has tips for the Isaac Sim module. `episode-capture` covers creating training data for a policy. `workcell-design` covers designing a simulated workcell and its tasks, and says it isn't for production robots.",
+      "problem": "The same job, such as adding a table the planner avoids, has a right order of calls and a few ways to get it silently wrong. Viam has written those down.",
       "you_can": "You can name the kit's four skills, say what each is for, and choose between a kit skill and an MCP-served one for the same job.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "agentic-kit-plugin",
         "mcp-served-skills",
@@ -3165,11 +3058,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "named",
+      "what": "The agentic kit defines two helper agents that a main agent can hand a sub-problem to, in clients that support it. `obstacle-planner` follows the kit's `obstacle-setup` skill, returns the machine and every dimension for the user to confirm before any config write, and reports each obstacle's final frame. `visual-spatial` gives a second opinion on a layout or collision problem, or on whether an episode succeeded, and is told not to change config or move hardware.",
+      "problem": "Agents are often wrong about space: where the box should go, why a plan fails, whether the block really left the table.",
       "you_can": "You can hand a spatial question to a second agent with the evidence it needs, and judge its answer against what the machine shows.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "agentic-kit-plugin",
         "reference-frames"
@@ -3188,11 +3080,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "Viam's DevRel team publishes a second repository of skills for agents. Seven are references built from SDK source and real modules: the Python, TypeScript and C++ SDKs, two for Go, one for modules and fleets, and one for ML. Two are machine tools that each ship a script: `local-viam-server` creates a machine and brings up a `viam-server` for it on your computer, and `viam-machine-config` replaces a machine's config from a file. The repository calls itself a work in progress.",
+      "problem": "The MCP server gives your agent tools, and the kit covers a few jobs. Neither tells it how to write a module in Go, which SDK call reads a camera, or how to start a server without you copying a command from the app.",
       "you_can": "You can point your agent at Viam's reference for the SDK you're using, and decide when it may run a script that ships with a skill.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "mcp-served-skills",
         "viam-server"
@@ -3211,11 +3102,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "`https://docs.viam.com/llms.txt` is an index of Viam's docs written for agents: where to start, the API and configuration references, the guides, and a tutorials catalog. `llms-full.txt` is the full text of the agent-first pages in one file. Every docs page is also served as Markdown: drop the trailing slash and add `.md`.",
+      "problem": "Your agent answers a Viam question from memory, and the attribute it names doesn't exist. The docs are the parts list, and there's a version of them made for agents to read.",
       "you_can": "You can point your agent at Viam's docs for agents, and ask for the page a fact came from.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [],
       "go_deeper": [
         {
@@ -3235,11 +3125,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "Viam has docs pages written for an agent, or for the person setting one up. \"Use Viam from an AI agent\" covers what a machine is made of, the ways in, what to do before moving anything, what a machine won't tell you, what the platform does when things go wrong, and what the common errors mean. \"Drive a machine from the CLI\" has the exact commands, and the MCP server reference has the tools.",
+      "problem": "A machine's config and method list don't say which way is safe to approach a block, what a stalled arm's error means, or what happens when your agent's connection drops. Somebody has to tell the agent.",
       "you_can": "You can give your agent Viam's guide for agents as context before it acts, and use its error table to say what a failure means.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "mcp-server",
         "machine"
@@ -3268,11 +3157,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "The order Viam's guide for agents gives for any machine: list the resources and their state, read the frame system and geometry, observe with a camera or a sensor, plan motion through the motion service, and verify by observation, not by the return value.",
+      "problem": "Software can retry. A wrong motion can't be undone, and an agent that hasn't looked doesn't know what's in the way.",
       "you_can": "You can say what your agent must read on a machine before it commands motion, and how you'd stop a move it started.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "machine",
         "config",
@@ -3304,11 +3192,10 @@
       "layer": 12,
       "unit": "concepts/12-agent-tooling.md",
       "status": "written",
+      "what": "An API key gives a script, the CLI or an SDK access to Viam. Each key is scoped to an organization, a location or a machine, and has a role: Owner or Operator. Viam's MCP server uses neither: you sign in with OAuth, and the agent then acts with your account's own permissions.",
+      "problem": "Your agent, or a script it wrote, needs to reach one arm. Whatever it holds decides what else it could reach by mistake.",
       "you_can": "You can give a script the narrowest key that does its job, and say what your agent can reach through the MCP server.",
-      "evidence": {
-        "learner": "Used it in their own project, explained it in their own words, and said how they'd check it worked. Where the concept came with a design decision, talked through the requirement that drove it.",
-        "viam": []
-      },
+      "viam_can_show": [],
       "needs": [
         "mcp-server",
         "machine"

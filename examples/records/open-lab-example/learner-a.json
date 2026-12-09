@@ -1,5 +1,5 @@
 {
-  "schema": "viam-agentic-tutorial/learning-note/2",
+  "schema": "viam-agentic-tutorial/learning-note/3",
   "nickname": "learner-a",
   "group": "open-lab-example",
   "date": "2026-12-11",
@@ -18,10 +18,14 @@
     "look-before-you-move",
     "motion-planning"
   ],
-  "credentials": [
+  "explained": [
+    "reference-frames",
     "obstacles",
-    "motion-planning",
-    "reference-frames"
+    "look-before-you-move",
+    "motion-planning"
+  ],
+  "architected": [
+    "obstacles"
   ],
   "decisions": [
     "where-to-run",
@@ -29,8 +33,8 @@
     "which-interface"
   ],
   "outcomes": {
-    "shown": 3,
-    "explained": 2,
+    "shown": 2,
+    "explained": 3,
     "not_yet": 1
   },
   "predictions": {
@@ -44,7 +48,7 @@
     "answer": 0
   },
   "transfers": {
-    "done": 0,
+    "done": 1,
     "done_with_help": 1,
     "not_done": 0
   },

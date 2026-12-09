@@ -75,6 +75,6 @@ An observer's notes on real learners, set beside the learner records.
 |---|---|---|---|---|
 | S1 | How many minutes to the first call, the first steps, the first look, and the first step done, for each learner? | `templates/newcomer-test-notes.md`, with timestamps. Compare with `python3 scripts/learner_report.py`. | Nothing | The targets in `start-here`. |
 | S2 | Where did two or more people stall? | The observer's notes, and the group report's 'Where people got stuck'. | Nothing | Fix that concept unit first. |
-| S3 | What could each person still do or explain twenty minutes later? | Ask one recall question per person, unprompted by the tutor. Compare with the record's `recall` events. | Nothing | Whether the credential rule's fifteen minutes is the right gap. |
+| S3 | What could each person still do or explain twenty minutes later? | Ask one recall question per person, unprompted by the tutor. Compare with the record's `recall` events. | Nothing | How long a recall question should wait after a concept is met. |
 | S4 | Did briefs carry their own check, and did they get better? | Read three briefs per person: the first, a middle one, the last. | Nothing | Whether the loop teaches briefing, or the tutor is doing it for them. |
 | S5 | Did the tutor sound right, and did anyone say so? | Note phrases that landed and phrases that grated. Collect the author's own lines for the voice. | Nothing | 'How to sound' in `AGENTS.md`. |

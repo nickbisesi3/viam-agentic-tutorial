@@ -34,7 +34,7 @@ On the day, the tutor creates and configures your machines and tells you where t
 
 ## How the session opens
 
-You are the engineering lead and the tutor is your crew. You say what to build and how you'll both know it works. It builds, brings back evidence, and you judge it.
+You direct and the tutor builds. You say what to build and how you'll both know it works. It builds, brings back evidence, and you judge it.
 
 These times are targets.
 
@@ -67,12 +67,15 @@ There are two ways to simulate. On your own computer nothing is billed; it needs
 
 To stop yours, tell your tutor "stop my simulation". It names the machine, asks for your yes, and calls `stop_simulation`. You can also click **Stop sim** on the machine's page in the Viam app. Do this before you leave.
 
-## Your credentials
+## Your progress
 
-There is one credential per concept. A credential needs more than a right answer in the moment. First you use a concept in your project, explain it, and say how you'd check it worked. Then there's later evidence: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. So your first card comes later in the session, not in the first ten minutes.
+Each concept moves through four levels: not met, met, explained, architected.
 
-The tutor then records it and prints a link to a card on your computer. The card has a button to download it as a PDF, and says which later evidence it rests on.
-A card says: claimed, checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam.
+- **Met:** you used it in your project.
+- **Explained:** you said it in your own words and how you'd check it worked, or recalled it later.
+- **Architected:** you designed with it yourself on a changed problem, with at most one hint, or taught it to someone.
+
+Your record sets the level, not the tutor's say-so. It's your own progress in a community project: not verified by a host, and not issued by Viam.
 `python3 scripts/learner_report.py` shows everything you've done.
 
 ## Your learning note

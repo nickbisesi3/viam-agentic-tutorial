@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your build</title>
+<style>
+  :root { --ground:#151316; --raised:#211f22; --line:#3a3a3a; --text:#fff; --muted:rgba(255,255,255,.6); --accent:#c4f400; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--ground); color:var(--text); }
+  body { font:400 1rem/1.4 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing:-.15px; }
+  body { overflow-wrap:anywhere; }   /* a long machine name with no spaces must wrap, not widen the page */
+  .cells > *, .cell > *, .tile, .tile > *, .fields > *, .chips > *, .tools > * { min-width:0; max-width:100%; }
+  .tag, .badge, .pill { font:400 .7rem/1.2 "Roboto Mono", ui-monospace, Menlo, monospace; text-transform:uppercase; letter-spacing:1.5px; }
+  .tag { color:var(--muted); }
+  h1 { font-weight:400; font-size:1.9rem; line-height:1.15; letter-spacing:-.3px; margin:.3rem 0 0; border-left:4px solid var(--accent); padding-left:.7rem; }
+  h2 { font-weight:400; font-size:1.2rem; line-height:1.25; margin:.3rem 0 .4rem; }
+  p { margin:.3rem 0; }
+  .muted { color:var(--muted); }
+  .wrap { max-width:1060px; margin:0 auto; padding:0 1rem 3rem; }
+  header { padding:1.6rem 0 .4rem; }
+  .cells { display:grid; border-left:1px solid var(--line); border-top:1px solid var(--line); margin-top:1.4rem; }
+  .cell { border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:1.2rem 1.3rem; min-width:0; }
+  [hidden] { display:none !important; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  @keyframes grow { from { transform:scaleX(0); } to { transform:none; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .opening .wrap > header, .opening .wrap > section { animation:rise .55s cubic-bezier(.2,.7,.2,1) both; }
+    .wrap > section:nth-of-type(1) { animation-delay:.1s; } .wrap > section:nth-of-type(2) { animation-delay:.2s; }
+    .wrap > section:nth-of-type(3) { animation-delay:.3s; } .wrap > section:nth-of-type(4) { animation-delay:.4s; }
+    .wrap > section:nth-of-type(5) { animation-delay:.5s; } .wrap > section:nth-of-type(n+6) { animation-delay:.6s; }
+    .opening .bar i:not(.doing):not(.you) { transform-origin:left; animation:grow .7s cubic-bezier(.2,.7,.2,1) both; animation-delay:calc(.25s + var(--i, 0) * .09s); }
+    .idea, .chip, .tile { transition:border-color .15s, background .15s, transform .15s; }
+    .idea:hover { transform:translateY(-2px); border-color:var(--text); }
+    button.sq { transition:transform .12s; } button.sq:hover { transform:scale(1.25); }
+  }
+  .chip.quiet { border-style:dashed; color:var(--muted); }
+  .tools { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:.45rem .5rem; align-items:center; }
+  .tools > .tag { margin-right:.4rem; }
+  .tool { display:inline-flex; align-items:baseline; gap:.4rem; border:1px solid var(--line); padding:.3rem .6rem; font-size:.9rem; }
+  .tool i { width:.55rem; height:.55rem; display:inline-block; border:1px solid var(--muted); align-self:center; }
+  .tool small { color:var(--muted); }
+  .tool[data-state=done] i { background:var(--accent); border-color:var(--accent); }
+  .tool[data-state=working] i { border-color:var(--accent); animation:pulse 1.6s ease-in-out 3; }
+  .tool[data-state=needs_you] { border-color:#fff; } .tool[data-state=needs_you] i { background:#fff; border-color:#fff; }
+  .tool[data-state=later], .tool[data-state=todo] { color:var(--muted); border-style:dashed; }
+  .mw h2 { font-size:1.35rem; margin:.5rem 0 .6rem; }
+  .mw .tag { display:block; margin:.8rem 0 .2rem; }
+  .mw p { margin:0; max-width:46rem; }
+  .mw .here { border-left:3px solid var(--accent); padding-left:.7rem; }
+  .why-ask { display:block; color:var(--muted); font-size:.85rem; margin:.1rem 0 .3rem; }
+  code { font-family:"Roboto Mono", ui-monospace, monospace; font-size:.9em; }
+  .act { border-left:4px solid var(--accent); background:var(--raised); }
+  .note { max-height:22rem; overflow:auto; white-space:pre-wrap; }
+  .twobtn { display:grid; grid-template-columns:1fr 1fr; gap:.6rem; }
+  .twobtn a.main { display:block; text-align:center; text-decoration:none; background:var(--accent); color:#151316; border:1px solid var(--accent); padding:.65rem; margin-top:.6rem; }
+  .twobtn a.main[aria-disabled=true] { opacity:.45; pointer-events:none; }
+  .act h2 { font-size:1.35rem; margin:.4rem 0 .2rem; }
+  .chip .dot { margin:0; }
+  .folded { margin-top:.9rem; }
+  .nudge { margin:0 0 1rem; }
+  .nudge .num { margin-top:.2rem; }
+  .chip .sq { width:11px; height:11px; vertical-align:-1px; }
+  .two { grid-template-columns:1.2fr 1fr; }
+  .two.solo, .one { grid-template-columns:1fr; }
+  [hidden] { display:none !important; }
+  .pill { display:inline-block; padding:.15rem .45rem; border:1px solid var(--line); color:var(--muted); }
+  @keyframes pulse { 50% { opacity:.4; } }
+
+  /* the map: you, your agent, your organization, your machine */
+  .map { grid-template-columns:repeat(4, 1fr); }
+  .node { position:relative; }
+  .node p { font-size:.9rem; margin:.5rem 0 0; }
+  .node .tag { display:block; margin-bottom:.45rem; }
+  .node[data-state=done] .pill { background:var(--accent); color:#151316; border-color:var(--accent); }
+  .node[data-state=needs_you] { background:var(--raised); outline:1px solid #fff; outline-offset:-1px; }
+  .node[data-state=needs_you] .pill { border-color:#fff; color:#fff; }
+  .node[data-state=working] .pill { border-color:var(--accent); color:var(--accent); animation:pulse 1.6s ease-in-out 3; }
+  .node[data-state=todo] p { color:var(--muted); }
+  .node:not(:nth-child(5))::after { content:"\2192"; position:absolute; right:-.6rem; top:.85rem; background:var(--ground); color:var(--muted); z-index:1; padding:0 .1rem; }
+
+  /* machines read from the account */
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(235px, 1fr)); border-left:1px solid var(--line); border-top:1px solid var(--line); margin-top:.6rem; }
+  .tile { border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:.7rem; display:flex; flex-direction:column; gap:.35rem; }
+  .tile.chosen { box-shadow:inset 0 3px 0 var(--accent); background:var(--raised); }
+  .tile .name { display:flex; justify-content:space-between; gap:.5rem; align-items:baseline; }
+  .dot::before { content:"\25CF"; margin-right:.3rem; }
+  .dot[data-st=online] { color:var(--accent); }
+  .badges { display:flex; flex-wrap:wrap; gap:.25rem; }
+  .badge { border:1px solid var(--line); padding:.12rem .35rem; }
+  .badge b { font-weight:400; color:var(--accent); }
+  ul.facts { list-style:none; margin:.4rem 0 0; padding:0; }
+  ul.facts li { display:grid; grid-template-columns:1.4rem 1fr auto; gap:.5rem; padding:.35rem 0; border-top:1px solid var(--line); align-items:baseline; }
+  ul.facts li:first-child { border-top:0; }
+  ul.facts .ok { color:var(--accent); }
+  .flag { font-size:.85rem; border-left:3px solid #fff; padding-left:.45rem; }
+  .tile button { margin-top:auto; }
+  .ideas { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:.6rem; margin:.5rem 0 .2rem; }
+  .idea { text-align:left; padding:.9rem; display:flex; flex-direction:column; gap:.6rem; align-items:flex-start; min-height:6.2rem; }
+  .idea b { font-weight:500; font-size:1rem; line-height:1.25; }
+  .idea .tag { margin-top:auto; }
+  .ideas-head { margin:1rem 0 0; }
+  .guided { border:1px solid var(--line); border-left:3px solid var(--accent); padding:.8rem 1rem; margin:.7rem 0 .2rem; display:flex; flex-direction:column; gap:.45rem; }
+  .guided b { font-weight:500; } .guided p { margin:0; font-size:.92rem; } .guided ol { margin:.2rem 0 .2rem 1.2rem; padding:0; font-size:.92rem; }
+  .idea[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 2px var(--accent); }
+  .idea[aria-pressed=true] b { color:var(--accent); }
+  .idea[aria-pressed=true] b::before { content:"\2713  "; }
+  .badge.got { color:var(--text); }
+  .badge.got::after { content:" \25CF"; color:var(--muted); font-size:.6em; vertical-align:middle; }
+  .tile.made { border-top:3px solid var(--accent); }
+  .tile.made p { margin:0; }
+  .links { display:flex; flex-wrap:wrap; gap:.25rem; align-items:center; }
+  a.app { color:var(--text); text-decoration:none; border:1px solid var(--line); padding:.18rem .4rem; }
+  a.app::after { content:" \2197"; color:var(--accent); }
+  a.app:hover { border-color:var(--accent); }
+  a.app:not([href]) { color:var(--muted); cursor:default; }
+  .handoff a.app { color:#151316; border-color:#151316; margin-left:.6rem; }
+  .handoff a.app::after { color:#151316; }
+  .nums { display:flex; flex-wrap:wrap; gap:1.6rem; margin:.5rem 0 .7rem; }
+  .nums b { font-weight:400; font-size:1.9rem; line-height:1; color:var(--accent); margin-right:.4rem; }
+  .sq { display:inline-block; width:15px; height:15px; padding:0; border:1px solid var(--line); background:none; vertical-align:-2px; }
+  .sq.met { border-color:#fff; background:rgba(255,255,255,.28); }
+  .sq.explained { border-color:var(--accent); background:rgba(196,244,0,.32); }
+  .sq.architected { border-color:var(--accent); background:var(--accent); }
+  button.sq { cursor:pointer; box-shadow:none; }
+  button.sq:hover, button.sq[aria-pressed=true] { outline:2px solid #fff; outline-offset:1px; }
+  .score { display:grid; grid-template-columns:repeat(4, 1fr); border:1px solid var(--line); margin:.6rem 0 .9rem; }
+  .score div { padding:.6rem .8rem; border-left:1px solid var(--line); display:flex; align-items:baseline; gap:.45rem; flex-wrap:wrap; }
+  .score div:first-child { border-left:0; }
+  .score b { font-weight:400; font-size:1.7rem; line-height:1; }
+  .learn { display:grid; grid-template-columns:1.35fr 1fr; gap:1.2rem; align-items:start; }
+  .lrow { display:grid; grid-template-columns:12.5rem 1fr auto; gap:.6rem; align-items:center; padding:.2rem .4rem; }
+  .lrow.open { background:var(--raised); box-shadow:inset 3px 0 0 var(--accent); }
+  .lname { border:0; padding:.1rem 0; text-align:left; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lname:hover { color:var(--accent); }
+  .sqs { display:flex; flex-wrap:wrap; gap:3px; }
+  .card { border:1px solid var(--line); padding:.9rem 1rem; position:sticky; top:4rem; min-height:14rem; }
+  .ladder { display:grid; grid-template-columns:repeat(4, 1fr); gap:3px; margin:.5rem 0 .7rem; }
+  .ladder span { font:400 .62rem/1.2 "Roboto Mono", ui-monospace, monospace; text-transform:uppercase; letter-spacing:1px; padding:.3rem .2rem; text-align:center; border:1px solid var(--line); color:var(--muted); }
+  .ladder span.on { border-color:var(--accent); color:var(--text); }
+  .ladder span.here { background:var(--accent); color:#151316; }
+  .names { display:grid; gap:2px; margin-top:.4rem; }
+  .names button { border:0; text-align:left; padding:.22rem 0; display:flex; gap:.5rem; align-items:center; }
+  .names button:hover { color:var(--accent); }
+  .key { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-top:.6rem; }
+  .sechead { display:flex; flex-wrap:wrap; gap:.15rem .8rem; align-items:baseline; margin-bottom:.8rem; }
+  .sechead h3 { font:500 .74rem/1.3 "Roboto Mono", ui-monospace, monospace; text-transform:uppercase; letter-spacing:1.6px; color:var(--accent); margin:0; }
+  .sechead span { color:var(--muted); font-size:.9rem; }
+  .sechead .links { margin-left:auto; }
+  .map .sechead { grid-column:1 / -1; margin:0; padding:.7rem 1rem .1rem; border-right:1px solid var(--line); }
+  .num { display:flex; gap:.55rem; align-items:baseline; margin:1.4rem 0 .6rem; }
+  .num b { font:500 .74rem/1 "Roboto Mono", ui-monospace, monospace; color:#151316; background:var(--accent); padding:.22rem .42rem; }
+  .num small { color:var(--muted); font-size:.85rem; }
+  .other { border-top:1px solid var(--line); margin-top:1.1rem; padding-top:.7rem; }
+  .headrow { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:space-between; align-items:center; }
+
+  /* now, and what needs the learner */
+  ol.stages, ul.todo, ol.path { list-style:none; margin:.4rem 0 0; padding:0; }
+  ol.stages li { display:grid; grid-template-columns:1.4rem 1fr; padding:.22rem 0; color:var(--muted); }
+  ol.stages li.done, ol.stages li.doing { color:var(--text); }
+  ol.stages .why { grid-column:2; font-size:.88rem; color:var(--muted); }
+  ol.stages li.doing .mark { color:var(--accent); animation:pulse 1.6s ease-in-out infinite; }
+  ol.stages li.done .mark { color:var(--accent); }
+  .clock { color:var(--accent); }
+  ul.todo li { padding:.45rem 0; border-top:1px solid var(--line); display:grid; grid-template-columns:1.4rem 1fr; }
+  ul.todo li:first-child { border-top:0; }
+  ul.todo li.done { color:var(--muted); text-decoration:line-through; }
+  ul.todo .detail { grid-column:2; font-size:.88rem; color:var(--muted); }
+
+  button { font:inherit; color:inherit; background:none; border:1px solid var(--line); padding:.35rem .6rem; cursor:pointer; border-radius:0; }
+  button:hover { border-color:#fff; }
+  button[aria-pressed=true]:not(.sq):not(.idea) { background:var(--accent); border-color:var(--accent); color:#151316; }
+  button[aria-pressed=true]:not(.sq):not(.idea) small, button[aria-pressed=true]:not(.sq):not(.idea) .has, button[aria-pressed=true]:not(.sq):not(.idea) .dot { color:#151316; }
+  button.main { display:block; width:100%; background:var(--accent); color:#151316; border-color:var(--accent); padding:.65rem; margin-top:.6rem; }
+  button.small { font-size:.85rem; }
+  :focus-visible { outline:1px solid var(--accent); }
+
+  /* the brief */
+  .groups { display:grid; grid-template-columns:auto 1fr; gap:.4rem .8rem; align-items:center; margin:.5rem 0; }
+  .chips { display:flex; flex-wrap:wrap; gap:.35rem; }
+  .chip small { color:var(--muted); font-size:.72rem; margin-left:.3rem; }
+  .chip .has { color:var(--muted); margin-left:.35rem; font-size:.6em; vertical-align:middle; }
+  .fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:.6rem; margin-top:.5rem; }
+  textarea { width:100%; font:inherit; color:var(--text); background:var(--raised); border:1px solid var(--line); padding:.45rem; border-radius:0; resize:vertical; }
+  pre.brief { white-space:pre-wrap; background:var(--raised); border:1px solid var(--line); padding:.6rem; margin:.6rem 0 0; font:inherit; min-height:2.6rem; }
+
+  ol.path { counter-reset:s; }
+  ol.path li { counter-increment:s; padding:.35rem 0 .35rem 1.9rem; position:relative; border-top:1px solid var(--line); color:var(--muted); }
+  ol.path li:first-child { border-top:0; }
+  ol.path li::before { content:counter(s); position:absolute; left:0; top:.5rem; font:400 .78rem "Roboto Mono", monospace; }
+  ol.path li.done, ol.path li.doing { color:var(--text); }
+  ol.path li.doing::before { color:var(--accent); }
+  ol.path li.done::before { content:"\2713"; color:var(--accent); }
+  ol.path .pill { margin-left:.4rem; }
+
+  .bar { display:flex; gap:14px; margin-top:.9rem; }
+  .bar .grp { min-width:0; }
+  .bar .tag { display:block; margin-bottom:.3rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .bar .grp.here .tag { color:var(--text); }
+  .bar .grp.here .tag b { color:var(--accent); font-weight:500; }
+  .bar .segs { display:flex; gap:3px; }
+  .bar i { flex:1; height:6px; background:var(--line); }
+  .bar i.done { background:var(--accent); }
+  .bar i.doing { background:var(--accent); animation:pulse 1.6s ease-in-out 3; }
+  .bar i.you { background:#fff; }
+  .bar i.none { background:none; border:1px dashed var(--line); height:4px; }
+  .video { aspect-ratio:16/9; background:var(--raised); border:1px solid var(--line); display:grid; place-items:center; margin-top:.4rem; }
+  .video iframe { width:100%; height:100%; border:0; }
+  .control { grid-template-columns:auto 1fr; align-items:center; }
+  .control .cell { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+  .control .say { border:1px solid var(--accent); color:var(--accent); padding:.2rem .5rem; }
+  .handoff { background:var(--accent); color:#151316; padding:.8rem 1rem; margin-top:1rem; }
+
+  /* the prototype's own controls: not part of the page a learner sees */
+  .demo { background:#2b2233; border-bottom:1px solid var(--line); padding:.6rem 1rem; position:sticky; top:0; z-index:5; }
+  .demo .row { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; max-width:1060px; margin:0 auto; }
+  .demo select { font:inherit; background:var(--ground); color:var(--text); border:1px solid var(--line); padding:.35rem; max-width:100%; }
+  .says { max-width:1028px; margin:1rem auto 0; background:var(--raised); border:1px solid var(--line); border-left:4px solid var(--accent); padding:.7rem 1rem; }
+  .says b { font-weight:600; }
+  .says p { margin:.3rem 0; }
+  .says p:first-of-type { font-size:1.08rem; margin-bottom:.5rem; }
+  .says .li { padding-left:1.2rem; text-indent:-1.2rem; }
+  .says .li::before { content:"\2022"; color:var(--accent); display:inline-block; width:1.2rem; text-indent:0; }
+  .says .learner { color:var(--muted); border-top:1px solid var(--line); padding-top:.45rem; margin-top:.5rem; }
+  @media (max-width:1060px) { .says { margin:1rem 1rem 0; } }
+  @media (max-width:700px) { .learn { grid-template-columns:1fr; } .lrow { grid-template-columns:9rem 1fr auto; } .score { grid-template-columns:1fr 1fr; } .card { position:static; } .two { grid-template-columns:1fr; } .map { grid-template-columns:1fr 1fr; } .node::after { display:none; } .control, .groups { grid-template-columns:1fr; } }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+</style>
+</head>
+<body class="opening">
+<div id="demo" class="demo" hidden>
+  <div class="row">
+    <span class="tag">Prototype</span>
+    <select id="route"></select>
+    <button id="prev">&larr;</button>
+    <button id="next">Next moment &rarr;</button>
+    <span class="tag" id="count"></span>
+  </div>
+</div>
+<div class="says" id="says" hidden></div>
+
+<div class="wrap">
+  <header>
+    <div class="tag" id="live">Your build</div>
+    <h1 id="headline">Your build</h1>
+    <p class="muted" id="project"></p>
+    <div class="bar" id="bar" aria-label="Progress: set up, then build"></div>
+  </header>
+  <section class="cells map" id="map" aria-label="Where you are"></section>
+  <section class="cells two" id="status">
+    <div class="cell" id="now"></div>
+    <div class="cell" id="needs"></div>
+  </section>
+  <section class="cells one" id="meanwhile" hidden></section>
+  <section class="cells one" id="problem" hidden></section>
+  <section class="cells one" id="have" hidden></section>
+  <section class="cells one" id="activity" hidden></section>
+  <section class="cells one"><div class="cell" id="think"></div></section>
+  <section class="cells two" id="extras">
+    <div class="cell" id="path"></div>
+    <div class="cell" id="watch"></div>
+  </section>
+  <section class="cells one" id="made" hidden></section>
+  <section class="cells one" id="learn" hidden></section>
+  <section class="cells one" id="share" hidden></section>
+  <section class="cells control" aria-label="You are in control">
+    <div class="cell"><span class="tag">Say these in the chat, any time</span></div>
+    <div class="cell"><span class="say">pause</span><span class="say">what's happening</span><span class="say">re-route</span></div>
+    <div class="cell"><span class="tag">Your agent asks first before anything that</span></div>
+    <div class="cell"><span class="pill">costs money</span><span class="pill">moves real hardware</span><span class="pill">changes a machine it didn't create</span><span class="pill">deletes</span></div>
+  </section>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+// The prototype keeps what is typed apart from a real learner's page.
+const SELFTEST = new URLSearchParams(location.search).has("selftest");
+const DEMO = new URLSearchParams(location.search).has("demo") || location.protocol === "file:", NS = SELFTEST ? "selftest:" : DEMO ? "demo:" : "";
+const saved = k => localStorage.getItem(NS + k) || "";
+const keep = (k, v) => v ? localStorage.setItem(NS + k, v) : localStorage.removeItem(NS + k);
+
+// Viam's own words. A machine belongs to a location, in an organization, and holds resources.
+const NODES = [
+  ["you", "You", "Say what you want to build."],
+  ["agent", "Your agent", "Acts as you, through Viam's MCP server."],
+  ["org", "Organization", "Holds your locations and machines."],
+  ["machine", "Machine", "A computer running viam-server."],
+];
+const STATE_WORDS = { done:"Ready", working:"Working", needs_you:"Needs you", todo:"Not yet" };
+const STATUS = { online:"Online", offline:"Offline", never:"Awaiting setup" };
+
+// What a project can draw on, by Viam's names. Keys match the resource counts a machine reports.
+const CAPS = [
+  ["Components", [["arm","Arm"],["gripper","Gripper"],["camera","Camera"],["base","Base"],["motor","Motor"],["sensor","Sensor"]]],
+  ["Services", [["motion","Motion"],["vision","Vision"],["mlmodel","ML model"],["data_manager","Data management","sync bills"]]],
+  ["Platform", [["simulation","Simulation"],["module","Module"],["fragment","Fragment"],["teleop","Teleoperation"],["training","Training","bills"],["trigger","Triggers"],["job","Jobs"],["app","Viam application"]]],
+];
+// Project ideas, from guide/possibilities.md and guide/paths.md. The tutor can send its own in `ideas`.
+const IDEAS = [
+  { title: "An arm that sorts blocks by color", uses: ["arm", "gripper", "camera", "vision", "motion", "simulation"], note: "Runs on this computer",
+    concepts: ["machine", "config", "mujoco-module", "arm", "gripper", "camera", "reference-frames", "vision-service", "object-detection", "pixel-to-world-point", "motion-planning", "obstacles", "policy-evaluation"] },
+  { title: "An arm I drive live, then teach by showing", uses: ["arm", "gripper", "camera", "teleop", "data_manager", "training"], note: "Teaching it bills",
+    concepts: ["machine", "config", "mujoco-module", "arm", "reference-frames", "pose", "motion-planning", "teleoperation", "sense-think-act", "data-capture", "episodes", "demonstrations-as-data", "vla-policies", "policy-evaluation"] },
+  { title: "A camera that inspects what goes past", uses: ["camera", "vision", "mlmodel"], note: "Starts with one camera",
+    concepts: ["machine", "config", "camera", "vision-service", "ml-model-service", "classification", "object-detection", "confidence-thresholds", "data-capture", "datasets", "built-in-training"] },
+  { title: "An arm that catches a ball", uses: ["arm", "camera", "vision", "motion", "simulation"], note: "Hard on purpose",
+    concepts: ["camera", "vision-service", "object-detection", "reference-frames", "pixel-to-world-point", "motion-planning", "sense-think-act", "mujoco-module", "policy-evaluation", "look-before-you-move", "obstacles"] },
+  { title: "A fleet of arms that throw and catch", uses: ["arm", "gripper", "camera", "motion", "fragment"], note: "One config, many machines",
+    concepts: ["machine", "config", "mujoco-module", "arm", "reference-frames", "pose", "motion-planning", "camera", "object-detection", "pixel-to-world-point", "sense-think-act", "gripper", "motion-constraints", "policy-evaluation", "fragments", "world-state"] }];
+// Projects from Viam's own tutorials (companion/projects.json), each a path of steps the tutor can guide. Loaded once.
+let viamProjects = [];
+const asIdeas = list => (Array.isArray(list) ? list : []).filter(p => isObj(p) && typeof p.title === "string" && typeof p.id === "string" && isObj(p.from) && typeof p.from.title === "string")
+  .map(p => ({ id: p.id, title: p.title, note: typeof p.note === "string" ? p.note : "", uses: strs(p.uses), from: { title: p.from.title, url: String(p.from.url || "") },
+    hardware: String(p.hardware || ""), here: String(p.here || ""), bills: String(p.bills || ""), steps: objs(p.steps).map(x => String(x.name || "")).filter(Boolean),
+    concepts: [...new Set(objs(p.steps).flatMap(x => strs(x.concepts)))] }));
+const ideasOf = s => (Array.isArray(s.ideas) && s.ideas.length ? s.ideas : IDEAS).concat(viamProjects);   // the tutor's ideas or the page's own, then Viam's tutorials
+const pickedIdea = s => ideasOf(s).find(it => it.title === saved("idea"));
+const CAP_NAME = Object.fromEntries(CAPS.flatMap(g => g[1]).map(c => [c[0], c[1]]));
+
+// Links out to Viam: a setup step that needs one (`needs_you`), and the ones the tutor asks for in `open`
+// when a page is worth a look. No others.
+// Each opens in a new tab. Only these tabs, and never CONNECT: it holds keys.
+const APP = "https://app.viam.com", OK_ID = /^[\w-]+$/;
+const TABS = { "3d-scene": "3D SCENE", configure: "CONFIGURE", control: "CONTROL", logs: "LOGS", motion: "MOTION" };
+// guide/viam-app-links.md lists these addresses and the day each was opened.
+const PLACES = { "fleet/machines": "FLEET", "fleet/locations": "LOCATIONS", "fleet/modules": "MODULES", fragments: "FRAGMENTS", "data/all": "DATA", registry: "REGISTRY", teleop: "TELEOP", dashboard: "DASHBOARD" };
+const VIAM_HOSTS = ["app.viam.com", "docs.viam.com", "www.viam.com"];
+const orgOf = s => s.have && OK_ID.test(s.have.org || "") ? s.have.org : "";
+const anchor = (s, url, label) => url ? `<a class="app tag" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : s.demo ? `<a class="app tag" title="In the prototype this goes nowhere">${label}</a>` : "";
+function tabLink(s, name, tab) {
+  const m = ((s.have && s.have.machines) || []).find(x => x.name === name), org = orgOf(s);
+  if (!TABS[tab] || !m) return "";
+  return anchor(s, org && OK_ID.test(m.id || "") ? `${APP}/machine/${m.id}/${tab}?org=${org}` : "", TABS[tab]);
+}
+const placeLink = (s, place) => PLACES[place] ? anchor(s, orgOf(s) ? `${APP}/${place}?org=${orgOf(s)}` : "", PLACES[place]) : "";
+function urlLink(s, item) {   // a page of Viam's own, and never the CONNECT tab
+  let u; try { u = new URL(item.url); } catch (e) { return ""; }
+  if (u.protocol !== "https:" || !VIAM_HOSTS.includes(u.hostname) || /\/connect(\/|$)/.test(u.pathname) || !item.label) return "";
+  return anchor(s, u.href, esc(item.label));
+}
+const openLink = s => [].concat(s.open || []).map(o => o.url ? urlLink(s, o) : o.place ? placeLink(s, o.place) : tabLink(s, o.machine, o.tab)).join(" ");
+
+let state = {}, picked = new Set(JSON.parse(saved("picked") || "[]"));
+function newTo(s, it) {
+  if (!it.concepts || !(toolbox.layers || []).length) return "";
+  const mine = ((s.record || record).concepts) || [], all = toolbox.layers.flatMap(l => l.concepts);
+  const met = id => mine.some(m => m.id === id || m.title === (all.find(c => c.id === id) || {}).title);
+  const n = it.concepts.filter(id => !met(id)).length;
+  return mine.length ? `${n} new concept${n === 1 ? "" : "s"} for you` : `${it.concepts.length} concepts`;
+}
+const head = (title, hint, right) => `<div class="sechead"><h3>${title}</h3>${hint ? `<span>${hint}</span>` : ""}${right || ""}</div>`;
+const num = (n, title, hint) => `<div class="num"><b>${n}</b><span>${title}</span>${hint ? `<small>${hint}</small>` : ""}</div>`;
+const machines = s => (s.have && s.have.machines) || [];
+const chosen = s => [saved("machine"), s.have && s.have.chosen].find(n => n && machines(s).some(m => m.name === n)) || "";
+const modeOf = s => s.project ? "next" : (saved("problem") || s.problem) ? "problem" : machines(s).length && !saved("fresh") ? "carry" : "plan";
+
+// What the agent checked for this build. Only what the tutor reports is shown.
+const TOOLS = [["mcp", "Viam's MCP server"], ["skills", "Viam's skills for agents"], ["kit", "Viam's agentic kit"], ["browser", "A browser we both see"], ["app", "Viam app"],
+  ["server", "viam-server"], ["cli", "Viam CLI"], ["sdk", "Viam SDK"]];
+const TOOL_WORDS = { done: "ready", working: "setting up", needs_you: "needs you", later: "when a step needs it", todo: "not yet" };
+function toolsRow(s) {
+  const t = s.tools || {}, keys = [...TOOLS.map(([k]) => k).filter(k => t[k]), ...Object.keys(t).filter(k => t[k] && !TOOLS.some(([x]) => x === k))];
+  if (!keys.length) return "";
+  return `<div class="cell tools"><span class="tag">Set up for this build</span>${keys.map(k => { const it = t[k], st = it.state || "todo";
+    return `<span class="tool" data-state="${esc(st)}"><i></i>${esc(it.name || (TOOLS.find(([x]) => x === k) || [k, k])[1])}<small>${esc(it.note || TOOL_WORDS[st] || st)}</small></span>`; }).join("")}</div>`;
+}
+
+function renderMap(s) {
+  const map = s.map || {};
+  const waiting = NODES.some(([key]) => ((map[key] || {}).state || "todo") !== "done");
+  $("map").innerHTML = head("Where things stand", waiting ? "The marked one is waiting." : "All four are ready.") + NODES.map(([key, name, what]) => {
+    const n = map[key] || {}, st = n.state || "todo", say = n.note || (st === "done" ? "" : what);
+    return `<div class="cell node" data-state="${esc(st)}"><div class="tag">${name}</div><span class="pill">${STATE_WORDS[st] || esc(st)}</span>${say ? `<p>${esc(say)}</p>` : ""}</div>`;
+  }).join("") + toolsRow(s);
+}
+
+function renderHave(s) {
+  const list = machines(s), pick = chosen(s), open = saved("fold:have") === "1";
+  $("have").hidden = !list.length;
+  if (!list.length) return;
+  const dot = m => `<span class="tag dot" data-st="${esc(m.status)}" title="${STATUS[m.status] || esc(m.status)}"></span>`;
+  $("have").innerHTML = `<div class="cell">${head("What you already have", `${list.length} machine${list.length === 1 ? "" : "s"} in your Viam organization. Nothing was changed.${s.project ? "" : " Press one to build on it."}`)}
+    <div class="chips">${list.map(m => s.project ? `<span class="pill">${dot(m)} ${esc(m.name)}${m.name === pick ? " &middot; the project" : ""}</span>`
+        : `<button class="chip" data-machine="${esc(m.name)}" aria-pressed="${m.name === pick}">${dot(m)} ${esc(m.name)}</button>`).join("")}
+      <button class="chip quiet" data-fold="have">${open ? "Hide the details" : "What's on each one?"}</button></div>
+    ${open ? `<div class="tiles folded">${list.map(m => `<div class="tile ${m.name === pick ? "chosen" : ""}">
+      <div class="name"><span>${esc(m.name)}</span><span class="tag dot" data-st="${esc(m.status)}">${STATUS[m.status] || esc(m.status)}</span></div>
+      <div class="tag">${esc([m.location, m.last].filter(Boolean).join(" · "))}</div>
+      <div class="badges">${m.resources ? Object.entries(m.resources).map(([k, n]) => `<span class="badge">${esc(CAP_NAME[k] || k)}${n > 1 ? ` <b>${n}</b>` : ""}</span>`).join("") : `<span class="tag">config not read yet</span>`}</div>
+      ${(m.flags || []).map(f => `<div class="flag">${esc(f)}</div>`).join("")}</div>`).join("")}</div>
+      <p class="tag" style="margin:.6rem 0 0">Read from Viam${s.have.read ? " at " + esc(s.have.read) : ""}</p>` : ""}</div>`;
+}
+
+function renderProblem(s) {
+  const pr = s.problem;
+  $("problem").hidden = !pr;
+  if (!pr) return;
+  $("problem").innerHTML = `<div class="cell">${head("The problem" + (pr.machine ? " on " + esc(pr.machine) : ""), "Each fact, and where it was read.")}<h2>${esc(pr.cause || pr.said)}</h2>
+    ${pr.cause ? `<p class="muted">You said: ${esc(pr.said)}</p>` : ""}
+    <ul class="facts">${(pr.facts || []).map(f => `<li><span class="${f.ok ? "ok" : ""}">${f.ok ? "&#10003;" : f.ok === false ? "&#10007;" : "&#9675;"}</span><span>${esc(f.text)}</span><span class="pill">${esc(f.source || "")}</span></li>`).join("")}</ul></div>`;
+}
+
+function clock(started) {
+  const t = Math.max(0, Math.floor(Date.now() / 1000 - started));
+  return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+}
+
+function renderNow(s) {
+  const now = s.now, todo = s.needs_you || [];
+  $("status").hidden = !now && !todo.length && !s.idle;
+  $("status").classList.toggle("solo", !todo.length);
+  $("needs").hidden = !todo.length;
+  $("now").innerHTML = (!now ? `${head("Right now", "What your agent is doing.")}<h2>${esc(s.idle || "Nothing is running.")}</h2>`
+    : `${head("Right now", `What your agent is doing.${now.expect ? " Usually " + esc(now.expect) + "." : ""}`, now.started ? `<span class="clock" id="clock">${clock(now.started)}</span>` : "")}
+      <h2>${esc(now.title)}</h2>
+      <ol class="stages">${(now.stages || []).map((st, i) => `<li class="${i < now.stage ? "done" : i === now.stage ? "doing" : ""}">
+        <span class="mark">${i < now.stage ? "&#10003;" : i === now.stage ? "&#9679;" : "&#9675;"}</span><span>${esc(st.name)}</span>
+        ${i === now.stage && st.why ? `<span class="why">${esc(st.why)}</span>` : ""}</li>`).join("")}</ol>
+      ${now.watch ? `<p><span class="tag">Watch</span> ${rich(now.watch)} ${s.handoff ? "" : openLink(s)}</p>` : ""}`)
+    + (s.next ? `<p><span class="tag">Then</span> ${rich(s.next)}</p>` : "")
+    + (s.open && !s.handoff && !(now && now.watch) ? `<p class="links"><span class="tag">Open</span> ${openLink(s)}</p>` : "");
+  const open = todo.filter(i => !i.done).length;
+  $("needs").innerHTML = `${head("Needs you", "Only you can do these.")}<h2>${open ? `${open} thing${open === 1 ? "" : "s"} only you can do` : "All done."}</h2>
+    <ul class="todo">${todo.map(it => `<li class="${it.done ? "done" : ""}"><span>${it.done ? "&#10003;" : "&#9675;"}</span><span>${esc(it.title)}</span>
+      ${it.detail && !it.done ? `<span class="detail">${rich(it.detail)}</span>` : ""}
+      ${it.url && !it.done ? `<span class="detail">${urlLink(s, { label: it.label || "Open it", url: it.url })}</span>` : ""}
+      ${it.copy && !it.done ? `<span class="detail"><button class="small" data-copy="${esc(it.copy)}">Copy the line</button></span>` : ""}</li>`).join("")}</ul>`;
+}
+
+function briefText(s) {
+  const mode = modeOf(s), m = chosen(s), out = [], add = (label, key) => saved(key) && out.push(`${label}: ${saved(key)}`);
+  if (mode === "carry") {
+    if (m) out.push(`I'm carrying on with: ${m}`);
+    add("Today it", "today"); add("Finished, it", "finished"); add("Next I want", "next");
+    if (m && saved("ours")) out.push(saved("ours") === "yes" ? `You can change ${m}.` : `Only read ${m} for now.`);
+  } else if (mode === "problem") {
+    if (m) out.push(`The problem is on: ${m}`);
+    add("It should", "should"); add("Instead it", "instead"); add("I already tried", "tried");
+  } else if (mode === "plan") {
+    add("I want to build", "idea"); add("It's working when", "working");
+    const tutorial = pickedIdea(s); if (tutorial && tutorial.from) out.push(`Guide me through Viam's tutorial: ${tutorial.from.title} (project: ${tutorial.id})`);
+    const caps = [...picked].map(k => CAP_NAME[k]).filter(Boolean);
+    if (caps.length) out.push(`I think it needs: ${caps.join(", ").toLowerCase()}.`);
+    if (m) out.push(`Build it on: ${m}`);
+  } else {
+    add("Next, build", "next"); decideOf(s).forEach(d => add(String(d.ask).replace(/[?:]\s*$/, ""), decideKey(d)));
+    add("We'll know it works when", "know"); add("Watch out for", "risk");
+    if (KINDS[saved("keepas")]) out.push(`Keep it as a ${KINDS[saved("keepas")][0].toLowerCase()} I can reuse.`);
+  }
+  return out.join("\n");
+}
+
+function renderThink(s) {
+  const mode = modeOf(s), m = chosen(s), list = machines(s);
+  const have = new Set(list.flatMap(x => Object.keys(x.resources || {})));
+  const field = (key, label, hint) => `<label><span class="tag">${label}</span><textarea rows="2" data-key="${key}" placeholder="${esc(hint)}">${esc(saved(key))}</textarea></label>`;
+  const chips = () => `<div class="groups">${CAPS.map(([group, items]) => `<span class="tag">${group}</span><div class="chips">${items.map(([k, name, note]) =>
+    `<button class="chip" data-cap="${k}" aria-pressed="${picked.has(k)}">${name}${have.has(k) ? `<span class="has" title="Already on one of your machines">&#9679;</span>` : ""}${note ? `<small>${note}</small>` : ""}</button>`).join("")}</div>`).join("")}</div>`;
+  const card = (it, i) => `<button class="idea" data-idea="${i}" aria-pressed="${mode === "plan" && saved("idea") === it.title}">
+      <b>${esc(it.title)}</b>
+      <span class="tag">${[it.note ? esc(it.note) : "", newTo(s, it)].filter(Boolean).join(" &middot; ")}</span></button>`;
+  const guided = it => { const link = urlLink(s, { url: it.from.url, label: "Read Viam's tutorial" });   // one of Viam's tutorials, picked: what it takes, and its steps
+    return `<div class="guided"><span class="tag">Viam's tutorial</span><b>${esc(it.from.title)}</b>
+      ${it.hardware ? `<p><span class="tag">Viam's uses</span> ${esc(it.hardware)}</p>` : ""}${it.here ? `<p><span class="tag">With your agent</span> ${esc(it.here)}</p>` : ""}${it.bills ? `<p><span class="tag">Cost</span> ${esc(it.bills)}</p>` : ""}
+      ${it.steps.length ? `<ol>${it.steps.map(n => `<li>${esc(n)}</li>`).join("")}</ol>` : ""}${link}</div>`; };
+  const ideas = () => { const all = ideasOf(s).map((it, i) => [it, i]), own = all.filter(([it]) => !it.from), viam = all.filter(([it]) => it.from), on = mode === "plan" ? pickedIdea(s) : null;
+    return `<div class="ideas">${own.map(([it, i]) => card(it, i)).join("")}</div>`
+      + (viam.length ? `<p class="tag ideas-head">From Viam's tutorials &middot; your agent guides you through one, a step at a time</p><div class="ideas">${viam.map(([it, i]) => card(it, i)).join("")}</div>` : "")
+      + (on && on.from ? guided(on) : ""); };
+  const pickOne = what => m ? `<span class="pill">${esc(m)}</span>` : `<small>Press its name above.</small>`;
+  const others = (label, buttons) => `<div class="other"><span class="tag">${label}</span><div class="chips" style="margin-top:.4rem">${buttons}</div></div>`;
+  const B_NEW = `<button data-fresh="1">Start something new</button>`, B_HAVE = list.length ? `<button data-fresh="">Carry on with a machine I have</button>` : "", B_BROKEN = `<button data-problem="1">Something isn't working</button>`;
+  const tick = have.size ? `<span style="font-size:.6em;vertical-align:middle">&#9679;</span> already on one of your machines` : "";
+  let html, last = 3;
+  if (mode === "carry") html = head("Your turn", "Tell your agent where your project stands.")
+    + `<div class="num"><b>1</b><span>Which machine is the project?</span>${pickOne()}</div>
+    ${m ? `<div class="chips"><button data-ours="yes" aria-pressed="${saved("ours") === "yes"}">My agent can change it</button><button data-ours="no" aria-pressed="${saved("ours") === "no"}">Only read it for now</button></div>` : ""}`
+    + num(2, "Say where it stands")
+    + `<div class="fields">${field("today", "Today it", "picks up a block when I...")}${field("finished", "Finished, it", "sorts ten blocks on its own")}${field("next", "Next I want", "it to find the blocks itself")}</div>`;
+  else if (mode === "problem") html = head("Your turn", "Say what's wrong. Your agent only reads until you say otherwise.")
+    + `<div class="num"><b>1</b><span>Which machine is it on?</span>${pickOne()}</div>`
+    + num(2, "Say what's wrong")
+    + `<div class="fields">${field("should", "It should", "move when I press a key")}${field("instead", "Instead it", "does nothing, with no error")}${field("tried", "I already tried", "restarting viam-server")}</div>`;
+  else if (mode === "plan") html = head("Your turn", "Plan a project.")
+    + num(1, "Pick an idea") + ideas()
+    + `<div class="chips folded"><button class="chip quiet" data-fold="parts">${saved("fold:parts") === "1" || picked.size ? "Parts it could use" : "Or pick the parts yourself"}</button></div>`
+    + (saved("fold:parts") === "1" || picked.size ? chips() + (tick ? `<p class="tag">${tick}</p>` : "") : "")
+    + num(2, "Say it in your words")
+    + `<div class="fields">${field("idea", "I want to build", "an arm that...")}${field("working", "It's working when", "every red block is in the bin")}</div>`;
+  else { const dec = decideOf(s), nb = s.next_brief || {}; last = dec.length ? 4 : 3;
+    html = head("Your turn", nb.for ? `Get your next brief ready: ${esc(nb.for)}.` : "Write your next brief while your agent works.")
+    + (dec.length ? num(1, "Answer what the next step needs", "Your answers go into the brief.")
+      + `<div class="fields">${dec.map(d => `<label><span class="tag">${esc(d.ask)}</span>${d.why ? `<span class="why-ask">${esc(d.why)}</span>` : ""}<textarea rows="2" data-key="${esc(decideKey(d))}" placeholder="${esc(d.hint || "")}">${esc(saved(decideKey(d)))}</textarea></label>`).join("")}</div>` : "")
+    + num(dec.length ? 2 : 1, "Say what's next")
+    + `<div class="fields">${field("next", "Next, build", nb.for ? nb.for.charAt(0).toLowerCase() + nb.for.slice(1) : "make the arm...")}${field("know", "We'll know it works when", "9 of 10 tries...")}${field("risk", "Watch out for", "it could hit the table")}</div>`
+    + num(dec.length ? 3 : 2, "Keep it to reuse?", "Optional")
+    + `<div class="chips">${["fragment", "module"].map(k => `<button class="chip" data-keepas="${k}" aria-pressed="${saved("keepas") === k}">As a ${KINDS[k][0].toLowerCase()}<small>${KINDS[k][1].toLowerCase()}</small></button>`).join("")}</div>`; }
+  html += num(last, "Copy it, then paste it in the chat") + `<pre class="brief" id="brief"></pre><button class="main" id="copy">Copy for the chat</button>`;
+  if (mode === "carry") html += others("Here for something else?", B_NEW + B_BROKEN);
+  else if (mode === "problem") html += others("Not a problem?", `<button data-problem="">It's a project</button>`);
+  else if (mode === "plan") html += others("Here for something else?", B_HAVE + B_BROKEN);
+  $("think").innerHTML = html;
+  $("brief").textContent = briefText(s) || "Your words show up here, ready to paste.";
+  $("think").dataset.mode = mode;
+}
+
+// The bar at the top: set up (the four things on the map), then the build (the steps of the path).
+// Both come from what the tutor wrote, so the bar moves when the real state does.
+function renderBar(s) {
+  const map = s.map || {}, path = s.path || [];
+  const setup = NODES.map(([key, name]) => ({ name, st: (map[key] || {}).state || "todo" }));
+  const ready = setup.filter(x => x.st === "done").length, wait = setup.find(x => x.st !== "done");
+  const at = path.findIndex(p => p.state !== "done"), cls = st => ({ done: "done", working: "doing", doing: "doing", needs_you: "you" })[st] || "";
+  const setupSays = !wait ? "ready" : `${ready} of ${setup.length} ready &middot; ${wait.st === "needs_you" ? esc(wait.name) + " needs you" : wait.st === "working" ? esc(wait.name).toLowerCase() + " is starting" : "next: " + esc(wait.name).toLowerCase()}`;
+  const buildSays = !path.length ? "no project yet" : at < 0 ? `all ${path.length} steps done` : `step ${at + 1} of ${path.length} &middot; ${esc(path[at].name)}`;
+  const here = wait && (!path.length || at <= 0) ? 0 : 1;
+  $("bar").innerHTML = `<div class="grp ${here === 0 ? "here" : ""}" style="flex:${setup.length}"><span class="tag"><b>Set up</b> &middot; ${setupSays}</span>
+      <div class="segs">${setup.map((x, i) => `<i style="--i:${i}" class="${cls(x.st)}" title="${esc(x.name)}: ${STATE_WORDS[x.st] || esc(x.st)}"></i>`).join("")}</div></div>
+    <div class="grp ${here === 1 ? "here" : ""}" style="flex:${Math.max(path.length, 3)}"><span class="tag"><b>Build</b> &middot; ${buildSays}</span>
+      <div class="segs">${path.length ? path.map((p, i) => `<i style="--i:${i + setup.length}" class="${cls(p.state)}" title="${esc(p.name)}"></i>`).join("") : `<i class="none"></i>`}</div></div>`;
+}
+
+// ---- a long step: what it's built on, read while it runs. The questions for the next brief go in the brief box ----
+const unitText = t => esc(String(t || "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>");
+const unitOf = id => (toolbox.layers || []).flatMap(l => l.concepts).find(c => c.id === id);
+function renderMeanwhile(s) {
+  const list = ((s.meanwhile || {}).learn || []).map(it => ({ ...(unitOf(it.concept) || {}), ...it })).filter(it => it.title || it.concept), box = $("meanwhile");
+  box.hidden = !list.length;
+  if (!list.length) return;
+  const at = Math.min(Number(saved("mw")) || 0, list.length - 1), it = list[at], known = unitOf(it.concept);
+  box.innerHTML = `<div class="cell mw">${head("While this runs", s.now ? "A few minutes on what this step is built on." : "What this step is built on.")}
+    ${list.length > 1 ? `<div class="chips">${list.map((x, i) => `<button class="chip" data-mw="${i}" aria-pressed="${i === at}">${esc(x.title || x.concept)}</button>`).join("")}</div>` : ""}
+    <h2>${esc(it.title || it.concept)}</h2>
+    ${it.problem ? `<span class="tag">The problem it solves</span><p>${unitText(it.problem)}</p>` : ""}
+    ${it.what ? `<span class="tag">What it is</span><p>${unitText(it.what)}</p>` : ""}
+    ${it.here ? `<span class="tag">On your build</span><p class="here">${unitText(it.here)}</p>` : ""}
+    ${known ? `<div class="chips folded"><button class="chip quiet" data-act="${esc(known.id)}">Got it? Explain it here &rarr;</button></div>` : ""}</div>`;
+}
+const decideOf = s => ((s.next_brief || {}).decide || []).filter(d => d && d.ask);
+const decideKey = d => "decide:" + String(d.ask).slice(0, 80);
+
+// ---- a learning step, done here and pasted back: explain a concept, or design a piece of the system ----
+// The tutor sets `activity`. The learner can also open "explain" for a concept themselves, from the map.
+const ACT_FIELDS = { explain: [["words", "In my words", "It's the..."], ["check", "I'd check it by", "reading back..."]],
+  architect: [["how", "How it works", "The camera finds a block, then..."], ["working", "It's working when", "9 of 10 tries..."], ["risk", "What could go wrong", "it could reach past the table"]] };
+const actOf = s => s.activity || (saved("act") ? { kind: "explain", concept: saved("act"), local: true } : null);
+const actKind = a => a.kind === "architect" ? "architect" : "explain";
+const actFields = a => (a.fields || ACT_FIELDS[actKind(a)]).map(f => Array.isArray(f) ? f : [f.key, f.label, f.hint || ""]);
+const actTitle = a => a.title || ((toolbox.layers || []).flatMap(l => l.concepts).find(c => c.id === a.concept) || {}).title || a.concept || "";
+const actId = a => `${actKind(a)}:${a.concept || a.title || ""}:${a.ask || ""}`.slice(0, 140);
+const actGet = (a, k) => saved(`act:${actId(a)}:${k}`);
+const actParts = a => { try { return JSON.parse(actGet(a, "parts") || "[]"); } catch (e) { return []; } };
+function actText(a) {
+  const parts = actParts(a).map(k => CAP_NAME[k]).filter(Boolean), body = actFields(a).filter(([k]) => actGet(a, k)).map(([k, label]) => `${label}: ${actGet(a, k)}`);
+  if (!body.length && !parts.length) return "";
+  return [actKind(a) === "architect" ? `My design for: ${a.ask || actTitle(a)}` : `My explanation of ${actTitle(a)}:`,
+    ...(parts.length ? [`Parts: ${parts.join(", ").toLowerCase()}.`] : []), ...body].join("\n");
+}
+function renderActivity(s) {
+  const a = actOf(s), box = $("activity");
+  box.hidden = !a;
+  $("think").parentElement.hidden = !!a;   // one thing to do at a time: the brief box waits while an activity is open
+  if (!a) { box.dataset.id = ""; return; }
+  const id = actId(a), typing = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.akey;
+  if (typing && box.dataset.id === id) return;   // never redraw under someone's typing
+  box.dataset.id = id;
+  const arch = actKind(a) === "architect", pick = arch && a.parts !== false, parts = new Set(actParts(a));
+  box.innerHTML = `<div class="cell act">${head(arch ? "Your turn to design" : "Your turn to explain", "Answer here, then copy it into the chat.", a.local ? `<div class="links"><button class="small" data-act="">Not now</button></div>` : "")}
+    <div class="tag">${esc(actTitle(a))}</div><h2>${esc(a.ask || (arch ? `Design something that uses ${actTitle(a)}.` : "What is it, and why does it matter here?"))}</h2>
+    ${pick ? num(1, "Pick the parts") + `<div class="chips">${CAPS.flatMap(g => g[1]).map(([k, name]) => `<button class="chip" data-apart="${k}" aria-pressed="${parts.has(k)}">${name}</button>`).join("")}</div>` + num(2, "Say how it works") : ""}
+    <div class="fields">${actFields(a).map(([k, label, hint]) => `<label><span class="tag">${esc(label)}</span><textarea rows="3" data-akey="${esc(k)}" placeholder="${esc(hint)}">${esc(actGet(a, k))}</textarea></label>`).join("")}</div>
+    ${num(pick ? 3 : "&darr;", "Copy it, then paste it in the chat")}
+    <pre class="brief" id="answer"></pre><button class="main" id="copyact">Copy for the chat</button></div>`;
+  $("answer").textContent = actText(a) || "Your answer shows up here, ready to paste.";
+}
+
+function renderExtras(s) {
+  const path = s.path || [], v = s.video;
+  $("path").hidden = !path.length; $("watch").hidden = !v;
+  $("extras").hidden = !path.length && !v;
+  $("extras").classList.toggle("solo", !path.length || !v);
+  const at = path.findIndex(p => p.state !== "done");
+  if (path.length) $("path").innerHTML = `${head("Your path", "The steps to the finished project.")}<ol class="path">${path.map(p =>
+    `<li class="${esc(p.state || "")}">${esc(p.name)}${p.basis ? `<span class="pill">${esc(p.basis)}</span>` : ""}${p.takes && p.state !== "done" ? ` <small class="muted">${esc(p.takes)}</small>` : ""}${p.needs ? `<br><span class="tag">${esc(p.needs)}</span>` : ""}</li>`).join("")}</ol>`;
+  if ($("watch").dataset.id === (v ? v.id : "")) return;   // don't reload a playing video
+  $("watch").dataset.id = v ? v.id : "";
+  if (v) $("watch").innerHTML = `${head("From Viam", "A video. It loads only when you press play.")}<h2>${esc(v.title)}</h2><div class="video" id="video"><button data-video="${esc(v.id)}">&#9654; Load from YouTube</button></div>`;
+}
+
+// What they've made along the way: fragments and modules, theirs to reuse.
+const KINDS = { fragment: ["Fragment", "Config to reuse"], module: ["Module", "Logic to reuse"], inline_module: ["Inline module", "Logic, written in the app"], ml_model: ["ML model", ""], dataset: ["Dataset", ""] };
+function renderMade(s) {
+  const made = Object.entries(s.made || {}).filter(([, v]) => v);
+  $("made").hidden = !made.length;
+  if (!made.length) return;
+  $("made").innerHTML = `<div class="cell">${head("What you've made", "Yours to reuse on any machine.")}
+    <div class="tiles">${made.map(([name, v]) => `<div class="tile made">
+      <div class="name"><span>${esc(name)}</span><span class="pill">${esc((KINDS[v.kind] || [v.kind || ""])[0])}</span></div>
+      ${v.what ? `<p>${esc(v.what)}</p>` : ""}
+      ${[].concat(v.on || []).length ? `<div class="badges"><span class="tag">On</span>${[].concat(v.on).map(n => `<span class="badge">${esc(n)}</span>`).join("")}</div>` : `<div class="tag">Not on a machine yet</div>`}
+      ${v.step ? `<div class="tag">From step ${esc(v.step)}</div>` : ""}</div>`).join("")}</div></div>`;
+}
+
+let record = {}, toolbox = { layers: [] };
+// Four levels. The ask the page writes is the one that takes a concept to the next.
+const LEVELS = [["", "Not met", "Teach me"], ["met", "Met", "Check me on"], ["explained", "Explained", "Let me architect with"], ["architected", "Architected", ""]];
+const HOW = { met: "You used it in your build.", explained: "You said it in your own words, and how you'd check it.", architected: "After explaining it, you designed with it on a new problem." };
+function renderLearn(s) {
+  const r = s.record || record, mine = (r && r.concepts) || [], layers = toolbox.layers || [];
+  $("learn").hidden = !layers.length;
+  if ($("learn").hidden) return;
+  const stateOf = c => (mine.find(m => m.id === c.id || m.title === c.title) || {}).state || "";
+  const all = layers.flatMap(l => l.concepts), tally = st => all.filter(c => stateOf(c) === st).length;
+  const layer = layers.find(l => String(l.number) === saved("layer")), pick = all.find(c => c.id === saved("concept"));
+  const home = pick && layers.find(l => l.concepts.includes(pick));
+  // Up to three concepts one answer from the next level: explained ones first, then the latest met.
+  const lv = c => LEVELS.find(L => L[0] === stateOf(c)), recent = id => mine.findIndex(m => m.id === id || m.title === (all.find(c => c.id === id) || {}).title);
+  const up = [...all.filter(c => stateOf(c) === "explained"), ...all.filter(c => stateOf(c) === "met").sort((a, b) => recent(b.id) - recent(a.id))].slice(0, 3).map(c => [c, lv(c)]);
+  const at = pick ? LEVELS.findIndex(L => L[0] === stateOf(pick)) : 0, ask = pick && LEVELS[at][2] ? `${LEVELS[at][2]}: ${pick.title}` : "";
+  const card = pick ? `<div class="tag">${esc(home.name)}</div><h2>${esc(pick.title)}</h2>
+      <div class="ladder">${LEVELS.map((L, i) => `<span class="${i <= at ? "on" : ""} ${i === at ? "here" : ""}">${L[1]}</span>`).join("")}</div>
+      <p>${esc(pick.you_can)}</p>
+      ${at < 3 ? `<p class="muted"><span class="tag">Next: ${LEVELS[at + 1][1]}</span><br>${HOW[LEVELS[at + 1][0]]}</p>${at === 1 ? `<button class="main" data-act="${esc(pick.id)}">Explain it on this page</button>` : `<button class="main" data-copy="${esc(ask)}">Copy for the chat: ${esc(ask)}</button>`}` : `<p class="muted">${HOW.architected}</p>`}
+      ${at < 3 ? `<div class="other"><span class="tag">Or meet it in a project</span><div class="chips" style="margin-top:.4rem">${ideasOf(s).map((it, i) => !(it.concepts || []).includes(pick.id) ? "" : s.project
+          ? `<button data-copy="${esc("Re-route. I want to build: " + it.title)}">${esc(it.title)}</button>`
+          : `<button data-idea="${i}" aria-pressed="${modeOf(s) === "plan" && saved("idea") === it.title}">${esc(it.title)}</button>`).join("")}
+        <button data-copy="${esc("Suggest a project that uses: " + pick.title)}">Ask for one that uses it</button></div></div>` : ""}`
+    : layer ? `<div class="tag">Layer ${layer.number}</div><h2>${esc(layer.name)}</h2>
+      <div class="names">${layer.concepts.map(c => `<button data-concept="${esc(c.id)}"><i class="sq ${stateOf(c)}"></i>${esc(c.title)}</button>`).join("")}</div>`
+    : `<div class="tag">How it works</div><h2>Pick a square, or a layer's name.</h2>
+      <p class="muted">Each square is one Viam concept. The page writes the line to paste in the chat.</p>
+      ${LEVELS.slice(1).map(L => `<p><i class="sq ${L[0]}"></i> <b>${L[1]}.</b> <span class="muted">${HOW[L[0]]}</span></p>`).join("")}`;
+  $("learn").innerHTML = `<div class="cell">${head("What you've learned", saved("fold:learn") === "1" ? "One square is one Viam concept. Press a square to ask for it." : "Your progress through Viam's concepts.")}
+    <div class="score">${LEVELS.map(L => `<div><i class="sq ${L[0]}"></i><b>${tally(L[0])}</b><span class="tag">${L[1]}</span></div>`).join("")}</div>
+    ${up.length ? `<div class="nudge"><div class="num"><b>&uarr;</b><span>Move one up</span><small>Using a concept gets it to met. Explain it, then design with it, to take it further.</small></div>
+      <div class="chips">${up.map(([c, L]) => `<button class="chip" ${L === LEVELS[1] ? `data-act="${esc(c.id)}"` : `data-copy="${esc(L[2] + ": " + c.title)}"`}><i class="sq ${L[0]}"></i> ${esc(c.title)}<small>${L === LEVELS[1] ? "explain it here" : "ask for a design task"} &rarr;</small></button>`).join("")}</div></div>` : ""}
+    <div class="chips"><button class="chip quiet" data-fold="learn">${saved("fold:learn") === "1" ? "Hide the concepts" : `Show all ${all.length} concepts`}</button>
+      <button class="chip quiet" data-fold="share" aria-pressed="${saved("fold:share") === "1"}">Share your progress</button></div>
+    <div class="learn folded" ${saved("fold:learn") === "1" ? "" : "hidden"}><div class="map">${layers.map(l => `<div class="lrow ${l === (home || layer) ? "open" : ""}">
+        <button class="lname" data-layer="${l.number}"><span class="tag">${l.number}</span> ${esc(l.name)}</button>
+        <div class="sqs">${l.concepts.map(c => `<button class="sq ${stateOf(c)}" data-concept="${esc(c.id)}" title="${esc(c.title)}" aria-label="${esc(c.title)}" aria-pressed="${c === pick}"></button>`).join("")}</div>
+        <span class="tag">${l.concepts.filter(stateOf).length}/${l.concepts.length}</span></div>`).join("")}</div>
+      <div class="card">${card}</div></div></div>`;
+}
+
+// ---- share: a note drafted from the record, read here, and posted by the learner on the public repo ----
+let draft = {}, draftTimer = 0, partErrors = [];
+const githubLink = u => typeof u === "string" && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/(new\?|\d+)/.test(u) ? u : "";
+const SAMPLE_NOTE = "## Learning note: Sam\n\n**Milestone:** a session\n\n**Building:** an arm that sorts blocks by color. 2 steps done.\n\n**Concepts:** 5 met in my project, 2 explained, 1 architected.\n\n### What I can do now\n\n- **Reference frames**: explained it\n\n(In the prototype this is a sample. On your own page it's written from your record.)";
+function loadDraft() {
+  if (DEMO) { draft = { text: SAMPLE_NOTE, link: "", fits: true }; return showDraft(); }
+  const q = new URLSearchParams({ surprised: saved("share:surprised"), next: saved("share:next") });
+  fetch("note?" + q, { cache: "no-store" }).then(r => r.json()).then(d => { draft = d; showDraft(); }).catch(() => { draft = { why: "The page can't reach its server. Ask your tutor to start it again." }; showDraft(); });
+}
+function showDraft() {
+  const pre = $("note"); if (!pre) return;
+  const thread = githubLink((state.share || {}).thread), link = thread || githubLink(draft.link);
+  pre.textContent = draft.text || draft.why || "Writing your note...";
+  $("post").href = link || "#"; $("post").setAttribute("aria-disabled", String(!link || !draft.text));
+  $("post").textContent = thread ? "Open your group's thread" : "Open it on GitHub";
+  $("posthow").textContent = !draft.text ? "" : thread ? "Copy the note, then paste it as a comment on the thread. It appears under your GitHub username."
+    : draft.fits ? "It opens a new post on this project's GitHub with the note filled in. You press the button there to post it, under your GitHub username."
+    : "Your note is too long for a link. Copy it, then paste it into the post that opens.";
+}
+function renderShare(s) {
+  const open = saved("fold:share") === "1", box = $("share");
+  box.hidden = !open;
+  if (!open) { box.dataset.on = ""; return; }
+  if (box.dataset.on) return showDraft();   // already drawn: keep their typing, refresh the link
+  box.dataset.on = "1";
+  const f = (key, label, hint) => `<label><span class="tag">${label}</span><textarea rows="2" data-skey="${key}" placeholder="${hint}">${esc(saved("share:" + key))}</textarea></label>`;
+  box.innerHTML = `<div class="cell">${head("Share your progress", "Public, on this project's GitHub. Your choice, every time.", `<div class="links"><button class="small" data-fold="share">Close</button></div>`)}
+    ${num(1, "Add your words", "Optional")}<div class="fields">${f("surprised", "What surprised me", "the arm refused a move I thought was fine")}${f("next", "What I want to build next", "a second arm that...")}</div>
+    ${num(2, "Read what will be public", "Your nickname, your counts and your words. No keys, machine names or IDs.")}<pre class="brief note" id="note"></pre>
+    ${num(3, "Post it yourself", "Nothing is sent from this page.")}
+    <div class="twobtn"><button class="main" id="copynote">Copy the note</button><a class="main" id="post" target="_blank" rel="noopener noreferrer"></a></div>
+    <p class="muted" id="posthow" style="margin:.6rem 0 0"></p></div>`;
+  loadDraft();
+}
+
+// The state is written by an agent, so nothing in it is taken as given: a field of the wrong shape is dropped, not drawn.
+const isObj = v => !!v && typeof v === "object" && !Array.isArray(v);
+const objs = v => (Array.isArray(v) ? v : v == null ? [] : [v]).filter(isObj);
+const strs = v => (Array.isArray(v) ? v : v == null ? [] : [v]).filter(x => typeof x === "string" || typeof x === "number").map(String);
+function tidy(raw) {
+  const s = isObj(raw) ? { ...raw } : {};
+  for (const k of ["map", "tools", "have", "problem", "now", "video", "made", "meanwhile", "next_brief", "activity", "share", "record"]) if (!isObj(s[k])) delete s[k];
+  for (const k of ["headline", "project", "next", "idle", "handoff"]) if (typeof s[k] !== "string") delete s[k];
+  for (const k of ["needs_you", "path", "ideas", "open"]) if (k in s) s[k] = objs(s[k]);
+  for (const k of ["map", "tools", "made"]) if (s[k]) s[k] = Object.fromEntries(Object.entries(s[k]).filter(([, v]) => isObj(v)));
+  if (s.have) s.have = { ...s.have, machines: objs(s.have.machines).filter(m => typeof m.name === "string" && m.name).map(m => ({ ...m, resources: isObj(m.resources) ? m.resources : undefined, flags: strs(m.flags) })) };
+  if (s.problem) s.problem = { ...s.problem, facts: objs(s.problem.facts) };
+  if (s.now) s.now = { ...s.now, stages: objs(s.now.stages), stage: Number(s.now.stage) || 0, started: Number(s.now.started) || 0 };
+  if (s.ideas) s.ideas = s.ideas.filter(i => typeof i.title === "string").map(i => ({ ...i, uses: strs(i.uses), concepts: strs(i.concepts) }));
+  if (s.meanwhile) s.meanwhile = { learn: (Array.isArray(s.meanwhile.learn) ? s.meanwhile.learn : []).map(x => typeof x === "string" ? { concept: x } : x).filter(isObj) };   // a bare unit id is enough: the page fills the card from the unit
+  if (s.next_brief) s.next_brief = { ...s.next_brief, for: typeof s.next_brief.for === "string" ? s.next_brief.for : "", decide: objs(s.next_brief.decide).filter(d => typeof d.ask === "string" && d.ask) };
+  if (s.activity) s.activity = { ...s.activity, fields: Array.isArray(s.activity.fields) && s.activity.fields.every(f => isObj(f) && typeof f.key === "string" && typeof f.label === "string") && s.activity.fields.length ? s.activity.fields : undefined };
+  if (s.record) s.record = { concepts: objs(s.record.concepts).filter(c => typeof c.title === "string" || typeof c.id === "string") };
+  return s;
+}
+
+function render(s) {
+  state = tidy(s);
+  $("headline").textContent = state.headline || "Your build";
+  $("project").textContent = state.project ? `Project: ${state.project}` : "";
+  // Each part draws on its own: one field of the wrong shape must not stop the rest of the page.
+  const typing = document.activeElement && document.activeElement.tagName === "TEXTAREA";
+  const thinkIfCalm = s => { if (!typing || $("think").dataset.mode !== modeOf(s)) renderThink(s); };
+  const handoff = s => { let hand = $("handoff");
+    if (s.handoff && !hand) { hand = document.createElement("div"); hand.id = "handoff"; hand.className = "handoff"; document.querySelector("header").after(hand); }
+    if (hand) { if (s.handoff) hand.innerHTML = esc(s.handoff) + openLink(s); else hand.remove(); } };
+  partErrors = [];
+  for (const part of [renderBar, renderMap, renderHave, renderProblem, renderNow, renderMeanwhile, renderActivity, thinkIfCalm, renderExtras, renderMade, renderLearn, renderShare, handoff])
+    try { part(state); } catch (e) { partErrors.push(`${part.name}: ${e.message}`); console.warn("companion: a part of the page couldn't be drawn", part.name, e); }
+}
+
+function calmThink() {   // redraw the builder, but never under someone's typing
+  if (!(document.activeElement && document.activeElement.tagName === "TEXTAREA")) renderThink(state);
+}
+
+function copy(text, button, said) {
+  const done = () => { const was = button.textContent; button.textContent = said || "Copied. Paste it in the chat."; setTimeout(() => button.textContent = was, 2200); };
+  const fallback = () => { const a = document.createElement("textarea"); a.value = text; document.body.append(a); a.select(); try { document.execCommand("copy"); done(); } catch (e) {} a.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  const d = t.dataset;
+  if (d.cap) { picked.has(d.cap) ? picked.delete(d.cap) : picked.add(d.cap); keep("picked", JSON.stringify([...picked])); renderThink(state); }
+  else if (d.mw) { keep("mw", d.mw === "0" ? "" : d.mw); renderMeanwhile(state); }
+  else if (d.apart) { const a = actOf(state), set = new Set(actParts(a)); set.has(d.apart) ? set.delete(d.apart) : set.add(d.apart); keep(`act:${actId(a)}:parts`, JSON.stringify([...set])); renderActivity(state); }
+  else if ("act" in d) { keep("act", d.act); renderActivity(state); if (d.act) $("activity").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  else if (t.id === "copyact") { const text = actText(actOf(state)); if (text) copy(text, t); }
+  else if (d.fold) { keep("fold:" + d.fold, saved("fold:" + d.fold) === "1" ? "" : "1"); renderHave(state); renderThink(state); renderLearn(state); renderShare(state); if (d.fold === "share" && saved("fold:share") === "1") $("share").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  else if (t.id === "copynote") { if (draft.text) copy(draft.text, t, "Copied."); }
+  else if (d.keepas) { keep("keepas", saved("keepas") === d.keepas ? "" : d.keepas); renderThink(state); }
+  else if (d.idea) {
+    const it = ideasOf(state)[+d.idea], on = saved("idea") !== it.title;
+    keep("idea", on ? it.title : ""); if (on) keep("fresh", "1");
+    picked.clear(); if (on) (it.uses || []).filter(k => CAP_NAME[k]).forEach(k => picked.add(k));
+    keep("picked", JSON.stringify([...picked])); renderHave(state); renderThink(state); renderLearn(state);
+    if (on && t.closest("#learn")) $("think").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  else if (d.layer) { keep("layer", saved("layer") === d.layer && !saved("concept") ? "" : d.layer); keep("concept", ""); renderLearn(state); }
+  else if (d.concept) { keep("concept", saved("concept") === d.concept ? "" : d.concept); renderLearn(state); }
+  else if (d.machine) { keep("machine", saved("machine") === d.machine ? "" : d.machine); renderHave(state); renderThink(state); }
+  else if ("ours" in d) { keep("ours", saved("ours") === d.ours ? "" : d.ours); renderThink(state); }
+  else if ("fresh" in d) { keep("fresh", d.fresh); renderHave(state); renderThink(state); }
+  else if ("problem" in d) { keep("problem", d.problem); renderHave(state); renderThink(state); }
+  else if (t.id === "copy") { const text = briefText(state); if (text) copy(text, t); }
+  else if (d.copy) copy(d.copy, t);
+  else if (d.video) $("video").innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.video)}" title="Video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+});
+document.addEventListener("input", e => {
+  const skey = e.target.dataset && e.target.dataset.skey;
+  if (skey) { keep("share:" + skey, e.target.value); clearTimeout(draftTimer); draftTimer = setTimeout(loadDraft, 500); return; }
+  const akey = e.target.dataset && e.target.dataset.akey, a = akey && actOf(state);
+  if (a) { keep(`act:${actId(a)}:${akey}`, e.target.value); $("answer").textContent = actText(a) || "Your answer shows up here, ready to paste."; return; }
+  const key = e.target.dataset && e.target.dataset.key; if (!key) return;
+  keep(key, e.target.value);
+  $("brief").textContent = briefText(state) || "Your words show up here, ready to paste.";
+});
+setInterval(() => { const c = $("clock"); if (c && state.now) c.textContent = clock(state.now.started); }, 1000);
+setTimeout(() => document.body.classList.remove("opening"), 1800);   // the page rises into place once, as it opens. Later redraws are still.
+
+// ---- live: the tutor writes .learner/companion.json, and scripts/companion.py serves it at /state ----
+let lastState = "", lastRecord = "";
+async function poll() {
+  try {
+    const s = await (await fetch("state", { cache: "no-store" })).json(), raw = JSON.stringify(s);
+    if (raw !== lastState) { lastState = raw; render(s); }   // only on a change: a redraw replays nothing and steals no focus
+    $("live").textContent = "Your build · live";
+  } catch (e) { $("live").textContent = "Your build · not connected"; }
+}
+
+// ---- prototype: scripted learners, so the whole start can be clicked through ----
+const RESUME = "Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.";
+const V1 = { id: "WYUs2msp5gw", title: "Viam Robotics: See What You Can Build" };
+const V2 = { id: "mZ3F8urZuA8", title: "Viam is the harness for physical AI" };
+const RULE = "- **One rule:** I set up freely on machines I create and on this computer. I ask first before anything that costs money, moves real hardware, changes a machine I didn't create, or deletes.";
+const mapOf = (org, machine, orgNote, machineNote) => ({ you: { state: "done" }, agent: { state: "done" }, org: { state: org, note: orgNote }, machine: { state: machine, note: machineNote } });
+const steps = (names, a, doing) => names.map(([name, needs, basis, takes], i) => ({ name, needs, basis, takes, state: i < a ? "done" : i === a && doing ? "doing" : "todo" }));
+const NEW_PATH = [["One simulated arm you can look at", "machine, arm", "", "a few minutes, mostly a download"], ["A camera that sees the blocks", "camera, frames"], ["Find the red ones", "vision"], ["Pick one up", "motion, gripper"], ["Sort ten in a row, counted", "a success rate", "", "the longest: ten runs"]];
+const BOOT = stage => ({ title: "Starting your simulated arm", started: 1, stage, stages: [
+  { name: "Create the machine", why: "A machine starts as a name and an empty config in Viam." },
+  { name: "Start viam-server here", why: "viam-server makes this computer the machine. It fetches its config from Viam." },
+  { name: "Download the simulation module", why: "The config names a module in the registry. This is the slow part." },
+  { name: "Bring up the arm", why: "The module starts the arm, and the machine reports it as a resource." }],
+  watch: "the **LOGS** tab in the Viam app" });
+const MEANWHILE = { learn: [
+  { concept: "machine", title: "Machine", here: "Yours is named sam-arm-1. Right now it's a name and an empty config in Viam, waiting for this computer." },
+  { concept: "viam-server", title: "viam-server", here: "It's starting on this computer now. When it connects, sam-arm-1 goes online." },
+  { concept: "module-registry", title: "The registry", here: "Your simulated arm comes from a module in the registry. That download is the slow stage." }] };
+const NEXT_BRIEF = { for: "A camera that sees the blocks", decide: [
+  { ask: "Where does the camera sit?", why: "Its place becomes a frame, and every pick depends on it.", hint: "above the table, looking down" },
+  { ask: "What should it see?", why: "This sets where it points and how wide it looks.", hint: "the whole table, or only the bin" }] };
+const toolsOf = (mcp, server, app) => ({ mcp: { state: mcp }, skills: { state: "done", note: "fetched as files" }, browser: { state: "done" }, app: { state: app || "done" },
+  server: { state: server }, cli: { state: "later" }, sdk: { state: "later" } });
+const INSTALL = { title: "Getting this computer ready", started: 1, stage: 0, stages: [{ name: "Install viam-server", why: "The program that makes a computer a Viam machine." }, { name: "Install the Viam CLI" }] };
+
+function fresh(route) {
+  const cold = route === "cold", noMcp = route === "nomcp", install = route === "fresh", m = [];
+  const serverAt = i => route === "ready" ? "done" : i === 0 ? "todo" : i === 1 ? "working" : "done";
+  const say = (tutor, learner, s) => { const on = s.map.org.state === "done";
+    m.push({ tutor, learner, state: { tools: toolsOf(on ? "done" : m.length < 2 ? "needs_you" : "working", serverAt(m.length), on || !cold || m.length >= 2 ? "done" : "needs_you"), ...s } }); };
+  const brief = "(picks an idea on the page, adds one line, pastes) I want to build: an arm that sorts blocks by color. It's working when: ten red blocks are in the red bin.";
+  if (cold || noMcp) {
+    const todo = (a, b, c) => [...(cold ? [{ title: "Create a Viam account", detail: "It's free to start. Come back here when you're in.", url: "https://app.viam.com/", label: "Open the Viam app", done: a }] : []),
+      { title: "Let your agent in", detail: "Sign in when the browser opens. Your agent then acts as you.", done: b },
+      { title: "New session, paste one line", detail: "An agent loads its tools at the start of a session.", copy: RESUME, done: c }];
+    say(`**Hi, I'm your Viam tutor. Let's build a robot.**\n- **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together.\n- **${cold ? "Three" : "Two"} things need you** before I can reach Viam. They're on the page I opened for you.\n- **That page** has every concept. As we build, I'll ask you to explain or architect parts, and we'll track it there.\n${RULE}\nA name for you, and a yes or no to the rule?`, "Sam. Yes.",
+      { headline: `${cold ? "Three" : "Two"} steps from a robot`, map: mapOf("needs_you", "todo", "Not connected yet."), needs_you: todo(false, false, false), idle: "Waiting for your name and your yes." });
+    say(`**Thanks, Sam. I'm getting this computer ready while you sign in.**\n- **No waiting on me:** the page has project ideas, and a box for your own.\nWhat do you want to build?`, brief,
+      { headline: "Getting ready while you sign in", map: mapOf("needs_you", "working", "Not connected yet."), needs_you: todo(cold, false, false), now: INSTALL, video: V1 });
+    say(`**Good project. The whole path is on your page.**\n- **One last thing from you:** open a new session here and paste the line.\n- **Then I start on the arm.**`, "(new session, pastes the line)",
+      { project: "An arm that sorts blocks by color", headline: "One restart from a robot", map: mapOf("needs_you", "todo", "Signed in. Tools load next session."), needs_you: todo(true, true, false), idle: "This computer is ready.", path: steps(NEW_PATH, 0, false) });
+    say(`**I'm connected. First up: a simulated arm you can look at.**\n- **Your organization is empty**, so we start clean.\n- **I'm starting it now.** The page shows each stage, and why.\n- **This takes a few minutes.** Your page shows what's starting and why, and two questions that become your next brief.`, "(writes the next brief on the page)",
+      { project: "An arm that sorts blocks by color", headline: "Step 1 of 5 is starting", map: mapOf("done", "working", "Connected. No machines yet."), now: BOOT(2), meanwhile: MEANWHILE, next_brief: NEXT_BRIEF, next: "the arm, in the **3D SCENE** tab", path: steps(NEW_PATH, 0, true), video: V2 });
+  } else {
+    say(`**Hi, I'm your Viam tutor. Let's build a robot.**\n- **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together.\n- **I'm connected to Viam.** Your organization has no machines yet.\n- **A page for you:** I opened one beside this chat. It has every concept. As we build, I'll ask you to explain or architect parts, and we'll track it there.\n${RULE}\nA name for you, and a yes or no to the rule?`, "Sam. Yes.",
+      { headline: "One step from a robot", map: mapOf("done", "todo", "Connected. No machines yet."), idle: "Waiting for your name and your yes." });
+    say(`**Thanks, Sam.**${install ? "\n- **I'm installing viam-server** while we talk." : ""}\n- **The page has project ideas**, and a box for your own.\nWhat do you want to build?`, brief,
+      { headline: "What do you want to build?", map: mapOf("done", install ? "working" : "todo", "Connected. No machines yet."), now: install ? INSTALL : null, idle: "Ready when you are.", video: V1 });
+    say(`**Good project. First up: a simulated arm you can look at.**\n- **The whole path is on your page.**\n- **I'm starting on the arm now.** The page shows each stage, and why.\n- **This takes a few minutes.** Your page shows what's starting and why, and two questions that become your next brief.`, "(writes the next brief on the page)",
+      { project: "An arm that sorts blocks by color", headline: "Step 1 of 5 is starting", map: mapOf("done", "working", "Connected."), now: BOOT(1), meanwhile: MEANWHILE, next_brief: NEXT_BRIEF, next: "the arm, in the **3D SCENE** tab", path: steps(NEW_PATH, 0, true), video: V2 });
+  }
+  say(`**Your arm is up.**\n- **What I read:** six joints, one gripper.\n- **Look:** I opened it for you in the **3D SCENE** tab.\n- **For the camera, next:** the two questions on your page are still there. Your answers are the brief.\nWhat do you see?`, "An arm on a table!",
+    { project: "An arm that sorts blocks by color", headline: "Your arm is up", handoff: "Your arm is up. The browser now shows it in the Viam app's 3D SCENE tab.", map: mapOf("done", "done", "Connected. 1 machine.", "Online. 1 arm, 1 gripper."), idle: "Nothing is running.", next_brief: NEXT_BRIEF, path: steps(NEW_PATH, 1, false), open: { machine: "sam-arm-1", tab: "3d-scene" },
+      have: { machines: [{ name: "sam-arm-1", location: "Home", status: "online", last: "now", resources: { arm: 1, gripper: 1, simulation: 1 } }] },
+      record: { concepts: [{ title: "Machine", state: "explained" }, { title: "Machine configuration", state: "met" }, { title: "Arm", state: "met" }, { title: "MuJoCo module", state: "met" }] } });
+  return m;
+}
+
+const SET_UP = { mcp: { state: "done" }, skills: { state: "done", note: "installed" }, browser: { state: "done" }, app: { state: "done" }, cli: { state: "later" }, sdk: { state: "later" } };
+function halfway() {
+  const m = [], say = (tutor, learner, s) => m.push({ tutor, learner, state: { tools: SET_UP, ...s } });
+  const have = (read, pick, up) => ({ read: "10:42", chosen: pick ? "sorter-cell" : "", machines: [
+    Object.assign({ name: "sorter-cell", location: "Garage", status: up ? "online" : "offline", last: up ? "now" : "6 days ago" }, read ? { resources: { arm: 1, gripper: 1, camera: 1, data_manager: 1 }, flags: ["Data capture syncs while online. That bills."] } : {}),
+    { name: "desk-cam", location: "Garage", status: "online", last: "now" }, { name: "old-test", location: "Garage", status: "never", last: "" }] });
+  const PATH = (a, doing, b1, b2) => steps([["An arm and gripper that answer", "arm, gripper", b1], ["A camera, placed where it really is", "camera, frames", b2], ["Find the blocks by color", "vision"], ["Pick the one it found", "motion"], ["Sort ten in a row, counted", "a success rate"]], a, doing);
+  const project = "sorter-cell: sort ten blocks by color, on its own";
+  const org = "Connected. 3 machines.";
+  say(`**Hi, I'm your Viam tutor. You've already started, so I looked first.**\n- **Your organization has three machines.** They're on the page I opened for you. I changed nothing.\n- **That page** has every concept. As we build, I'll ask you to explain or architect parts, and we'll track it there.\n- **One rule:** your machines I only read, until you say one is ours. I ask first before anything that costs money, moves real hardware, or deletes.\nA name for you, and a yes or no to the rule?`, "Sam. Yes.",
+    { headline: "You've already started", map: mapOf("done", "todo", org, "None is ours yet."), have: have(false, false) });
+  say(`**Thanks, Sam.**\n- **Pick the project on the page:** press a machine's name. I'll read that one's config, and only that one.\n- **Or start something new.** The ideas are there too.\nWhich is it?`,
+    "(presses sorter-cell on the page, writes three lines, pastes) I'm carrying on with: sorter-cell. Today it: picks up a block when I type where it is. Finished, it: sorts ten blocks by color on its own. You can change sorter-cell.",
+    { headline: "Which one is the project?", map: mapOf("done", "todo", org, "None is ours yet."), have: have(false, false), idle: "Waiting for you to pick." });
+  say(`**I read sorter-cell. You're further along than you might think.**\n- **It has** an arm, a gripper and a camera. No vision service. So it can pick, and it can't find.\n- **Two flags:** it's offline, and data capture is on, which bills while it runs. Your call.\n- **You do:** start viam-server on its computer, then tell me.`, "It's up. Leave capture on.",
+    { project, headline: "Two of five steps are in your config", map: mapOf("done", "needs_you", org, "sorter-cell is offline."), have: have(true, true), idle: "Waiting for sorter-cell.",
+      needs_you: [{ title: "Bring sorter-cell online", detail: "Start viam-server on the computer it runs on." }, { title: "Data capture: keep it on, or turn it off", detail: "It bills while the machine is online." }], path: PATH(0, false, "in your config, not checked", "in your config, not checked") });
+  say(`**It's online, and it answers.**\n- **What I read:** six joints, a 640 by 480 image, the gripper 150 mm past the arm's end.\n- **Look:** I opened sorter-cell for you in the **3D SCENE** tab.\nDoes the scene match your bench?`, "Yes, except the real camera is higher than that.",
+    { project, headline: "Steps 1 and 2 answered", handoff: "sorter-cell is online. The browser now shows it in the Viam app's 3D SCENE tab.", open: { machine: "sorter-cell", tab: "3d-scene" }, map: mapOf("done", "done", org, "sorter-cell is online and ours."), have: have(true, true, true), idle: "Nothing is running.", path: PATH(2, false, "checked today", "checked today") });
+  say(`**Good catch. That saves us a bad pick later.**\n- **The config says** the camera is 400 mm up. That's a number to measure.\n- **So we fix the camera's frame first**, before anything depends on it.\nHow high is the lens above the table, in millimeters?`, "620. And keep this bench so I can reuse it.",
+    { project, headline: "Step 2 of 5: the camera's frame", map: mapOf("done", "done", org, "sorter-cell is online and ours."), have: have(true, true, true), idle: "Waiting for your measurement.",
+      record: { concepts: [{ title: "Arm", state: "architected" }, { title: "Gripper", state: "met" }, { title: "Camera", state: "met" }, { title: "Reference frames", state: "met" }] },
+      path: PATH(1, true, "checked today", "reopened: didn't match the bench") });
+  say(`**620 it is. Next: finding the blocks by color.**\n- **Updated and read back:** the camera's frame.\n- **Kept:** the arm, gripper and camera are now a fragment. A second cell can start from it.\n- **One for you:** I put a question on your page. Answer it there and paste it back.`, "(answers on the page, pastes) My explanation of Reference frames: In my words: the arm reaches for where the camera says a block is, so a wrong camera frame puts every pick off by the same amount. I'd check it by: reading the frame back and measuring one known point.",
+    { project, headline: "Step 3 of 5: find the blocks", map: mapOf("done", "done", org, "sorter-cell is online and ours."), have: have(true, true, true), idle: "Waiting for your brief.",
+      made: { "sam-sorter-bench": { kind: "fragment", what: "An arm, a gripper and a camera, placed as on the bench.", on: ["sorter-cell"], step: 2 } },
+      activity: { kind: "explain", title: "Reference frames", ask: "Why did the camera's height matter?" },
+      record: { concepts: [{ title: "Arm", state: "architected" }, { title: "Gripper", state: "met" }, { title: "Camera", state: "explained" }, { title: "Reference frames", state: "met" }, { title: "Fragments", state: "met" }] },
+      path: PATH(2, false, "checked today", "checked today") });
+  say(`**Exactly. That's reference frames explained.**\n- **It's on your page**, under what you've learned.\n- **Now you design one.** The blocks will arrive on a moving belt. I put the challenge on your page.\n- **Design it there** and paste it back. I'll build exactly what you design.`, "(picks parts on the page, writes three lines, pastes) My design for: The blocks arrive on a moving belt. Design how the cell finds one and picks it. Parts: arm, gripper, camera, vision, motion. How it works: the camera finds a block and its speed, and the arm goes to where it will be. It's working when: 8 of 10 picks. What could go wrong: the belt is faster than the plan.",
+    { project, headline: "Step 3 of 5: find the blocks", map: mapOf("done", "done", org, "sorter-cell is online and ours."), have: have(true, true, true), idle: "Waiting for your brief.",
+      made: { "sam-sorter-bench": { kind: "fragment", what: "An arm, a gripper and a camera, placed as on the bench.", on: ["sorter-cell"], step: 2 } },
+      activity: { kind: "architect", title: "Reference frames", ask: "The blocks arrive on a moving belt. Design how the cell finds one and picks it." },
+      record: { concepts: [{ title: "Arm", state: "architected" }, { title: "Gripper", state: "met" }, { title: "Camera", state: "explained" }, { title: "Reference frames", state: "explained" }, { title: "Fragments", state: "met" }] },
+      path: PATH(2, false, "checked today", "checked today") });
+  return m;
+}
+
+function broken() {
+  const m = [], say = (tutor, learner, s) => m.push({ tutor, learner, state: { tools: SET_UP, ...s } });
+  const have = read => ({ read: "10:42", chosen: read ? "sorter-cell" : "", machines: [
+    Object.assign({ name: "sorter-cell", location: "Garage", status: "online", last: "now" }, read ? { resources: { arm: 1, gripper: 1, camera: 1, module: 1 } } : {}),
+    { name: "desk-cam", location: "Garage", status: "online", last: "now" }] });
+  const org = "Connected. 2 machines.", said = "The arm stopped moving yesterday. No error.";
+  const facts = n => [{ text: "sorter-cell is online", source: "part status", ok: true }, { text: "The arm is in the config", source: "config", ok: true },
+    { text: "The arm's module failed to start", source: "LOGS tab", ok: false }, { text: "The module's version is set to latest, and it updated yesterday", source: "config", ok: false }].slice(0, n);
+  say(`**Hi, I'm your Viam tutor. You've already started, so I looked first.**\n- **Your organization has two machines.** They're on the page I opened for you. I changed nothing.\n- **That page** has every concept. As we build, I'll ask you to explain or architect parts, and we'll track it there.\n- **One rule:** your machines I only read, until you say one is ours. I ask first before anything that costs money, moves real hardware, or deletes.\nA name for you, and a yes or no to the rule?`, "Sam. Yes. But honestly I'm here because my arm stopped working.",
+    { headline: "You've already started", map: mapOf("done", "todo", org, "None is ours yet."), have: have(false) });
+  say(`**Then that comes first.**\n- **Three boxes on the page:** which machine, what it should do, what it does instead.\n- **I'll only read.** Nothing changes until you say so.`,
+    "(presses Something isn't working, picks sorter-cell, pastes) The problem is on: sorter-cell. It should: move when I press a key. Instead it: does nothing, with no error. I already tried: restarting viam-server.",
+    { headline: "What's wrong?", map: mapOf("done", "todo", org, "None is ours yet."), have: have(false), problem: { said: "My arm stopped working." }, idle: "Waiting for the details." });
+  say(`**Two things check out, so the fault is past them.**\n- **It's online**, and the arm is in the config.\n- **Next, the logs.** Through my tools that bills a little, so I opened the **LOGS** tab for you instead.\nThere's a red line near the top. What does it say?`, "Something about a module failing to start.",
+    { headline: "Narrowing it down", map: mapOf("done", "working", org, "sorter-cell: online, arm silent."), have: have(true), problem: { machine: "sorter-cell", said, facts: facts(2) }, idle: "Reading, not changing.", next: "the **LOGS** tab" });
+  say(`**Found it. You read that log line right.**\n- **The cause:** the arm's module didn't start. Its version is set to latest, and a new one came out yesterday.\n- **The fix is one line of config:** pin the version that worked.\n- **It changes your machine**, so it's your call.\nPin it?`, "Yes, pin it.",
+    { headline: "Found it", map: mapOf("done", "needs_you", org, "sorter-cell: a module won't start."), have: have(true), problem: { machine: "sorter-cell", said, cause: "The arm's module updated itself and no longer starts", facts: facts(4) },
+      needs_you: [{ title: "Say yes or no to pinning the module's version", detail: "It changes sorter-cell's config. It can be changed back." }], idle: "Waiting for your yes." });
+  say(`**Pinned, and the arm answers.**\n- **Read back just now:** six joints.\n- **Look:** I opened the **CONTROL** tab. Try a key.\n- **What you just learned:** version pinning. Latest means a module can change under you.\nKeep building on sorter-cell, or is that all for today?`, "It moves! Let's keep going.",
+    { headline: "Fixed: the arm answers", handoff: "The arm answers again. The browser now shows sorter-cell in the Viam app's CONTROL tab.", open: { machine: "sorter-cell", tab: "control" }, map: mapOf("done", "done", org, "sorter-cell is online and ours."), have: have(true),
+      problem: { machine: "sorter-cell", said, cause: "Fixed: the module's version is pinned", facts: [...facts(2), { text: "The module starts", source: "LOGS tab", ok: true }, { text: "The arm reports six joints", source: "read just now", ok: true }] }, idle: "Nothing is running." });
+  return m;
+}
+
+function startDemo() {
+  $("demo").hidden = false; $("says").hidden = false;
+  const routes = [["halfway", "Arrives with a project half built"], ["broken", "Arrives with a problem"], ["cold", "Cold start: no Viam account"], ["nomcp", "Has an account, agent not connected"],
+                  ["fresh", "Connected, nothing installed"], ["ready", "Connected and installed"]];
+  $("route").innerHTML = routes.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+  const build = r => r === "halfway" ? halfway() : r === "broken" ? broken() : fresh(r);
+  let list = build("halfway"), i = 0;
+  const show = () => {
+    const mo = list[i], s = JSON.parse(JSON.stringify(mo.state)); s.demo = true;
+    if (s.now) s.now.started = Math.floor(Date.now() / 1000) - 48;
+    render(s);
+    $("count").textContent = `${i + 1} / ${list.length}`;
+    $("says").innerHTML = `<div class="tag">Tutor, in the chat</div>` + mo.tutor.split("\n").map(p => p.startsWith("- ") ? `<p class="li">${rich(p.slice(2))}</p>` : `<p>${rich(p)}</p>`).join("") + `<p class="learner"><span class="tag">Learner</span> ${esc(mo.learner)}</p>`;
+    $("prev").disabled = i === 0; $("next").disabled = i === list.length - 1;
+  };
+  $("route").onchange = () => { ["machine", "fresh", "ours", "problem"].forEach(k => keep(k, "")); list = build($("route").value); i = 0; show(); };
+  $("prev").onclick = () => { if (i > 0) { i--; show(); } };
+  $("next").onclick = () => { if (i < list.length - 1) { i++; show(); } };
+  show();
+}
+
+// ---- /?selftest: draw the page from states no tutor should send, and say what held ----
+async function selfTest() {
+  const lines = [], check = (name, ok, detail) => lines.push(`${ok ? "ok  " : "FAIL"} ${name}${ok || !detail ? "" : ": " + String(detail).slice(0, 300)}`);
+  const settle = () => new Promise(r => setTimeout(r, 400));
+  const draw = st => { try { render(st); return [...partErrors]; } catch (e) { return ["render: " + e.message]; } };
+  const X = '<img src=x onerror="window.__xss=1">"><script>window.__xss=1</scr' + 'ipt>', J = "javascript:window.__xss=1", long = "no-break-".repeat(40), para = "This sentence is here to be long. ".repeat(30);
+  const keys = ["headline", "project", "map", "tools", "have", "problem", "now", "next", "idle", "needs_you", "path", "video", "handoff", "open", "ideas", "made", "meanwhile", "next_brief", "activity", "share", "record"];
+  const wrong = ["text", 7, true, [], ["a", 1, null], {}, { a: 1 }, [{}], [null], { state: 5, machines: "x", learn: "x", decide: "x", stages: "x", facts: "x", concepts: "x", thread: 5, kind: 5, fields: "x", title: 5, ask: 5 },
+    { machines: [null, 5, "x", { resources: "x", flags: "x" }, { name: "m", resources: "x", flags: 5 }], learn: [null, 5, {}], decide: [null, 5, {}], stages: [null, 5, {}], stage: "x", started: "x", concepts: [null, 5, {}], fields: [null, 5, {}], you: 5, mcp: 5, x: null, facts: [null, {}], on: "x" }];
+  let bad = []; for (const k of keys) for (const w of wrong) bad.push(...draw({ project: "p", path: [{ name: "a", state: "doing" }], [k]: w }).map(e => `${k}: ${e}`));
+  for (const w of [null, undefined, "x", 5, [], [1]]) bad.push(...draw(w));
+  check(`${keys.length * wrong.length + 6} states with a field of the wrong shape all draw`, !bad.length, [...new Set(bad)].join(" | "));
+  bad = []; let moments = 0; for (const list of [fresh("cold"), fresh("nomcp"), fresh("fresh"), fresh("ready"), halfway(), broken()]) for (const m of list) { moments++; bad.push(...draw(m.state)); }
+  check(`all ${moments} moments of the six scripted learners draw`, !bad.length, [...new Set(bad)].join(" | "));
+  bad = draw({ headline: X, project: X, map: { you: { state: X, note: X }, org: { state: "needs_you", note: X } }, tools: { mcp: { state: X, note: X }, [X]: { state: "done", name: X, note: X } },
+    have: { org: X, chosen: X, machines: [{ name: X, id: X, location: X, status: X, last: X, resources: { arm: 1, [X]: 2 }, flags: [X] }] }, problem: { title: X, facts: [{ ok: true, text: X, source: X }] },
+    now: { title: X, expect: X, stage: 1, stages: [{ name: X, why: X }, { name: X, why: X }], watch: X }, next: X, idle: X, handoff: X, video: { id: X, title: X },
+    needs_you: [{ title: X, detail: X, copy: X, url: J, label: X }, { title: X, url: "https://evil.example/app.viam.com", label: "x" }, { title: "c", url: "https://app.viam.com/machine/abc/connect", label: "keys" }, { title: "d", url: "https://app.viam.com.evil.example/", label: "x" }, { title: "e", url: "https://app.viam.com@evil.example/", label: "x" }],
+    path: [{ name: X, needs: X, state: X, basis: X, takes: X }], open: [{ url: J, label: X }, { url: 'https://docs.viam.com/"onmouseover="window.__xss=1', label: X }, { machine: X, tab: X }, { place: X }, { machine: X, tab: "connect" }],
+    ideas: [{ title: X, uses: [X, "arm"], concepts: [X], note: X }], made: { [X]: { kind: X, what: X, on: [X], step: X } }, meanwhile: { learn: [{ concept: X, title: X, what: X, problem: X, here: X }] },
+    next_brief: { for: X, decide: [{ ask: X, why: X, hint: X }] }, activity: { kind: "architect", title: X, concept: X, ask: X }, share: { thread: J }, record: { concepts: [{ id: X, title: X, state: X }] } });
+  await settle();
+  const page = document.querySelector(".wrap"), links = () => [...page.querySelectorAll("a[href]")].map(a => a.getAttribute("href")).filter(h => h !== "#");
+  const allowed = h => { try { const u = new URL(h); return u.protocol === "https:" && ["app.viam.com", "docs.viam.com", "www.viam.com", "github.com"].includes(u.host) && !/\/connect/.test(u.pathname); } catch (e) { return false; } };
+  check("a state full of markup draws", !bad.length, bad.join(" | "));
+  check("no markup from the state runs or becomes an element", !window.__xss && !page.querySelector('img[src="x"]') && ![...page.querySelectorAll("*")].some(e => [...e.attributes].some(a => /^on/i.test(a.name))));
+  check("no link leaves for a host that isn't Viam's, or for the CONNECT tab", links().every(allowed), links().filter(h => !allowed(h)).join(" "));
+  draw({ have: { org: "o", machines: [{ name: "m", id: "m1", status: "online" }] }, now: { title: "t", stages: [], watch: "w" }, open: [{ machine: "m", tab: "3d-scene" }, { place: "fragments" }, { url: "https://docs.viam.com/reference/mcp/", label: "The MCP reference" }], needs_you: [{ title: "a", url: "https://app.viam.com/", label: "Open the Viam app" }] });
+  const good = [...page.querySelectorAll("a[href^=https]")];
+  check("links to Viam are drawn, and open in a new tab", good.length >= 4 && good.every(a => a.target === "_blank" && allowed(a.getAttribute("href"))), good.map(a => a.getAttribute("href")).join(" "));
+  keep("fold:have", "1"); keep("fold:learn", "1");
+  bad = draw({ headline: para.slice(0, 300), project: para, map: { agent: { state: "done", note: long }, machine: { state: "working", note: long } }, tools: Object.fromEntries("mcp skills kit browser app server cli sdk a b c d".split(" ").map((k, i) => [k, { state: ["done", "working", "needs_you", "later", "todo"][i % 5], name: i > 7 ? long.slice(0, 60) : undefined, note: i % 3 ? undefined : para.slice(0, 80) }])),
+    have: { org: "o", machines: Array.from({ length: 60 }, (_, i) => ({ name: i % 7 ? "machine-" + i : long, id: "m" + i, location: "Loc " + i % 9, status: ["online", "offline", "never"][i % 3], resources: { arm: 2, gripper: 1, camera: 3, vision: 1, module: 4 }, flags: i % 5 ? [] : [para.slice(0, 120)] })) },
+    now: { title: para.slice(0, 160), started: 1, expect: "about ten minutes", stage: 6, stages: Array.from({ length: 12 }, (_, i) => ({ name: "Stage " + i + " " + long.slice(0, 70), why: para.slice(0, 260) })), watch: para.slice(0, 200) }, next: para.slice(0, 200),
+    needs_you: Array.from({ length: 9 }, (_, i) => ({ title: "Thing " + i + " " + long.slice(0, 50), detail: para.slice(0, 220), copy: "x".repeat(300), done: i < 2 })),
+    path: Array.from({ length: 12 }, (_, i) => ({ name: "Step " + i + ": " + para.slice(0, 120), needs: long, state: i < 4 ? "done" : i === 4 ? "doing" : "todo", takes: i % 2 ? para.slice(0, 60) : "" })),
+    made: Object.fromEntries(Array.from({ length: 40 }, (_, i) => [i % 6 ? "thing-" + i : long + i, { kind: ["fragment", "module", "inline_module", "ml_model", "dataset"][i % 5], what: para.slice(0, 30 + i * 9), on: Array.from({ length: i % 8 }, (_, j) => "machine-" + j) }])),
+    meanwhile: { learn: Array.from({ length: 8 }, (_, i) => ({ concept: "c" + i, title: long.slice(0, 40 + i), what: para, problem: para, here: para.slice(0, 300) })) }, next_brief: { for: para.slice(0, 100), decide: Array.from({ length: 7 }, (_, i) => ({ ask: "Question " + i + "? " + long, why: para.slice(0, 160), hint: long })) } });
+  await settle();
+  const width = document.documentElement.clientWidth, spill = [...page.querySelectorAll("*")].filter(e => e.clientWidth > 0 && getComputedStyle(e).display !== "inline" && getComputedStyle(e).overflowX === "visible" && e.scrollWidth > e.clientWidth + 2 && !e.matches(".node"));
+  check(`a build with 60 machines, 12 steps, 40 things made and names with no spaces draws`, !bad.length, bad.join(" | "));
+  check(`nothing is wider than the page at ${width}px (narrow the window and reload to test a phone)`, document.documentElement.scrollWidth <= width + 2 && !spill.length, spill.slice(0, 5).map(e => e.tagName + "." + e.className).join(" "));
+  render({}); const viam = viamProjects[0];   // one of Viam's tutorials, picked: its card, what it takes, and the line it adds to the brief
+  if (viam) { keep("idea", viam.title); renderThink(state); }
+  check(`Viam's ${viamProjects.length} tutorial projects draw, and a picked one shows its steps and goes into the brief`,
+    viamProjects.length > 0 && document.querySelectorAll("#think .guided li").length === viam.steps.length && briefText(state).includes(`(project: ${viam.id})`)
+    && [...document.querySelectorAll("#think .guided a[href]")].every(a => allowed(a.href)), `${viamProjects.length} loaded`);
+  keep("idea", "");
+  ["fold:have", "fold:learn"].forEach(k => keep(k, "")); render({ headline: "Self-test" });
+  const failed = lines.filter(l => l.startsWith("FAIL")).length, out = document.createElement("pre");
+  window.selftest = { passed: lines.length - failed, failed, lines }; document.title = `Self-test: ${lines.length - failed} of ${lines.length} passed`;
+  out.className = "brief"; out.style.cssText = "max-width:1028px;margin:1rem auto;white-space:pre-wrap;border-left:4px solid " + (failed ? "#fff" : "var(--accent)");
+  out.textContent = `${document.title}\n\n${lines.join("\n")}\n\nThe server has its own: python3 scripts/check_companion.py`; document.body.prepend(out); scrollTo(0, 0);
+}
+
+if (SELFTEST) Promise.all([fetch("concepts").then(r => r.json()).then(t => { toolbox = t; }).catch(() => {}), fetch("projects").then(r => r.json()).then(list => { viamProjects = asIdeas(list); }).catch(() => {})]).then(selfTest);
+else if (DEMO) startDemo();
+else {
+  const pollRecord = async () => { try { const r = await (await fetch("record", { cache: "no-store" })).json(), raw = JSON.stringify(r);
+    if (raw !== lastRecord) { lastRecord = raw; record = r; renderLearn(state); calmThink(); } } catch (e) {} };
+  render({}); poll(); pollRecord(); setInterval(poll, 2000); setInterval(pollRecord, 10000);
+}
+if (!SELFTEST && location.protocol !== "file:") fetch("projects").then(r => r.json()).then(list => { viamProjects = asIdeas(list); renderThink(state); renderLearn(state); }).catch(() => {});
+if (!SELFTEST) fetch("concepts").then(r => r.json()).then(t => { toolbox = t; renderLearn(state); calmThink(); renderActivity(state); renderMeanwhile(state); }).catch(() => {});
+</script>
+</body>
+</html>

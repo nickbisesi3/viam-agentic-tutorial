@@ -43,7 +43,7 @@ It is also meant to be where the work of Viam's teams comes together for a learn
 
 ## How it works
 
-You are the engineering lead, and your agent is the crew.
+You direct, and your agent builds.
 
 1. **You bring a project.** Drive a robot arm live, teach an arm by showing it, sort things by color, catch a ball, or something of your own. It's the spine of every session.
 2. **The tutor lays out a path.** Four to seven steps that cover your whole project, shown up front as "Step N of M". A step is one working piece of your project, small enough to finish and show someone. The tutor says what it needs: "Your picker needs to know where the block is. That means a camera and the frame system."
@@ -89,22 +89,29 @@ Three skills in `skills/` aren't concept units. `start-here` always runs first: 
 
 ## What you can learn
 
-There is one credential per concept unit. You can earn one at any step that uses the concept.
+You make progress through each concept in four levels:
 
-A right answer in the moment doesn't earn a credential. You use the concept in your project, explain it, and say how you'd check it worked. Then it takes later evidence too: you recall it at least fifteen minutes on, you use it on a changed problem with at most one hint, or you explain it to another person. Where a concept came with a design decision, you can talk through the decision: the logic, not the answer.
+| Level | What it means |
+|---|---|
+| Not met | Your project hasn't used it yet |
+| Met | You used it in your build |
+| Explained | You said it in your own words and how you'd check it worked, or recalled it later |
+| Architected | You designed with it yourself on a changed problem, with at most one hint, or taught it to someone |
 
-[`credentials/README.md`](../credentials/README.md) has the rule. [`guide/viam-courses.md`](../guide/viam-courses.md) and [`guide/viam-videos.md`](../guide/viam-videos.md) name Viam's lessons and videos for each concept.
+Your record sets the level, not the tutor's say-so. Where a concept came with a design decision, you can talk through the decision: the logic, not the answer.
+
+[`docs/EVALUATION.md`](EVALUATION.md) has the evidence for each level. [`guide/viam-courses.md`](../guide/viam-courses.md) and [`guide/viam-videos.md`](../guide/viam-videos.md) name Viam's lessons and videos for each concept.
 
 ## What you take away
 
 - **Progress that survives a restart.** The tutor keeps `.learner/progress.md`, so a new session picks up where you stopped.
 - **A record of what you can do.** `.learner/log.jsonl` holds your project, your briefs, what you predicted and how sure you were, the concepts you met, the design decisions you made and why, what you showed or explained, the problems you caught in the agent's evidence, and how much help you needed. `python3 scripts/learner_report.py` turns it into a report ([`examples/report.md`](../examples/report.md)).
-- **Credentials.** One per concept unit, such as reference frames or obstacles. You earn one by evidence: you used the concept in your project, you explained it, there's later evidence that it stuck or carried over, and where the unit lists facts Viam can show, the tutor re-reads them from your machine with read-only tools. Each one gets a card you can download as a PDF ([`credentials/README.md`](../credentials/README.md)).
-- **A learning note.** At a milestone the tutor drafts a short note on what you learned. You choose whether to post it for your host.
+- **Progress through concepts.** Each concept you use, such as reference frames or obstacles, moves from met to explained to architected as your record gathers the evidence. Where the unit lists facts Viam can show, the tutor re-reads them from your machine with read-only tools.
+- **A learning note.** "Share your progress" on your page drafts a short note from your record: what you can do now, what surprised you, what you'd build next. You read it, and you choose whether to post it on this project's GitHub or your group's thread. [Notes people have shared](https://github.com/nickbisesi3/viam-agentic-tutorial/issues?q=is%3Aissue+in%3Atitle+%22Learning+note%22).
 - **Viam's own teaching, at the right moment.** Where Viam has a lesson, a video, or a docs page for a concept, the unit names it, and the tutor brings it into the conversation when the concept comes up ([Viam's courses](../guide/viam-courses.md)).
 - **Something to watch during a wait.** While a module downloads or a model trains, the tutor suggests one of [Viam's own videos](../guide/viam-videos.md) for what you're doing. Watching is optional.
 
-Everything stays on your computer unless you choose to post a learning note. A credential is a claim: checked by your tutor agent, not verified by a host, and issued by this community project, not by Viam. [`docs/EVALUATION.md`](EVALUATION.md) says what is measured and what isn't.
+Everything stays on your computer unless you choose to post a learning note. Your progress is your own: read from your record by your tutor agent, not verified by a host, and not issued by Viam. [`docs/EVALUATION.md`](EVALUATION.md) says what is measured and what isn't.
 
 ## Hosting a group
 
@@ -131,13 +138,13 @@ CLAUDE.md        a pointer to AGENTS.md, for an agent that looks for that file n
 VERSION          the repo version the tutor stamps on each session
 prompts/         the one line that starts a learner or a host, and the fallbacks
 skills/          three skills, each a SKILL.md: start-here, the host's assistant, and the lab checks
-concepts/        the toolbox: the concept units, one file per layer, and the index built from them
+concepts/        the toolbox: the concept units, one file per layer, and the index and `toolbox.json` built from them
 sources/         Viam's own work this repo builds on, and what it doesn't use yet
-guide/           for you: how a project pulls in concepts, design decisions, directing agents, what's possible, Viam's courses, and Viam's videos
-credentials/     the rule for earning a credential, and the list of them, built from the units
+guide/           for you: how a project pulls in concepts, design decisions, directing agents, what's possible, Viam's courses and videos, and the links a tutor may point at
+companion/       the companion page: a live view of your build, beside the chat
 fragments/       Viam fragments, used as checkpoints when you're stuck on a unit
 templates/       a new concept unit, a simulation test, the experiment scripts, a notes thread, an observer's sheet
-scripts/         the lint, the toolbox builder, the report, the teaching audit, the cards, the notes, the dashboard, the lab checks, stop_all, and teleop
+scripts/         the lint, the toolbox builder, the companion page's server, the report, the teaching audit, the notes, the dashboard, the lab checks, stop_all, and teleop
 examples/        two learner records and everything the scripts make from them
 records/         learning notes hosts have kept, one folder per group
 docs/            for maintainers and hosts
@@ -150,7 +157,6 @@ In `docs/`:
 | `METHODOLOGY.md` | The method, and the contract every concept unit follows |
 | `CLIENTS.md` | What your agent needs, and how to connect it to Viam |
 | `EVALUATION.md` | The learner record, what each kind of evidence shows, learning notes, and how to read them |
-| `CREDENTIALS.md` | A design for credentials a host can verify. Not built |
 | `FACILITATING.md`, `LAB-CARD.md` | Running a group session, and the handout for it |
 | `TESTING.md` | How to test a unit, and the record of what has been run |
 | `LAB-CHECKS.md` | What can only be settled on a live account, in the lab, or with real learners. `scripts/lab_check.py` runs and records the checks, and `skills/verify-in-the-lab` walks an agent through them |

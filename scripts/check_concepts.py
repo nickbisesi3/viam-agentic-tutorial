@@ -13,7 +13,7 @@ It checks six things:
      and use Viam's own wording for its product.
   5. Each fragment in fragments/ is valid JSON, is listed in fragments/README.md,
      and gives every variable a default.
-  6. concepts/README.md and credentials/concepts.json are current, and
+  6. concepts/README.md and concepts/toolbox.json are current, and
      sources/sources.json is well formed.
 """
 import json
@@ -49,7 +49,7 @@ PRODUCT_NAMES = re.compile(
 )
 ALLOWED_PHRASES = ["CLAUDE.md"]
 NEUTRAL_PATHS = ["AGENTS.md", "README.md", "CONTRIBUTING.md", "skills", "guide", "concepts",
-                 "templates", "fragments", "examples", "prompts", "credentials", "sources",
+                 "templates", "fragments", "examples", "prompts", "sources",
                  "docs/METHODOLOGY.md", "docs/FACILITATING.md", "docs/ADOPTING.md", "docs/OVERVIEW.md",
                  ".github/ISSUE_TEMPLATE"]
 
@@ -348,10 +348,10 @@ def main():
 
     stale = []
     for target, text in ((build_toolbox.CONCEPTS / "README.md", build_toolbox.index_md),
-                         (ROOT / "credentials" / "concepts.json", build_toolbox.concepts_json)):
+                         (build_toolbox.CONCEPTS / "toolbox.json", build_toolbox.toolbox_json)):
         if not target.exists() or target.read_text() != text(build_toolbox.load_layers()):
             stale.append(f"{target.relative_to(ROOT)} is out of date: run python3 scripts/build_toolbox.py")
-    failed |= report("the toolbox index and the credential list are current", stale)
+    failed |= report("the toolbox index and concepts/toolbox.json are current", stale)
 
     for path in sorted((ROOT / "skills").glob("*/SKILL.md")):
         failed |= report(f"skills/{path.parent.name}", check_skill(path))

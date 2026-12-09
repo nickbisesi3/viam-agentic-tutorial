@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Build the toolbox index and the credential list from the concept units.
+"""Build the toolbox, for people and for scripts, from the concept units.
 
 Standard library only. The units in concepts/NN-<layer>.md are the one place a
 concept is written. This script reads them and writes:
 
-  concepts/README.md         the toolbox: every layer and unit, for the tutor and the learner
-  credentials/concepts.json  one credential per unit, for scripts/credential.py and the reports
+  concepts/README.md     the toolbox: every layer and unit, for the tutor and the learner
+  concepts/toolbox.json  the same list for the scripts: the reports, the audit and the companion page
 
 Run it after changing a unit. CI fails if either file is out of date.
 `--check` writes nothing and exits 1 if a file would change.
@@ -23,9 +23,6 @@ UNSOURCED = "Without a source yet"
 LINK = re.compile(r"\[([^\]]+)\]\((https://[^)\s]+)\)")
 READ_ONLY_TOOLS = ["list_organizations", "list_organization_locations", "list_machines",
                    "read_part_status", "read_simulation", "read_machine_config", "list_datasets"]
-LEARNER_EVIDENCE = ("Used it in their own project, explained it in their own words, and said how they'd "
-                    "check it worked. Where the concept came with a design decision, talked through the "
-                    "requirement that drove it.")
 
 
 def layer_files():
@@ -89,8 +86,10 @@ def concept_entry(unit):
         "layer": unit["layer"],
         "unit": f"concepts/{unit['file']}",
         "status": fields.get("Status", ""),
+        "what": fields.get("What it is", ""),
+        "problem": fields.get("The problem", ""),
         "you_can": fields.get("End state", ""),
-        "evidence": {"learner": LEARNER_EVIDENCE, "viam": facts(fields.get("Viam can show"))},
+        "viam_can_show": facts(fields.get("Viam can show")),
         "needs": ids_in(fields.get("Needs")),
         "go_deeper": [{"title": title, "url": url} for title, url in LINK.findall(fields.get("Viam teaches it", ""))],
         "sources": [url for _, url in LINK.findall(fields.get("Source", ""))],
@@ -102,9 +101,8 @@ def concept_entry(unit):
     return entry
 
 
-def concepts_json(layers):
+def toolbox_json(layers):
     data = {
-        "issuer": "viam-agentic-tutorial, a community project. Not issued or endorsed by Viam.",
         "status": "Built from the concept units by scripts/build_toolbox.py. Don't edit by hand.",
         "read_only_tools": READ_ONLY_TOOLS,
         "layers": [{"number": layer["number"], "name": layer["name"], "file": f"concepts/{layer['file']}"}
@@ -183,7 +181,7 @@ def main():
         print("no layer files found in concepts/")
         return 1
     targets = {CONCEPTS / "README.md": index_md(layers),
-               ROOT / "credentials" / "concepts.json": concepts_json(layers)}
+               CONCEPTS / "toolbox.json": toolbox_json(layers)}
     stale = [path for path, text in targets.items() if not path.exists() or path.read_text() != text]
     if "--check" in sys.argv:
         for path in stale:

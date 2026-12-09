@@ -16,7 +16,7 @@ You're always building your thing. The concepts arrive because the project neede
 | **Step** | One working piece of your project: small enough to finish and show someone |
 | **Concept** | One unit from the toolbox that a step needs. You meet it by using it |
 | **Toolbox** | All the concept units, in twelve layers (`concepts/README.md`) |
-| **Credential** | A record that you can use one concept, and what the evidence was (`credentials/README.md`) |
+| **Level** | How far you've come with one concept: not met, met, explained, or architected (`docs/EVALUATION.md`) |
 
 ## What a step is
 

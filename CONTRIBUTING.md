@@ -28,8 +28,8 @@ If you ran a unit's demonstration in any agent, add a line to the log in `docs/T
 2. Copy the section in `templates/concept/UNIT.md` into the layer file the concept belongs to, `concepts/NN-<layer>.md`.
 3. Follow the contract in `docs/METHODOLOGY.md`. Every command, tool name, and number needs a source: a docs page listed in `sources/viam-docs-pages.txt`, or an entry in `sources/sources.json` with the date you read it.
 4. Where Viam already teaches the concept, name the lesson, video, or docs page on the unit's **Viam teaches it:** line. If it's a course or a video that isn't in `guide/viam-courses.md` or `guide/viam-videos.md` yet, add it there.
-5. Run `python3 scripts/build_toolbox.py`. It rewrites `concepts/README.md` and `credentials/concepts.json` from the units. Don't edit those two by hand.
-6. Run `python3 scripts/check_concepts.py` and `python3 scripts/check_links.py`.
+5. Run `python3 scripts/build_toolbox.py`. It rewrites `concepts/README.md` and `concepts/toolbox.json` from the units. Don't edit those two by hand.
+6. Run `python3 scripts/check_concepts.py` and `python3 scripts/check_links.py`. If you changed what a tutor reads (`AGENTS.md`, a skill, a concept unit), run `python3 scripts/check_budget.py`: it fails when a session got dearer. If you changed the companion page or its server, also run `python3 scripts/check_companion.py`, and open the page's self-test (`companion/README.md`, "Testing it").
 7. Run the unit's demonstration on a live or simulated machine, in at least one agent, and add your line to the log in `docs/TESTING.md`. Until then its status is `written`, not `run`.
 8. Open a pull request. Say which agent you tested in, on what date, and what it cost.
 
@@ -69,7 +69,7 @@ Read from Viam's styles and docs on 2026-12-02.
 
 ## Generated files
 
-- After changing a unit, run `python3 scripts/build_toolbox.py` and commit what it rebuilds: `concepts/README.md` and `credentials/concepts.json`. The lint fails if either is out of date.
+- After changing a unit, run `python3 scripts/build_toolbox.py` and commit what it rebuilds: `concepts/README.md` and `concepts/toolbox.json`. The lint fails if either is out of date.
 - After changing a record, a unit, or a script, run `python3 scripts/build_examples.py` and commit what it rebuilds. CI fails if `examples/` is out of date.
 
 ## License

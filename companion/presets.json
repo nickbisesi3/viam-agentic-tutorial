@@ -1,0 +1,123 @@
+{
+ "start": {
+  "about": "The map and the trackers before anything is checked. Follow it with: tools mcp=done ...",
+  "state": {
+   "map": {
+    "you": {
+     "state": "done"
+    },
+    "agent": {
+     "state": "done"
+    },
+    "org": {
+     "state": "todo"
+    },
+    "machine": {
+     "state": "todo"
+    }
+   },
+   "tools": {
+    "mcp": {
+     "state": "todo"
+    },
+    "skills": {
+     "state": "todo"
+    },
+    "browser": {
+     "state": "todo"
+    },
+    "app": {
+     "state": "todo"
+    },
+    "server": {
+     "state": "later"
+    },
+    "cli": {
+     "state": "later"
+    },
+    "sdk": {
+     "state": "later"
+    }
+   }
+  }
+ },
+ "install": {
+  "about": "Getting the learner's computer ready: viam-server, then the Viam CLI.",
+  "state": {
+   "now": {
+    "title": "Getting this computer ready",
+    "stage": 0,
+    "stages": [
+     {
+      "name": "Install viam-server",
+      "why": "The program that makes a computer a Viam machine."
+     },
+     {
+      "name": "Install the Viam CLI",
+      "why": "The command line for modules, training and logs."
+     }
+    ]
+   },
+   "tools": {
+    "server": {
+     "state": "working"
+    }
+   }
+  }
+ },
+ "sim-arm": {
+  "about": "Starting a simulated arm on the learner's computer: four stages, each with its why. Move on with: stage 2",
+  "state": {
+   "now": {
+    "title": "Starting your simulated arm",
+    "expect": "a few minutes",
+    "stage": 0,
+    "stages": [
+     {
+      "name": "Create the machine",
+      "why": "A machine starts as a name and an empty config in Viam."
+     },
+     {
+      "name": "Start viam-server here",
+      "why": "viam-server makes this computer the machine. It fetches its config from Viam."
+     },
+     {
+      "name": "Download the simulation module",
+      "why": "The config names a module in the registry. This is the slow part."
+     },
+     {
+      "name": "Bring up the arm",
+      "why": "The module starts the arm, and the machine reports it as a resource."
+     }
+    ],
+    "watch": "the **LOGS** tab in the Viam app"
+   },
+   "map": {
+    "machine": {
+     "state": "working"
+    }
+   },
+   "meanwhile": {
+    "learn": [
+     "machine",
+     "viam-server",
+     "module-registry"
+    ]
+   }
+  }
+ },
+ "first-look": {
+  "about": "The slow work is over and the robot is up: clears the wait and marks the machine ready. Add 'handoff' and 'open' on top.",
+  "state": {
+   "now": null,
+   "meanwhile": null,
+   "next": null,
+   "map": {
+    "machine": {
+     "state": "done"
+    }
+   },
+   "idle": "Nothing is running."
+  }
+ }
+}

@@ -41,7 +41,6 @@ Write the clock time for each. Afterwards, compare with "Getting started" in the
 | They said a project, and the tutor showed its first steps | | | 8 or less |
 | First look at a robot | | | 15 or less |
 | First step done: they saw the evidence and judged it | | | 30 or less |
-| First credential, if any | | | none set |
 
 Did they have to leave the chat to connect Viam's MCP server? How long were they away?
 
