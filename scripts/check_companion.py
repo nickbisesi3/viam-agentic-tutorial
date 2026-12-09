@@ -102,7 +102,8 @@ def main():
             check(f"Viam's tutorial '{entry['id']}' has four to seven steps, units that exist, and a link from guide/viam-courses.md",
                   4 <= len(entry["steps"]) <= 7 and not bad and all(len(step["concepts"]) <= 4 for step in entry["steps"]) and entry["from"]["url"] in courses
                   and (not any(step.get("bills") for step in entry["steps"]) or entry.get("bills")), bad)
-        check("seven of Viam's tutorials are offered as projects", len(companion.projects()) == 7, len(companion.projects()))
+        kinds = [entry.get("kind", "tutorial") for entry in companion.projects()]
+        check("seven of Viam's tutorials and the Sim Jam challenge are offered as projects", kinds.count("tutorial") == 7 and kinds.count("challenge") == 1, kinds)
         code, said_unit = subprocess.run([sys.executable, str(HERE / "unit.py"), "reference-frames"], capture_output=True, text=True).returncode, ""
         check("one unit can be read by its id", code == 0)
         companion.write_state({})

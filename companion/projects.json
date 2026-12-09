@@ -1,6 +1,98 @@
 {
- "about": "Projects from Viam's own tutorials, each as a path of steps a tutor can guide. Each step names the part of Viam's tutorial it follows. The links are the ones in guide/viam-courses.md. `python3 scripts/companion.py project` lists them.",
+ "about": "Projects from Viam's own tutorials, and one from Viam's Sim Jam challenge, each as a path of steps a tutor can guide. Each step names the part of Viam's page it follows. The links are the ones in guide/viam-courses.md. `python3 scripts/companion.py project` lists them.",
  "projects": [
+  {
+   "id": "sim-jam",
+   "kind": "challenge",
+   "title": "A simulated robot task with a test that prints PASS or FAIL",
+   "from": {
+    "title": "Viam Sim Jam",
+    "url": "https://github.com/viamrobotics/sim-jam"
+   },
+   "hardware": "No robot. A laptop: MuJoCo runs on an Apple Silicon Mac or a Linux x86_64 laptop, and Isaac Sim runs in Viam's cloud.",
+   "here": "MuJoCo on this computer where it runs, otherwise a cloud simulation. The starter scene, check script and test sheet come from the event's host: ask where they are.",
+   "note": "No hardware needed \u00b7 Viam's hackathon challenge",
+   "uses": [
+    "simulation",
+    "module",
+    "arm",
+    "camera",
+    "motion"
+   ],
+   "bills": "A cloud simulation bills by the minute until stopped, to the organization's owner. In a group, follow the host's join line. MuJoCo on this computer doesn't bill.",
+   "steps": [
+    {
+     "name": "A starter scene running, where you can look at it",
+     "needs": "a simulator, a machine",
+     "concepts": [
+      "machine",
+      "config",
+      "mujoco-module",
+      "cloud-simulation"
+     ],
+     "part": "Pick a simulator and start from its working starter scene",
+     "takes": "a few minutes on this computer, mostly a download"
+    },
+    {
+     "name": "What PASS means, and the starter's test run once",
+     "needs": "a test with reset and run",
+     "concepts": [
+      "simjam-test-service",
+      "generic-service",
+      "docommand"
+     ],
+     "part": "A generic service named simjam-test, with reset and run"
+    },
+    {
+     "name": "Your scene: a robot, a sensor and a task",
+     "needs": "frames, a camera or sensor",
+     "concepts": [
+      "reference-frames",
+      "pose",
+      "camera",
+      "sensor"
+     ],
+     "part": "Turn a real-world challenge into a simulation you can test"
+    },
+    {
+     "name": "The task done once, and measured by the simulation",
+     "needs": "motion, a measured result",
+     "concepts": [
+      "motion-service",
+      "motion-planning",
+      "obstacles"
+     ],
+     "part": "run does your task once and returns passed, a summary and metrics"
+    },
+    {
+     "name": "A module that holds your simulation and its test",
+     "needs": "a module",
+     "concepts": [
+      "modules",
+      "module-generation",
+      "hot-reload"
+     ],
+     "part": "A Viam module on the Isaac Sim or MuJoCo path"
+    },
+    {
+     "name": "A demo script anyone can run, and the check script passing",
+     "needs": "an SDK",
+     "concepts": [
+      "sdks",
+      "fragments"
+     ],
+     "part": "A demo script that resets, runs once and prints PASS or FAIL, and the check script's output"
+    },
+    {
+     "name": "Handed to another team: the README, the recording, their test sheet",
+     "needs": "someone who hasn't seen it",
+     "concepts": [
+      "organizations-and-locations"
+     ],
+     "part": "A public repository, a 30-to-90-second recording, and a test sheet another team fills in"
+    }
+   ]
+  },
   {
    "id": "first-motor",
    "title": "A motor I run from the app, then from code",
@@ -64,7 +156,7 @@
    },
    "hardware": "A uFactory xArm6 with its finger gripper, an Intel RealSense D435 on the wrist, and a mini-PC.",
    "here": "Viam's tutorial is written for the xArm6. With no arm, start on a simulated arm on this computer, and say which parts change.",
-   "note": "Viam's uses an xArm6 · can start simulated",
+   "note": "Viam's uses an xArm6 \u00b7 can start simulated",
    "uses": [
     "arm",
     "gripper",
@@ -198,7 +290,7 @@
    },
    "hardware": "A USB webcam on a stand, five or more dice, a plain background, and a Mac or Linux computer running viam-server.",
    "here": "Needs a webcam and dice. Each training job runs in Viam's cloud.",
-   "note": "Needs a webcam · training bills",
+   "note": "Needs a webcam \u00b7 training bills",
    "bills": "Data capture and sync, and each training job, bill in Viam's cloud. Each is your call.",
    "uses": [
     "camera",
@@ -273,7 +365,7 @@
    },
    "hardware": "A uFactory xArm6 with a gripper, an SO-ARM101 leader arm, an Intel RealSense wrist camera, a USB webcam on a stand, two blocks, and an x86 Linux computer.",
    "here": "Written for two real arms, so the first move follows guide/real-hardware.md. Viam's page says the training job runs 45 to 60 minutes in the cloud.",
-   "note": "Needs two arms · training bills",
+   "note": "Needs two arms \u00b7 training bills",
    "bills": "Data capture and sync, and the training job, bill in Viam's cloud. Each is your call.",
    "uses": [
     "arm",
@@ -356,7 +448,7 @@
    },
    "hardware": "For each machine: an SDS011 Nova PM sensor, a single-board computer that runs viam-server, and a power supply.",
    "here": "Needs at least one sensor and a single-board computer. Synced data bills.",
-   "note": "Needs a sensor · sync bills",
+   "note": "Needs a sensor \u00b7 sync bills",
    "bills": "Data capture and sync bill in Viam's cloud. Your call.",
    "uses": [
     "sensor",

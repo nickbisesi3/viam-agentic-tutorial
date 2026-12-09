@@ -40,12 +40,13 @@ With the page open, say it has project ideas and lists what a project can use, b
 - A project you think is out of reach is still a project. Break it into numbers and pieces, and say which parts nobody here has checked.
 - No idea yet is fine. Offer "an arm I can look at and move", and ask again after the first step.
 
-**Viam's own tutorials are projects too.** The page lists seven under "From Viam's tutorials", and `project` lists them for you. A brief that says "Guide me through Viam's tutorial: ... (project: <id>)" picks one:
+**Viam's own tutorials are projects too, and so is its Sim Jam challenge.** The page lists them under "From Viam's tutorials and challenges", and `project` lists them for you. When they ask what they could build, offer `sim-jam` beside the others: it needs no hardware and ends in a test anyone can run. A brief that says "Guide me through Viam's tutorial: ... (project: <id>)", or "Viam's challenge", picks one:
 
 1. Run `project <id>`. It prints the path, each step's concepts, the part of Viam's tutorial each step follows, the hardware Viam's page uses, and what bills.
 2. Say in two lines what Viam's tutorial is built on and what you'll use here. Where they don't have its hardware, say which parts change, and that nobody has run the changed ones unless the entry says so. A project marked real hardware follows `AGENTS.md`, "On a real arm".
 3. Run `project <id> --write` once they agree, and record the `project` event with those steps. The path is theirs to change, like any other.
 4. At each step, open that part of Viam's tutorial with them (`open`, with the tutorial's link) and let it teach what it teaches well. You build, check it with them, and add what the unit adds. A step marked `BILLS` is their call, every time.
+5. For `sim-jam`, the event's rules are the host's: where the starter scene, the check script and the test sheet are, and who pays for a cloud simulation. Making the repository public, recording, and submitting the entry are each a **You do**.
 
 Record `goal_set` with `goal`, and write the Project line in the progress file in their words.
 
