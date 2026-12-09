@@ -6,11 +6,11 @@ Read this before you show the learner anything in the Viam app, or when you have
 
 | You have | Do this | Then guide by |
 |---|---|---|
-| A browser the learner can watch | Open app.viam.com in it in setup, then each view as it matters | Reading the page yourself and pointing at what's on it |
+| A browser the learner can watch | From the first look on, open each view in a new tab as it matters. Never in the tab that holds their page, and not in setup | Reading the page yourself and pointing at what's on it |
 | No such browser, and a shell on their computer | When there's a machine to show, open its page in their own browser: `open <address>` on macOS, `xdg-open <address>` on Linux. Say that you did | Asking what they see, one thing at a time |
 | Neither | Say where to look: app.viam.com, the location, the machine's name, the tab | Asking what they see |
 
-If the page doesn't load, or the learner declines the site, drop to the next route and add a friction line. It's never a blocker.
+If the page doesn't load, or the learner declines the site, drop to the next route and add a friction line. It's never a blocker. The learner's own way in is the link on their page, which opens the app in a new tab.
 
 ## Rules for your browser, on every machine
 
@@ -32,7 +32,6 @@ Opening the app isn't the lesson. Knowing their way around it is. Teach it like 
 
 | When | Open | Point at |
 |---|---|---|
-| Setup, once they're signed in | The app's first page | Their organization at the top, and the machines in their location |
 | The first look | The machine's **3D SCENE** tab | The arm, the frames, and the camera's point cloud if it has one |
 | After each config change | The **CONFIGURE** tab | The card for what you just added, beside the config the tool read back |
 | A camera or a sensor comes in | The **CONTROL** tab | That component's card. Look only: its controls are the learner's |

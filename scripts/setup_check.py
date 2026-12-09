@@ -34,7 +34,7 @@ def main():
     parser.add_argument("--page", action="store_true", help="show the results on the companion page")
     parser.add_argument("--offline", action="store_true", help="skip the check that uses the network")
     args = parser.parse_args()
-    lines, tools, failed = [], {}, False
+    lines, tools = [], {}
 
     def say(mark, text):
         lines.append(f"{mark:4} {text}")
@@ -53,6 +53,7 @@ def main():
     git = version(["git", "--version"])
     say("ok" if git else "FAIL", git or "git is missing: actions that need it become You do actions")
     say("ok", f"python3 {platform.python_version()}")
+    certificates = True
     if args.offline:
         say("skip", "certificates: not checked (--offline)")
     else:
@@ -60,22 +61,26 @@ def main():
             urllib.request.urlopen("https://app.viam.com", timeout=10)
             say("ok", "certificates: Python reached app.viam.com")
         except Exception as error:   # any failure here is the finding
-            reason = "Python can't verify certificates: skills/start-here/if-setup-fails.md" \
-                if "CERTIFICATE" in str(error).upper() else f"Python couldn't reach app.viam.com ({type(error).__name__})"
-            say("FAIL", f"certificates: {reason}")
+            certificates = "CERTIFICATE" not in str(error).upper()
+            say("later", "certificates: Python can't verify them. Nothing needs this yet. Fix it in the background before the first step that runs SDK code: skills/start-here/if-setup-fails.md"
+                if not certificates else f"certificates: Python couldn't reach app.viam.com ({type(error).__name__}). Try again when a step runs SDK code")
     found = {"server": ("viam-server", bool(shutil.which("viam-server"))), "cli": ("the Viam CLI", bool(shutil.which("viam"))),
              "sdk": ("the Viam Python SDK", importlib.util.find_spec("viam") is not None)}
     for key, (name, there) in found.items():
-        say("ok" if there else "no", f"{name}: {'installed' if there else 'not installed. Install it when a step needs it, and say what you install'}")
+        say("ok" if there else "later", f"{name}: {'installed' if there else 'not installed. Nothing needs it yet. Install it when a step does, and say what you install'}")
         tools[key] = {"state": "done", "note": "installed"} if there else {"state": "later"}
-    say("info", f"this computer: {platform.system()} {platform.machine()}")
-    say("you", "still yours: call list_organizations, read `using-viam`, open the Viam app and the companion page where they can see them")
     failed = any(line.startswith("FAIL") for line in lines)
+    say("info", f"this computer: {platform.system()} {platform.machine()}")
+    say("say", "In chat, mention only a FAIL line. A `later` line is not a problem and stays on the page." if failed
+        else "Nothing here blocks the start. Don't list these in chat: the page shows them.")
     print("\n".join(lines))
     if args.page:
         sys.path.insert(0, str(ROOT / "scripts"))
         import companion
         tools["sdk"]["name"] = "Viam Python SDK"
+        if not certificates:
+            tools["sdk"]["note"] = "Python's certificates need a fix first"
+        tools["computer"] = {"state": "needs_you", "note": "see the chat"} if failed else {"state": "done", "note": f"git, python3 {platform.python_version()}"}
         companion.write({"tools": tools})
     return 1 if failed else 0
 
