@@ -24,7 +24,7 @@ The demo's learners and machines are made up. The live page shows only what the 
 | A field of the wrong shape | Dropped, not drawn. Each part of the page draws on its own, so one bad field can't blank the rest | any |
 | What you already have | The learner's machines by name, each with a status dot. One press picks a machine. "What's on each one?" unfolds a tile for each: location, resources, and anything that bills | `have` |
 | Open in the Viam app | The only other links out, and only when the tutor asks for one: a button beside what's running, or on the hand-over, for the page to look at now. Each opens in a new tab | `open` |
-| Project ideas | Cards to start from, each with what it uses, a tick on what a machine of theirs already has, and how many concepts would be new. Shown until a project is set, and beside a concept in the Learn part | `ideas` (optional: the page has its own) |
+| Your project | Always on the page, under the setup checklist: the project in the learner's words, how far along it is ("Step N of M" and each step), and project ideas. Before a project is set the ideas are cards, each with what it uses and how many concepts would be new, and one press picks it for the brief. Once a project is set they stay as smaller buttons that copy a line asking the tutor to re-route | `project`, `path`, `ideas` |
 | Your turn to explain, or to design | A learning step, done on the page: the tutor's question or design challenge, boxes for the answer (a design also picks its parts), and the text to copy back into the chat. The learner can open an explanation themselves from "What you've learned". The brief box waits while one is open | `activity` |
 | Made in this build | The fragments and modules made along the way, as tiles: what each holds and which machines use it | `made` |
 | While this runs | For a step that takes a while: the concepts it's built on, one at a time. The problem each solves and what it is come from the concept unit; "On your build" is the tutor's line. A button opens an explanation on the page | `meanwhile` |
@@ -33,7 +33,6 @@ The demo's learners and machines are made up. The live page shows only what the 
 | Needs you | What only the learner can do, as a checklist. In setup, a step that happens in the Viam app carries its link | `needs_you` |
 | The brief | A builder for the learner's own words: a new project, a project to carry on, a problem, or the next step. For the next step the tutor can add questions to answer (`next_brief`), and the answers go into the brief | none: it stays in the browser |
 | The bar at the top | Set up, then build: one segment for each of the map's four things, then one for each step of the path. It moves when the state does | `map`, `path` |
-| Your path | Step N of M | `project`, `path` |
 | Share your progress | A learning note drafted from the record: counts, concepts by level, and two lines in the learner's words. The learner reads exactly what would be public, then posts it themself: a new post on this project's GitHub, filled in, or a comment on their group's thread. Nothing is sent from the page, and a note holding a key, an ID, an email or an address is refused | `share` (optional) |
 | From Viam | One video, loaded only when pressed | `video` |
 | What you've learned | Four counts, up to three concepts that are one answer from the next level ("Move one up"), and on a press a course map: one square for every concept in the toolbox, by layer, at one of four levels (not met, met, explained, architected). Pick a square and the page shows the concept, where it stands, and the line that takes it to the next level, to paste in the chat | none: read from `.learner/log.jsonl` and the toolbox |
@@ -65,7 +64,7 @@ python3 scripts/companion.py reset
 ```
 
 - **Prefilled components** are in `presets.json`: `start`, `install`, `sim-arm`, `first-look`. `companion.py use` lists them, and JSON after the name goes on top. Add one when tutors keep writing the same thing.
-- **Viam's tutorials as projects** are in `projects.json`: seven, each a path of four to seven steps with the concepts a step pulls in and the part of Viam's tutorial it follows. The page offers them under "From Viam's tutorials", and a picked one adds "Guide me through Viam's tutorial: ..." to the brief. The links are the ones in `guide/viam-courses.md`.
+- **Viam's tutorials as projects** are in `projects.json`: seven, and Viam's Sim Jam challenge (`sim-jam`, marked `"kind": "challenge"`), each a path of four to seven steps with the concepts a step pulls in and the part of Viam's tutorial it follows. The page offers them under "From Viam's tutorials and challenges", and a picked one adds "Guide me through Viam's tutorial: ..." to the brief. The links are the ones in `guide/viam-courses.md`.
 - **The whole state**, for reference:
 
 ```json

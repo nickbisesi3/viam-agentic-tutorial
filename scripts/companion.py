@@ -56,7 +56,7 @@ TOOLS = ("mcp", "skills", "kit", "browser", "app", "computer", "server", "cli", 
 MADE = ("fragment", "module", "inline_module", "ml_model", "dataset")
 PLACES = ("fleet/machines", "fleet/locations", "fleet/modules", "fragments", "data/all", "registry", "teleop", "dashboard")
 TABS = ("3d-scene", "configure", "control", "logs", "motion")
-VIAM = ("https://app.viam.com/", "https://docs.viam.com/", "https://www.viam.com/")
+VIAM = ("https://app.viam.com/", "https://docs.viam.com/", "https://www.viam.com/", "https://github.com/viamrobotics/")
 # Each field: the shape it takes, when to write it, and its smallest useful example. `fields` prints this; `check` enforces it.
 FIELDS = {
     "headline": (str, "One line at the top of the page.", '"Your arm is up"'),
@@ -301,7 +301,7 @@ def presets():
 
 
 def projects():
-    """Projects from Viam's own tutorials, each with its steps."""
+    """Projects from Viam's own tutorials and challenges, each with its steps."""
     try:
         found = json.loads(PROJECTS.read_text()).get("projects", [])
         return [entry for entry in found if isinstance(entry, dict) and entry.get("id")]
@@ -393,7 +393,7 @@ def main():
     made.add_argument("--step", type=int)
     clear = commands.add_parser("clear", help="take fields off the page: clear now meanwhile")
     clear.add_argument("names", nargs="+")
-    project = commands.add_parser("project", help="one of Viam's tutorial projects: list them, read one, or put its path on the page")
+    project = commands.add_parser("project", help="one of Viam's tutorials or challenges as a project: list them, read one, or put its path on the page")
     project.add_argument("id", nargs="?")
     project.add_argument("--write", action="store_true", help="put the project and its steps on the page: only once the learner has picked it")
     project.add_argument("--goal", help="the project in the learner's words, if they gave some")
@@ -435,7 +435,8 @@ def main():
             print("\n".join(f"{name}: {entry['title']}  ({entry.get('note', '')})" for name, entry in found.items()))
             return 0 if args.id is None else 2
         entry = found[args.id]
-        print(f"{entry['title']}\nViam's tutorial: {entry['from']['title']}  {entry['from']['url']}\nViam's uses: {entry['hardware']}\nHere: {entry['here']}"
+        kind = "challenge" if entry.get("kind") == "challenge" else "tutorial"
+        print(f"{entry['title']}\nViam's {kind}: {entry['from']['title']}  {entry['from']['url']}\nViam's uses: {entry['hardware']}\nHere: {entry['here']}"
               + (f"\nBills: {entry['bills']}" if entry.get("bills") else "") + ("\nReal hardware: the first move follows guide/real-hardware.md." if entry.get("real") else ""))
         for number, step in enumerate(entry["steps"], 1):
             print(f"{number}. {step['name']}  [{', '.join(step['concepts'])}]  Viam's part: {step['part']}"

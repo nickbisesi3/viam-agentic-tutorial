@@ -112,6 +112,8 @@
   .idea b { font-weight:500; font-size:1rem; line-height:1.25; }
   .idea .tag { margin-top:auto; }
   .ideas-head { margin:1rem 0 0; }
+  #proj h2 { margin:.3rem 0 .2rem; } #proj .where { margin:.1rem 0 .5rem; }
+  #proj .chips { margin-top:.45rem; }
   .guided { border:1px solid var(--line); border-left:3px solid var(--accent); padding:.8rem 1rem; margin:.7rem 0 .2rem; display:flex; flex-direction:column; gap:.45rem; }
   .guided b { font-weight:500; } .guided p { margin:0; font-size:.92rem; } .guided ol { margin:.2rem 0 .2rem 1.2rem; padding:0; font-size:.92rem; }
   .idea[aria-pressed=true] { border-color:var(--accent); box-shadow:inset 0 0 0 2px var(--accent); }
@@ -255,10 +257,10 @@
   <header>
     <div class="top"><div class="tag" id="live">Your build</div><span id="viam"></span></div>
     <h1 id="headline">Your build</h1>
-    <p class="muted" id="project"></p>
     <div class="bar" id="bar" aria-label="Progress: set up, then build"></div>
   </header>
   <section class="cells one" id="setup" aria-label="Getting set up" hidden></section>
+  <section class="cells one" id="proj" aria-label="Your project"></section>
   <section class="cells map" id="map" aria-label="Where you are"></section>
   <section class="cells two" id="status">
     <div class="cell" id="now"></div>
@@ -267,14 +269,13 @@
   <section class="cells one" id="meanwhile" hidden></section>
   <section class="cells one" id="problem" hidden></section>
   <section class="cells one" id="have" hidden></section>
-  <section class="cells one" id="activity" hidden></section>
   <section class="cells one"><div class="cell" id="think"></div></section>
   <section class="cells two" id="extras">
-    <div class="cell" id="path"></div>
     <div class="cell" id="watch"></div>
   </section>
   <section class="cells one" id="made" hidden></section>
   <section class="cells one" id="learn" hidden></section>
+  <section class="cells one" id="activity" hidden></section>
   <section class="cells one" id="share" hidden></section>
   <section class="cells control" aria-label="You are in control">
     <div class="cell"><span class="tag">Say these in the chat, any time</span></div>
@@ -325,7 +326,7 @@ const IDEAS = [
 // Projects from Viam's own tutorials (companion/projects.json), each a path of steps the tutor can guide. Loaded once.
 let viamProjects = [];
 const asIdeas = list => (Array.isArray(list) ? list : []).filter(p => isObj(p) && typeof p.title === "string" && typeof p.id === "string" && isObj(p.from) && typeof p.from.title === "string")
-  .map(p => ({ id: p.id, title: p.title, note: typeof p.note === "string" ? p.note : "", uses: strs(p.uses), from: { title: p.from.title, url: String(p.from.url || "") },
+  .map(p => ({ id: p.id, title: p.title, note: typeof p.note === "string" ? p.note : "", uses: strs(p.uses), kind: p.kind === "challenge" ? "challenge" : "tutorial", from: { title: p.from.title, url: String(p.from.url || "") },
     hardware: String(p.hardware || ""), here: String(p.here || ""), bills: String(p.bills || ""), steps: objs(p.steps).map(x => String(x.name || "")).filter(Boolean),
     concepts: [...new Set(objs(p.steps).flatMap(x => strs(x.concepts)))] }));
 const ideasOf = s => (Array.isArray(s.ideas) && s.ideas.length ? s.ideas : IDEAS).concat(viamProjects);   // the tutor's ideas or the page's own, then Viam's tutorials
@@ -350,7 +351,8 @@ function tabLink(s, name, tab) {
 const placeLink = (s, place) => PLACES[place] ? anchor(s, orgOf(s) ? `${APP}/${place}?org=${orgOf(s)}` : "", PLACES[place]) : "";
 function urlLink(s, item) {   // a page of Viam's own, and never the CONNECT tab
   let u; try { u = new URL(item.url); } catch (e) { return ""; }
-  if (u.protocol !== "https:" || !VIAM_HOSTS.includes(u.hostname) || /\/connect(\/|$)/.test(u.pathname) || !item.label) return "";
+  const viams = VIAM_HOSTS.includes(u.hostname) || (u.hostname === "github.com" && u.pathname.startsWith("/viamrobotics/"));   // Viam's sites, and Viam's own repositories
+  if (u.protocol !== "https:" || !viams || /\/connect(\/|$)/.test(u.pathname) || !item.label) return "";
   return anchor(s, u.href, esc(item.label));
 }
 const openLink = s => [].concat(s.open || []).map(o => o.url ? urlLink(s, o) : o.place ? placeLink(s, o.place) : tabLink(s, o.machine, o.tab)).join(" ");
@@ -470,7 +472,7 @@ function briefText(s) {
     add("It should", "should"); add("Instead it", "instead"); add("I already tried", "tried");
   } else if (mode === "plan") {
     add("I want to build", "idea"); add("It's working when", "working");
-    const tutorial = pickedIdea(s); if (tutorial && tutorial.from) out.push(`Guide me through Viam's tutorial: ${tutorial.from.title} (project: ${tutorial.id})`);
+    const tutorial = pickedIdea(s); if (tutorial && tutorial.from) out.push(`Guide me through Viam's ${tutorial.kind}: ${tutorial.from.title} (project: ${tutorial.id})`);
     const caps = [...picked].map(k => CAP_NAME[k]).filter(Boolean);
     if (caps.length) out.push(`I think it needs: ${caps.join(", ").toLowerCase()}.`);
     if (m) out.push(`Build it on: ${m}`);
@@ -482,23 +484,39 @@ function briefText(s) {
   return out.join("\n");
 }
 
+function renderProject(s) {
+  const mode = modeOf(s), path = s.path || [], at = path.findIndex(p => p.state !== "done");
+  const where = !path.length ? "" : at < 0 ? `All ${path.length} steps done` : `Step ${at + 1} of ${path.length} &middot; ${esc(path[at].name)}`;
+  const steps = !path.length ? "" : `<ol class="path">${path.map(p =>
+    `<li class="${esc(p.state || "")}">${esc(p.name)}${p.basis ? `<span class="pill">${esc(p.basis)}</span>` : ""}${p.takes && p.state !== "done" ? ` <small class="muted">${esc(p.takes)}</small>` : ""}${p.needs ? `<br><span class="tag">${esc(p.needs)}</span>` : ""}</li>`).join("")}</ol>`;
+  const card = (it, i) => `<button class="idea" data-idea="${i}" aria-pressed="${mode === "plan" && saved("idea") === it.title}">
+      <b>${esc(it.title)}</b>
+      <span class="tag">${[it.note ? esc(it.note) : "", newTo(s, it)].filter(Boolean).join(" &middot; ")}</span></button>`;
+  const reroute = it => `<button class="chip" data-copy="${esc("Re-route. " + (it.from ? `Guide me through Viam's ${it.kind}: ${it.from.title} (project: ${it.id})` : "I want to build: " + it.title))}">${esc(it.title)}</button>`;
+  const guided = it => { const link = urlLink(s, { url: it.from.url, label: it.kind === "challenge" ? "Read the challenge" : "Read Viam's tutorial" });   // one of Viam's, picked: what it takes, and its steps
+    return `<div class="guided"><span class="tag">Viam's ${it.kind}</span><b>${esc(it.from.title)}</b>
+      ${it.hardware ? `<p><span class="tag">Viam's uses</span> ${esc(it.hardware)}</p>` : ""}${it.here ? `<p><span class="tag">With your agent</span> ${esc(it.here)}</p>` : ""}${it.bills ? `<p><span class="tag">Cost</span> ${esc(it.bills)}</p>` : ""}
+      ${it.steps.length ? `<ol>${it.steps.map(n => `<li>${esc(n)}</li>`).join("")}</ol>` : ""}${link}</div>`; };
+  const all = ideasOf(s).map((it, i) => [it, i]).filter(([it]) => it.title !== s.project), own = all.filter(([it]) => !it.from), viam = all.filter(([it]) => it.from), on = mode === "plan" ? pickedIdea(s) : null;   // not the one they're already building
+  // With a project under way the ideas stay, smaller: pressing one copies a line that asks the agent to re-route.
+  const ideas = s.project
+    ? `<p class="tag ideas-head">Other projects &middot; press one to copy a line that asks your agent to switch</p><div class="chips">${own.map(([it]) => reroute(it)).join("")}</div>`
+      + (viam.length ? `<p class="tag ideas-head">From Viam's tutorials and challenges</p><div class="chips">${viam.map(([it]) => reroute(it)).join("")}</div>` : "")
+    : `<p class="tag ideas-head">Project ideas &middot; press one, or write your own below</p><div class="ideas">${own.map(([it, i]) => card(it, i)).join("")}</div>`
+      + (viam.length ? `<p class="tag ideas-head">From Viam's tutorials and challenges &middot; your agent guides you through one, a step at a time</p><div class="ideas">${viam.map(([it, i]) => card(it, i)).join("")}</div>` : "")
+      + (on && on.from ? guided(on) : "");
+  $("proj").innerHTML = `<div class="cell">${head("Your project", s.project ? "What you're building, and how far along it is." : "Nothing is picked yet.")}
+    <h2>${s.project ? esc(s.project) : "No project yet"}</h2>
+    ${s.project ? `<p class="where"><span class="tag">Progress</span> ${where || "Your agent is laying out the steps."}</p>${steps}` : `<p class="where muted">Pick an idea, or say yours in the box under it. Your agent lays out the steps from there.</p>`}
+    ${ideas}</div>`;
+}
+
 function renderThink(s) {
   const mode = modeOf(s), m = chosen(s), list = machines(s);
   const have = new Set(list.flatMap(x => Object.keys(x.resources || {})));
   const field = (key, label, hint) => `<label><span class="tag">${label}</span><textarea rows="2" data-key="${key}" placeholder="${esc(hint)}">${esc(saved(key))}</textarea></label>`;
   const chips = () => `<div class="groups">${CAPS.map(([group, items]) => `<span class="tag">${group}</span><div class="chips">${items.map(([k, name, note]) =>
     `<button class="chip" data-cap="${k}" aria-pressed="${picked.has(k)}">${name}${have.has(k) ? `<span class="has" title="Already on one of your machines">&#9679;</span>` : ""}${note ? `<small>${note}</small>` : ""}</button>`).join("")}</div>`).join("")}</div>`;
-  const card = (it, i) => `<button class="idea" data-idea="${i}" aria-pressed="${mode === "plan" && saved("idea") === it.title}">
-      <b>${esc(it.title)}</b>
-      <span class="tag">${[it.note ? esc(it.note) : "", newTo(s, it)].filter(Boolean).join(" &middot; ")}</span></button>`;
-  const guided = it => { const link = urlLink(s, { url: it.from.url, label: "Read Viam's tutorial" });   // one of Viam's tutorials, picked: what it takes, and its steps
-    return `<div class="guided"><span class="tag">Viam's tutorial</span><b>${esc(it.from.title)}</b>
-      ${it.hardware ? `<p><span class="tag">Viam's uses</span> ${esc(it.hardware)}</p>` : ""}${it.here ? `<p><span class="tag">With your agent</span> ${esc(it.here)}</p>` : ""}${it.bills ? `<p><span class="tag">Cost</span> ${esc(it.bills)}</p>` : ""}
-      ${it.steps.length ? `<ol>${it.steps.map(n => `<li>${esc(n)}</li>`).join("")}</ol>` : ""}${link}</div>`; };
-  const ideas = () => { const all = ideasOf(s).map((it, i) => [it, i]), own = all.filter(([it]) => !it.from), viam = all.filter(([it]) => it.from), on = mode === "plan" ? pickedIdea(s) : null;
-    return `<div class="ideas">${own.map(([it, i]) => card(it, i)).join("")}</div>`
-      + (viam.length ? `<p class="tag ideas-head">From Viam's tutorials &middot; your agent guides you through one, a step at a time</p><div class="ideas">${viam.map(([it, i]) => card(it, i)).join("")}</div>` : "")
-      + (on && on.from ? guided(on) : ""); };
   const pickOne = what => m ? `<span class="pill">${esc(m)}</span>` : `<small>Press its name above.</small>`;
   const others = (label, buttons) => `<div class="other"><span class="tag">${label}</span><div class="chips" style="margin-top:.4rem">${buttons}</div></div>`;
   const B_NEW = `<button data-fresh="1">Start something new</button>`, B_HAVE = list.length ? `<button data-fresh="">Carry on with a machine I have</button>` : "", B_BROKEN = `<button data-problem="1">Something isn't working</button>`;
@@ -514,7 +532,7 @@ function renderThink(s) {
     + num(2, "Say what's wrong")
     + `<div class="fields">${field("should", "It should", "move when I press a key")}${field("instead", "Instead it", "does nothing, with no error")}${field("tried", "I already tried", "restarting viam-server")}</div>`;
   else if (mode === "plan") html = head("Your turn", "Plan a project.")
-    + num(1, "Pick an idea") + ideas()
+    + num(1, "Pick an idea", "Above, under Your project.") + (pickedIdea(s) ? `<div class="chips"><span class="pill">${esc(pickedIdea(s).title)}</span></div>` : "")
     + `<div class="chips folded"><button class="chip quiet" data-fold="parts">${saved("fold:parts") === "1" || picked.size ? "Parts it could use" : "Or pick the parts yourself"}</button></div>`
     + (saved("fold:parts") === "1" || picked.size ? chips() + (tick ? `<p class="tag">${tick}</p>` : "") : "")
     + num(2, "Say it in your words")
@@ -593,7 +611,6 @@ function actText(a) {
 function renderActivity(s) {
   const a = actOf(s), box = $("activity");
   box.hidden = !a;
-  $("think").parentElement.hidden = !!a;   // one thing to do at a time: the brief box waits while an activity is open
   if (!a) { box.dataset.id = ""; return; }
   const id = actId(a), typing = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.akey;
   if (typing && box.dataset.id === id) return;   // never redraw under someone's typing
@@ -609,13 +626,8 @@ function renderActivity(s) {
 }
 
 function renderExtras(s) {
-  const path = s.path || [], v = s.video;
-  $("path").hidden = !path.length; $("watch").hidden = !v;
-  $("extras").hidden = !path.length && !v;
-  $("extras").classList.toggle("solo", !path.length || !v);
-  const at = path.findIndex(p => p.state !== "done");
-  if (path.length) $("path").innerHTML = `${head("Your path", "The steps to the finished project.")}<ol class="path">${path.map(p =>
-    `<li class="${esc(p.state || "")}">${esc(p.name)}${p.basis ? `<span class="pill">${esc(p.basis)}</span>` : ""}${p.takes && p.state !== "done" ? ` <small class="muted">${esc(p.takes)}</small>` : ""}${p.needs ? `<br><span class="tag">${esc(p.needs)}</span>` : ""}</li>`).join("")}</ol>`;
+  const v = s.video;
+  $("watch").hidden = !v; $("extras").hidden = !v; $("extras").classList.add("solo");
   if ($("watch").dataset.id === (v ? v.id : "")) return;   // don't reload a playing video
   $("watch").dataset.id = v ? v.id : "";
   if (v) $("watch").innerHTML = `${head("From Viam", "A video. It loads only when you press play.")}<h2>${esc(v.title)}</h2><div class="video" id="video"><button data-video="${esc(v.id)}">&#9654; Load from YouTube</button></div>`;
@@ -736,7 +748,6 @@ function tidy(raw) {
 function render(s) {
   state = tidy(s);
   $("headline").textContent = state.headline || "Your build";
-  $("project").textContent = state.project ? `Project: ${state.project}` : "";
   // Each part draws on its own: one field of the wrong shape must not stop the rest of the page.
   const typing = document.activeElement && document.activeElement.tagName === "TEXTAREA";
   const thinkIfCalm = s => { if (!typing || $("think").dataset.mode !== modeOf(s)) renderThink(s); };
@@ -744,7 +755,7 @@ function render(s) {
     if (s.handoff && !hand) { hand = document.createElement("div"); hand.id = "handoff"; hand.className = "handoff"; document.querySelector("header").after(hand); }
     if (hand) { if (s.handoff) hand.innerHTML = esc(s.handoff) + openLink(s); else hand.remove(); } };
   partErrors = [];
-  for (const part of [renderBar, renderSetup, renderMap, renderHave, renderProblem, renderNow, renderMeanwhile, renderActivity, thinkIfCalm, renderExtras, renderMade, renderLearn, renderShare, handoff])
+  for (const part of [renderBar, renderSetup, renderProject, renderMap, renderHave, renderProblem, renderNow, renderMeanwhile, renderActivity, thinkIfCalm, renderExtras, renderMade, renderLearn, renderShare, handoff])
     try { part(state); } catch (e) { partErrors.push(`${part.name}: ${e.message}`); console.warn("companion: a part of the page couldn't be drawn", part.name, e); }
 }
 
@@ -773,7 +784,8 @@ document.addEventListener("click", e => {
     const it = ideasOf(state)[+d.idea], on = saved("idea") !== it.title;
     keep("idea", on ? it.title : ""); if (on) keep("fresh", "1");
     picked.clear(); if (on) (it.uses || []).filter(k => CAP_NAME[k]).forEach(k => picked.add(k));
-    keep("picked", JSON.stringify([...picked])); renderHave(state); renderThink(state); renderLearn(state);
+    if (on) keep("problem", "");
+    keep("picked", JSON.stringify([...picked])); renderHave(state); renderProject(state); renderThink(state); renderLearn(state);
     if (on && t.closest("#learn")) $("think").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   else if (d.layer) { keep("layer", saved("layer") === d.layer && !saved("concept") ? "" : d.layer); keep("concept", ""); renderLearn(state); }
@@ -1002,11 +1014,17 @@ async function selfTest() {
     first && first.id === "setup" && rows === 4 && $("map").hidden && $("status").hidden && appLink && appLink.target === "_blank" && top && top.target === "_blank" && allowed(appLink.href) && allowed(top.href), `${first && first.id}, ${rows} rows`);
   render({ tools: { browser: { state: "done" }, mcp: { state: "done" }, sdk: { state: "later" } }, map: { org: { state: "done" } } });
   check("once setup is done, the checklist gives way to where things stand", $("setup").hidden && !$("map").hidden && !!document.querySelector("#map .tools"));
+  render({});
+  const noProject = !$("proj").hidden && /No project yet/.test($("proj").textContent) && document.querySelectorAll("#proj button.idea").length >= 5;
+  render({ project: X, path: [{ name: "One", state: "done" }, { name: "Two", state: "doing" }], activity: { kind: "explain", concept: "machine", ask: "Why?" } });
+  check("the project, its progress and project ideas are always on the page, with or without a project and during a learning step",
+    noProject && /Step 2 of 2/.test($("proj").textContent) && document.querySelectorAll("#proj ol.path li").length === 2 && document.querySelectorAll("#proj .chips button[data-copy]").length >= 5
+    && !$("think").parentElement.hidden && !$("activity").hidden && !$("proj").querySelector("img, script"));
   render({}); const viam = viamProjects[0];   // one of Viam's tutorials, picked: its card, what it takes, and the line it adds to the brief
-  if (viam) { keep("idea", viam.title); renderThink(state); }
+  if (viam) { keep("idea", viam.title); renderProject(state); renderThink(state); }
   check(`Viam's ${viamProjects.length} tutorial projects draw, and a picked one shows its steps and goes into the brief`,
-    viamProjects.length > 0 && document.querySelectorAll("#think .guided li").length === viam.steps.length && briefText(state).includes(`(project: ${viam.id})`)
-    && [...document.querySelectorAll("#think .guided a[href]")].every(a => allowed(a.href)), `${viamProjects.length} loaded`);
+    viamProjects.length > 0 && document.querySelectorAll("#proj .guided li").length === viam.steps.length && briefText(state).includes(`(project: ${viam.id})`) && document.querySelectorAll("#proj .guided a[href]").length === 1
+    && [...document.querySelectorAll("#proj .guided a[href]")].every(a => allowed(a.href)), `${viamProjects.length} loaded`);
   keep("idea", "");
   ["fold:have", "fold:learn"].forEach(k => keep(k, "")); render({ headline: "Self-test" });
   const failed = lines.filter(l => l.startsWith("FAIL")).length, out = document.createElement("pre");
@@ -1022,7 +1040,7 @@ else {
     if (raw !== lastRecord) { lastRecord = raw; record = r; renderLearn(state); calmThink(); } } catch (e) {} };
   render({}); poll(); pollRecord(); setInterval(poll, 2000); setInterval(pollRecord, 10000);
 }
-if (!SELFTEST && location.protocol !== "file:") fetch("projects").then(r => r.json()).then(list => { viamProjects = asIdeas(list); renderThink(state); renderLearn(state); }).catch(() => {});
+if (!SELFTEST && location.protocol !== "file:") fetch("projects").then(r => r.json()).then(list => { viamProjects = asIdeas(list); renderProject(state); renderThink(state); renderLearn(state); }).catch(() => {});
 if (!SELFTEST) fetch("concepts").then(r => r.json()).then(t => { toolbox = t; renderLearn(state); calmThink(); renderActivity(state); renderMeanwhile(state); }).catch(() => {});
 </script>
 </body>
