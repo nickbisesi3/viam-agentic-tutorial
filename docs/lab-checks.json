@@ -305,7 +305,7 @@
       "method": "Ask one recall question per person, unprompted by the tutor. Compare with the record's `recall` events.",
       "risk": "read-only",
       "needs": "",
-      "decides": "Whether the credential rule's fifteen minutes is the right gap."
+      "decides": "How long a recall question should wait after a concept is met."
     },
     {
       "id": "S4",

@@ -1,5 +1,5 @@
 {
-  "schema": "viam-agentic-tutorial/learning-note/2",
+  "schema": "viam-agentic-tutorial/learning-note/3",
   "nickname": "learner-b",
   "group": "open-lab-example",
   "date": "2026-12-04",
@@ -13,7 +13,8 @@
     "arm",
     "obstacles"
   ],
-  "credentials": [],
+  "explained": [],
+  "architected": [],
   "decisions": [
     "where-to-run"
   ],

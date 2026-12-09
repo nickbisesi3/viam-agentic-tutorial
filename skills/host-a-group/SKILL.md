@@ -120,7 +120,7 @@ Then the two things to say out loud to the group: the host can see the machines 
 
 ### 5. Read the room
 
-1. Read `credentials/concepts.json`. Each concept with facts under `evidence.viam` is one column.
+1. Read `concepts/toolbox.json`. Each concept with facts under `viam_can_show` is one column.
 2. `list_machines` in the location. If the host gave nicknames, keep only machines whose names start with one. Leave the demo machine out of the table and report it on its own line: online or not, and whether its simulation is running.
 3. For each machine: `read_part_status` for online, `read_simulation` for a running simulation, and `read_machine_config` once. A machine running on a learner's own computer has no cloud simulation, so `read_simulation` shows none; that's expected. Check each concept's facts against that config.
 4. Show one table: machine, online, simulation running, then one column per concept that anyone in the room has met. A cell is `yes` when every fact for that concept is met, `no` when one isn't, and `can't tell` when you couldn't read it.
@@ -174,7 +174,7 @@ Some of what the tutors rely on can only be settled on a live account and in the
 ## What this shows, and what it doesn't
 
 - The room table says whether each machine holds what a concept's facts describe. It can't see understanding, or concepts with no facts to read, such as stopping a move.
-- The dashboard says what learners and their tutors reported. It is claimed, not verified, and only from people who chose to post.
+- The dashboard says what learners and their tutors reported. It is their own account, not verified, and only from people who chose to post.
 - A learner's full record stays on their computer. If they share that file too, `python3 scripts/learner_report.py` gives a deeper group view (`docs/EVALUATION.md`).
 
 A concept unit where several people got stuck is a problem with the unit, the agent, or the platform. Fix it or report it; don't grade people on it.

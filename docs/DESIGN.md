@@ -1,12 +1,12 @@
 # Design: build it in Viam's style
 
-Anything this project shows a person, such as a credential card, a host's table saved as HTML, or a mock-up, follows Viam's visual style, so it feels like part of what learners already use.
+Anything this project shows a person, such as the companion page, a host's dashboard saved as HTML, or a mock-up, follows Viam's visual style, so it feels like part of what learners already use.
 
 Style is not authorship. This is a community project, so:
 
 - Use Viam's look: the colors, type, and layout below.
 - Don't use Viam's logo or wordmark.
-- Say who issued it. A credential always carries the line that it was issued by viam-agentic-tutorial, not by Viam.
+- Say whose it is. A page that shows a learner's progress says it comes from viam-agentic-tutorial, a community project, and not from Viam.
 
 ## The tokens
 
@@ -40,9 +40,8 @@ Shape and layout:
 ## Rules that come from this repo
 
 - **Nothing from the network.** A page a script writes holds everything it needs. Name the fonts and fall back to system fonts; don't load them.
-- **Motion marks a moment.** A credential earns a short success animation: the mark appears, the tick draws, the content rises in. Keep it under a second and a half, and turn it off under `prefers-reduced-motion`.
-- **Say the concept first.** On a credential, the concept the learner completed is the largest thing on the page.
+- **A live page asks before it loads anything.** `companion/index.html` holds everything it needs. A video from Viam's channel loads only when the learner presses for it.
+- **Motion is short.** Keep an animation under a second and a half, and turn it off under `prefers-reduced-motion`.
 - **Readable when printed.** Give a print style that drops the dark ground.
-- **Something to keep.** A credential comes with a PDF in the same style, written by the script itself with the fonts every PDF reader has built in.
 
-`scripts/credential.py` is the reference. `examples/credentials/` has three cards made with it.
+`companion/index.html` is the reference. `scripts/learning_dashboard.py` writes the host's dashboard in the same style (`examples/dashboard.html`).

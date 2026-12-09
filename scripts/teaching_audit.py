@@ -6,9 +6,9 @@ taught the way AGENTS.md tells it to, as far as a record can show: a project
 recorded before any step, a brief with a check and a prediction with a
 mechanism and a confidence at each step, at least one concept met in each
 step and no more than a step can carry, a requirement behind each
-design decision, a check in each outcome, no credential without later
-evidence, help given one rung at a time, and a yes on record before anything
-that costs money.
+design decision, a check in each outcome, no level of progress recorded
+before the concept was met, help given one rung at a time, and a yes on
+record before anything that costs money.
 
 A flag is a question for the tutor, a concept unit, or the person maintaining
 them. It is never a mark against the learner.
@@ -17,7 +17,7 @@ them. It is never a mark against the learner.
     python3 scripts/teaching_audit.py FILE... --out F    # write the audit to a file
     python3 scripts/teaching_audit.py FILE --strict      # exit 1 if anything is flagged
 
-It reads the record, the toolbox in credentials/concepts.json, and the
+It reads the record, the toolbox in concepts/toolbox.json, and the
 **Cost:** lines of the units in concepts/. It sends nothing anywhere.
 Standard library only.
 """
@@ -270,6 +270,47 @@ def audit_concepts(by, passed, flags):
                      "the learner explains it and says how they'd check it worked.")
 
 
+def audit_levels(events, by, concepts, passed, flags):
+    """Progress through concepts: each level rests on the learner's own work, after they met the concept."""
+    def names(found):
+        return ", ".join(f"`{concept}`" for concept in sorted(found))
+
+    met_at = {}
+    for index, event in enumerate(events):
+        if event["event"] == "concept_met":
+            met_at.setdefault(event.get("concept"), index)
+    early, same = set(), set()
+    for index, event in enumerate(events):
+        level, concept = learner_report.level_evidence(event), event.get("concept")
+        if level in (None, "met"):
+            continue
+        if met_at.get(concept, len(events)) > index:
+            early.add(concept)
+        elif level == "architected" and str(event.get("t")) == str(events[met_at[concept]].get("t")):
+            same.add(concept)
+    if early:
+        flags.append(f"An explanation, a recall, a transfer or a `told` is recorded before the concept was met: {names(early)}. "
+                     "Progress starts when the learner uses the concept in their build (`concept_met`).")
+    if same:
+        flags.append(f"Architected at the same moment the concept was met: {names(same)}. "
+                     "Architected rests on later work: a changed problem the learner designed for, or telling someone.")
+    skipped = learner_report.skipped_a_level(events)
+    if skipped:
+        flags.append(f"A transfer or a `told` is recorded for a concept the learner hasn't explained: {names(skipped)}. "
+                     "The levels are a ladder, so it stays at met. Ask for the explanation (`outcome`) or a recall first.")
+    levels = learner_report.concept_levels(events)
+    top = learner_report.reached(levels, "architected")
+    undecided = {concept for concept in top if concepts.get(concept, {}).get("decision")
+                 and not any(event.get("decision") == concepts[concept]["decision"] for event in by["decision"])}
+    if undecided:
+        flags.append(f"Architected, and the design decision the concept comes with has no `decision` event: {names(undecided)}. "
+                     "The learner talks through the logic of the decision, not the answer.")
+    if levels and not (early or same or skipped or undecided):
+        passed.append(f"Progress through concepts rests on what the learner did: {len(levels)} met, "
+                      f"{len(learner_report.reached(levels, 'explained'))} explained and {len(top)} architected, "
+                      "each level recorded after the concept was met.")
+
+
 def audit(events):
     """Return (passed, flags): two lists of plain sentences."""
     passed, flags = [], []
@@ -300,18 +341,7 @@ def audit(events):
             flags.append(f"{len(early)} checkpoint fragment(s) were used with fewer than two hints or friction notes "
                          "recorded for that concept. The tutor offers one after two failed tries.")
 
-    # Credentials. The loader already refuses one the record doesn't back; say so in the audit.
-    if by["credential"]:
-        bad = []
-        for index, event in enumerate(events):
-            if event["event"] == "credential":
-                bad += learner_report.credential_problems(event, events[:index], concepts)
-        if bad:
-            flags += [f"Credential: {problem}" for problem in bad]
-        else:
-            passed.append(f"All {len(by['credential'])} credentials follow a concept the learner used in their project, "
-                          "an outcome with their own check, and later evidence (a recall, a transfer, or telling someone), "
-                          "with the facts re-read from Viam and the design decision talked through where the concept has them.")
+    audit_levels(events, by, concepts, passed, flags)
 
     # The first ten minutes.
     if by["first_call"]:

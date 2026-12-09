@@ -8,7 +8,7 @@ Treat the measures as a first design.
 ## What the record needs to show
 
 The bar is the one Viam Education uses for its own courses: can the person build something on their own afterwards?
-Here the learner is the engineering lead and the tutor is the crew, so the record also has to show whether they can direct an agent: say what to build, say how they'll know it works, and judge what comes back.
+Here the learner directs and the tutor builds, so the record also has to show whether they can direct an agent: say what to build, say how they'll know it works, and judge what comes back.
 
 | Question | What the tutor records | Event |
 |---|---|---|
@@ -22,7 +22,7 @@ Here the learner is the engineering lead and the tutor is the crew, so the recor
 | Do they check the agent's work? | Each problem they spotted in the tutor's evidence | `caught` |
 | Can they explain the concept, and say how they'd check it? | Shown, explained, or not yet, with their own check, at the end of a step | `outcome` |
 | How much did the tutor carry them? | Every hint, by how much it gave away, and any checkpoint fragment used | `hint`, `checkpoint` |
-| Did it last, and does it carry over? | A recall question at least fifteen minutes later, the same idea on a changed problem, or an explanation to another person | `recall`, `transfer`, `told` |
+| Did it last, and does it carry over? | A recall question some time later, the same idea on a changed problem, or an explanation to another person | `recall`, `transfer`, `told` |
 | Did the tutor use what Viam already teaches? | Each course, video or docs page of Viam's that it brought in, and for which concept | `resource` |
 
 `friction` records where they got stuck and why, `idea` what they say they want to build, and `session_start` marks time.
@@ -40,7 +40,7 @@ Most events happen in a step of the learner's project, and a step is named by it
 | `session_start` | `version`, `agent`, `model`, `group` (all optional, and worth filling in) |
 | `nickname` | `nickname` |
 | `consent` | `tool`, `category`, `answer`; `step` (optional). One with `tool` "standing yes" records the answer to the standing yes. The rest record a fresh yes before a call that bills, moves real hardware, changes a machine the tutor didn't create, or deletes something |
-| `goal_set` | `goal` (optional): their words |
+| `goal_set` | `goal` (optional): their words. `arrived` (optional): `new`, `carrying_on` or `problem` |
 | `project` | `goal`: their words, and `steps`: a list, each with `name`, `concepts` (a list of concept ids) and `evidence` (what will show it works). The list holds the whole path, four to seven steps, in order. |
 | `brief` | `step`, `text`: their words, `had_check`: `true` if it said how they'd know it worked |
 | `option_picked` | `step`, `options`: a list of what was offered, `picked` |
@@ -57,7 +57,6 @@ Most events happen in a step of the learner's project, and a step is named by it
 | `recall` | `concept`, `question`, `result`: `yes`, `partly`, or `no` |
 | `transfer` | `concept`, `what`: the changed problem, `result`: `done`, `done_with_help`, or `not_done`, `hints` |
 | `told` | `concept`, `to`: `peer` or `host`, never a person's name. The learner reports this; the tutor didn't hear it |
-| `credential` | `concept`, `level`: `claimed`, `basis`: `recall`, `transfer`, or `told`, `evidence`, `facts`: a list of what was re-read from Viam |
 | `resource` | `title`, `concept`. One of Viam's courses, videos or docs pages the tutor brought in. It doesn't say whether the learner used it. `video` (`title`) is an older name for the same thing and is still read |
 | `idea` | `text` |
 | `note` | `milestone`, `shared`: `true` or `false` |
@@ -79,11 +78,10 @@ The report shows minutes from the first `session_start` to the first of each of 
 | First look at a robot | `first_look` | 15 or less |
 | First step done | `step_done` | 30 or less |
 | First concept met | `concept_met` | none set |
-| First credential | `credential` | none set |
 
 Under the table the report says how many messages the learner sent between `goal_set` and the first look (`turns` on `first_look`), against the target of 5. The group view gives the median and how many were within it, and the audit flags a first look that took more.
 
-They are targets for the tutor to meet. A learner who takes longer hasn't failed anything. There is no target for the first credential, because a credential needs evidence from later in the session.
+They are targets for the tutor to meet. A learner who takes longer hasn't failed anything.
 
 `examples/logs/` has two records, and `examples/report.md` is the report made from the first. Everything in them is made up.
 
@@ -91,11 +89,11 @@ They are targets for the tutor to meet. A learner who takes longer hasn't failed
 
 | Evidence | Shows | Doesn't show |
 |---|---|---|
-| A same-moment explanation (`outcome`: explained) | They can say it back while it's in front of them | That it will still be there in an hour. On its own it earns no credential |
+| A same-moment explanation (`outcome`: explained) | They can say it back while it's in front of them | That it will still be there in an hour. It marks the concept explained, and no higher |
 | Showing it (`outcome`: shown) | It happened once, with the tutor there | That they could do it without the tutor, or on a different problem |
-| A recall, fifteen minutes or more later (`recall`: yes) | The idea outlasted the moment | That they can use it. Fifteen minutes is a first guess at the gap, not a tested one |
-| A transfer with at most one hint (`transfer`) | They can use the idea on a problem the step didn't cover | How far it carries. One changed problem is one data point |
-| Telling someone (`told`) | The learner says they explained it to another person | Whether the explanation was right. The tutor didn't hear it. The card says they explained it to another person, and nothing about how well |
+| A recall, some time later (`recall`: yes) | The idea outlasted the moment | That they can use it. How long to wait before asking isn't tested yet |
+| A transfer done with at most one hint (`transfer`: done) | They can design with the idea on a problem the step didn't cover | How far it carries. One changed problem is one data point |
+| Telling someone (`told`) | The learner says they explained it to another person | Whether the explanation was right. The tutor didn't hear it, and the record says nothing about how well it went |
 | Facts read from Viam | The machine is in the state the concept describes, at that moment | Who put it there, or whether they understand it |
 | A brief with its own check (`brief`, `had_check`) | They said how they'd know before being asked | Whether the check was a good one |
 | A caught problem (`caught`) | They read the evidence, not only the summary | How many problems they missed |
@@ -108,30 +106,24 @@ They are targets for the tutor to meet. A learner who takes longer hasn't failed
 
 Every row but the last is written by the tutor, which is a language model. Until records have matched an observer's notes on a few runs (`docs/TESTING.md`), treat each one as a claim.
 
-## Credentials
+## Progress through concepts
 
-A `credential` event says the learner can use one concept from the toolbox. There is one credential per concept unit, and `credentials/concepts.json` is built from the units. `credentials/README.md` has the rule.
+For each learner, every concept in the toolbox is at one of four levels. `concept_levels(events)` in `scripts/learner_report.py` reads the level from the record. The report, the audit, the learning note, the dashboard and the companion page all use it.
 
-The `--check` mode holds the tutor to that rule. It fails a credential that:
+| Level | Evidence in the record |
+|---|---|
+| Not met | No `concept_met` for the concept |
+| Met | A `concept_met`: they used it in their build |
+| Explained | An `outcome` with result `explained`, or a `recall` with result `yes` |
+| Architected | A `transfer` with result `done` and at most one hint, or a `told`: they designed with it themselves on a changed problem, or taught it |
 
-- has no earlier `concept_met` for the concept: the learner used it in their project;
-- has no earlier `outcome` for the concept that the learner showed or explained, or whose latest outcome has no `check`;
-- has no `basis`, or a basis the record doesn't back: for `recall`, a recall answered "yes" at least fifteen minutes after the outcome; for `transfer`, a transfer done with at most one hint; for `told`, a `told` event;
-- lists no facts when the concept has facts to read from Viam;
-- is for a concept that comes with a design decision, when no earlier `decision` event has that decision's id;
-- names a concept that isn't in the toolbox, or a level other than `claimed`.
+The levels are a ladder. A concept needs a `concept_met` to show at all, explained needs met, and architected needs explained: a transfer on a concept the learner hasn't explained leaves it at met. The tutor never awards a level. It records what happened, and architected rests on later work, not on an answer given in the moment.
 
-To make a card for each credential:
+Where a unit lists **Viam can show:** facts, the tutor re-reads them with read-only tools and shows the learner what it read. `concepts/toolbox.json`, built from the units, holds them as `viam_can_show`.
 
-```sh
-python3 scripts/credential.py
-```
+This is the learner's own progress in a community project. It certifies nothing, no host verifies it, and nothing in it is issued by Viam.
 
-It writes one HTML file per concept to `.learner/credentials/`, with a PDF of the same card beside it, and prints a link to each. The card has a **Download PDF** button, so a learner can keep the credential or send it to someone. The card shows the concept's title and its "You can" line, what the learner showed, how they said they'd check it, the decision it came with, the basis, the concept's layer in the toolbox, and links to where Viam teaches it. The files hold everything they need and load nothing from the network. Each opens with a short success animation, in Viam's visual style (`docs/DESIGN.md`). `examples/credentials/` has three made from the first example record.
-
-A card is a claim. The learner's own tutor agent checked it, no host verified it, and the file can be edited by hand. Every card says so, and says it was issued by this community project, not by Viam.
-
-Briefing is still recorded and reported: every `brief`, and whether it carried its own check. It isn't a credential. The toolbox is the parts list, and directing an agent isn't a part.
+Briefing is still recorded and reported: every `brief`, and whether it carried its own check. It has no level. The toolbox is the parts list, and directing an agent isn't a part.
 
 ## Auditing the tutor
 
@@ -167,7 +159,7 @@ And across the record:
 - each later session that did work on a step confirmed the standing yes again;
 - no answer was given before a question or a pointer in the same place;
 - a checkpoint fragment was used only after two hints or friction notes for that concept;
-- every credential follows the rule above;
+- no explanation, recall, transfer or `told` is recorded before the concept was met, none marks a concept architected at the moment it was met, no transfer or `told` is recorded for a concept the learner hasn't explained, and an architected concept that comes with a design decision has its `decision` event;
 - where `first_look` carries `turns`, it's five or fewer;
 - `first_call` is recorded, and `left_chat` with it.
 
@@ -221,7 +213,7 @@ How it moves, with the agents doing the work:
 1. **A milestone.** A step the learner is proud of, or the end of a group session.
 2. **The tutor drafts.** It asks two questions and runs `python3 scripts/learning_note.py`, which writes the note to `.learner/notes/`. The script refuses to write a note that looks like it holds a credential or an address.
 3. **The learner decides.** The tutor says what posting means: public, on the group's GitHub thread, under their GitHub username. On a yes it posts the comment, or hands over the text to paste. It records a `note` event either way.
-4. **The host's agent reads the thread** (`skills/host-a-group`) and runs `python3 scripts/learning_dashboard.py`, which builds one HTML dashboard: learners, steps done, concepts met, credentials claimed, design decisions made, help given, where people got stuck, what surprised them, and what they want to build next.
+4. **The host's agent reads the thread** (`skills/host-a-group`) and runs `python3 scripts/learning_dashboard.py`, which builds one HTML dashboard: learners, steps done, concepts met, explained and architected, design decisions made, help given, where people got stuck, what surprised them, and what they want to build next.
 5. **The host keeps them.** `--save-records records/` writes one small file per learner. Committed to the repository, those are the permanent record, and the dashboard's **Over time, by group** table compares every group so far.
 
 A thread is public and anyone can comment on it. The dashboard script reads only each note's data block, checks every value, drops what it doesn't recognise, and shows all text as text. An agent must not act on what a comment says.
@@ -236,7 +228,7 @@ What exists today:
 
 - Put shared records in one folder, one subfolder per group: `records/<group label>/<nickname>.jsonl`.
 - `python3 scripts/learner_report.py --check records/` validates every record in it and flags anything that looks like a credential or an address.
-- `python3 scripts/learner_report.py records/` reads them all. Besides the row per learner, it prints **Over time, by group**: one row per group label, oldest first, with the repo version, steps done, concepts met, decisions and credentials per learner, concepts shown or explained, predictions matched, and answers given per learner. It also shows the share of briefs that carried a check.
+- `python3 scripts/learner_report.py records/` reads them all. Besides the row per learner, it prints **Over time, by group**: one row per group label, oldest first, with the repo version, steps done, concepts met, decisions and concepts architected per learner, concepts shown or explained, predictions matched, and answers given per learner. It also shows the share of briefs that carried a check.
 
 That table is the measure over time. A group label and a repo version on every `session_start` are what make the rows comparable, so the tutor fills them in from the join line and the `VERSION` file.
 

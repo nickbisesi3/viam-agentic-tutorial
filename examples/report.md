@@ -1,6 +1,6 @@
 # Learning report: learner-a
 
-2026-12-04 to 2026-12-11. Sessions: 2. Steps done: 3. Concepts met: 9. Credentials: 3. Decisions made: 3.
+2026-12-04 to 2026-12-11. Sessions: 2. Steps done: 3. Concepts met: 9. Explained: 4. Architected: 1. Decisions made: 3.
 
 Tutor setup: example-agent 2.1, example-model, repo 0.5.0-dev.
 
@@ -16,7 +16,6 @@ Minutes from the start of your first session.
 | First look at a robot | 18 | 15 or less |
 | First step done | 23 | 30 or less |
 | First concept met | 11 | none set |
-| First credential | 71 | none set |
 
 You saw a robot 4 messages after saying what you wanted to build. The target is 5 or fewer. You didn't have to leave the chat. The targets are for the tutor to meet, not for you.
 
@@ -54,31 +53,26 @@ Worked out with the tutor from what the project needs. There's no right answer t
 
 ## Concepts
 
-| Concept | Met in | Explained | How you'd check it worked | Credential |
+| Concept | Met in | Asked to explain it | How you'd check it worked | Level |
 |---|---|---|---|---|
-| Machine (`machine`) | step 1 | Shown | find the machine in the app by name and see its part online | Not yet |
-| Cloud simulation (Viam Sim) (`cloud-simulation`) | step 1 | Not asked yet | Not said yet | Not yet |
-| Machine configuration (`config`) | step 1 | Not asked yet | Not said yet | Not yet |
-| Arm (`arm`) | step 1 | Not asked yet | Not said yet | Not yet |
-| Reference frames (`reference-frames`) | step 2 | Explained | read the config back and see the box's frame with world as its parent, then measure one distance on the **3D SCENE** tab | Claimed 2026-12-11: recalled it later |
-| Pose and PoseInFrame (`pose`) | step 2 | Not yet | Not said yet | Not yet |
-| Obstacles and colliders (`obstacles`) | step 2 | Shown | throw targets at it: every target inside the box is refused and none of the others are | Claimed 2026-12-04: used it on a changed problem |
-| Look before you move (`look-before-you-move`) | step 3 | Explained | ask what was read before the first move, and look for those reads in the session | Not yet |
-| Motion planning (`motion-planning`) | step 3 | Shown | read the pose back after the move, and again ten seconds after a stop | Claimed 2026-12-04: recalled it later |
+| Machine (`machine`) | step 1 | Shown | find the machine in the app by name and see its part online | Met |
+| Cloud simulation (Viam Sim) (`cloud-simulation`) | step 1 | Not asked yet | Not said yet | Met |
+| Machine configuration (`config`) | step 1 | Not asked yet | Not said yet | Met |
+| Arm (`arm`) | step 1 | Not asked yet | Not said yet | Met |
+| Reference frames (`reference-frames`) | step 2 | Explained | read the config back and see the box's frame with world as its parent, then measure one distance on the **3D SCENE** tab | Explained |
+| Pose and PoseInFrame (`pose`) | step 2 | Not yet | Not said yet | Met |
+| Obstacles and colliders (`obstacles`) | step 2 | Explained | throw targets at it: every target inside the box is refused and none of the others are | Architected |
+| Look before you move (`look-before-you-move`) | step 3 | Explained | ask what was read before the first move, and look for those reads in the session | Explained |
+| Motion planning (`motion-planning`) | step 3 | Shown | read the pose back after the move, and again ten seconds after a stop | Explained |
 
-A concept is met when you used it in your project. A credential also needs your explanation, your check, and something later: a recall, a transfer, or telling someone.
+A concept is met when you used it in your project. It is explained when you said it in your own words, or recalled it later. It is architected when you designed with it yourself on a changed problem, with at most one hint, or taught it to someone.
 
-## Credentials
-
-- Obstacles and colliders (`obstacles`): claimed 2026-12-04, you used it on a changed problem, 1 fact read from Viam
-- Motion planning (`motion-planning`): claimed 2026-12-04, you recalled it later, nothing to read from Viam
-- Reference frames (`reference-frames`): claimed 2026-12-11, you recalled it later, 1 fact read from Viam
-
-Claimed means your tutor agent checked the evidence. No host has verified it. `python3 scripts/credential.py` makes a card for each.
+This is your own progress in a community project. It isn't issued or verified by Viam, or by a host.
 
 ## On your own
 
 - Transfer, Add a bin as an obstacle and plan a move over its wall: done with help, 1 hint
+- Transfer, A second bin beside the first: decide where its frame goes and which moves the planner should refuse: done, 0 hints
 - Help along the way: 0 nudges, 1 pointers, 0 answers given.
 
 ## Predictions
@@ -108,5 +102,5 @@ A miss isn't a mark against you. It shows where your picture of the robot change
 ## What to do next
 
 - Go back to `pose`: explain it in your own words, and say how you'd check it worked.
-- One later check away from a credential (a recall, a transfer, or telling someone): `machine`, `look-before-you-move`.
+- Explained, and ready to architect with (design the approach to a changed problem yourself, or teach it to someone): `reference-frames`, `look-before-you-move`, `motion-planning`.
 - Next step for your project: Find a block by its color.

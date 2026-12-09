@@ -9,12 +9,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 scripts/check_concepts.py
-      - name: The toolbox index and the credential list match the concept units
+      - name: The toolbox index and concepts/toolbox.json match the concept units
         run: python3 scripts/build_toolbox.py --check
       - run: python3 scripts/check_links.py
       - run: python3 -m py_compile scripts/*.py templates/simulation-test/demo.py templates/experiments/*.py
       - name: The experiment scripts run against the stand-in cell
         run: python3 templates/experiments/selftest.py
+      - name: The companion page's server holds up under bad state, bad records and requests it should refuse
+        run: python3 scripts/check_companion.py
+      - name: What a tutor has to read stays inside its budget
+        run: python3 scripts/check_budget.py
       - name: Examples are up to date
         run: python3 scripts/build_examples.py && git diff --exit-code -- examples
       - name: The lab checks page matches its list

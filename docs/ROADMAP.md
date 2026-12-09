@@ -8,7 +8,7 @@ This is a plan, not a promise.
 - **The method.** A learner brings a project, the tutor lays out a path of four to seven steps, and each step pulls in the concepts it needs (`guide/paths.md`, with three worked projects). Architecture choices are design decisions worked out together (`guide/design-decisions.md`).
 - **Three skills.** `start-here` for every learner's first minutes, `host-a-group` for a host, and `verify-in-the-lab` for the lab checks.
 - **Things the units draw on.** The experiment scripts in `templates/experiments/`, the simulation test skeleton in `templates/simulation-test/`, and the fragments in `fragments/`.
-- **The learner's record.** The progress file, the event log, the report, the teaching audit, credentials per concept unit, learning notes, and a host's dashboard (`docs/EVALUATION.md`).
+- **The learner's record.** The progress file, the event log, the report, the teaching audit, progress through each concept in four levels, learning notes, and a host's dashboard (`docs/EVALUATION.md`).
 
 Where Viam's own courses go deeper for each layer is in `guide/viam-courses.md`.
 
@@ -20,10 +20,6 @@ Where Viam's own courses go deeper for each layer is in `guide/viam-courses.md`.
 - More worked projects in `guide/paths.md`: pick and place with vision, monitor and alert, a fleet rollout, an app for a machine.
 - Real hardware: the teleoperation and real-arm units on an SO-101, and a real-arm starter fragment.
 - Take outside contributions of concept units and fragments.
-
-## On hold
-
-- **Credentials a host can verify.** `docs/CREDENTIALS.md` is a design only. Nothing in it is built. Today a credential is claimed, checked by the learner's own tutor, and not verified by a host.
 
 ## Not planned
 

@@ -82,6 +82,6 @@ One line per decision, under Decisions in your progress file:
 
 The tutor also writes a `decision` event with the decision's id, what you chose, the requirement that drove it, and who raised that requirement.
 
-## Decisions and credentials
+## Decisions and progress
 
-A credential for a concept includes being able to talk through the decision it came with: the logic, not the answer. Two people can hold the same credential having decided opposite ways, if each can say which requirement drove it and what would change it.
+Explaining a concept includes talking through the decision it came with: the logic, not the answer. Two people can both have a concept architected having decided opposite ways, if each can say which requirement drove it and what would change it.

@@ -144,6 +144,8 @@ Viam's [tutorials catalog](https://docs.viam.com/tutorials/catalog.md) lists wor
 
 The catalog has more, several of them hosted at codelabs.viam.com and viam.com/post.
 
+The seven above are also projects a learner can pick: the companion page lists them, and `python3 scripts/companion.py project <id>` gives the tutor each one as a path of steps (`companion/projects.json`). The tutor guides, and Viam's tutorial teaches its parts.
+
 ## Viam's repositories, by concept
 
 Code from Viam's teams that a step can build on. `sources/sources.json` says what was read in each, and when.

@@ -14,4 +14,4 @@ A note never holds keys, machine names or IDs. It is public, and it appears unde
 
 **What happens to it:** the host's agent reads the notes into a dashboard for the group, and the host may keep them in the repository's `records/` folder so later groups can be compared with this one.
 
-Each note is written by the learner's own tutor agent from their learner record. It is claimed, not verified by a host. viam-agentic-tutorial is a community project, not Viam's.
+Each note is written by the learner's own tutor agent from their learner record. It is the learner's own progress, not verified by a host. viam-agentic-tutorial is a community project, not Viam's.

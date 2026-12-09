@@ -1,6 +1,6 @@
 # Progress
 
-This is an example of the file your tutor keeps at `.learner/progress.md`. The names and results are made up. The tutor also keeps a record of events in `.learner/log.jsonl`; `examples/logs/` has two, and `examples/credentials/` has the cards made from the first.
+This is an example of the file your tutor keeps at `.learner/progress.md`. The names and results are made up. The tutor also keeps a record of events in `.learner/log.jsonl`; `examples/logs/` has two.
 
 Project: "An arm that sorts blocks by color into two bins."
 Nickname: sam. Group: open-lab-example, organization and location named by the host, simulations allowed and stopped before leaving, hardware an arm on each bench, demo machine named by the host
@@ -19,9 +19,9 @@ Setup: files ok, shell ok, git ok, python3 ok, Viam tools loaded in this session
 ## Concepts
 
 Met: `machine` (step 1), `cloud-simulation` (step 1), `config` (step 1), `arm` (step 1), `reference-frames` (step 2), `pose` (step 2), `obstacles` (step 2), `look-before-you-move` (step 3), `motion-planning` (step 3)
-Explained, with a check, and waiting for a later one: `machine`, `look-before-you-move`
+Explained: `reference-frames`, `look-before-you-move`, `motion-planning`
+Architected: `obstacles` (a second bin, designed with no hints, 2026-12-11)
 Not yet: `pose` (gave positions in millimeters; couldn't yet say what the orientation part does)
-Credentialed: `obstacles` (transfer, 2026-12-04), `motion-planning` (recall, 2026-12-04), `reference-frames` (recall, 2026-12-11)
 
 ## Decisions
 

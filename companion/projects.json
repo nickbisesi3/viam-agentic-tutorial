@@ -1,0 +1,488 @@
+{
+ "about": "Projects from Viam's own tutorials, each as a path of steps a tutor can guide. Each step names the part of Viam's tutorial it follows. The links are the ones in guide/viam-courses.md. `python3 scripts/companion.py project` lists them.",
+ "projects": [
+  {
+   "id": "first-motor",
+   "title": "A motor I run from the app, then from code",
+   "from": {
+    "title": "Control a motor in 2 minutes",
+    "url": "https://docs.viam.com/tutorials/control/control-motor/"
+   },
+   "hardware": "A single-board computer, a motor and a motor driver. Viam's page says none of it is required: a fake motor on a laptop works.",
+   "here": "Runs on this computer with a fake board and a fake motor.",
+   "note": "No hardware needed",
+   "uses": [
+    "motor"
+   ],
+   "steps": [
+    {
+     "name": "A machine on this computer",
+     "needs": "machine, viam-server",
+     "concepts": [
+      "machine",
+      "viam-server",
+      "config"
+     ],
+     "part": "Step 1: Device setup"
+    },
+    {
+     "name": "A board and a motor in the config",
+     "needs": "board, motor",
+     "concepts": [
+      "board",
+      "motor",
+      "model"
+     ],
+     "part": "Step 2: Configure a board, and Step 3: Configure a motor"
+    },
+    {
+     "name": "The motor run from the CONTROL tab",
+     "needs": "the app's test panel",
+     "concepts": [
+      "test-panel",
+      "viam-app"
+     ],
+     "part": "Step 4: Choose how you will control the motor"
+    },
+    {
+     "name": "The motor run from code",
+     "needs": "an SDK",
+     "concepts": [
+      "sdks",
+      "resource"
+     ],
+     "part": "Step 4: Choose how you will control the motor"
+    }
+   ]
+  },
+  {
+   "id": "pick-and-place",
+   "title": "An arm that finds blocks with a camera and moves them",
+   "from": {
+    "title": "Vision-guided pick-and-place with the xArm6",
+    "url": "https://docs.viam.com/tutorials/pick-and-place/"
+   },
+   "hardware": "A uFactory xArm6 with its finger gripper, an Intel RealSense D435 on the wrist, and a mini-PC.",
+   "here": "Viam's tutorial is written for the xArm6. With no arm, start on a simulated arm on this computer, and say which parts change.",
+   "note": "Viam's uses an xArm6 · can start simulated",
+   "uses": [
+    "arm",
+    "gripper",
+    "camera",
+    "vision",
+    "motion",
+    "simulation",
+    "module"
+   ],
+   "steps": [
+    {
+     "name": "An arm, a gripper and a camera you can look at",
+     "needs": "machine, arm, gripper, camera",
+     "concepts": [
+      "machine",
+      "config",
+      "arm",
+      "gripper"
+     ],
+     "part": "Platform mental model, and Configure resources and explore the app",
+     "takes": "a few minutes, mostly a download"
+    },
+    {
+     "name": "Saved positions, and obstacles the arm plans around",
+     "needs": "frames, obstacles, motion",
+     "concepts": [
+      "reference-frames",
+      "obstacles",
+      "motion-planning",
+      "saved-positions"
+     ],
+     "part": "Static positions and obstacles"
+    },
+    {
+     "name": "Pick and place from Python, at fixed positions",
+     "needs": "an SDK, poses",
+     "concepts": [
+      "sdks",
+      "pose",
+      "motion-service"
+     ],
+     "part": "Control the robot from Python (milestone one)"
+    },
+    {
+     "name": "Pick what the camera finds",
+     "needs": "camera, vision",
+     "concepts": [
+      "camera",
+      "vision-service",
+      "object-detection",
+      "pixel-to-world-point"
+     ],
+     "part": "Perception-guided picking (milestone two)"
+    },
+    {
+     "name": "The loop as a module on the machine",
+     "needs": "an inline module",
+     "concepts": [
+      "inline-modules",
+      "modules",
+      "docommand"
+     ],
+     "part": "Inline module (optional)"
+    }
+   ]
+  },
+  {
+   "id": "palletizing",
+   "title": "An arm that packs cubes from positions I teach by hand",
+   "from": {
+    "title": "Miniature Palletizing with the SO-ARM101",
+    "url": "https://docs.viam.com/tutorials/so-arm101-palletizing/"
+   },
+   "hardware": "An SO-ARM101 with its finger gripper over USB, eight 16 mm cubes (dice work), a pallet mat, and a computer running viam-server.",
+   "here": "Written for a real SO-ARM101, so the first move follows guide/real-hardware.md. On a simulated arm the poses are typed, not taught by hand, and no one has run it that way yet.",
+   "note": "Needs an SO-ARM101",
+   "uses": [
+    "arm",
+    "gripper",
+    "motion"
+   ],
+   "real": true,
+   "steps": [
+    {
+     "name": "The arm and its gripper, configured",
+     "needs": "machine, arm, gripper, a module",
+     "concepts": [
+      "machine",
+      "config",
+      "arm",
+      "gripper"
+     ],
+     "part": "Platform mental model, and Configure the SO-ARM101"
+    },
+    {
+     "name": "The cell taught by hand",
+     "needs": "poses, saved positions",
+     "concepts": [
+      "pose",
+      "reference-frames",
+      "saved-positions"
+     ],
+     "part": "Teach the cell by hand"
+    },
+    {
+     "name": "A two-by-two-by-two stack packed from Python",
+     "needs": "an SDK, motion",
+     "concepts": [
+      "sdks",
+      "motion-planning"
+     ],
+     "part": "Pack from Python (milestone one)"
+    },
+    {
+     "name": "The arm avoids the cubes it already placed",
+     "needs": "obstacles",
+     "concepts": [
+      "obstacles",
+      "world-state"
+     ],
+     "part": "Avoid placed cubes (milestone two)"
+    }
+   ]
+  },
+  {
+   "id": "dice-reader",
+   "title": "A camera that reads dice, with a model I train and judge",
+   "from": {
+    "title": "Train a dice reader and score Yahtzee",
+    "url": "https://docs.viam.com/tutorials/dice-vision/"
+   },
+   "hardware": "A USB webcam on a stand, five or more dice, a plain background, and a Mac or Linux computer running viam-server.",
+   "here": "Needs a webcam and dice. Each training job runs in Viam's cloud.",
+   "note": "Needs a webcam · training bills",
+   "bills": "Data capture and sync, and each training job, bill in Viam's cloud. Each is your call.",
+   "uses": [
+    "camera",
+    "vision",
+    "mlmodel",
+    "data_manager",
+    "training",
+    "module"
+   ],
+   "steps": [
+    {
+     "name": "A webcam that captures a starter set",
+     "needs": "machine, camera, data capture",
+     "concepts": [
+      "machine",
+      "config",
+      "camera",
+      "data-capture"
+     ],
+     "part": "Capture a starter set from your webcam",
+     "bills": true
+    },
+    {
+     "name": "The set labeled, and a starter model trained",
+     "needs": "datasets, training",
+     "concepts": [
+      "annotate-data",
+      "datasets",
+      "built-in-training"
+     ],
+     "part": "Label the starter set, and Train a starter and capture more",
+     "bills": true,
+     "takes": "a training job in the cloud"
+    },
+    {
+     "name": "Two models to compare",
+     "needs": "built-in training, a training script from the registry",
+     "concepts": [
+      "custom-training-jobs",
+      "ml-model-service"
+     ],
+     "part": "Auto-label the training set, Train a built-in model, and Train a YOLO model from the registry",
+     "bills": true,
+     "takes": "two training jobs in the cloud"
+    },
+    {
+     "name": "Test sets, and a winner I can defend",
+     "needs": "detections, thresholds",
+     "concepts": [
+      "object-detection",
+      "confidence-thresholds"
+     ],
+     "part": "Build the test datasets, and Evaluate both models and pick a winner"
+    },
+    {
+     "name": "The winner deployed, scoring a roll",
+     "needs": "vision service, an inline module",
+     "concepts": [
+      "vision-service",
+      "inline-modules"
+     ],
+     "part": "Deploy the winning model, and Score a Yahtzee roll"
+    }
+   ]
+  },
+  {
+   "id": "teach-by-showing",
+   "title": "An arm that stacks blocks after I show it how",
+   "from": {
+    "title": "Teach an xArm6 to Stack Blocks",
+    "url": "https://docs.viam.com/tutorials/xarm-act-stacking/"
+   },
+   "hardware": "A uFactory xArm6 with a gripper, an SO-ARM101 leader arm, an Intel RealSense wrist camera, a USB webcam on a stand, two blocks, and an x86 Linux computer.",
+   "here": "Written for two real arms, so the first move follows guide/real-hardware.md. Viam's page says the training job runs 45 to 60 minutes in the cloud.",
+   "note": "Needs two arms · training bills",
+   "bills": "Data capture and sync, and the training job, bill in Viam's cloud. Each is your call.",
+   "uses": [
+    "arm",
+    "gripper",
+    "camera",
+    "teleop",
+    "data_manager",
+    "training",
+    "module"
+   ],
+   "real": true,
+   "steps": [
+    {
+     "name": "The cell configured: two arms and two cameras",
+     "needs": "machine, arm, camera",
+     "concepts": [
+      "machine",
+      "config",
+      "arm",
+      "camera"
+     ],
+     "part": "Platform mental model, and Configure the cell"
+    },
+    {
+     "name": "Demonstrations recorded with the leader arm",
+     "needs": "teleoperation, data capture",
+     "concepts": [
+      "teleoperation",
+      "data-capture",
+      "demonstrations-as-data"
+     ],
+     "part": "Record demonstrations",
+     "bills": true
+    },
+    {
+     "name": "The good ones kept, as a dataset",
+     "needs": "sequences, datasets",
+     "concepts": [
+      "sequences",
+      "episodes",
+      "datasets"
+     ],
+     "part": "Review and build a dataset"
+    },
+    {
+     "name": "A policy trained on them",
+     "needs": "a training job",
+     "concepts": [
+      "custom-training-jobs"
+     ],
+     "part": "Train a policy (milestone one)",
+     "bills": true,
+     "takes": "45 to 60 minutes, by Viam's page"
+    },
+    {
+     "name": "The policy running the arm",
+     "needs": "a module, sense-think-act",
+     "concepts": [
+      "module-registry",
+      "sense-think-act"
+     ],
+     "part": "Deploy the policy (milestone two)"
+    },
+    {
+     "name": "Successes counted, and what to change",
+     "needs": "evaluation",
+     "concepts": [
+      "policy-evaluation"
+     ],
+     "part": "Evaluate and iterate (optional)"
+    }
+   ]
+  },
+  {
+   "id": "air-quality-fleet",
+   "title": "A fleet of sensors with a dashboard",
+   "from": {
+    "title": "Monitor Air Quality with a Fleet of Sensors",
+    "url": "https://docs.viam.com/tutorials/control/air-quality-fleet/"
+   },
+   "hardware": "For each machine: an SDS011 Nova PM sensor, a single-board computer that runs viam-server, and a power supply.",
+   "here": "Needs at least one sensor and a single-board computer. Synced data bills.",
+   "note": "Needs a sensor · sync bills",
+   "bills": "Data capture and sync bill in Viam's cloud. Your call.",
+   "uses": [
+    "sensor",
+    "data_manager",
+    "fragment",
+    "module",
+    "app"
+   ],
+   "steps": [
+    {
+     "name": "One sensor machine that reports readings",
+     "needs": "machine, sensor, a module",
+     "concepts": [
+      "machine",
+      "config",
+      "sensor",
+      "module-registry"
+     ],
+     "part": "Set up one device for development"
+    },
+    {
+     "name": "Its readings captured and synced",
+     "needs": "data management",
+     "concepts": [
+      "data-capture",
+      "data-management-service",
+      "browse-captured-data"
+     ],
+     "part": "Set up one device for development",
+     "bills": true
+    },
+    {
+     "name": "A dashboard in TypeScript",
+     "needs": "an SDK",
+     "concepts": [
+      "sdks",
+      "viam-applications"
+     ],
+     "part": "Create a dashboard"
+    },
+    {
+     "name": "One config for every device",
+     "needs": "fragments, locations",
+     "concepts": [
+      "fragments",
+      "organizations-and-locations"
+     ],
+     "part": "Organize devices for third-party usage, and Get machines ready for third parties"
+    },
+    {
+     "name": "The dashboard, across the fleet",
+     "needs": "the fleet API, scoped keys",
+     "concepts": [
+      "fleet-management-api",
+      "api-keys-and-oauth-scoping"
+     ],
+     "part": "Update your web application"
+    }
+   ]
+  },
+  {
+   "id": "claw-game",
+   "title": "A claw game built around an arm",
+   "from": {
+    "title": "Build a Robotic Claw Game with a Raspberry Pi",
+    "url": "https://docs.viam.com/tutorials/projects/claw-game/"
+   },
+   "hardware": "A Raspberry Pi, an xArm6, an arcade claw with a relay and a 24V supply, a tablet, and an enclosure you build from lumber and plexiglass.",
+   "here": "A physical build around a real arm, so the first move follows guide/real-hardware.md.",
+   "note": "A physical build",
+   "uses": [
+    "arm",
+    "gripper",
+    "motion"
+   ],
+   "real": true,
+   "steps": [
+    {
+     "name": "The Pi, the arm and the claw in the config",
+     "needs": "machine, board, arm",
+     "concepts": [
+      "machine",
+      "config",
+      "board",
+      "arm"
+     ],
+     "part": "Build the robot, and Configure the robot"
+    },
+    {
+     "name": "The claw opens and closes",
+     "needs": "gripper, a board pin",
+     "concepts": [
+      "gripper",
+      "test-panel"
+     ],
+     "part": "Set up the claw"
+    },
+    {
+     "name": "The enclosure as obstacles",
+     "needs": "frames, obstacles, world state",
+     "concepts": [
+      "reference-frames",
+      "obstacles",
+      "world-state"
+     ],
+     "part": "Create obstacles and a world state"
+    },
+    {
+     "name": "The arm moved from Python",
+     "needs": "motion, an SDK",
+     "concepts": [
+      "motion-planning",
+      "motion-service",
+      "sdks"
+     ],
+     "part": "Use Python code to control the arm"
+    },
+    {
+     "name": "A tablet interface in TypeScript",
+     "needs": "an SDK",
+     "concepts": [
+      "viam-applications"
+     ],
+     "part": "Create a custom interface using TypeScript"
+    }
+   ]
+  }
+ ]
+}

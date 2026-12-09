@@ -3,8 +3,8 @@
 
     python3 scripts/build_examples.py
 
-The records in examples/logs/ are written by hand. The report, the teaching audit, the credential
-cards, the learning notes, the exported thread, the saved records, and the
+The records in examples/logs/ are written by hand. The report, the teaching audit,
+the learning notes, the exported thread, the saved records, and the
 dashboard are all made from them by the other scripts. Run this after changing
 a record, a concept, or a script, and commit the result. CI runs it and fails
 if anything in examples/ changes, so the examples can't go stale.
@@ -29,10 +29,6 @@ def main():
     run("learner_report.py", "--check", logs)
     run("learner_report.py", logs / "learner-a.jsonl", "--out", EXAMPLES / "report.md")
     run("teaching_audit.py", logs / "learner-a.jsonl", logs / "learner-b.jsonl", "--out", EXAMPLES / "audit.md")
-    cards = EXAMPLES / "credentials"
-    for stale in list(cards.glob("*.html")) + list(cards.glob("*.pdf")):  # a card for a concept the record no longer claims
-        stale.unlink()
-    run("credential.py", logs / "learner-a.jsonl", "--out-dir", cards)
     run("learning_note.py", logs / "learner-a.jsonl", "--out-dir", notes,
         "--milestone", "finished the step: stop a move on purpose",
         "--next", "The same arm, finding a block by its color")
