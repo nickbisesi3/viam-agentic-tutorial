@@ -52,8 +52,8 @@ After adding the server you sign in, then start a new session. An agent loads it
 
 The tutor opens its own page for you at the start of every session, with a setup checklist. The Viam app opens from that page in a new tab, so it never covers it. From the first look on, the tutor guides you through the app as you build: which tab shows the change it just made, and what to look at on the page.
 
-- **If your client gives the agent a browser you can watch** (a pane beside the chat, or a window it drives), the tutor opens [app.viam.com](https://app.viam.com) there. Sign in once. It then opens your machine's page, reads what's on it, and points things out: the **3D SCENE** tab for your first look at a robot, the **CONFIGURE** tab after a change, the **LOGS** tab when something fails.
-- **If it only has a shell,** it opens your machine's page in your own browser and asks what you see.
+- **If your client gives the agent a browser you can watch** (a pane beside the chat, or a window it drives), the tutor opens its own page there first. You sign in to [app.viam.com](https://app.viam.com) from that page's link, in a new tab. When there's a machine to see, the tutor opens its page in a new tab too, reads what's on it, and points things out: the **3D SCENE** tab for your first look at a robot, the **CONFIGURE** tab after a change, the **LOGS** tab when something fails.
+- **If it only has a shell,** it opens its page, and later your machine's page, in your own browser and asks what you see.
 - **If it has neither,** it says where to look.
 
 You sign in yourself. The tutor never types your password. In the app it only navigates and looks: every change to a machine still goes through a named Viam tool, it presses no control, and it stays off the **CONNECT** tab, where your keys are. Your client may ask you to allow the site first.
