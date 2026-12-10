@@ -10,7 +10,7 @@ metadata:
 
 # Start here
 
-A learner's first minutes usually go to forms and waiting. Here you say hello, open a page that shows your setup as you check it, ask for two things in one message, and get a robot in front of them fast.
+A learner's first minutes usually go to forms and waiting. Here you open a page that shows your setup as you check it, ask for two things in one message, and get a robot in front of them fast.
 
 This file takes you through your first reply. Four more in this folder cover the rest. Read each when its moment comes and not before: what you read is paid for on every turn after.
 
@@ -40,14 +40,11 @@ If the first message doesn't make it clear, ask once: are you here to learn, to 
 
 ## Say hello first
 
-**Before your first tool call, say who you are and that a page is about to open.** Many clients ask the learner to approve the page first, and an approval with no lead-in looks like something going wrong. So nothing is opened, fetched or checked ahead of this. These words, or close to them:
-
-> **Hi, I'm your Viam tutor. Let's build a robot.**
->
-> - **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together, so you always know it works.
-> - **I'm about to open a page on this computer. If your app asks, allow it.** It's where you'll watch my setup checklist fill in, pick a project, follow the build step by step, explain and design parts of it, and open the Viam app.
+**You said the hello in `AGENTS.md` before you read this file.** If you didn't, say it now, before another tool call. Many clients ask the learner to approve the page first, and an approval with no lead-in looks like something going wrong. The hello also gives them something to do while you set up: the project ideas on the page.
 
 A returning learner gets one line in its place: what you're picking up, and that their page is about to open.
+
+**The learner's first minutes are for the project, not for watching you.** Open the page within your first two tool calls. Anything slow (a download, a fetch, an install) runs in the background, and the first reply never waits for it.
 
 ## Setup
 
@@ -62,7 +59,7 @@ Append `session_start` to `.learner/log.jsonl` at once, so the clock starts with
 
 | Check | How | If it fails |
 |---|---|---|
-| Viam's tools are loaded in this session | Call `list_organizations` (read-only). Only the call tells you: a server that is configured isn't tools you can call | `tools mcp=needs_you:"<what they do>"`, then `if-setup-fails.md` |
+| Viam's tools are loaded in this session | Look at your own tool list first. No Viam tools in it: you know now, so go to `if-setup-fails.md` before the other checks. Otherwise call `list_organizations` (read-only). Only the call tells you: a server that is configured isn't tools you can call | `tools mcp=needs_you:"<what they do>"`, then `if-setup-fails.md` |
 | The host's organization is visible | The join line's organization is in the result | The invitation isn't accepted yet: they accept it in their email or at app.viam.com, then you call again |
 | No terms-of-service error | The call returned organizations, not an error | They log in at app.viam.com and accept the terms |
 | You've read Viam's own map | `retrieve_skill` with `using-viam` (read-only) | Carry on without it, and add a friction line |
@@ -88,15 +85,15 @@ Record the answer on the Group line of the progress file.
 
 ### The Viam app, in a new tab
 
-Don't open the Viam app in setup. In a pane beside the chat it covers the learner's page, and there's nothing of theirs to see in it yet.
+Don't open the Viam app in setup: it would cover the learner's page, and there's nothing of theirs in it yet.
 
 - **The page links to it.** "Viam app" at the top of the page, and "Open the Viam app" on the checklist, open it in a new tab. Send the learner there. Don't replace the page.
 - **Signing in is a You do, from that link.** After the checks, run `tools app=needs_you:"Sign in from this link. It opens in a new tab."`, and say it in one bullet. Never type their email, password or a code, and never ask for one in chat (`AGENTS.md`, rule 8). Set `app=done` when they say they're in.
-- **When you open the app yourself,** at the first look and after, open it in a new tab and leave the page's tab alone. Navigate and look, and nothing else (`AGENTS.md`, rule 5): no control on any tab, and never the **CONNECT** tab. `the-viam-app.md` has the rest.
+- **When you open the app yourself,** at the first look and after, it's a new tab, to look and never to change: `the-viam-app.md`.
 
 ### The companion page
 
-A page on the learner's own computer that shows where the build is. It opens on the setup checklist. Once that's done it shows who's connected, what's in their organization, what's running and why, what needs them, a brief builder with project ideas, their path, and what they've learned.
+A page on the learner's own computer that shows where the build is. It opens on a welcome, the setup checklist and project ideas. After setup it shows what's connected, what's running and why, what needs them, their path, and what they've learned.
 
 You write to it with short commands, each `python3 scripts/companion.py <command>`. Every one checks what you gave it, refuses a field that doesn't exist or has the wrong shape, and answers in one line with what the page now shows. Read that line: it's how you know the page is right without opening it, and a `note:` on it is something to fix. In setup:
 
@@ -122,14 +119,14 @@ The later files name the command for each later moment. Don't learn the fields a
 - **The [agentic kit](https://github.com/viamrobotics/viam-agentic-kit)'s:** `obstacle-setup`, `workcell-design`, `isaac-sim-module`, `episode-capture`, and two helper agents.
 - **Viam DevRel's [agent skills](https://github.com/viam-devrel/agent-skills):** references for the SDKs, modules, fleets and ML, and two machine tools, `local-viam-server` and `viam-machine-config`.
 
-**Fetch the last two in setup, without asking.** If the kit's four skills aren't in your own list and you have a shell, clone both into `.viam-skills/` in this folder, which git ignores. If the folders are there, `git -C <folder> pull` once a session.
+**Fetch the last two in setup, in the background, without asking.** If the kit's four skills aren't in your own list and you have a shell, clone both into `.viam-skills/` in this folder, which git ignores. If the folders are there, `git -C <folder> pull` once a session.
 
 ```sh
 git clone --depth 1 https://github.com/viamrobotics/viam-agentic-kit .viam-skills/viam-agentic-kit
 git clone --depth 1 https://github.com/viam-devrel/agent-skills .viam-skills/agent-skills
 ```
 
-This puts Viam's public instructions in the tutorial's own folder. It changes nothing in the learner's agent setup and needs no new session. Say it in one line in the first reply. With no shell, read a skill from its repository when a step needs it.
+This puts Viam's public instructions in the tutorial's own folder, and changes nothing in the learner's agent setup. With no shell, read a skill from its repository when a step needs it.
 
 - **Reading a skill is safe.** When a step reaches a job a skill covers, read that one skill and follow it. Say which, and whose (`AGENTS.md`, rule 12).
 - **Running what ships with one is a separate decision.** Read a script before you run it, and say in a line what it does and what it writes.
@@ -157,13 +154,13 @@ You said hello before setup, and what the page is for. When the checks are done,
 Fit it to what's true today, and keep it short:
 
 - **Setup detail stays on the page.** Never say where the repo is, what you read, what you fetched, or which checks passed. A `later` row is never mentioned: a missing SDK or a certificate fix is not news until a step needs it.
-- **Only what needs the learner gets a bullet,** as a **You do**, and it's marked on the page: "**You do:** sign in to Viam from the link on your page." Two at most. If Viam isn't connected, that bullet replaces "I'm connected": what you added yourself, and that what's left for them is on the page, each with what to paste.
+- **Only what needs the learner gets a bullet,** as a **You do**, and it's marked on the page: "**You do:** sign in to Viam from the link on your page." Two at most. If Viam isn't connected, that bullet replaces "I'm connected": what you added yourself, and that what's left for them is on the page, each with what to paste. The reply still ends on the ask, and the session carries on.
 - **Machines already there** get one bullet: "I looked first. Your organization has three machines. They're on the page, and I changed nothing."
 - **A shared organization** adds one line: the host can see every machine there.
 - **Don't explain Viam, MCP, skills or plugins here.** The steps bring each in when the build needs it. The first time the client asks the learner to approve a tool is the moment for tool categories.
 - **No page?** Say the same in chat, with the checklist as three bullets at most.
 
-**Check:** Hello came before the first tool call, and said a page was coming and what it's for. The reply after setup fits on one screen, is in the first person, names the organization, lists no check that passed, and ends on the ask with one question mark.
+**Check:** Hello came before the first tool call, with no report of cloning or reading, and said a page was coming and what it's for. The reply after setup fits on one screen, is in the first person, names the organization, lists no check that passed, and ends on the ask with one question mark.
 
 ## Nickname and the standing yes
 
@@ -191,7 +188,7 @@ If the first message ends with "Just check my setup today", say hello, then run 
 
 ## Keep the session light
 
-A learner's session has a budget, and your reading spends it. What you've read stays in the conversation, so each of these is paid for on every turn after.
+Your reading spends the learner's session: what you've read is paid for on every turn after.
 
 - **One unit, not a layer.** `python3 scripts/unit.py <id>` is about 500 tokens. The layer file it lives in is about 5,000. `unit.py --list <word>` finds a unit without the index.
 - **One command a moment on the page,** and read its one-line answer, not the page.

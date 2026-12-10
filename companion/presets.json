@@ -35,7 +35,7 @@
   }
  },
  "connect": {
-  "about": "Viam's MCP server isn't in the learner's agent yet: what's theirs to do, each with what to paste. Mark one done with `need N done`. If you added the server yourself: `need 1 done`.",
+  "about": "Viam's MCP server isn't in the learner's agent yet: what's theirs to do, each with what to paste. The restart line names this folder's full path, so it works in a new chat opened anywhere. Mark one done with `need N done`. If you added the server yourself: `need 1 done`.",
   "state": {
    "headline": "Welcome. Three steps to connect Viam",
    "tools": {
@@ -59,9 +59,9 @@
      "label": "Open the Viam app"
     },
     {
-     "title": "Open a new session in this folder, and paste this",
-     "detail": "An agent loads its tools when a session starts, so Viam's show up in the new one. Your place is saved.",
-     "copy": "Read AGENTS.md and .learner/progress.md, then carry on from where we stopped."
+     "title": "Start a new chat, and paste this",
+     "detail": "An agent loads its tools when a chat starts, so Viam's show up in the new one. The line says where this folder is, and your place is saved.",
+     "copy": "Work in the folder {folder}. Read AGENTS.md and .learner/progress.md there, then carry on from where we stopped."
     }
    ]
   }

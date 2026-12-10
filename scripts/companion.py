@@ -472,7 +472,8 @@ def main():
         if args.preset not in known:
             print("\n".join(f"{name}: {entry.get('about', '')}" for name, entry in known.items()) or "no presets found")
             return 0 if args.preset is None else 2
-        return write(merge(json.loads(json.dumps(known[args.preset].get("state", {}))), parsed(args.json)))
+        filled = json.dumps(known[args.preset].get("state", {})).replace("{folder}", json.dumps(str(ROOT))[1:-1])   # a line to paste names this folder
+        return write(merge(json.loads(filled), parsed(args.json)))
     if args.command == "tools":
         change = {}
         for pair in args.pairs:
