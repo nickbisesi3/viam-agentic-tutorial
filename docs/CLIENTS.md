@@ -36,21 +36,26 @@ The key names differ between clients, so check your client's own MCP documentati
 
 ### Adding the server from a command line
 
-Some clients have a command for adding an MCP server. If yours does and it can run shell commands, the tutor offers to run it for you.
+Some clients have a command for adding an MCP server. If yours does and it can run shell commands, the tutor runs it for you, for this folder only, and says what it added. The entry is an address and holds no key. If it can't, the tutor's page lists the step with the address to copy.
 
-| Client | Command |
-|---|---|
-| Claude Code | `claude mcp add --transport http viam https://app.viam.com/mcp` |
+| Client | Command | Checked |
+|---|---|---|
+| Claude Code | `claude mcp add --transport http viam https://app.viam.com/mcp` | 2026-12-10, against `claude mcp add --help`. It adds the server for the current folder unless `--scope` says otherwise |
+| Gemini CLI | `gemini mcp add --transport http viam https://app.viam.com/mcp` | 2026-12-10, against `gemini mcp add --help` in version 0.50.0. It adds the server for the current folder unless `--scope` says otherwise |
 
-VERIFY: this project hasn't run that command. Check it against your client's own documentation before you rely on it. If you've run one for another client, add a row.
+VERIFY: each command's shape was checked against the client's own help text. This project hasn't run either against Viam. If you've run one, or have one for another client, add a row.
 
-After adding the server you sign in, then start a new session. An agent loads its tools when a session starts, so the new server shows up in the next one. The tutor saves your place first and gives you one line to paste.
+After adding the server you sign in, then start a new session. An agent loads its tools when a session starts, so the new server shows up in the next one. The tutor saves your place first and gives you one line to paste, in the chat and on its page:
+
+```text
+Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.
+```
 
 **Check:** ask your agent to call `list_organizations`. It should name your organization.
 
 ## The Viam app, open where you can see it
 
-The tutor opens its own page for you at the start of every session, with a setup checklist. The Viam app opens from that page in a new tab, so it never covers it. From the first look on, the tutor guides you through the app as you build: which tab shows the change it just made, and what to look at on the page.
+The tutor says hello, then opens its own page for you at the start of every session: a welcome, and a setup checklist. Your client may ask you to allow the page first. The Viam app opens from that page in a new tab, so it never covers it. From the first look on, the tutor guides you through the app as you build: which tab shows the change it just made, and what to look at on the page.
 
 - **If your client gives the agent a browser you can watch** (a pane beside the chat, or a window it drives), the tutor opens its own page there first. You sign in to [app.viam.com](https://app.viam.com) from that page's link, in a new tab. When there's a machine to see, the tutor opens its page in a new tab too, reads what's on it, and points things out: the **3D SCENE** tab for your first look at a robot, the **CONFIGURE** tab after a change, the **LOGS** tab when something fails.
 - **If it only has a shell,** it opens its page, and later your machine's page, in your own browser and asks what you see.
