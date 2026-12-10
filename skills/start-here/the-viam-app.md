@@ -39,6 +39,11 @@ Opening the app isn't the lesson. Knowing their way around it is. Teach it like 
 | Data has synced | The **DATA** tab | Their machine's images or readings, filtered to the last few minutes |
 | A script needs a key | Nothing: the learner opens **CONNECT** | You don't look at it |
 
+Two things about the view itself, from `guide/viam-course-notes.md`:
+
+- **An arm that looks frozen may be the view.** Seen on 2026-12-09: the scene redrew poses every 5 seconds until the learner raised **Pose refresh rate** (the gear, then **Frames**). It's their setting to change, before the first move.
+- **Close a camera's feed before something else reads that camera.** An open feed can take the frames.
+
 Without a browser of your own, the table still holds. Open the tab in theirs where you know its address, or name it, and ask what they see.
 
 ## Addresses

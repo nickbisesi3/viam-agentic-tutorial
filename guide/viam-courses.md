@@ -12,19 +12,20 @@ Lesson numbers and names are Viam's.
 | Course | Size, and what it needs | What it adds |
 |---|---|---|
 | [Viam 101: Robotics Fundamentals](https://www.viam.com/education/viam-101) | 18 lessons, 90 min. Runs in simulation | You write the control logic yourself in Python and build a whole palletizing cell: poses, pick, place, obstacles, and worldstate |
-| [Viam 102: Module Development](https://www.viam.com/education/viam-102) | 12 lessons, 120 min. Runs in simulation | Turning a script into a released module that runs unattended on a scheduled job |
-| [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) | 16 lessons, 140 min. Runs in simulation | Classification, fisheye undistortion, pixel-to-world conversion, point-cloud grasping, and error-cost thresholds |
+| [Viam 102: Module Development](https://www.viam.com/education/viam-102) | 12 lessons, 120 min. Runs in simulation. Needs a GitHub account | Turning a script into a released module that runs unattended on a scheduled job |
+| [Viam 103: Intro to Computer Vision](https://www.viam.com/education/viam-103) | 16 lessons, 140 min. Runs in cloud simulation, which is billed, and has an offline mode that isn't | Classification, fisheye undistortion, pixel-to-world conversion, point-cloud grasping, and error-cost thresholds |
 | [SO-101: Teleop and Motion Capture](https://www.viam.com/education/so101) | 14 lessons, 60 min. Needs an SO-101 kit | Driving a real follower arm by moving a leader arm with your hand, then recording and replaying motions |
-| [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 13 lessons. Needs an SO-101 kit and a second webcam | Recording demonstrations with instructions on a real arm, and checking them before training (lessons 4 to 7). Then fine-tuning SmolVLA with a Viam custom training job, deploying it, and evaluating it on a real arm (lessons 8 to 13) |
+| [SO-101: Training a VLA Policy](https://www.viam.com/education/vla-training) | 13 lessons. Needs an SO-101 kit, a second webcam, and macOS or Linux | Recording demonstrations with instructions on a real arm, and checking them before training (lessons 4 to 7). Then fine-tuning SmolVLA with a Viam custom training job, deploying it, and evaluating it on a real arm (lessons 8 to 13) |
 | [Training NVIDIA Cosmos 3 in Viam Sim](https://www.viam.com/resources/train-nvidia-cosmos-on-viam-sim) | A tutorial. Runs in Viam's cloud simulation, which is billed | The full training run in simulation |
 | [Use Viam from an AI agent](https://docs.viam.com/build-apps/use-viam-from-an-agent/) | A docs page | The full model of a machine, and what an agent can't learn from it. Everything a machine won't tell an agent, and how to move, wait, grasp, and look safely |
 | [Reuse configuration with fragments](https://docs.viam.com/fleet/reuse-configuration/) | A docs page | Tags, overrides, and nesting |
 | [Viam Education](https://www.viam.com/education) | The catalog | How full courses are structured, to model your own teaching on |
 
-Two things to know before you pick a course:
+Three things to know before you pick a course:
 
 - Viam 101, 102, and 103 run in simulation. The two SO-101 courses need a real SO-101 arm and don't run in simulation.
 - Viam 102 is the course for layer 6, modules and the registry.
+- `guide/viam-course-notes.md` has what one learner's run through each course found on 2026-12-09: what a course needs and costs, checks that pass too soon, and mistakes that raise no error. They're a learner's notes, not Viam's.
 
 ## By layer, then concept
 
