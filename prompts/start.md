@@ -48,4 +48,10 @@ In a new session, opened in the same folder:
 Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.
 ```
 
+In a new chat that opens somewhere else, say where the folder is. The tutor gives you this line with the path filled in, in the chat and on its page:
+
+```text
+Work in the folder <full path>. Read AGENTS.md and .learner/progress.md there, then carry on from where we stopped.
+```
+
 You'll need this once on your first day if your agent isn't connected to Viam yet: an agent loads its tools when a session starts, so a newly added server shows up in the next one. The tutor saves your place before that, so nothing is lost.

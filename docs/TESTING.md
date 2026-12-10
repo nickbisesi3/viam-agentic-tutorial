@@ -110,6 +110,10 @@ Record disagreements in the test log's Notes column. Until the record has matche
 
 When you run a unit's demonstration in any agent, add a row to a table in this section, newest first: the date, the unit or step, who ran it (`maintainer` or `newcomer`), the agent client and its version, the model, the result (`pass`, or `fail (step N)`), the simulation minutes and cost, and notes. In the notes, give the Viam agentic kit version if it was installed, and anything that differed from the unit.
 
+| Date | Unit or step | Who | Client | Model | Result | Simulation | Notes |
+|---|---|---|---|---|---|---|---|
+| 2026-12-10 | `start-here`, setup | maintainer | Codex in the ChatGPT desktop app. The CLI installed with it that day reported 0.176.0-alpha.10 | not recorded | fail (setup) | none | A fresh clone, with no Viam MCP server in the client. The tutor opened its page after the client's permission request. It reported what it cloned and read in place of the hello, didn't add the server, told the learner to add it by hand, and stopped before the nickname. About two minutes passed before the learner had anything to do. Led to: the hello in `AGENTS.md` itself, the tutor adding the server, and the session carrying on to the project before the restart |
+
 ## Lint
 
 `python3 scripts/check_concepts.py` checks that every concept unit follows the contract in `docs/METHODOLOGY.md`, cites a source this repo has read, and names no agent product, that the generated index is current, and that each fragment in `fragments/` is valid.

@@ -36,20 +36,23 @@ The key names differ between clients, so check your client's own MCP documentati
 
 ### Adding the server from a command line
 
-Some clients have a command for adding an MCP server. If yours does and it can run shell commands, the tutor runs it for you, for this folder only, and says what it added. The entry is an address and holds no key. If it can't, the tutor's page lists the step with the address to copy.
+Some clients have a command for adding an MCP server. If yours does and it can run shell commands, the tutor runs it for you and says what it added. The entry is an address and holds no key. Where the command adds the server for this folder alone, the tutor runs it at once. Where it adds it for every folder, the tutor says so and runs it after your yes. Only if it can't run it does the step come to you, with the command to copy.
 
 | Client | Command | Checked |
 |---|---|---|
 | Claude Code | `claude mcp add --transport http viam https://app.viam.com/mcp` | 2026-12-10, against `claude mcp add --help`. It adds the server for the current folder unless `--scope` says otherwise |
 | Gemini CLI | `gemini mcp add --transport http viam https://app.viam.com/mcp` | 2026-12-10, against `gemini mcp add --help` in version 0.50.0. It adds the server for the current folder unless `--scope` says otherwise |
+| Codex CLI, and Codex in the ChatGPT desktop app | `codex mcp add viam --url https://app.viam.com/mcp`, then `codex mcp login viam` to sign in | 2026-12-10, against `codex mcp add --help` and `codex mcp login --help` in version 0.176.0-alpha.10. The help shows no flag that limits it to one folder, so the tutor asks first |
 
-VERIFY: each command's shape was checked against the client's own help text. This project hasn't run either against Viam. If you've run one, or have one for another client, add a row.
+VERIFY: each command's shape was checked against the client's own help text. This project hasn't run any of them against Viam. If you've run one, or have one for another client, add a row.
 
 After adding the server you sign in, then start a new session. An agent loads its tools when a session starts, so the new server shows up in the next one. The tutor saves your place first and gives you one line to paste, in the chat and on its page:
 
 ```text
-Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.
+Work in the folder <full path>. Read AGENTS.md and .learner/progress.md there, then carry on from where we stopped.
 ```
+
+The tutor fills in the folder's full path, so the line works in a new chat that opens somewhere else.
 
 **Check:** ask your agent to call `list_organizations`. It should name your organization.
 

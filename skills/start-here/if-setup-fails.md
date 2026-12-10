@@ -4,35 +4,34 @@ Read this only when a setup check in `SKILL.md` fails. It holds the two fixes th
 
 ## If Viam isn't connected
 
-The `list_organizations` tool isn't there. **The page is already open, and it stays the first thing they see.** Don't open the Viam app, a sign-in page or Viam's docs yourself. Find out which case it is first:
+Viam's tools aren't in your tool list, or `list_organizations` isn't there. **Nothing stops for this but calls to Viam.** The page stays open, and this session still gets the nickname, the standing yes, the project and the path. Don't open the Viam app, a sign-in page or Viam's docs yourself. Which case is it?
 
-- **The server is configured, and its tools aren't in this session.** Your client lists the server, and you still can't call it. Two usual causes: it was added for a different folder than this session's, or after this session started. Say which, in a line, and go to "Restart".
-- **The server needs a sign-in.** `tools mcp=needs_you:"Sign in when your agent asks"`. **You do:** sign in when your client asks, then tell me.
-- **The server isn't configured at all.** Add it yourself, then restart.
+- **Configured, and its tools aren't in this session.** Your client lists the server and you can't call it: it was added for another folder, or after this session started. It needs only the restart, below.
+- **Needs a sign-in.** `tools mcp=needs_you:"Sign in when your agent asks"`. **You do:** sign in when your client asks, then tell me.
+- **Not configured.** Add it yourself.
 
-### Add the server yourself
+### Add the server yourself, if you can run a command or write a file
 
-Try this before you ask the learner for anything. It's the one place most learners leave the chat, so leave them as little to do as you can.
+1. **Find your client's way:** its command for adding an MCP server (try its `mcp add --help`), or the file it keeps servers in. `docs/CLIENTS.md` has the commands this project has checked, and a JSON entry. The server is named `viam`, at `https://app.viam.com/mcp`.
+2. **For this folder alone: add it now,** and say what you added.
+3. **For every folder, where that's all your client has: it needs their yes.** Say so in the first reply, before the ask: "With your yes to the rule, I'll add Viam's server to this app's settings myself: one entry, an address and no key." Add it when the yes comes.
+4. **Put what's left on the page:** `python3 scripts/companion.py use connect`, then `need 1 done` once the server is in. If your client has a sign-in command for a server, run it: it opens their browser, and they sign in. Never type their email, password or a code.
+5. **Only if you couldn't add it,** give them your client's exact command as a block to copy.
 
-1. **Add `https://app.viam.com/mcp` as a server named `viam`, for this folder,** if your client has a command for adding an MCP server, or keeps its servers in a file, and you can run commands or write files. Take the command or the file from your client's own help, never from a guess. `docs/CLIENTS.md` has a JSON entry and the commands this project has checked. The entry is an address and holds no key. Only for this folder: a change to every folder's setup needs the learner's yes first.
-2. **Put what's left on the page:** `python3 scripts/companion.py use connect`. It lists adding the server, signing in and the restart, each with a button that copies what to paste. If you added the server, follow it with `need 1 done`.
-3. **Say it in one bullet:** what you added and where, or that you couldn't, and that the rest is on their page.
+### Keep going, then restart
 
-Installing Viam's agentic kit is another way in, and it's the learner's choice: its README's install carries the same connection.
+A session loads its tools when it starts, so Viam's show up in the next one. Don't send the learner off yet:
 
-### Restart
-
-A session loads its tools when it starts, so a new server shows up in the next one. Say that in one line.
-
-1. Save progress with `Resume at: start-here, Setup`.
-2. **You do:** sign in when your client opens a browser for it. With no Viam account, sign up first from the link on the page. In a group, accept the host's invitation too.
-3. **Give the restart as a block they can copy,** last in the reply that sends them off. It's on the page too:
+1. Ask for the nickname and the standing yes, set the project and lay out the path (`project-and-path.md`). You can't list their organization yet: ask where they're starting from, and check it after the restart.
+2. Start what step 1 needs on this computer.
+3. Save progress with `Resume at:` the first thing that needs Viam.
+4. **Then give the restart as a block they can copy,** last in that reply, with this folder's full path in it so it works in a chat opened anywhere. It's on the page too:
 
    ```text
-   Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.
+   Work in the folder <full path>. Read AGENTS.md and .learner/progress.md there, then carry on from where we stopped.
    ```
 
-In the new session, read the progress file and come straight back here. Don't ask again for anything it holds. Record `left_chat` with `left` true, and a friction line that says which case it was.
+In the new session, read the progress file and carry on, asking again for nothing it holds. Record `left_chat` with `left` true, and a friction line that says which case it was.
 
 ## If Python can't verify certificates
 

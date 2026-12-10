@@ -127,6 +127,7 @@
   .idea[aria-pressed=true] { background:var(--raised); box-shadow:inset 3px 0 0 var(--accent); }
   .idea[aria-pressed=true] b, .idea[aria-pressed=true] .mark { color:var(--accent); }
   .guided .pill { margin:0 .25rem .2rem 0; } .guided > a { align-self:flex-start; }
+  .guided .start { display:flex; flex-wrap:wrap; gap:.5rem .9rem; align-items:center; margin-top:.3rem; font-size:.88rem; } .guided .start button { flex:none; width:auto; margin-top:0; padding:.55rem .9rem; }
   .badge.got { color:var(--text); }
   .badge.got::after { content:" \25CF"; color:var(--muted); font-size:.6em; vertical-align:middle; }
   .tile.made { border-top:3px solid var(--accent); }
@@ -228,8 +229,9 @@
   .bar i.none { background:none; border:1px dashed var(--line); height:4px; }
   .video { aspect-ratio:16/9; background:var(--raised); border:1px solid var(--line); display:grid; place-items:center; margin-top:.4rem; }
   .video iframe { width:100%; height:100%; border:0; }
-  .control { grid-template-columns:auto 1fr; align-items:center; }
-  .control .cell { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; }
+  .control { grid-template-columns:auto 1fr; }   /* cells stretch to the row's height, so the rules between them line up */
+  .control .cell { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; align-content:center; }
+  @media (max-width:700px) { .control { grid-template-columns:1fr; } .control .cell:nth-child(odd) { border-bottom:0; padding-bottom:.2rem; } }
   .control .say { border:1px solid var(--accent); color:var(--accent); padding:.2rem .5rem; }
   .handoff { background:var(--accent); color:#151316; padding:.8rem 1rem; margin-top:1rem; }
 
@@ -512,7 +514,7 @@ function renderProject(s) {
       ${meet.length ? `<p><span class="tag">You'd work with</span> ${meet.slice(0, 6).map(esc).join(", ")}${meet.length > 6 ? `, and ${meet.length - 6} more` : ""}</p>` : ""}
       ${line("Viam's uses", it.hardware)}${line("With your agent", it.here)}${line("Cost", it.bills)}
       ${(it.steps || []).length ? `<ol>${it.steps.map(n => `<li>${esc(n)}</li>`).join("")}</ol>` : ""}${it.from ? urlLink(s, { url: it.from.url, label: it.kind === "challenge" ? "Read the challenge" : "Read Viam's tutorial" }) : ""}
-      <p class="muted">Next: say when it's working, in <b>Your turn</b>, right below.</p></div>`; };
+      <div class="start"><button class="main" data-start="1">Start this project: copy the prompt</button><span class="muted">Paste it in the chat. To add how you'll know it works, fill in <b>Your turn</b>, right below, first.</span></div></div>`; };
   const row = ([it, i]) => { const on = mode === "plan" && saved("idea") === it.title;
     return `<li><button class="idea" data-idea="${i}" aria-pressed="${on}"><span class="mark">${on ? "&#10003;" : "&#9675;"}</span><b>${esc(it.title)}</b><span class="tag">${newTo(s, it)}</span>${it.note ? `<small>${esc(it.note)}</small>` : ""}</button>${on ? detail(it) : ""}</li>`; };
   const reroute = it => `<button class="chip" data-copy="${esc("Re-route. " + (it.from ? `Guide me through Viam's ${it.kind}: ${it.from.title} (project: ${it.id})` : "I want to build: " + it.title))}">${esc(it.title)}</button>`;
@@ -805,6 +807,7 @@ document.addEventListener("click", e => {
   else if (t.id === "copynote") { if (draft.text) copy(draft.text, t, "Copied."); }
   else if (d.keepas) { keep("keepas", saved("keepas") === d.keepas ? "" : d.keepas); renderThink(state); }
   else if (d.tab) { keep("tab", d.tab); renderProject(state); }
+  else if (d.start) { const text = briefText(state); if (text) copy(text, t, "Copied. Paste it in the chat."); }   // the picked idea's brief, as it stands
   else if (d.own) {
     keep("idea", ""); keep("fresh", "1"); keep("problem", ""); picked.clear(); keep("picked", "[]"); renderHave(state); renderProject(state); renderThink(state);
     const box = document.querySelector('#think textarea[data-key="idea"]'); if (box) { box.scrollIntoView({ behavior: "smooth", block: "center" }); box.focus({ preventScroll: true }); }
@@ -904,7 +907,7 @@ function fresh(route) {
     { project: "An arm that sorts blocks by color", headline: "Your arm is up", handoff: "Your arm is up. The browser now shows it in the Viam app's 3D SCENE tab.", map: mapOf("done", "done", "Connected. 1 machine.", "Online. 1 arm, 1 gripper."), idle: "Nothing is running.", next_brief: NEXT_BRIEF, path: steps(NEW_PATH, 1, false), open: { machine: "sam-arm-1", tab: "3d-scene" },
       have: { machines: [{ name: "sam-arm-1", location: "Home", status: "online", last: "now", resources: { arm: 1, gripper: 1, simulation: 1 } }] },
       record: { concepts: [{ title: "Machine", state: "explained" }, { title: "Machine configuration", state: "met" }, { title: "Arm", state: "met" }, { title: "MuJoCo module", state: "met" }] } });
-  m.unshift({ tutor: "**Hi, I'm your Viam tutor. Let's build a robot.**\n- **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together, so you always know it works.\n- **I'm about to open a page on this computer. If your app asks, allow it.** It's where you'll watch my setup checklist fill in, pick a project, follow the build step by step, explain and design parts of it, and open the Viam app.",
+  m.unshift({ tutor: "**Hi, I'm your Viam tutor. Let's build a robot.**\n- **How we'll work:** you tell me what you want to build, and I build it with you. We test each piece together.\n- **I'm about to open a page on this computer. If your app asks, allow it.** It's where you'll watch my setup, pick a project, follow the build, and explain and design parts of it.\n- **While I set up, look through the project ideas there.**",
     learner: "(says nothing yet: the tutor says this before it opens or checks anything, and the same reply carries on below)",
     state: { headline: "Welcome", tools: { browser: { state: "done", note: "you're looking at it" }, mcp: { state: "working", note: "checking" }, skills: { state: "todo" },
       app: { state: "later", note: "opens in a new tab when there's a machine to see" }, computer: { state: "todo" }, server: { state: "later" }, cli: { state: "later" }, sdk: { state: "later" } } } });
