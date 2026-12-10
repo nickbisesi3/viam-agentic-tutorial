@@ -39,7 +39,7 @@ Predictions (rare: only when the result could go either way, and never at step 1
 - Step 3: predicted "partway there" (medium), saw it stop partway and stay
 
 Created by the tutor (the standing yes covers only these): sam-first-arm, in the host's location in the Viam app. Lab bench or demo machine (read-only without a fresh yes): the bench and the demo machine the host named
-Billable resources still running: simulation on sam-first-arm
+Billable resources still running: simulation on sam-first-arm. Left behind: none
 
 ## Parked
 

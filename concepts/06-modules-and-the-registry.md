@@ -144,7 +144,7 @@ The order that works: look in the registry first, then generate, then one comman
 **Check:** The learner can say whether a module they found is Viam's or the community's, and who can see their own.
 **End state:** You can find a module in the registry, judge whether to rely on it, and say who a module's visibility lets in.
 **Needs:** `modules`
-**Trap:** The registry holds more than modules: also ML models, fragments, hosted applications and more. Public and unlisted modules are visible to people outside the organization, along with every later version. Visibility is the learner's decision, not the agent's.
+**Trap:** The registry holds more than modules: also ML models, fragments, hosted applications and more. Public and unlisted modules are visible to people outside the organization, along with every later version. Visibility is the learner's decision, not the agent's. A search can return modules with the same name from several namespaces: before adding one, read its namespace and match it to the owner you mean (seen in Viam 102 on 2026-12-09, `guide/viam-course-notes.md`).
 **Viam teaches it:** The docs page [Check the registry first](https://docs.viam.com/build-modules/use-registry-modules/): use its checklist for judging a module.
 **Source:** [Build and deploy modules](https://docs.viam.com/build-modules/overview/) (docs), "The module registry", and [Check the registry first](https://docs.viam.com/build-modules/use-registry-modules/) (docs). Read 2026-12-03.
 **Status:** written
