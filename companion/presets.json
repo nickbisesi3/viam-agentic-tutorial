@@ -1,8 +1,8 @@
 {
  "start": {
-  "about": "The setup checklist, before anything is checked: the first thing the learner sees. Follow it with setup_check.py --page, then: tools mcp=done ...",
+  "about": "The welcome and the setup checklist, before anything is checked: the first thing the learner sees. Follow it with setup_check.py --page, then: tools mcp=done ...",
   "state": {
-   "headline": "Getting set up",
+   "headline": "Welcome",
    "tools": {
     "browser": {
      "state": "done",
@@ -32,6 +32,38 @@
      "state": "later"
     }
    }
+  }
+ },
+ "connect": {
+  "about": "Viam's MCP server isn't in the learner's agent yet: what's theirs to do, each with what to paste. Mark one done with `need N done`. If you added the server yourself: `need 1 done`.",
+  "state": {
+   "headline": "Welcome. Three steps to connect Viam",
+   "tools": {
+    "mcp": {
+     "state": "needs_you",
+     "note": "not connected yet: three steps, below"
+    }
+   },
+   "needs_you": [
+    {
+     "title": "Add Viam's MCP server to your agent",
+     "detail": "Where your agent's app lists MCP servers (some call them connectors), add one named **viam** with this address.",
+     "copy": "https://app.viam.com/mcp",
+     "url": "https://docs.viam.com/reference/mcp/",
+     "label": "Viam's own steps"
+    },
+    {
+     "title": "Sign in to Viam when your agent asks",
+     "detail": "No account yet? Make one first. It opens in a new tab.",
+     "url": "https://app.viam.com/",
+     "label": "Open the Viam app"
+    },
+    {
+     "title": "Open a new session in this folder, and paste this",
+     "detail": "An agent loads its tools when a session starts, so Viam's show up in the new one. Your place is saved.",
+     "copy": "Read AGENTS.md and .learner/progress.md, then carry on from where we stopped."
+    }
+   ]
   }
  },
  "install": {

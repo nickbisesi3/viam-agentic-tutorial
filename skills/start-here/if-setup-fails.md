@@ -4,22 +4,33 @@ Read this only when a setup check in `SKILL.md` fails. It holds the two fixes th
 
 ## If Viam isn't connected
 
-The `list_organizations` tool isn't there. **The page is already open, and it stays the first thing they see.** Don't open the Viam app, a sign-in page or Viam's docs yourself. Mark it on the checklist with `tools mcp=needs_you:"<the one thing they do>"`, and put each step that's theirs on the page:
+The `list_organizations` tool isn't there. **The page is already open, and it stays the first thing they see.** Don't open the Viam app, a sign-in page or Viam's docs yourself. Find out which case it is first:
 
-`python3 scripts/companion.py update '{"needs_you": [{"title": "Sign in to Viam", "detail": "It opens in a new tab.", "url": "https://app.viam.com/", "label": "Open the Viam app"}]}'`
+- **The server is configured, and its tools aren't in this session.** Your client lists the server, and you still can't call it. Two usual causes: it was added for a different folder than this session's, or after this session started. Say which, in a line, and go to "Restart".
+- **The server needs a sign-in.** `tools mcp=needs_you:"Sign in when your agent asks"`. **You do:** sign in when your client asks, then tell me.
+- **The server isn't configured at all.** Add it yourself, then restart.
 
-Find out which case it is before you send the learner anywhere:
+### Add the server yourself
 
-- **The server is configured, and its tools aren't in this session.** Your client lists the server, and you still can't call it. Two usual causes: the server was added for a different folder than the one this session is in, or it was added after this session started. Say which, in a line. Fix it first: add the server for this folder, or have the learner open a new session in the repo's folder. Nothing else in setup matters until this works.
-- **The server needs a sign-in.** **You do:** sign in when your client asks, then tell me.
-- **The server isn't configured at all.** Steps below.
+Try this before you ask the learner for anything. It's the one place most learners leave the chat, so leave them as little to do as you can.
 
-This is the one place most learners leave the chat. Say what's coming and how they get back.
+1. **Add `https://app.viam.com/mcp` as a server named `viam`, for this folder,** if your client has a command for adding an MCP server, or keeps its servers in a file, and you can run commands or write files. Take the command or the file from your client's own help, never from a guess. `docs/CLIENTS.md` has a JSON entry and the commands this project has checked. The entry is an address and holds no key. Only for this folder: a change to every folder's setup needs the learner's yes first.
+2. **Put what's left on the page:** `python3 scripts/companion.py use connect`. It lists adding the server, signing in and the restart, each with a button that copies what to paste. If you added the server, follow it with `need 1 done`.
+3. **Say it in one bullet:** what you added and where, or that you couldn't, and that the rest is on their page.
 
-1. If the kit's README has an install section for your client, offer that first: the kit carries the connection to `https://app.viam.com/mcp` as well as its skills, so one install and one new session give both. Otherwise, if your client keeps its MCP servers in a file or has a command for adding one, and you can write files or run commands, offer to add `https://app.viam.com/mcp` yourself, for this folder. `docs/CLIENTS.md` has the general steps, a JSON entry, and one command for one client.
-2. **You do:** sign in when your client opens a browser for it. With no Viam account, sign up first from the link on the page. In a group, accept the invitation to the host's organization too.
-3. Say in one line why a new session is needed: an agent loads its tools when a session starts, so the new server shows up next time.
-4. Save progress with `Resume at: start-here, Setup`, and give them the resume line before they leave: `Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.`
+Installing Viam's agentic kit is another way in, and it's the learner's choice: its README's install carries the same connection.
+
+### Restart
+
+A session loads its tools when it starts, so a new server shows up in the next one. Say that in one line.
+
+1. Save progress with `Resume at: start-here, Setup`.
+2. **You do:** sign in when your client opens a browser for it. With no Viam account, sign up first from the link on the page. In a group, accept the host's invitation too.
+3. **Give the restart as a block they can copy,** last in the reply that sends them off. It's on the page too:
+
+   ```text
+   Read AGENTS.md and .learner/progress.md, then carry on from where we stopped.
+   ```
 
 In the new session, read the progress file and come straight back here. Don't ask again for anything it holds. Record `left_chat` with `left` true, and a friction line that says which case it was.
 
