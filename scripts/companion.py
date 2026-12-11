@@ -25,7 +25,9 @@ conversation, and the page stays with it.
 
 `update` merges the JSON it is given into the state file, so one line changes
 one thing. The server listens on this computer only, serves the page and the
-state and nothing else, and sends nothing anywhere. Keep keys and machine
+state and nothing else, and sends nothing anywhere. The one thing the page may
+ask of it: open a page of Viam's in this computer's own browser, for a browser
+that won't open a new tab (`viam_link`, `open_link`). Keep keys and machine
 addresses out of the state. An organization ID and machine IDs may go in `have`,
 so the page can link to the right tab of the Viam app; they go in no other
 record. Standard library only.
@@ -36,6 +38,7 @@ import http.server
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.parse
@@ -149,6 +152,23 @@ def read_toolbox():
 
 
 LOCAL_NAMES = {"127.0.0.1", "localhost", "::1"}
+
+
+def can_open():
+    """Can this computer put a page in front of the learner? Not one with no screen."""
+    return sys.platform in ("darwin", "win32") or bool(os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"))
+
+
+def viam_link(url):
+    """The only addresses the page may ask this computer to open: Viam's own pages, and never the CONNECT tab."""
+    if not isinstance(url, str) or len(url) > 2000 or ".." in url or not re.fullmatch(r"[A-Za-z0-9\-._~/:?=&#+,]+", url):
+        return False
+    return url.startswith(VIAM) and not re.search(r"/connect(/|$)", urllib.parse.urlsplit(url).path.lower())
+
+
+def open_in_browser(url):
+    import webbrowser
+    return bool(webbrowser.open_new_tab(url))
 LONGEST_LINK = 7500   # a longer address may be refused, so the note is then pasted by hand
 
 
@@ -354,8 +374,36 @@ class Handler(http.server.BaseHTTPRequestHandler):
             self.send(200, "application/json", json.dumps(projects()).encode())
         elif path == "/concepts":
             self.send(200, "application/json", json.dumps(read_toolbox()).encode())
+        elif path == "/open":
+            self.send(200, "application/json", json.dumps({"can": can_open()}).encode())
         else:
             self.send(404, "text/plain", b"not found")
+
+    def do_POST(self):
+        try:
+            self.open_link()
+        except Exception as error:
+            print(f"companion: opening a link failed: {type(error).__name__}", file=sys.stderr, flush=True)
+            with contextlib.suppress(OSError):
+                self.send(500, "application/json", b"{}")
+
+    def open_link(self):
+        # The one thing the page may ask for. An app's built-in browser often won't open a new tab, so the
+        # page asks this computer's own browser to. Only the page itself may ask (its address in Origin),
+        # and only for a page of Viam's. Nothing else is written, started or run.
+        named = (self.headers.get("Host") or "").strip()
+        if named.rsplit(":", 1)[0].strip("[]").lower() not in LOCAL_NAMES or self.headers.get("Origin") != f"http://{named}":
+            return self.send(403, "text/plain", b"only the page itself may ask")
+        if self.path != "/open":
+            return self.send(405, "text/plain", b"the page only reads")
+        size = int(self.headers.get("Content-Length") or 0)
+        if not (self.headers.get("Content-Type") or "").startswith("application/json") or not 0 < size <= 4096:
+            return self.send(400, "text/plain", b"send JSON: {\"url\": ...}")
+        asked = json.loads(self.rfile.read(size))
+        url = asked.get("url") if isinstance(asked, dict) else None
+        if not viam_link(url):
+            return self.send(400, "text/plain", b"only a page of Viam's, and never the CONNECT tab")
+        self.send(200, "application/json", json.dumps({"opened": can_open() and open_in_browser(url)}).encode())
 
     def log_message(self, *args):
         pass

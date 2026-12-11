@@ -347,6 +347,11 @@ const CAP_NAME = Object.fromEntries(CAPS.flatMap(g => g[1]).map(c => [c[0], c[1]
 // Links out to Viam: a setup step that needs one (`needs_you`), and the ones the tutor asks for in `open`
 // when a page is worth a look. No others.
 // Each opens in a new tab. Only these tabs, and never CONNECT: it holds keys.
+// An app's built-in browser may not open a tab: it does nothing, or loads Viam over this page. There the page's
+// server opens the link in the learner's own browser (`leave`, below). A browser of their own names only these.
+const UA = navigator.userAgent.match(/[A-Za-z]+(?=\/[\d.]+)/g) || [];
+const IN_APP = UA.some(n => !/^(Mozilla|AppleWebKit|Gecko|Chrome|Safari|Version|Firefox|Edg|EdgA|EdgiOS|OPR|Mobile|CriOS|FxiOS)$/.test(n)) || !UA.some(n => /^(Chrome|Safari|Firefox)$/.test(n));
+let canOpen = false;   // can the page's server open a link on this computer? Asked once, at the start
 const APP = "https://app.viam.com", OK_ID = /^[\w-]+$/;
 const TABS = { "3d-scene": "3D SCENE", configure: "CONFIGURE", control: "CONTROL", logs: "LOGS", motion: "MOTION" };
 // guide/viam-app-links.md lists these addresses and the day each was opened.
@@ -785,6 +790,15 @@ function render(s) {
     try { part(state); } catch (e) { partErrors.push(`${part.name}: ${e.message}`); console.warn("companion: a part of the page couldn't be drawn", part.name, e); }
 }
 
+function leave(a) {   // a link out, when this browser may not open a tab of its own
+  const tab = () => { const w = window.open(a.href, "_blank"); if (w) w.opener = null; return w; };
+  if (!IN_APP && tab()) return;   // their own browser: a new tab, as ever
+  const was = a.textContent;
+  fetch("open", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: a.href }) })
+    .then(r => r.json()).then(d => { if (!d.opened) throw new Error("not opened"); a.textContent = "Opened in your browser"; setTimeout(() => { a.textContent = was; }, 2200); })
+    .catch(() => { canOpen = false; tab(); });   // the server couldn't: the link's own way, from here on
+}
+
 function calmThink() {   // redraw the builder, but never under someone's typing
   if (!(document.activeElement && document.activeElement.tagName === "TEXTAREA")) renderThink(state);
 }
@@ -796,6 +810,8 @@ function copy(text, button, said) {
 }
 
 document.addEventListener("click", e => {
+  const out = e.target.closest("a.app[href]");
+  if (out && canOpen && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) { e.preventDefault(); return leave(out); }
   const t = e.target.closest("button"); if (!t) return;
   const d = t.dataset;
   if (d.cap) { picked.has(d.cap) ? picked.delete(d.cap) : picked.add(d.cap); keep("picked", JSON.stringify([...picked])); renderThink(state); }
@@ -1073,6 +1089,7 @@ else {
   render({}); poll(); pollRecord(); setInterval(poll, 2000); setInterval(pollRecord, 10000);
 }
 if (!SELFTEST && location.protocol !== "file:") fetch("projects").then(r => r.json()).then(list => { viamProjects = asIdeas(list); renderProject(state); renderThink(state); renderLearn(state); }).catch(() => {});
+if (!SELFTEST && location.protocol !== "file:") fetch("open").then(r => r.json()).then(d => { canOpen = !!d.can; }).catch(() => {});
 if (!SELFTEST) fetch("concepts").then(r => r.json()).then(t => { toolbox = t; renderProject(state); renderLearn(state); calmThink(); renderActivity(state); renderMeanwhile(state); }).catch(() => {});
 </script>
 </body>

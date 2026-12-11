@@ -33,12 +33,16 @@ PRIVATE_WORDS = ["my api_key is abc", "it's at 192.168.1.20", "mail me at sam@ex
                  "the part is 0a1b2c3d-1111-2222-3333-444455556666", "robot-main.abc123.viam.cloud"]
 
 
-def get(port, path, host=None, method="GET"):
+def get(port, path, host=None, method="GET", headers=None, body=b""):
     connection = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
     try:
         connection.putrequest(method, path, skip_host=True)
         connection.putheader("Host", host or f"127.0.0.1:{port}")
-        connection.endheaders()
+        for name, value in (headers or {}).items():
+            connection.putheader(name, value)
+        if body:
+            connection.putheader("Content-Length", str(len(body)))
+        connection.endheaders(body or None)
         response = connection.getresponse()
         return response.status, response.read()
     finally:
@@ -168,6 +172,36 @@ def main():
             for host in ("evil.example", f"evil.example:{port}", "127.0.0.1.evil.example", ""):
                 check(f"a request that names the host '{host}' is refused", get(port, "/state", host=host or " ")[0] == 403)
             check("localhost is allowed", get(port, "/state", host=f"localhost:{port}")[0] == 200)
+
+            # A link out, for a browser that won't open a tab: only a page of Viam's, only when the page itself asks.
+            opened, real = [], (companion.open_in_browser, companion.can_open)
+            companion.open_in_browser, companion.can_open = (lambda url: opened.append(url) or True), (lambda: True)
+            try:
+                page = {"Origin": f"http://127.0.0.1:{port}", "Content-Type": "application/json"}
+
+                def ask(url, headers=page, path="/open", host=None):
+                    return get(port, path, host=host, method="POST", headers=headers, body=json.dumps({"url": url}).encode())
+                check("the page can ask whether a link can be opened here", json.loads(get(port, "/open")[1]) == {"can": True})
+                for url in ("https://app.viam.com/", "https://app.viam.com/machine/m1/3d-scene?org=o-1", "https://docs.viam.com/reference/mcp/#tools",
+                            "https://github.com/viamrobotics/viam-agentic-kit"):
+                    status, body = ask(url)
+                    check(f"{url} is opened", status == 200 and json.loads(body) == {"opened": True} and opened[-1:] == [url], status)
+                count = len(opened)
+                for url in ("https://example.com/", "http://app.viam.com/", "https://app.viam.com.evil.example/", "https://app.viam.com@evil.example/",
+                            "https://github.com/someone/else", "https://app.viam.com/machine/m1/connect", "https://app.viam.com/machine/m1/CONNECT/",
+                            "https://app.viam.com/machine/m1/logs/../connect", "https://app.viam.com/x%2e%2e/connect", "javascript:alert(1)",
+                            "file:///etc/passwd", "https://app.viam.com/ --incognito", "https://app.viam.com/\"; do shell script \"id", "", None, 7):
+                    check(f"{url!r} is not opened", ask(url)[0] == 400 and len(opened) == count)
+                check("another site can't ask", ask("https://app.viam.com/", {**page, "Origin": "https://evil.example"})[0] == 403)
+                check("a request with no Origin can't ask", ask("https://app.viam.com/", {"Content-Type": "application/json"})[0] == 403)
+                check("a name pointed at this computer can't ask", ask("https://app.viam.com/", {**page, "Origin": f"http://evil.example:{port}"}, host=f"evil.example:{port}")[0] == 403)
+                check("a form can't ask", ask("https://app.viam.com/", {**page, "Content-Type": "text/plain"})[0] == 400)
+                check("nothing else can be posted", ask("https://app.viam.com/", path="/state")[0] == 405 and len(opened) == count)
+                companion.can_open = lambda: False
+                status, body = ask("https://app.viam.com/")
+                check("with no screen, the page is told so and nothing opens", status == 200 and json.loads(body) == {"opened": False} and len(opened) == count)
+            finally:
+                companion.open_in_browser, companion.can_open = real
             statuses = []
 
             def hammer():
